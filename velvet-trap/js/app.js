@@ -838,11 +838,6 @@
     else if (zone === 'next') next();
     else togglePlay();
   });
-  tapzones.addEventListener('keydown', (e) => {
-    if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); togglePlay(); }
-    else if (e.key === 'ArrowRight'){ e.preventDefault(); next(); }
-    else if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
-  });
 
   /* swipe */
   let touchX = 0, touchY = 0, touchT = 0, moved = false;
@@ -876,7 +871,7 @@
     }
     if (forecastEl.classList.contains('is-active') || castDrawer.classList.contains('open')) return;
     if (!playerEl.classList.contains('is-active')) return;
-    if (e.key === ' '){ e.preventDefault(); togglePlay(); }
+    if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); togglePlay(); }
     else if (e.key === 'ArrowRight'){ e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
   });

@@ -389,7 +389,8 @@ ol,ul{margin:0;padding:0;list-style:none;}
   font-family:var(--serif-en);
   font-size:9px;
   letter-spacing:.30em;
-  color:rgba(201,164,108,.72);
+  color:rgba(214,181,128,.88);
+  text-shadow:0 1px 10px rgba(0,0,0,.95), 0 0 24px rgba(0,0,0,.8);
   text-transform:uppercase;
   opacity:0;
   transition:opacity .7s ease;
@@ -413,6 +414,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
   color:rgba(201,164,108,.96);
 }
 .sp-mark{width:16px; height:1px; background:rgba(201,164,108,.7);}
+.speaker[hidden]{display:none !important;}
 
 .line{
   margin:0;
@@ -539,6 +541,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
 .end-screen{
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
   padding:calc(var(--safe-top) + 42px) var(--pad) calc(var(--safe-bot) + 26px);
   display:flex; flex-direction:column;
   background:#090608;
@@ -548,7 +551,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
 .scrim-end{
   position:absolute; inset:0; z-index:1;
   background:
-    linear-gradient(to bottom, rgba(9,6,8,.55) 0%, rgba(9,6,8,.82) 34%, rgba(9,6,8,.96) 62%, #090608 100%);
+    linear-gradient(to bottom, rgba(9,6,8,.42) 0%, rgba(9,6,8,.70) 30%, rgba(9,6,8,.94) 58%, #090608 100%);
 }
 .end-content{position:relative; z-index:4; margin-top:auto;}
 .end-kicker{
@@ -633,6 +636,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
    ============================================================ */
 .forecast{
   z-index:12;
+  scrollbar-width:none;
   background:
     radial-gradient(100% 60% at 50% 0%, #150a0d 0%, #090608 60%),
     #090608;
@@ -686,13 +690,16 @@ ol,ul{margin:0;padding:0;list-style:none;}
 .ep-d{display:block; margin-top:5px; font-size:11px; line-height:1.7; color:rgba(236,222,198,.48); word-break:keep-all;}
 .ep-list li.is-pilot .ep-t{color:#F6E3C4;}
 .ep-list li.is-pilot .ep-t::after{
-  content:"공개";
+  content:"공개 중";
   margin-left:8px;
-  font-size:8.5px; letter-spacing:.18em;
-  color:rgba(139,30,45,.95);
-  border:1px solid rgba(139,30,45,.75);
-  padding:1px 5px;
+  font-size:8px; letter-spacing:.12em;
+  color:#F3C9CE;
+  background:rgba(139,30,45,.55);
+  border:1px solid rgba(196,86,104,.65);
+  padding:1.5px 5px;
+  border-radius:1px;
   vertical-align:2px;
+  white-space:nowrap;
 }
 .sheet-foot{
   margin:26px 0 0;
@@ -752,6 +759,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
 .drawer-body{
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
   padding:18px 18px calc(var(--safe-bot) + 22px);
 }
 .cast-card{
@@ -850,6 +858,11 @@ ol,ul{margin:0;padding:0;list-style:none;}
   text-align:center;
   word-break:keep-all;
 }
+
+/* hide webkit scrollbars (the page is a phone screen) */
+.end-screen::-webkit-scrollbar,
+.forecast::-webkit-scrollbar,
+.drawer-body::-webkit-scrollbar{width:0; height:0; display:none;}
 
 /* ============================================================
    small screens / short screens
