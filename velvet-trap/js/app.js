@@ -782,10 +782,17 @@
     soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     soundBtn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
     soundHint.classList.toggle('hide', on);
+    if (!on) autoHideHint();
     if (on) Sound.enable();
     else Sound.disable();
     try { localStorage.setItem('vt_sound', on ? 'on' : 'off'); } catch (e) {}
     if (!silent) hintVibrate(8);
+  }
+
+  let hintTimer = 0;
+  function autoHideHint(){
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => soundHint.classList.add('hide'), 9000);
   }
 
   soundBtn.addEventListener('click', () => {
@@ -958,5 +965,5 @@
   layerImgs[0].src = IMG.s1;
 
 
-  window.VELVET = { BEATS, CAST, EPISODES, state };
+  window.VELVET = { BEATS, CAST, EPISODES, state, sound: Sound };
 })();

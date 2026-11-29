@@ -402,7 +402,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
 .caption-zone{
   position:absolute; left:0; right:0; bottom:0;
   z-index:7;
-  padding:0 var(--pad) calc(var(--safe-bot) + 44px);
+  padding:0 var(--pad) calc(var(--safe-bot) + 52px);
   pointer-events:none;
 }
 .caption-inner{max-width:460px; margin:0 auto; text-align:center;}
@@ -534,7 +534,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
   transition:opacity .4s ease, color .3s;
 }
 .sound-hint:hover{color:rgba(201,164,108,.9);}
-.sound-hint.hide{opacity:0; pointer-events:none;}
+.sound-hint.hide{opacity:0; visibility:hidden; pointer-events:none;}
 
 /* ============================================================
    END
