@@ -120,10 +120,10 @@ ol,ul{margin:0;padding:0;list-style:none;}
     linear-gradient(to bottom,
       rgba(9,6,8,.88) 0%,
       rgba(9,6,8,.42) 16%,
-      rgba(9,6,8,.06) 34%,
-      rgba(9,6,8,.18) 50%,
-      rgba(9,6,8,.74) 70%,
-      rgba(9,6,8,.96) 86%,
+      rgba(9,6,8,.06) 32%,
+      rgba(9,6,8,.26) 48%,
+      rgba(9,6,8,.80) 68%,
+      rgba(9,6,8,.97) 85%,
       #090608 100%);
 }
 
@@ -149,8 +149,9 @@ ol,ul{margin:0;padding:0;list-style:none;}
   margin:0 0 14px;
   font-size:11.5px;
   letter-spacing:.22em;
-  color:rgba(201,164,108,.92);
+  color:rgba(224,192,142,.98);
   font-weight:400;
+  text-shadow:0 1px 14px rgba(0,0,0,.95), 0 0 30px rgba(0,0,0,.7);
 }
 .logo{margin:0; font-weight:400; line-height:1;}
 .logo-ko{
