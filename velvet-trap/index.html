@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090608">
+<title>벨벳의 덫 · VELVET TRAP — 제1화 붉은 와인과 검은 레이스</title>
+<meta name="description" content="치정 로맨스 · 피카레스크 귀족 스릴러 &lt;벨벳의 덫&gt;. 전 20부작 숏폼 드라마, 제1화 〈붉은 와인과 검은 레이스〉.">
+<meta property="og:title" content="벨벳의 덫 · VELVET TRAP">
+<meta property="og:description" content="치정 로맨스 · 피카레스크 귀족 스릴러. 제1화 〈붉은 와인과 검은 레이스〉">
+<meta property="og:image" content="https://kankanii.github.io/velvet-trap/assets/cover.jpg">
+<meta property="og:type" content="video.other">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cover.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="frame">
+
+  <!-- ============ TITLE ============ -->
+  <section id="titleScreen" class="screen title-screen is-active" aria-label="타이틀">
+    <div class="cover-bg"><img src="assets/cover.jpg" alt="벨벳의 덫 키아트 — 대연회장의 네 사람" fetchpriority="high"></div>
+    <div class="scrim scrim-title" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="title-top">
+      <span class="brand">STUDIO HANKAN</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">ORIGINAL SHORT DRAMA</span>
+    </div>
+
+    <div class="title-content">
+      <p class="kicker">치정 로맨스 · 피카레스크 귀족 스릴러</p>
+      <h1 class="logo">
+        <span class="logo-ko">벨벳의 덫</span>
+        <span class="logo-en">VELVET&nbsp;TRAP</span>
+      </h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="meta"><span>전 20부작</span><i aria-hidden="true"></i><span>제1화 공개</span><i aria-hidden="true"></i><span id="runtimeMeta">약 2분</span></p>
+
+      <div class="title-actions">
+        <button id="playBtn" class="btn btn-primary" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <span>제1화 재생</span>
+        </button>
+        <div class="btn-row">
+          <button id="castBtn" class="btn btn-ghost" type="button">인물 · 관계도</button>
+          <button id="teaserBtn" class="btn btn-ghost" type="button">2화 예고</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-foot">
+      <p class="ep-line">제1화 〈붉은 와인과 검은 레이스〉</p>
+      <p class="hint">이어폰으로 감상하시면 더 좋습니다 · 소리는 재생 버튼을 누르면 켜집니다</p>
+    </div>
+  </section>
+
+  <!-- ============ PLAYER ============ -->
+  <section id="player" class="screen player" aria-label="제1화 재생">
+    <div class="layers" id="layers">
+      <div class="layer"><img alt=""></div>
+      <div class="layer"><img alt=""></div>
+    </div>
+    <div class="scrim scrim-player" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="fx-flash" id="fxFlash" aria-hidden="true"></div>
+    <div class="fx-shadow" id="fxShadow" aria-hidden="true"></div>
+    <div class="fx-pulse" id="fxPulse" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <button id="backBtn" class="icon-btn" type="button" aria-label="타이틀로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="ep-label"><span id="epNum">제1화</span><strong id="epTitle">붉은 와인과 검은 레이스</strong></div>
+      <div class="topbar-right">
+        <button id="castBtnPlayer" class="icon-btn" type="button" aria-label="인물 소개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a3.4 3.4 0 100-6.8 3.4 3.4 0 000 6.8zM5 19.4c0-3 3.1-5 7-5s7 2 7 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+        <button id="soundBtn" class="icon-btn is-off" type="button" aria-label="소리 켜기" aria-pressed="false">
+          <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4.5-3.8v12.6L7 14.5H4z" fill="currentColor"/><path d="M15 8.6a5 5 0 010 6.8M17.6 6.2a8.4 8.4 0 010 11.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4.5-3.8v12.6L7 14.5H4z" fill="currentColor"/><path d="M16 9.5l4.5 5M20.5 9.5L16 14.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="scene-chip" id="sceneChip"></div>
+
+    <div class="caption-zone" id="caption" aria-live="polite">
+      <div class="caption-inner">
+        <div class="chapter-card" id="chapterCard" hidden>
+          <span class="cc-no"></span>
+          <span class="cc-title"></span>
+          <span class="cc-scene"></span>
+        </div>
+        <div class="speaker" id="speaker" hidden><span class="sp-mark" aria-hidden="true"></span><span class="sp-name"></span></div>
+        <p class="line" id="line"></p>
+      </div>
+    </div>
+
+    <div class="tapzones" id="tapzones" role="button" tabindex="0" aria-label="탭하여 일시정지 · 좌우 탭으로 이동">
+      <div class="tz tz-l" data-zone="prev"></div>
+      <div class="tz tz-c" data-zone="toggle"></div>
+      <div class="tz tz-r" data-zone="next"></div>
+    </div>
+
+    <div class="pause-badge" id="pauseBadge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>일시정지</span>
+    </div>
+
+    <div class="player-foot">
+      <button id="soundHint" class="sound-hint" type="button">소리를 켜면 대사가 더 살아납니다</button>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="endScreen" class="screen end-screen" aria-label="제1화 엔딩">
+    <div class="end-bg"><img src="assets/s07-mirror.jpg" alt=""></div>
+    <div class="scrim scrim-end" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="end-content">
+      <p class="end-kicker">제1화 · 붉은 와인과 검은 레이스</p>
+      <h2 class="end-title">덫은,<br>이미 놓여 있었다</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="end-quote">"거울은 거짓말을 하지 않아요.<br>다만, 비춘 것을 기억할 뿐."</p>
+
+      <div class="next-card" id="nextCard">
+        <div class="nc-head"><span class="nc-badge">다음 화</span><span class="nc-no">제2화</span></div>
+        <h3 class="nc-title">거울 속의 증인</h3>
+        <p class="nc-desc">마도 거울에 남은 빛 한 조각. 이브는 그것을 레온이 아니라, 로젠가의 가장 오래된 적에게 들고 간다. 세실리아는 처음으로 카시안에게 진짜 이름을 부른다.</p>
+        <p class="nc-tease">"공작부인, 당신의 밤은 이제 제 것이에요."</p>
+        <button id="forecastBtn" class="btn btn-line" type="button">20부작 기획 개요 보기</button>
+      </div>
+
+      <div class="end-actions">
+        <button id="replayBtn" class="btn btn-primary" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 107 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 2.5L9 5l3 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>다시 보기</span>
+        </button>
+        <button id="castBtnEnd" class="btn btn-ghost" type="button">인물 · 관계도</button>
+        <button id="homeBtn" class="btn btn-ghost" type="button">타이틀로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORECAST ============ -->
+  <section id="forecast" class="screen forecast" aria-label="20부작 기획 개요">
+    <div class="sheet">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">20부작 기획 개요</p>
+          <h2 class="sheet-title">벨벳의 덫</h2>
+        </div>
+        <button class="icon-btn sheet-close" id="forecastClose" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <p class="sheet-lede">로젠 공작가의 연회장에서 시작된 한 장의 거울 조각. 20번의 밤이 지나면, 누가 덫에 걸려 있는지 아무도 모른다.</p>
+      <ol class="ep-list" id="epList"></ol>
+      <p class="sheet-foot">© 2026 STUDIO HANKAN · 벨벳의 덫 (Velvet Trap)</p>
+    </div>
+  </section>
+
+  <!-- ============ CAST DRAWER ============ -->
+  <div class="drawer" id="castDrawer" role="dialog" aria-modal="true" aria-labelledby="castTitle" hidden>
+    <div class="drawer-bg" data-close="1"></div>
+    <div class="drawer-panel">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <header class="drawer-head">
+        <h2 id="castTitle">인물 · 관계도</h2>
+        <button class="icon-btn" id="castClose" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="drawer-body">
+        <div class="cast-list" id="castList"></div>
+
+        <div class="rel-title"><span>관계도</span></div>
+        <div class="rel-map">
+          <svg viewBox="0 0 320 300" role="img" aria-label="관계도: 세실리아와 레온은 정략결혼, 레온과 이브는 불륜, 세실리아와 카시안은 밀회, 이브는 세실리아의 비밀을 쥐고 있다">
+            <defs>
+              <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#C9A46C"/>
+              </marker>
+            </defs>
+            <path class="rel-line gold" d="M88 78 L232 78" marker-end="url(#arrowGold)"/>
+            <text class="rel-label" x="160" y="66">정략결혼</text>
+            <path class="rel-line crimson" d="M246 100 L216 172" marker-end="url(#arrowGold)"/>
+            <text class="rel-label crimson-text" x="258" y="140">불륜</text>
+            <path class="rel-line gold" d="M74 100 L104 172" marker-end="url(#arrowGold)"/>
+            <text class="rel-label" x="30" y="140">밀회</text>
+            <path class="rel-line dashed" d="M120 210 L200 210"/>
+            <text class="rel-label dim" x="160" y="228">비밀을 쥠</text>
+
+            <g class="node">
+              <circle cx="70" cy="78" r="26"/><text x="70" y="84">세</text>
+              <text class="node-name" x="70" y="122">세실리아</text>
+            </g>
+            <g class="node">
+              <circle cx="250" cy="78" r="26"/><text x="250" y="84">레</text>
+              <text class="node-name" x="250" y="122">레온</text>
+            </g>
+            <g class="node">
+              <circle cx="232" cy="196" r="26"/><text x="232" y="202">이</text>
+              <text class="node-name" x="232" y="240">이브</text>
+            </g>
+            <g class="node">
+              <circle cx="88" cy="196" r="26"/><text x="88" y="202">카</text>
+              <text class="node-name" x="88" y="240">카시안</text>
+            </g>
+          </svg>
+        </div>
+        <p class="rel-note">세실리아는 남편의 불륜을 알면서도 웃는다. 이브는 그 웃음의 이유를 안다. 카시안은 둘 다 지키려다, 둘 다 잃을 뻔한다.</p>
+        <p class="sheet-foot">© 2026 STUDIO HANKAN</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
