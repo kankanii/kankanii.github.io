@@ -778,7 +778,7 @@ ol,ul{margin:0;padding:0;list-style:none;}
   overflow:hidden;
   border:1px solid rgba(201,164,108,.22);
 }
-.cast-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 18%;}
+.cast-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 4%; filter:brightness(1.06) contrast(1.02);}
 .cast-photo::after{
   content:"";
   position:absolute; inset:0;
