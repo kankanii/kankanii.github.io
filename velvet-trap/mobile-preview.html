@@ -13,7 +13,11 @@
 </style>
 </head>
 <body>
-<div class="phone"><iframe src="./index.html" title="velvet-trap preview"></iframe></div>
+<div class="phone"><iframe id="f" title="velvet-trap preview"></iframe></div>
 <div class="note">390 × 844 (iPhone 14/15 CSS viewport) — temporary preview page</div>
+<script>
+  var v = new URLSearchParams(location.search).get('v') || String(Date.now());
+  document.getElementById('f').src = './index.html?v=' + v;
+</script>
 </body>
 </html>
