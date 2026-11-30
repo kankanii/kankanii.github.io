@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8f6">
+<title>꿀템 모음 | 어디서 봤는데</title>
+<meta name="description" content="유튜브 '어디서 봤는데'(@gultemm) 쇼츠에 나온 꿀템을 번호별로 모아둔 페이지입니다.">
+<meta property="og:title" content="꿀템 모음 | 어디서 봤는데">
+<meta property="og:description" content="영상 속 꿀템 번호별 모음">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kankanii.github.io/gultemm/">
+<link rel="canonical" href="https://kankanii.github.io/gultemm/">
+<style>
+  :root{
+    --ink:#1b1a18;
+    --ink-soft:#6b6660;
+    --line:#e7e1da;
+    --paper:#ffffff;
+    --bg:#faf8f6;
+    --accent:#b8552f;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    padding:0 16px calc(28px + env(safe-area-inset-bottom,0px));
+    padding-top:env(safe-area-inset-top,0px);
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* header */
+  header{padding:26px 2px 20px}
+  .brand{margin:0;font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+  .handle{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:0}
+  h1{margin:14px 0 0;font-size:17px;font-weight:700;line-height:1.4}
+  .lede{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
+  .rule{height:1px;background:var(--line);margin:20px 0 0}
+
+  /* list */
+  ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px}
+  .item{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+  }
+  .meta{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+  .num{
+    display:inline-block;padding:3px 9px;border-radius:999px;
+    background:#f4ede7;color:var(--accent);
+    font-size:12px;font-weight:800;letter-spacing:0.02em;
+  }
+  .meta .kind{font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .shot{
+    display:block;width:100%;height:auto;
+    aspect-ratio:1/1;object-fit:cover;
+    border-radius:12px;background:#f1ece7;
+  }
+  .item h2{
+    margin:14px 0 0;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;
+    word-break:keep-all;
+  }
+  .spec{margin:6px 0 0;font-size:13px;color:var(--ink-soft)}
+  .price{margin:12px 0 0;font-size:22px;font-weight:800;letter-spacing:-0.02em}
+  .price .won{font-size:15px;font-weight:700;margin-left:1px}
+  .price .when{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--ink-soft);letter-spacing:0}
+  .btn{
+    display:block;margin:16px 0 0;padding:15px 12px;
+    background:var(--ink);color:#fff;text-align:center;
+    font-size:16px;font-weight:700;text-decoration:none;
+    border-radius:12px;
+  }
+  .btn:active{opacity:.82}
+  .tip{margin:8px 0 0;font-size:12px;color:var(--ink-soft);text-align:center}
+
+  /* disclosure */
+  .disclosure{
+    margin:22px 0 0;padding:14px 16px;
+    background:#fff6f1;border:1px solid #f2ded2;border-radius:14px;
+    font-size:13px;font-weight:600;line-height:1.5;color:#8a4127;
+    word-break:keep-all;
+  }
+  footer{margin:14px 0 0}
+  .fine{margin:0 2px;font-size:12px;color:var(--ink-soft);word-break:keep-all}
+  .fine + .fine{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="brand">어디서 봤는데</p>
+    <p class="handle">@gultemm</p>
+    <h1>영상 속 꿀템 번호별 모음</h1>
+    <p class="lede">쇼츠에서 안내한 번호 그대로 정리해 둡니다.</p>
+    <div class="rule"></div>
+  </header>
+
+  <main>
+    <ol>
+      <li class="item" id="item-01">
+        <div class="meta">
+          <span class="num">01</span>
+          <span class="kind">가습기 · 무드등</span>
+        </div>
+        <img class="shot" src="assets/item-01.jpg" width="1000" height="1000"
+             alt="한경희 물멍 무드등 초음파 가습기 — 아이보리 상단과 그레이 하단, 다이얼 조작부">
+        <h2>[1번] 한경희 물멍 무드등 초음파 가습기 (4L 대용량 · 25dB 초저소음)</h2>
+        <p class="spec">HAAN-HD700M · 4L · 최대 40시간 · 25W</p>
+        <p class="price">29,900<span class="won">원</span><span class="when">2026-11-30 확인가 기준</span></p>
+        <a class="btn" href="https://link.coupang.com/a/i55rvwpkOG"
+           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 →</a>
+        <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
+      </li>
+    </ol>
+  </main>
+
+  <p class="disclosure">
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </p>
+
+  <footer>
+    <p class="fine">표시한 가격은 확인한 날짜의 판매가이며, 판매처 사정에 따라 달라질 수 있습니다.</p>
+    <p class="fine">문의·건의는 유튜브 <strong>@gultemm</strong> 채널 댓글로 남겨 주세요.</p>
+  </footer>
+
+</div>
+</body>
+</html>
