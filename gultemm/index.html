@@ -44,6 +44,41 @@
   .lede{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
   .rule{height:1px;background:var(--line);margin:20px 0 0}
 
+  /* search */
+  .search{position:relative;margin:16px 0 0}
+  .search input{
+    width:100%;margin:0;padding:14px 46px 14px 16px;
+    font:inherit;font-size:16px;line-height:1.3;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    -webkit-appearance:none;appearance:none;
+  }
+  .search input::placeholder{color:#a8a29b}
+  .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,85,47,.12)}
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .q-clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:36px;height:36px;padding:0;border:0;border-radius:50%;
+    background:#f1ece7;color:#6b6660;
+    font-family:inherit;font-size:15px;line-height:1;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;-webkit-appearance:none;appearance:none;
+  }
+  .q-clear:active{background:#e7e1da}
+  .search-note{margin:8px 2px 0;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .empty{
+    margin:34px 0 0;padding:26px 18px;text-align:center;
+    background:var(--paper);border:1px dashed var(--line);border-radius:16px;
+  }
+  .empty strong{display:block;font-size:16px;font-weight:700;color:var(--ink)}
+  .empty span{display:block;margin:8px 0 0;font-size:13px;color:var(--ink-soft);word-break:keep-all}
+  .empty button{
+    margin:16px auto 0;padding:10px 18px;border:1px solid var(--line);border-radius:999px;
+    background:var(--bg);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;-webkit-appearance:none;appearance:none;
+  }
+  [hidden]{display:none !important}
+
   /* list */
   ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px}
   .item{
@@ -69,6 +104,12 @@
     word-break:keep-all;
   }
   .spec{margin:6px 0 0;font-size:13px;color:var(--ink-soft)}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+  .tags li{
+    padding:4px 9px;border-radius:999px;
+    background:#f4ede7;color:#8a4127;
+    font-size:12px;font-weight:700;letter-spacing:0;
+  }
   .price{margin:12px 0 0;font-size:22px;font-weight:800;letter-spacing:-0.02em}
   .price .won{font-size:15px;font-weight:700;margin-left:1px}
   .price .when{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--ink-soft);letter-spacing:0}
@@ -104,9 +145,21 @@
     <div class="rule"></div>
   </header>
 
+  <div class="search">
+    <label for="gq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">꿀템 검색</label>
+    <input id="gq" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="번호(예: 1) 또는 키워드 검색 (예: 가습기, 물멍)"
+           enterkeyhint="search" aria-describedby="gq-note">
+    <button class="q-clear" id="gq-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+  </div>
+  <p class="search-note" id="gq-note" role="status" aria-live="polite"></p>
+
   <main>
-    <ol>
-      <li class="item" id="item-01">
+    <ol id="glist">
+      <li class="item" id="item-01"
+          data-num="01"
+          data-name="한경희 물멍 무드등 초음파 가습기 4L 대용량 25dB 초저소음 HAAN-HD700M"
+          data-keywords="물멍 가습기 무드등 4L대용량 초저소음 한경희 초음파 아이보리 그레이 다이얼 40시간 hd700m 25db 25데시벨 4리터">
         <div class="meta">
           <span class="num">01</span>
           <span class="kind">가습기 · 무드등</span>
@@ -115,12 +168,26 @@
              alt="한경희 물멍 무드등 초음파 가습기 — 아이보리 상단과 그레이 하단, 다이얼 조작부">
         <h2>[1번] 한경희 물멍 무드등 초음파 가습기 (4L 대용량 · 25dB 초저소음)</h2>
         <p class="spec">HAAN-HD700M · 4L · 최대 40시간 · 25W</p>
+        <ul class="tags" aria-label="검색 키워드">
+          <li>#물멍</li>
+          <li>#가습기</li>
+          <li>#무드등</li>
+          <li>#4L대용량</li>
+          <li>#초저소음</li>
+          <li>#한경희</li>
+        </ul>
         <p class="price">29,900<span class="won">원</span><span class="when">2026-11-30 확인가 기준</span></p>
         <a class="btn" href="https://link.coupang.com/a/i55rvwpkOG"
            target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
     </ol>
+
+    <div class="empty" id="gq-empty" role="status" aria-live="polite" hidden>
+      <strong>검색 결과가 없어요</strong>
+      <span>다른 번호나 키워드로 찾아보세요. (예: 1, 가습기, 물멍)</span>
+      <button type="button" id="gq-reset">전체 보기</button>
+    </div>
   </main>
 
   <p class="disclosure">
@@ -133,5 +200,85 @@
   </footer>
 
 </div>
+
+<script>
+(function(){
+  var q      = document.getElementById('gq');
+  var clearB = document.getElementById('gq-clear');
+  var note   = document.getElementById('gq-note');
+  var empty  = document.getElementById('gq-empty');
+  var resetB = document.getElementById('gq-reset');
+  var items  = Array.prototype.slice.call(document.querySelectorAll('#glist .item'));
+  var total  = items.length;
+
+  function norm(s){
+    return String(s == null ? '' : s)
+      .toLowerCase()
+      .replace(/[\s\u00a0\u200b]+/g, '')
+      .replace(/#/g, '');
+  }
+
+  // 검색 인덱스는 한 번만 만든다
+  items.forEach(function(el){
+    var num = el.getAttribute('data-num') || '';
+    var numForms = [];
+    var nums = [];
+    if (/^\d+$/.test(num)) {
+      var n = parseInt(num, 10);
+      nums  = [String(n), ('0' + n).slice(-2)];
+      numForms = nums.concat([nums[0] + '\ubc88', nums[1] + '\ubc88']);
+    }
+    var text = [num, numForms.join(' '), el.getAttribute('data-name'), el.getAttribute('data-keywords')]
+                 .join(' ');
+    el._index = norm(text);
+    el._nums  = nums.map(function(v){ return parseInt(v, 10); });
+  });
+
+  function apply(){
+    var raw    = q.value;
+    var needle = norm(raw);
+    var digits = needle !== '' && /^\d+$/.test(needle);
+    var shown  = 0;
+
+    items.forEach(function(el){
+      var hit = true;
+      if (needle !== '') {
+        hit = digits
+          ? el._nums.indexOf(parseInt(needle, 10)) !== -1
+          : el._index.indexOf(needle) !== -1;
+      }
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+
+    clearB.hidden = raw.length === 0;
+    empty.hidden  = !(needle !== '' && shown === 0);
+
+    if (needle === '') {
+      note.textContent = '';
+    } else if (shown === 0) {
+      note.textContent = '검색 결과 0개';
+    } else {
+      note.textContent = '검색 결과 ' + shown + '개' + (total > shown ? ' / 전체 ' + total + '개' : '');
+    }
+  }
+
+  function clear(){
+    q.value = '';
+    apply();
+    q.focus();
+  }
+
+  q.addEventListener('input', apply);
+  q.addEventListener('search', apply);
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); clear(); }
+  });
+  clearB.addEventListener('click', clear);
+  resetB.addEventListener('click', clear);
+
+  apply();
+})();
+</script>
 </body>
 </html>
