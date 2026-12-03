@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="e399d66";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="1f40341";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -61,13 +61,13 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .card .k{position:absolute;right:10px;top:8px;font:700 11px var(--px);letter-spacing:.06em;color:var(--ink);background:var(--gold);padding:2px 6px;box-shadow:inset 0 -2px 0 var(--goldD)}
 @media (max-width:520px){.card{width:100%;min-height:0}}
 /* 위 오른쪽 작은 버튼 */
-#mute,#gear{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));width:39px;height:39px;border:0;border-radius:0;background:var(--stone);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:6;font:700 16px var(--px);
+#mute,#gear{position:fixed;top:calc(6px + var(--vt,0px) + env(safe-area-inset-top,0px));width:39px;height:39px;border:0;border-radius:0;background:var(--stone);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:6;font:700 16px var(--px);
   box-shadow:var(--pxo),inset 0 var(--u) 0 0 var(--stoneL),inset 0 calc(var(--u)*-1) 0 0 var(--stoneD),0 calc(var(--u)*2) 0 0 var(--ink)}
 #mute:active,#gear:active{transform:translateY(var(--u))}
-#mute{right:calc(12px + env(safe-area-inset-right,0px))}
-#gear{right:calc(60px + env(safe-area-inset-right,0px))}
+#mute{display:none!important}
+#gear{right:calc(10px + env(safe-area-inset-right,0px))}
 /* 왼쪽 위 초상화: 픽셀 액자 */
-#hudP{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
+#hudP{position:fixed;top:calc(6px + var(--vt,0px) + env(safe-area-inset-top,0px));left:calc(8px + var(--vl,0px) + env(safe-area-inset-left,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
   box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--gold),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
 .pf{position:absolute;inset:calc(var(--u)*2);overflow:hidden;background:linear-gradient(180deg,#5a4670,#2e2238)}
 .pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -189,16 +189,82 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 .bnm i{font:700 clamp(14px,4.4vw,19px) var(--px);font-style:normal;letter-spacing:.2em;color:#fff4e0;text-shadow:0 2px 0 #1d1424,0 0 8px rgba(var(--bc),.9),0 0 3px #000;padding-left:4px}
 /* 설정·버튼 위치 바꾸기 */
 #settings{z-index:7}
-#settings .menu{display:flex;flex-direction:column;gap:16px;align-items:stretch;width:min(300px,100%)}
+#settings .menu{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch;width:min(360px,100%);padding:calc(var(--u)*5) calc(var(--u)*5)}
+/* 32차: 설정 = 묶음(소리·조준·버튼·테스트)마다 제목 + 2칸, 맨 아래 타이틀로·계속하기 */
+.sgrp{display:flex;flex-direction:column;gap:5px;padding:6px 6px 8px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px #4a4462}
+.sgrp h3{margin:0;font:700 11px var(--px);letter-spacing:.14em;color:var(--goldL);text-align:left;padding-left:2px;text-shadow:0 1px 0 var(--ink)}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sg2 .btn,.sgo .btn{font-size:13px;padding:8px 6px 9px;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}.sgo .btn:only-child,.sgo .btn:first-child[hidden]+.btn{grid-column:1/-1}
 #editBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top,0px));z-index:6;display:flex;gap:10px;align-items:center;color:var(--cream);font:700 12px var(--px);max-width:calc(100vw - 32px);flex-wrap:wrap;justify-content:center;box-sizing:border-box;padding:10px 12px}
 #editBar button{font:700 12px var(--px);padding:8px 12px;min-height:40px}
+/* 32차: 대화창(아래, 누르면 넘김) · 말풍선 · 장 넘김 글자 */
+#talk{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(14,8,20,0) 50%,rgba(14,8,20,.62));cursor:pointer;--sc:#ffe08a}
+.tkw{display:flex;gap:10px;align-items:flex-end;width:min(calc(100% - 20px),620px);margin:0 0 calc(14px + env(safe-area-inset-bottom,0px));animation:tkIn .18s steps(3)}
+#talk.tr .tkw{flex-direction:row-reverse}
+@keyframes tkIn{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+.tkp{position:relative;flex:none;width:92px;height:92px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5a4670,#2a1e33);box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--sc),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
+.tkp img{position:absolute;inset:calc(var(--u)*2);width:calc(100% - var(--u)*4);height:calc(100% - var(--u)*4);object-fit:cover;object-position:50% 22%}
+.tkp img.px{image-rendering:pixelated;object-position:50% 50%}
+.tkb{position:relative;flex:1;min-width:0;min-height:84px;box-sizing:border-box;text-align:left;padding:10px 14px 14px;background:var(--dith) 0 0/12px 12px,linear-gradient(180deg,var(--pnlL),var(--pnl) 25%,var(--pnl2));
+ box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--goldD),inset 0 0 0 calc(var(--u)*2) var(--gold),inset 0 0 0 calc(var(--u)*3) var(--ink),0 calc(var(--u)*3) 0 0 rgba(8,4,12,.55)}
+#tkN{display:inline-block;font:700 13px var(--px);color:var(--sc);text-shadow:0 2px 0 var(--ink);letter-spacing:.04em}
+#tkT{margin:5px 0 0;font:14px/1.65 var(--px);color:var(--cream);text-shadow:0 1px 0 var(--ink);word-break:keep-all;max-width:none;min-height:2.4em}
+#tkM{position:absolute;right:12px;bottom:8px;width:9px;height:6px;background:var(--goldL);clip-path:polygon(0 0,100% 0,50% 100%);animation:tkM .7s steps(2) infinite}
+@keyframes tkM{50%{transform:translateY(3px)}}
+#bubs{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.bub{position:absolute;left:0;top:0;max-width:min(62vw,230px);width:max-content;box-sizing:border-box;padding:5px 9px 6px;font:12px/1.45 var(--px);color:var(--ink);background:#fbf0dc;text-align:center;word-break:keep-all;
+ box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink),0 4px 0 0 rgba(8,4,12,.35);margin-top:-8px}
+.bub::after{content:'';position:absolute;left:50%;bottom:-6px;width:8px;height:6px;margin-left:-4px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+.bub.fy{background:#ffe6f6;color:#4a1f3a}
+#chap{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:#fffaf0;color:#fbf0dc;font:700 clamp(20px,6vw,34px) var(--px);letter-spacing:.18em;text-shadow:0 3px 0 #2a1a24;animation:chBg 1.1s ease forwards}
+#chap.on{animation:chBg 1.1s ease forwards,chTx 2.8s ease forwards}
+@keyframes chBg{0%{background:#fffaf0}100%{background:#120c1e}}
+@keyframes chTx{0%{color:rgba(251,240,220,0)}30%,80%{color:rgba(251,240,220,1)}100%{color:rgba(251,240,220,0)}}
+/* 32차 상점: 나무 간판 · 상인 · 나무 진열대(칸마다 매달린 가격표) · 아래 대화창 */
+#shop{background:radial-gradient(ellipse at 50% 40%,rgba(60,36,24,.5),rgba(14,8,20,.9))}
+.shpan{margin:auto;width:min(100%,440px);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.shsign{align-self:center;position:relative;padding:8px 30px 10px;background:repeating-linear-gradient(180deg,#9a6a3e 0 8px,#8a5a34 8px 9px,#7a4a2a 9px 16px);color:var(--goldL);font:700 20px var(--px);letter-spacing:.2em;text-shadow:0 2px 0 #3a200e;
+ box-shadow:var(--pxo),inset 0 0 0 var(--u) #c08a5a,inset 0 0 0 calc(var(--u)*2) #4a3424,0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
+.shsign::before,.shsign::after{content:'';position:absolute;top:-14px;width:3px;height:14px;background:#c4b8a8;box-shadow:1px 0 0 #7a6f5e}.shsign::before{left:14px}.shsign::after{right:14px}
+.shmid{display:grid;grid-template-columns:minmax(96px,30%) 1fr;gap:10px;align-items:stretch}
+.shmer{position:relative;min-height:140px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 70%,rgba(255,200,120,.28),rgba(255,200,120,0) 70%)}
+.shmer img{width:100%;max-width:150px;height:auto;filter:drop-shadow(0 4px 0 rgba(8,4,12,.5));animation:fl 3.2s steps(8) infinite}
+.shmer img.px{image-rendering:pixelated}
+.shshelf{position:relative;padding:28px 8px 12px;background:repeating-linear-gradient(180deg,#5a3a22 0 2px,#7a4e2c 2px 60px,#4a2e1a 60px 66px,#3a2414 66px 70px),#6a4428;
+ box-shadow:var(--pxo),inset 0 0 0 var(--u) #a8744a,inset 0 0 0 calc(var(--u)*2) #2a1a10,0 calc(var(--u)*3) 0 0 rgba(8,4,12,.55)}
+.shg{position:absolute;right:8px;top:6px;display:flex;align-items:center;gap:5px;font:700 13px var(--px);color:var(--goldL);text-shadow:0 1px 0 var(--ink)}
+.shg i{width:10px;height:10px;background:var(--gold);box-shadow:inset -2px -2px 0 var(--goldD),inset 2px 2px 0 var(--goldL),0 0 0 1px var(--ink)}
+.shgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 6px}
+.slot{position:relative;border:0;border-radius:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 16px;min-height:86px;background:rgba(30,16,8,.45);font-family:var(--px);
+ box-shadow:inset 0 0 0 2px #2a1a10,inset 0 3px 0 0 rgba(255,220,160,.12);transition:transform .08s steps(2)}
+.slot canvas{position:static;inset:auto;width:38px;height:38px;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(8,4,12,.6))}
+.slot .sn{font:700 10px/1.25 var(--px);color:var(--cream);text-shadow:0 1px 0 var(--ink);max-height:2.5em;overflow:hidden;word-break:keep-all}
+.slot .tag{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;font:700 10px var(--px);color:var(--ink);background:#f2e7d6;padding:1px 6px 2px;box-shadow:inset 0 -2px 0 #c4b8a8,0 0 0 1px var(--ink)}
+.slot .tag::before{content:'';position:absolute;left:50%;top:-6px;width:1px;height:6px;background:#c4b8a8}
+.slot.on{background:rgba(120,80,30,.55);box-shadow:inset 0 0 0 2px var(--goldL),0 0 0 2px var(--ink),0 0 12px rgba(255,214,110,.5);transform:translateY(-2px)}
+.slot.no .tag{background:#a89bb4;box-shadow:inset 0 -2px 0 #7e7490,0 0 0 1px var(--ink)}
+.slot.sold{opacity:.42;filter:grayscale(.8)}.slot.sold .tag{background:#e0475f;color:#fff}
+.slot.hid{box-shadow:inset 0 0 0 2px #b08cff,inset 0 0 16px rgba(176,140,255,.45)}.slot.hid.on{box-shadow:inset 0 0 0 2px var(--goldL),inset 0 0 16px rgba(176,140,255,.55),0 0 12px rgba(176,140,255,.6)}
+.slot:focus-visible{outline:var(--u) solid var(--goldL)}
+.shtk{position:relative;text-align:left;min-height:72px;padding:9px 14px 12px;box-sizing:border-box;background:var(--dith) 0 0/12px 12px,linear-gradient(180deg,var(--pnlL),var(--pnl) 25%,var(--pnl2));
+ box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--goldD),inset 0 0 0 calc(var(--u)*2) var(--gold),inset 0 0 0 calc(var(--u)*3) var(--ink)}
+.shtk b{font:700 12px var(--px);color:#a6ffb8;text-shadow:0 2px 0 var(--ink)}
+.shtk p{margin:4px 0 0;font:13px/1.6 var(--px);color:var(--cream);max-width:none;min-height:2.6em;word-break:keep-all}
+.shbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (orientation:landscape) and (max-height:600px){
+ .tkp{width:66px;height:66px}.tkb{min-height:66px;padding:7px 12px 10px}#tkT{font-size:13px;margin-top:2px}.tkw{margin-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ .shpan{width:min(100%,800px);display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,34%);grid-template-areas:"s s" "m t" "b b";gap:8px 12px;align-items:stretch}
+ .shsign{grid-area:s;justify-self:center;padding:3px 24px 5px;font-size:15px}.shmid{grid-area:m;grid-template-columns:96px 1fr}.shmer{min-height:0}.shmer img{max-width:96px}
+ .shtk{grid-area:t;min-height:0}.shbtns{grid-area:b;width:min(100%,520px);justify-self:center}.shbtns .btn{min-height:38px;padding-top:5px;padding-bottom:5px}
+ .shshelf{padding:24px 6px 12px}.shgrid{grid-template-columns:repeat(3,1fr);gap:14px 5px}.slot{min-height:62px;padding:4px 2px 14px}.slot canvas{width:28px;height:28px}
+}
 /* 죽음 */
 #dead h2{background:#3a1a2a}
 @media (prefers-reduced-motion:reduce){.cill img{animation:none}.card{transition:none}}
 </style>
 
 <canvas id="c"></canvas>
-<button id="mute" aria-label="소리 켜기/끄기">♪</button>
 <button id="gear" aria-label="설정"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1424" d="M3 0h3v1h1v1h1v1H7v3h1v1H7v1H6v1H3V8H2V7H1V6h1V3H1V2h1V1h1zM3 3v3h3V3z"/></svg></button>
 <style>
 /* 19차: 캠프 모닥불 캐릭터 선택 창 — 뒤 캠프가 보이게 반투명, 왼쪽 일러스트 · 오른쪽 도트 모습 + 무기 칸 */
@@ -278,8 +344,8 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
 /* 가로 화면(폰 가로): 창을 2단으로, 높이에 맞춰 줄임 */
 #keyBlur{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.45) saturate(1.2);z-index:4;display:none;pointer-events:none}
 @media (orientation:landscape) and (max-height:600px){
- #hudP{top:calc(18px + env(safe-area-inset-top,0px));width:52px;height:52px}
- #mute,#gear{top:calc(18px + env(safe-area-inset-top,0px))}
+ #hudP{top:calc(4px + var(--vt,0px) + env(safe-area-inset-top,0px));width:48px;height:48px}
+ #mute,#gear{top:calc(4px + var(--vt,0px) + env(safe-area-inset-top,0px))}
  .ov{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
  .ov h2{font-size:17px;padding:5px 18px 7px}
  .panel{gap:8px;width:min(100%,760px)}
@@ -291,8 +357,9 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  #forge .card{flex:0 0 auto;width:100%;min-height:0}
  #fDot{width:min(150px,36vh);height:min(150px,36vh)}
  #settings .panel{width:min(100%,640px)}
- #settings .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
- #settings .menu .btn{min-height:44px;padding-top:6px;padding-bottom:6px}
+ #settings .menu{grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ #settings .menu .sgo{grid-column:1/-1;width:60%;justify-self:center}
+ #settings .menu .btn{min-height:38px;padding-top:5px;padding-bottom:5px}
  .mpanel{display:grid;grid-template-columns:auto minmax(0,260px);grid-template-areas:"m h" "m i" "m v";gap:10px 16px;width:auto;align-items:center}
  .mpanel h2{grid-area:h;justify-self:center}#mapC{grid-area:m}.mpanel .minfo{grid-area:i}.mpanel .vbtns{grid-area:v}
  #codex .panel{display:grid;grid-template-columns:auto minmax(0,260px);grid-template-areas:"h h" "g s" "g i" "g x";gap:8px 14px;align-items:center}
@@ -384,13 +451,19 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 <div class="ov" id="shop" hidden>
- <div class="panel">
-  <h2 class="kh">SHOP</h2>
-  <div class="stat" id="shGold"></div>
-  <div class="cards" id="shCards"></div>
-  <button class="btn sub" id="shClose" type="button">떠나기</button>
+ <div class="shpan">
+  <div class="shsign"><span>SHOP</span></div>
+  <div class="shmid">
+   <div class="shmer"><img id="shMer" alt=""></div>
+   <div class="shshelf"><div class="shg"><i></i><b id="shGold"></b></div><div class="shgrid" id="shCards"></div></div>
+  </div>
+  <div class="shtk"><b>떠돌이 상인 바루</b><p id="shTalk"></p></div>
+  <div class="shbtns"><button class="btn gold k" id="shBuy" type="button">구매</button><button class="btn sub k" id="shClose" type="button">떠나기</button></div>
  </div>
 </div>
+<div id="talk" hidden><div class="tkw"><div class="tkp"><img id="tkI" alt=""></div><div class="tkb"><b id="tkN"></b><p id="tkT"></p><i id="tkM" hidden></i></div></div></div>
+<div id="bubs" aria-live="polite"></div>
+<div id="chap" hidden></div>
 <div class="ov" id="forge" hidden>
  <div class="panel">
   <h2 class="kh">FORGE</h2>
@@ -423,14 +496,11 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  <div class="panel">
   <h2 class="kh">설정</h2>
   <div class="menu box">
-    <button class="btn k" type="button" id="btnEditBtn">버튼 위치 바꾸기</button>
-    <button class="btn k sub" type="button" id="btnResetBtn">버튼 기본 위치로</button>
-    <button class="btn k sub" type="button" id="aimABtn">일반 공격 조준: 자동</button>
-    <button class="btn k sub" type="button" id="aimSBtn">스킬 조준: 자동</button>
-    <button class="btn k sub" type="button" id="testBtn" aria-pressed="false">테스트 모드: 끔</button>
-    <button class="btn k sub" type="button" id="godBtn" aria-pressed="false" hidden>무적: 끔</button>
-    <button class="btn k sub" type="button" id="toTitle" hidden>타이틀로</button>
-    <button class="btn k sub" type="button" id="closeSet">계속하기</button>
+   <section class="sgrp"><h3>소리</h3><div class="sg2"><button class="btn k sub" type="button" id="bgmBtn" aria-pressed="true">배경음: 켬</button><button class="btn k sub" type="button" id="sfxBtn" aria-pressed="true">효과음: 켬</button></div></section>
+   <section class="sgrp"><h3>조준</h3><div class="sg2"><button class="btn k sub" type="button" id="aimABtn">공격: 자동</button><button class="btn k sub" type="button" id="aimSBtn">스킬: 자동</button></div></section>
+   <section class="sgrp"><h3>버튼</h3><div class="sg2"><button class="btn k" type="button" id="btnEditBtn">위치 바꾸기</button><button class="btn k sub" type="button" id="btnResetBtn">기본 위치로</button></div></section>
+   <section class="sgrp"><h3>테스트</h3><div class="sg2"><button class="btn k sub" type="button" id="testBtn" aria-pressed="false">테스트: 끔</button><button class="btn k sub" type="button" id="godBtn" aria-pressed="false" hidden>무적: 끔</button><button class="btn k sub" type="button" id="storyBtn" hidden>튜토리얼 다시</button></div></section>
+   <div class="sgo"><button class="btn k sub" type="button" id="toTitle" hidden>타이틀로</button><button class="btn k" type="button" id="closeSet">계속하기</button></div>
   </div>
   <div class="setit" id="setItems"></div>
   <div class="stat" id="setMsg" aria-live="polite"></div>
@@ -444,6 +514,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=e399d66"></script>
+<script src="qk.js?v=1f40341"></script>
 
 </body></html>
