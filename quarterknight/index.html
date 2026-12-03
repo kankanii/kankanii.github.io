@@ -169,14 +169,24 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 #bossIn.on::before{animation:bdim 3.1s ease forwards}
 @keyframes bdim{0%{opacity:0}10%{opacity:.55}40%{opacity:.6}50%{opacity:1}88%{opacity:1}100%{opacity:0}}
 @keyframes bw{0%{opacity:.95}15%{opacity:0}30%{opacity:.95}45%{opacity:0}60%{opacity:.95}80%{opacity:.95}100%{opacity:0}}
-.bslide{position:absolute;left:0;right:0;top:50%;height:min(62vh,440px);transform:translate(110%,-50%);display:flex;align-items:center;justify-content:center}
-#bossIn.on .bslide{animation:bs 1.75s cubic-bezier(.2,.7,.3,1) 1.3s forwards}
-@keyframes bs{0%{transform:translate(110%,-50%)}24%{transform:translate(4%,-50%)}70%{transform:translate(-4%,-50%)}100%{transform:translate(-115%,-50%)}}
-.bslide img,.bslide canvas{position:static;inset:auto;height:100%;width:auto;max-width:96vw;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 6px 10px rgba(8,4,12,.55))}
-.bslide canvas{image-rendering:pixelated}
-.bnm{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
-.bnm b{font:700 26px var(--px);letter-spacing:.12em;color:#ffe08a;text-shadow:0 3px 0 #6e1f33,0 0 10px rgba(0,0,0,.6)}
-.bnm i{font:700 13px var(--px);font-style:normal;color:#fbf0dc;text-shadow:0 2px 0 #1d1424}
+/* 28차 보스 등장 = 바스트 컷: 어두운 사선 띠가 오른쪽에서 꽂히고, 얼굴~가슴만 크게(천천히 밀림) + 보스 색 빛 테두리·속도선 + 큰 이름 도장 */
+.bcut{position:absolute;left:-4vw;right:-4vw;top:50%;height:min(50vh,92vw,420px);transform:translate(110%,-50%);--bc:255,170,90;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 10px rgba(var(--bc),.95))}
+#bossIn.on .bcut{animation:bcIn 1.75s cubic-bezier(.2,.8,.3,1) 1.3s forwards}
+@keyframes bcIn{0%{transform:translate(110%,-50%)}11%{transform:translate(-1.5%,-50%)}15%{transform:translate(0,-50%)}84%{transform:translate(0,-50%);opacity:1}100%{transform:translate(-112%,-50%);opacity:.9}}
+.bband{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%);background:radial-gradient(ellipse at 56% 40%,rgba(var(--bc),.5),rgba(26,14,30,.96) 64%),#120c1e}
+.bband::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(var(--bc),.07) 9px 10px)}
+.bband::after{content:'';position:absolute;inset:-40px;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(255,255,255,.13) 30px 32px,transparent 32px 61px);mix-blend-mode:screen;animation:bsp .26s linear infinite}
+@keyframes bsp{to{transform:translateX(-61px)}}
+.bimg{position:absolute;inset:0}
+#bossIn.on .bimg{animation:bpan 1.75s linear 1.3s both}
+@keyframes bpan{0%{transform:translateX(7%) scale(1.1)}100%{transform:translateX(-5%) scale(1.02)}}
+.bimg img,.bimg canvas{position:absolute;max-width:none;max-height:none;image-rendering:auto;filter:drop-shadow(0 0 14px rgba(var(--bc),.55))}
+.bimg canvas{image-rendering:pixelated}
+.bnm{position:absolute;left:8vw;bottom:2%;display:flex;flex-direction:column;align-items:flex-start;gap:0;white-space:nowrap;opacity:0;transform-origin:left bottom}
+#bossIn.on .bnm{animation:bnmI 1.75s cubic-bezier(.2,.8,.3,1) 1.3s forwards}
+@keyframes bnmI{0%,12%{opacity:0;transform:scale(1.9) translateY(-8px)}20%{opacity:1;transform:scale(.96)}25%{transform:scale(1)}84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.bnm b{font:700 clamp(24px,7.6vw,42px)/1.05 var(--px);letter-spacing:.06em;color:#fff;text-shadow:0 0 2px #fff,0 0 14px rgba(var(--bc),1),0 4px 0 #2a1a24,0 -2px 0 #2a1a24,3px 0 0 #2a1a24,-3px 0 0 #2a1a24}
+.bnm i{font:700 clamp(14px,4.4vw,19px) var(--px);font-style:normal;letter-spacing:.2em;color:#fff4e0;text-shadow:0 2px 0 #1d1424,0 0 8px rgba(var(--bc),.9),0 0 3px #000;padding-left:4px}
 /* 설정·버튼 위치 바꾸기 */
 #settings{z-index:7}
 #settings .menu{display:flex;flex-direction:column;gap:16px;align-items:stretch;width:min(300px,100%)}
@@ -207,6 +217,20 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 #csel .skrow{gap:5px;flex-wrap:wrap}
 #csel .skrow button{width:min(36px,8.4vw);height:min(36px,8.4vw)}
 #goBtn{min-width:0;width:100%;font-size:17px}
+/* 27차: 분류(근거리·중거리·원거리) → 그 아래 클래스 아이콘 */
+body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
+.ccat{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ccat button{min-height:28px;padding:3px 2px;border:0;border-radius:0;cursor:pointer;font:700 12px var(--px);color:var(--lav);background:var(--pnl2);box-shadow:var(--pxo);white-space:nowrap}
+.ccat button[aria-selected="true"]{color:var(--cream);background:var(--crim);box-shadow:var(--pxo),inset 0 var(--u) 0 0 var(--crimL),inset 0 calc(var(--u)*-1) 0 0 var(--crimD)}
+.ccat button:focus-visible{outline:var(--u) solid var(--goldL);outline-offset:var(--u)}
+#csel .cicons{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:5px 2px;background:rgba(0,0,0,.18)}
+#csel .cic{display:flex;flex-direction:column;align-items:center;gap:1px;width:min(46px,11vw)}
+#csel .cic>button.face{width:min(40px,9.6vw);height:min(40px,9.6vw)}
+#csel .cic>span{font:700 9px var(--px);color:var(--lav);white-space:nowrap;letter-spacing:-.5px}
+#csel .cic>button[aria-pressed="true"]+span{color:var(--goldL)}
+.crng{font:700 11px var(--px);color:var(--goldL);padding:1px 6px;background:rgba(0,0,0,.28)}
+.cpas{font:11px/1.4 var(--px);color:var(--cream);background:rgba(0,0,0,.22);padding:5px 7px;text-align:left}
+.cpas b{color:var(--goldL);font-weight:700}.cpas .dbl{display:block;color:var(--lav);font-size:10px;margin-top:2px}.cpas .dbl em{font-style:normal;color:#ff9aa8}
 /* 23차: 선택 창 일러스트 = 왼쪽 큰 배경(얼굴 기준 확대, 머리~허벅지), 오른쪽 상자 아래로 흐려짐 */
 #csel .cpanel{position:relative}
 #csel .cleft{position:absolute;left:0;top:0;bottom:0;width:74%;height:auto;z-index:0;pointer-events:none}
@@ -234,9 +258,18 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 #ultIn.uf .unm{left:0;right:0;text-align:center;bottom:18vh;transform-origin:center}
 #ultIn.on.uf .uw{animation:ulF 1.15s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes ulF{0%{opacity:0;transform:scale(1.3)}10%{opacity:1;transform:scale(1)}84%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.12)}}
+/* 27차: 필살기 두 번째 컷씬 — 키트마다 모양이 다른 조각(가로·세로·사선 띠, 원, 네 칸, 세 줄)이 화면 위에서 1.25초 열렸다 닫힘. 조각 움직임은 JS(el.animate) */
+#cut2{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden;--uc:255,214,120}
+#cut2 .c2w{position:absolute;inset:0;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 9px rgba(var(--uc),.95))}
+#cut2 .c2t{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(var(--uc),.42),#120c1e 70%);will-change:clip-path,transform,opacity}
+#cut2 .c2m{position:absolute;inset:0}
+#cut2 .c2m img,#cut2 .c2m video{position:absolute;max-width:none;max-height:none;image-rendering:auto}
+#cut2 .c2t::after{content:'';position:absolute;inset:-40px;background:repeating-linear-gradient(var(--sl,90deg),transparent 0 22px,rgba(255,255,255,.16) 22px 24px,transparent 24px 47px);mix-blend-mode:screen;animation:c2sl .32s linear infinite}
+@keyframes c2sl{to{transform:translate(var(--sx,40px),var(--sy,0))}}
 /* 22차 2: 궁수 사냥꾼의 눈 — 일러스트를 원래 해상도로(캔버스 도트 처리 안 거침) */
 #eyeCut{position:fixed;left:0;right:0;overflow:hidden;pointer-events:none;z-index:5;background:#0b0a12;box-shadow:0 -2px 0 rgba(166,255,184,.9),0 2px 0 rgba(166,255,184,.9),0 0 18px rgba(166,255,184,.45)}
-#eyeCut img{position:absolute;left:50%;top:50%;height:100%;width:auto;max-width:none;transform:translate(-50%,-50%)}
+#eyeCut::before{content:'';position:absolute;inset:-20px;background:var(--ebg) center/cover no-repeat;filter:blur(10px) brightness(.45) saturate(1.2)}
+#eyeCut img,#eyeCut video{position:absolute;left:50%;top:50%;height:100%;width:auto;max-width:none;max-height:none;transform:translate(-50%,-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 #eyeCut .eg{position:absolute;left:var(--gx);top:var(--gy);width:min(44vw,190px);height:min(44vw,190px);transform:translate(-50%,-50%) scale(var(--g,0));background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(220,255,225,.55) 16%,rgba(166,255,184,0) 62%);mix-blend-mode:screen}
 #eyeCut .eg::before,#eyeCut .eg::after{content:'';position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,#fff 50%,transparent)}#eyeCut .eg::after{transform:rotate(90deg)}
 @keyframes unm{0%,8%{opacity:0;transform:scale(2.4)}18%{opacity:1;transform:scale(.94)}24%{transform:scale(1.04)}30%,84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
@@ -271,14 +304,20 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
  #csel .csel{gap:5px}
  #cDot{width:min(96px,25vh);height:min(112px,29vh)}
  #csel .cic>button.face{width:min(36px,9vh);height:min(36px,9vh)}
- #csel .cicons{grid-template-columns:repeat(7,1fr);gap:4px}
+ #csel .cicons{gap:3px;padding:3px}
+ #csel .cright{max-height:100%;min-height:0}
+ #csel .csel{display:grid;grid-template-columns:minmax(84px,24%) minmax(0,1fr);grid-template-areas:"d t" "d i" "d n" "s s" "k k" "p p";align-items:center;min-height:0;overflow-y:auto}
+ #csel .cdot{grid-area:d}#ccat{grid-area:t}#cicons{grid-area:i}#csel .cname{grid-area:n}#cStats{grid-area:s}#skRow{grid-area:k;justify-content:center}#cPas{grid-area:p}
+ #csel .stats{grid-template-columns:auto 1fr auto 1fr}
+ #goBtn{min-height:36px;padding-top:4px;padding-bottom:4px;flex:none}
+ #csel .cpas{font-size:10px;padding:3px 6px}
  #csel .skrow button{width:min(34px,8.6vh);height:min(34px,8.6vh)}
  #goBtn{min-height:40px;padding-top:4px;padding-bottom:4px}
  #ultIn{top:calc(6vh + env(safe-area-inset-top,0px));height:min(76vw,360px,64vh)}
  #ultIn .uw{width:min(60vw,520px)}
 }
 </style>
-<div id="eyeCut" hidden><img id="eyeImg" alt=""><i class="eg"></i></div>
+<div id="eyeCut" hidden><img id="eyeImg" alt=""><video id="eyeVid" muted playsinline preload="auto" hidden></video><i class="eg"></i></div><div id="cut2" hidden><div class="c2w" id="c2w"></div></div>
 <div id="ultIn" hidden><div class="uw"><div class="ucut"><img id="ultImg" alt=""></div></div><div class="unm" id="ultNm"></div></div>
 <div id="safeP" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)"></div>
 <div id="hudP" hidden><div class="pf" id="pf"><img id="pimg" alt=""></div></div>
@@ -299,10 +338,12 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
   <div class="cright">
    <section class="csel box" aria-label="캐릭터 선택">
     <div class="cdot"><canvas id="cDot" width="48" height="56" aria-hidden="true"></canvas></div>
+    <div class="ccat" id="ccat" role="tablist" aria-label="분류"></div>
     <div class="cicons" id="cicons"></div>
-    <div class="cname"><span id="cName"></span><div class="gsel" id="gsel" role="group" aria-label="성별"></div></div>
+    <div class="cname"><span id="cName"></span><span class="crng" id="cRng"></span></div>
     <div class="stats" id="cStats"></div>
     <div class="skrow" id="skRow" aria-label="보유 기술"></div>
+    <div class="cpas" id="cPas"></div>
    </section>
    <button class="btn" id="goBtn">닫기</button>
   </div>
@@ -370,7 +411,7 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
  </div>
 </div>
 <div id="itT" hidden></div>
-<div id="bossIn" hidden><div class="bwarn"><span>WARNING</span></div><div class="bslide"><img id="bossImg" alt="" hidden><canvas id="bossC" aria-hidden="true"></canvas><div class="bnm"><b id="bNm"></b><i id="bKo"></i></div></div></div>
+<div id="bossIn" hidden><div class="bwarn"><span>WARNING</span></div><div class="bcut" id="bCut"><div class="bband"><div class="bimg"><img id="bossImg" alt="" hidden><canvas id="bossC" aria-hidden="true"></canvas></div></div><div class="bnm"><b id="bNm"></b><i id="bKo"></i></div></div></div>
 <div class="ov" id="choose" hidden>
  <div class="panel">
   <h2 class="kh">강화 선택</h2>
@@ -384,6 +425,8 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
   <div class="menu box">
     <button class="btn k" type="button" id="btnEditBtn">버튼 위치 바꾸기</button>
     <button class="btn k sub" type="button" id="btnResetBtn">버튼 기본 위치로</button>
+    <button class="btn k sub" type="button" id="aimABtn">일반 공격 조준: 자동</button>
+    <button class="btn k sub" type="button" id="aimSBtn">스킬 조준: 자동</button>
     <button class="btn k sub" type="button" id="testBtn" aria-pressed="false">테스트 모드: 끔</button>
     <button class="btn k sub" type="button" id="toTitle" hidden>타이틀로</button>
     <button class="btn k sub" type="button" id="closeSet">계속하기</button>
@@ -400,6 +443,6 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
  </div>
 </div>
 
-<script src="qk.js?v=3d70a95"></script>
+<script src="qk.js?v=a711059"></script>
 
 </body></html>
