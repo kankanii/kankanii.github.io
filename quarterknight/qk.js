@@ -2747,10 +2747,10 @@ function ultImgFit(im,side){const f=UFACE[CH.id+'_'+SEL.g],box=im.parentNode.get
 function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;if(PRV.on)return;try{if(c2Prep()){c2Show();U.cutT=C2T/1000;}}catch(_){}}
 // ===== 27차: 필살기 두 번째 컷씬 =====
 // 첫 컷씬(#ultIn) 뒤 발동 순간에 1.25초. 키트마다 공격 모양을 따라 다른 조각: 가로로 베는 띠·가운데 세로선이 갈라짐·아래에서 솟음·사선·조준 확대·위에서 떨어짐·가운데서 터짐·조여 드는 원·내리꽂힘·흔들림·네 칸·세 줄 발톱
-// 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)는 눈 클로즈업 띠가 이 컷씬(영상)
+// 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)도 시전 컷씬 = 눈 영상(29차, 발동 중 눈 띠는 미리보기에서만)
 // 28차: 사용자 영상 13개(CX-01~14, 궁수 제외) → rl_vid/cut2_무기.mp4(2배속·무음·640×360). C2V = 영상 안 눈·얼굴 중심(비율)
-const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v'},C2T=1250;
-const C2V={sword:[.5,.55],rapier:[.4,.45],spear:[.47,.5],glaive:[.7,.5],xbow:[.62,.45],gun:[.62,.5],pistol:[.5,.55],whip:[.42,.5],silk:[.6,.5],gsword:[.55,.56],hammer:[.5,.5],knuck:[.5,.55],claw:[.56,.5]};
+const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v'},C2T=1250;
+const C2V={sword:[.5,.55],rapier:[.4,.45],spear:[.47,.5],glaive:[.7,.5],xbow:[.62,.45],gun:[.62,.5],pistol:[.5,.55],whip:[.42,.5],silk:[.6,.5],gsword:[.55,.56],hammer:[.5,.5],knuck:[.5,.55],claw:[.56,.5],bow:[.5,.5]};
 const c2P=a=>'polygon('+a.map(q=>q[0]+'% '+q[1]+'%').join(',')+')';
 function c2Wipe(full,st,en,o){return[{offset:0,clipPath:c2P(st)},{offset:o||.15,clipPath:c2P(full)},{offset:.8,clipPath:c2P(full)},{offset:1,clipPath:c2P(en||st)}];}
 const C2L={
@@ -2760,6 +2760,7 @@ const C2L={
  spear:{f:[.5,.4],h:.2,box:[35,0,65,100],sl:'0deg',sx:'0px',sy:'-48px',T:[{k:c2Wipe([[35,0],[65,0],[65,100],[35,100]],[[35,100],[65,100],[65,100],[35,100]],[[35,0],[65,0],[65,0],[35,0]])}],m:['translateY(9%)','translateY(-9%)']},
  glaive:{f:[.5,.5],h:.17,box:[0,20,100,82],sl:'-17deg',sx:'48px',sy:'-15px',T:[{k:c2Wipe([[0,54],[100,20],[100,48],[0,82]],[[0,54],[0,54],[0,82],[0,82]],[[100,20],[100,20],[100,48],[100,48]])}],m:['translate(-5%,4%) rotate(-3deg)','translate(5%,-4%) rotate(0deg)']},
  silk:{f:[.5,.5],h:.17,box:[0,20,100,82],sl:'17deg',sx:'-48px',sy:'-15px',T:[{k:c2Wipe([[0,20],[100,54],[100,82],[0,48]],[[100,54],[100,54],[100,82],[100,82]],[[0,20],[0,20],[0,48],[0,48]])}],m:['translateX(5%) scale(1.06)','translateX(-5%) scale(1)']},
+ bow:{f:[.5,.46],h:.16,box:[0,30,100,66],sl:'90deg',sx:'0px',T:[{k:c2Wipe([[0,30],[100,30],[100,66],[0,66]],[[0,48],[100,48],[100,48],[0,48]],null,.1)}],m:['scale(1)','scale(1.22)']},
  xbow:{f:[.5,.49],h:.16,box:[0,36,100,62],sl:'90deg',sx:'0px',T:[{k:c2Wipe([[0,36],[100,36],[100,62],[0,62]],[[0,49],[100,49],[100,49],[0,49]],null,.12)}],m:['scale(1)','scale(1.38)']},
  gun:{f:[.5,.22],h:.16,box:[0,6,100,40],sl:'0deg',sx:'0px',sy:'48px',T:[{k:[{offset:0,clipPath:c2P([[0,6],[100,6],[100,40],[0,40]]),transform:'translateY(-48vh)',opacity:1},{offset:.12,transform:'translateY(0)'},{offset:.17,transform:'translateY(-2.5vh)'},{offset:.23,transform:'translateY(0)'},{offset:.82,transform:'translateY(0)',opacity:1},{offset:1,clipPath:c2P([[0,6],[100,6],[100,40],[0,40]]),transform:'translateY(-8vh)',opacity:0}]}],m:['scale(1.1)','scale(1)'],shk:[130,10]},
  pistol:{f:[.5,.44],h:.24,box:[14,14,86,78],rad:1,sl:'45deg',sx:'40px',sy:'40px',T:[{k:[{offset:0,clipPath:'circle(0% at 50% 46%)',opacity:1},{offset:.14,clipPath:'circle(36% at 50% 46%)'},{offset:.8,clipPath:'circle(40% at 50% 46%)',opacity:1},{offset:1,clipPath:'circle(85% at 50% 46%)',opacity:0}]}],m:['rotate(-4deg) scale(1.15)','rotate(3deg) scale(1)']},
@@ -2772,6 +2773,7 @@ const C2L={
 // 28차: 영상(16:9)일 때 세로 조각 키트는 같은 움직임을 가로 띠로(세로 화면=가운데 띠, 가로 화면=거의 전체 높이)
 const c2Q=(a,b,c,d)=>c2P([[a,b],[c,b],[c,d],[a,d]]);
 const C2LV={
+ bow:pt=>{const[y0,y1]=pt?[29,67]:[6,94],ym=(y0+y1)/2;return{box:[0,y0,100,y1],sl:'90deg',sx:'0px',T:[{k:c2Wipe([[0,y0],[100,y0],[100,y1],[0,y1]],[[0,ym],[100,ym],[100,ym],[0,ym]],null,.1)}],m:['scale(1)','scale(1.22)']};},
  rapier:pt=>{const[y0,y1]=pt?[30,66]:[12,88];const k=(a,b,tr)=>[{offset:0,clipPath:c2Q(50,y0,50,y1)},{offset:.16,clipPath:c2Q(a,y0,b,y1),transform:'none',opacity:1},{offset:.78,clipPath:c2Q(a,y0,b,y1),transform:'none',opacity:1},{offset:1,clipPath:c2Q(a,y0,b,y1),transform:tr,opacity:0}];
   return{box:[0,y0,100,y1],sl:'0deg',sx:'0px',sy:'48px',T:[{k:k(0,50,'translate(-16vw,4vh) rotate(-4deg)')},{k:k(50,100,'translate(16vw,-4vh) rotate(4deg)')}],m:['scale(1.08)','scale(1)']};},
  spear:pt=>{const[y0,y1]=pt?[27,65]:[10,90];return{box:[0,y0,100,y1],sl:'0deg',sx:'0px',sy:'-48px',T:[{k:c2Wipe([[0,y0],[100,y0],[100,y1],[0,y1]],[[0,y1],[100,y1],[100,y1],[0,y1]],[[0,y0],[100,y0],[100,y0],[0,y0]])}],m:['translateY(3%)','translateY(-3%)']};},
@@ -3095,7 +3097,7 @@ function eyeDom(on,top,h,op,k,gl){const el=$('eyeCut');if(!el)return;if(!on){if(
  el.style.top=top+'px';el.style.height=h+'px';el.style.opacity=op;const ar=vd?(im.videoWidth||8)/(im.videoHeight||3):(EYEI.im.naturalWidth||3)/(EYEI.im.naturalHeight||1),cw=el.clientWidth,s=(1.1-.1*eOut(Math.min(1,k/.5)))*Math.min(1,cw*1.1/(h*ar));im.style.transform=`translate(-50%,-50%) scale(${s})`;el.style.setProperty('--gx',(cw/2+(.459-.5)*h*ar*s)+'px');el.style.setProperty('--gy',(h/2+(.4375-.5)*h*s)+'px');el.style.setProperty('--g',gl);}
 const EYEI={im:null,ok:false},EYEV={v:null,ok:false};function eyeImg(){if(EYEI.im)return;const im=new Image();im.onload=()=>{EYEI.ok=true;};im.src='rl_img/eye_bow.webp';EYEI.im=im;
  // 27차: 사냥꾼의 눈 영상(rl_vid/cut2_bow.mp4, 2배속·무음) — 읽으면 정지 그림 대신
- const v=$('eyeVid');if(v){v.addEventListener('loadeddata',()=>{EYEV.ok=true;},{once:true});v.src='rl_vid/cut2_bow.mp4';v.load();EYEV.v=v;}}
+ const v=$('eyeVid');if(v){v.addEventListener('loadeddata',()=>{EYEV.ok=true;},{once:true});EYEV.v=v;}}
 // 용 승천(22차 2): 땅에서 일직선으로 길게 솟구침 — 몸 마디 k는 머리에서 gap씩 아래(땅 아래면 안 그림), 몸이 땅에서 계속 솟아오르다 꼬리가 빠져나가며 마무리. 몸은 살짝 S자로 흔들림
 function uDragonQ(D,k){const s=k*D.gap,z=D.hz-s;return[D.cx+Math.sin(s*.021+D.ph+U.t*3)*.34,D.cy+Math.cos(s*.016+D.ph)*.16,z];}
 function uDragonSS(D){if(D.hz<=0)return;const n=D.n,parts=[],kMin=Math.max(0,Math.floor((D.hz-560)/D.gap)),kMax=Math.min(n,Math.floor(D.hz/D.gap));
@@ -3653,10 +3655,10 @@ const ULT={
    const sn={x:P.x+Math.cos(U.face)*1.6,y:P.y+Math.sin(U.face)*1.6,lock:null,lk:0,eye:-1,mv:null,dk:0};
    const L=uScrEn().sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)).slice(0,4),pts=L.map(e=>[e.x,e.y]);while(pts.length<3)pts.push(uPt());
    pts.forEach((q,i)=>uAt(.18+i*.3,()=>{sn.mv=[[sn.x,sn.y],q,U.t];sfx('uAim');}));
-   const vid=EYEV.ok&&!PRV.on,tLock=.18+pts.length*.3+.05,tEye=tLock+.4,tShot=tEye+(vid?1.32:.62);u.end=tShot+.8;
+   const cutV=C2F.bow&&!PRV.on,vid=false,tLock=.18+pts.length*.3+.05,tEye=tLock+.4,tShot=tEye+(vid?1.32:.62);u.end=tShot+.8;
    {let bt=.1,iv=.5;while(bt<tShot-.1){uAt(bt,()=>sfx('uBeat'));bt+=iv;iv=Math.max(.2,iv*.84);}}
    uAt(tLock,()=>{const e=uStrong(14)||L[0]||null;sn.lock=e;sn.mv=[[sn.x,sn.y],e?[e.x,e.y]:uPt(),U.t];sn.lk=U.t;sfx('uLock');});
-   uAt(tEye,()=>{sn.eye=U.t;});uAt(tEye+(vid?1.08:.3),()=>{sfx('uShine');});
+   uAt(tEye,()=>{if(!cutV)sn.eye=U.t;});uAt(tEye+(vid?1.08:.3),()=>{sfx('uShine');});
    uAt(tShot,()=>{const e=sn.lock&&!sn.lock.dead?sn.lock:null,tx=e?e.x:sn.x,ty=e?e.y:sn.y,a=Math.atan2(ty-P.y,tx-P.x);P.face=a;
      const Lr=uRayLen(P.x,P.y,a,18),x1=P.x+Math.cos(a)*Lr,y1=P.y+Math.sin(a)*Lr;uLine(P.x,P.y,x1,y1,.55,3,col,{wd:24,tier:'skill',kb:10,dur:.9,z:18});
      if(e)uHit(e,24,'skill',Math.cos(a),Math.sin(a),12,160);uImpact(tx,ty,col,1.1,18);uStar(P.x+Math.cos(a)*.6,P.y+Math.sin(a)*.6,20,34,'255,255,255',.3);
