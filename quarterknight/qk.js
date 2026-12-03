@@ -6212,7 +6212,7 @@ requestAnimationFrame(frame);
 var STORY={tut:0,camp:0,b:{},s:{},cc:0};try{const v=localStorage.getItem('qk.story.v1');if(v==='1')STORY.tut=STORY.camp=1;else if(v){const o=JSON.parse(v);if(o&&typeof o==='object')STORY=Object.assign(STORY,o,{b:Object.assign({},o.b||{}),s:Object.assign({},o.s||{})});}}catch(e){}
 function storySave(){try{localStorage.setItem('qk.story.v1',JSON.stringify(STORY));}catch(e){}}
 // --- 도트 초상화(일러스트 파일이 오기 전 임시): 32×32를 손으로 찍은 모양 ---
-const NPCF={anc:'rl_img/portrait_ancient_m.webp'}; // 일러스트가 생기면 여기 등록: {mer:'rl_img/npc_merchant.webp', fairy:'rl_img/npc_fairy.webp', anc:'rl_img/portrait_ancient_m.webp'}
+const NPCF={anc:'rl_img/portrait_ancient_m.webp',mer:'rl_img/npc_merchant.webp',fairy:'rl_img/npc_fairy.webp',merP:'rl_img/npc_merchant_p.webp',fairyP:'rl_img/npc_fairy_p.webp'}; // 일러스트가 생기면 여기 등록: {mer:'rl_img/npc_merchant.webp', fairy:'rl_img/npc_fairy.webp', anc:'rl_img/portrait_ancient_m.webp'}
 const PXPC={};
 function pxPort(k){if(PXPC[k])return PXPC[k];const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);},
  E=(cx,cy,rx,ry,col)=>{g.fillStyle=col;for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry;if(dx*dx+dy*dy<=1)g.fillRect(x,y,1,1);}};
@@ -6239,8 +6239,8 @@ function pxPort(k){if(PXPC[k])return PXPC[k];const c=document.createElement('can
 function spk(w){if(w==='p'&&CH.id==='ancient')w='anc';
  if(w==='p')return{n:CH.n,src:imgP(CH,'portrait',SEL.g),fb:fbP(CH,SEL.g),c:'#ffe08a'};
  if(w==='anc')return{n:'고대 기사 아우렐',src:NPCF.anc||pxPort('anc'),c:'#c8f4ff',px:!NPCF.anc};
- if(w==='fairy')return{n:'요정 루미',src:NPCF.fairy||pxPort('fairy'),c:'#ffc0e8',px:!NPCF.fairy};
- if(w==='mer')return{n:'떠돌이 상인 바루',src:NPCF.mer||pxPort('mer'),c:'#a6ffb8',px:!NPCF.mer};
+ if(w==='fairy')return{n:'요정 루미',src:NPCF.fairyP||NPCF.fairy||pxPort('fairy'),c:'#ffc0e8',px:!NPCF.fairy};
+ if(w==='mer')return{n:'떠돌이 상인 바루',src:NPCF.merP||NPCF.mer||pxPort('mer'),c:'#a6ffb8',px:!NPCF.mer};
  if(w==='stone'||w==='thorn'||w==='king'){const s=STG[BKS.indexOf(w)]||STG[0];return{n:s.ko2,src:'rl_img/boss_'+w+'.webp',c:'rgb('+BCOL[w]+')',boss:w};}
  return{n:'',src:'',c:'#fff'};}
 // --- 대화창(아래쪽, 게임 멈춤): 초상화 · 이름 · 한 글자씩 · 누르면 넘김 ---
