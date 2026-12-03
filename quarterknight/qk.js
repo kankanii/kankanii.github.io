@@ -2615,7 +2615,7 @@ Object.assign(CPOSE,{
   case 'idle':Object.assign(o,{bob:b*1.1,swH:0,swE:1.25+b*.04,hF:.08,hS:.2,hZ:24+b*.6,oh:[.08,-.2,24+b*.6],stW:.11,stF:.04,lean:.4,tw:.1});break;
   case 'run':Object.assign(o,{swH:.15,swE:-.9,hF:.04,hS:.19,hZ:15,oh:[.04,-.19,15],lean:4.6});break; // 27차: 허리춤에 총구를 내리고
   case 'atk':{const[ph,k]=aPh(p),ci=WEP.pistol.combo.indexOf(p.cur),r=ph===1?1:ph===2?1-k:0;aim(20);if(ci%2)o.oh[0]-=.06*r;else o.hF-=.06*r;o.swE+=r*.15;o.stF=.06;o.stW=.12;o.lean=-r*1.8;break;}
-  case 'auto':if(p._kt){const r1=p.kA-p.face,r2=p.kB-p.face;Object.assign(o,{swH:r1,swE:.04,hF:Math.cos(r1)*.3,hS:.1+Math.sin(r1)*.22,hZ:21,oh:[Math.cos(r2)*.3,-.1+Math.sin(r2)*.22,21],ohA:r2,stW:.15,stF:0,tw:0,lean:0});break;}
+  case 'auto':if(p._kt){const nA=a=>Math.atan2(Math.sin(a),Math.cos(a)),r1=nA(p.kA-p.face),r2=nA(p.kB-p.face),pk=Math.max(0,p.kPs||0)/.22;Object.assign(o,{swH:r1,swE:.04,hF:Math.cos(r1)*.34,hS:.08+Math.sin(r1)*.2,hZ:21,oh:[Math.cos(r2)*.32,-.08+Math.sin(r2)*.24,21],ohA:r2,stW:.17,stF:.08,tw:clamp(r2*.18,-.35,.35),lean:1.6+pk*1.2,jz:pk>.8?(pk-.8)*10:0});break;}
    aim(20);o.hF+=Math.sin(T*70)*.03;o.oh[0]+=Math.cos(T*70)*.03;o.stW=.13;break;
   case 'cast':case 'hrec':aim(20);o.stW=.12;break;
   case 'act':aim(23);o.swE=.9;break;}},
@@ -3450,14 +3450,15 @@ function hsMore(){const p=P,s=p.sd;if(!s||!s.hs||p.hsI==null||p.hsI<0)return fal
 function hsEnd(){const p=P;if(p.hsI==null||p.hsI<0)return;const s=p.sd,el=T-p.hsT0,ex=s&&s.hs?Math.max(0,el-(p.hsB==null?el:p.hsB))*s.hs.cd:0;if(ex>0)p.cdk[p.hsI]+=ex;p.hsI=-1;}
 
 // ---- 건 카타(쌍권총사): 제자리에서 몸을 돌리며 가까운 적부터 360° 자동 난사, 꾹 유지 ----
-function startKata(s){const p=P;p.st='kata';p.t=0;p.kF=0;p.kI=0;p.kA=p.face;p.kB=p.face+PI_;p.kTot=0;p.kF0=p.face;p.vx*=.2;p.vy*=.2;sfx('swing3');const K=KF();uDRing(p.x,p.y,1.4,K.b,.3,2);}
-// 31차: 몸은 처음 바라본 쪽에 그대로 두고 두 총구만 사방으로 홱홱 돌려 겨눔(총알은 안 보임, 판정은 둘레 펄스)
+function startKata(s){const p=P;p.st='kata';p.t=0;p.kF=0;p.kI=0;p.kA=p.face;p.kB=p.face+PI_;p.kTot=0;p.kF0=p.face;p.kD=p.face;p.kPs=0;p.vx*=.2;p.vy*=.2;sfx('swing3');const K=KF();uDRing(p.x,p.y,1.4,K.b,.3,2);}
+// 31차: 빙빙 돌지 않고 0.22초마다 새 자세로 홱 — 몸·머리가 오른손 총구 쪽을 보고, 왼손은 다른 쪽을 겨눔(총알은 안 보임, 판정은 둘레 펄스)
 function updKata(dt,mv,wx,wy){const p=P,s=p.sd,K=KF();
  if(mv){const k=1-Math.exp(-8*dt);p.vx=lerp(p.vx,wx*S.spd*.3,k);p.vy=lerp(p.vy,wy*S.spd*.3,k);}else{const f=Math.exp(-12*dt);p.vx*=f;p.vy*=f;}
- p.face=p.kF0;p.kF-=dt;
+ p.kPs-=dt;if(p.kPs<=0){p.kPs=.22/Math.min(1.6,aspdNow());p.kD=p.kD+(Math.random()<.5?1:-1)*rnd(1,2.6);p.kA=p.kD+rnd(-.2,.2);p.kB=p.kD+(Math.random()<.5?1:-1)*rnd(1.1,2.3);}
+ {let d=p.kD-p.face;d=Math.atan2(Math.sin(d),Math.cos(d));p.face+=d*(1-Math.exp(-28*dt));}p.kF-=dt;
  while(p.kF<=0){p.kF+=s.iv/aspdNow();p.kTot++;const sd=p.kTot%2?1:-1;
   // 쏠 때마다 그 손의 총구를 새 방향으로(몸 기준 앞 반원 + 가끔 뒤로 넘겨 쏘기)
-  const ra=sd>0?rnd(-2.2,1.2):rnd(-1.2,2.2),na=p.kF0+ra+(Math.random()<.18?PI_*sd*.8:0);if(sd>0)p.kA=na;else p.kB=na;
+  const na=(sd>0?p.kA:p.kB)+rnd(-.12,.12);
   kGun(na,sd,{nob:1,tier:'light',nofx:p.kTot%3===2});}
  p.kP=(p.kP||0)-dt;if(p.kP<=0){p.kP+=.15/aspdNow();const R=s.R*.62*S.areaMul;KDB={k:'bleed',v:.34};HSRC='skill';
   for(const e of E){if(e.dead||e.hide||e.st==='drop'||e.z>60)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>R+e.r)continue;const cr=rollC();hurtEnemy(e,S.atk*s.mul*2*(cr?1.8:1),dx/(d||1),dy/(d||1),1.2,0,.12,cr);hitSpark(e.x+rnd(-.2,.2),e.y+rnd(-.2,.2),e.z+14,cr,'light',e);}
@@ -3466,7 +3467,7 @@ function updKata(dt,mv,wx,wy){const p=P,s=p.sd,K=KF();
  if(Math.random()<dt*16){const a=rnd(0,TAU),r=rnd(.5,.95);addP({kind:'petal',x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r*.8,z:rnd(10,30),vx:-Math.sin(a)*1.5,vy:Math.cos(a)*1.5,vz:rnd(10,40),g:30,dur:.6,c:Math.random()<.5?K.b:'224,71,95',ph:rnd(0,9),fr:2});}
  p.kL=(p.kL||0)-dt;if(p.kL<=0){p.kL=.18;uLight(p.x,p.y,K.b,1.6,.25,.6);FX.push({k:'ring',x:p.x,y:p.y,R:1.1,t:0,dur:.18,c:K.b});}
  if(p.t>=s.dur){if(hsMore())p.t=0;else kataEnd(s);}}
-function kataEnd(s){const p=P,K=KF(),R=s.R*.7*S.areaMul;for(let i=0;i<8;i++)kGun(p.kF0+i/8*TAU,i%2?1:-1,{nob:1,big:1,nofx:i%2});
+function kataEnd(s){const p=P,K=KF(),R=s.R*.7*S.areaMul;for(let i=0;i<8;i++)kGun(p.face+i/8*TAU,i%2?1:-1,{nob:1,big:1,nofx:i%2});
  KDB={k:'bleed',v:.5};HSRC='skill';for(const e of E){if(e.dead||e.hide||e.st==='drop'||e.z>60)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>R+e.r)continue;const cr=rollC();hurtEnemy(e,S.atk*s.mul*3.2*(cr?1.8:1),dx/(d||1),dy/(d||1),3,0,.2,cr);hitSpark(e.x,e.y,e.z+14,cr,'heavy',e);}KDB=null;
  uDRing(p.x,p.y,2.4,K.b,.4,3);uDRing(p.x,p.y,1.4,K.a,.3,2);G.shake=Math.max(G.shake,7);sfx('crit');U.ca=Math.max(U.ca||0,.1);p.st='hrec';p.t=0;p.hrd=.2;}
 
@@ -3753,17 +3754,17 @@ const ULT={
  pistol:{n:'개틀링 카니발',col:'255,120,90',d:'쌍권총을 던져 올리고 거대한 개틀링을 꺼내 부채꼴로 쓸어 쏜 뒤, 달아오른 총열로 거대한 화염탄을 쏘아 마무리',go(u){u.end=3.1;u.pose=UPOSE.raise;
    const t0=nearestEnemy(9,null,0),a0=t0?Math.atan2(t0.y-P.y,t0.x-P.x):U.face,gt={on:0,t0:0,heat:0,kick:0,spin:0,ba:a0};P.face=a0;
    // 31차: 쏘는 동안 이동 입력 쪽으로 총구 방향이 따라 돎
-   const gAim=()=>{if(U.inA!=null){let d=U.inA-gt.ba;d=Math.atan2(Math.sin(d),Math.cos(d));gt.ba+=clamp(d,-.16,.16);}};
+   const gAim=()=>{if(AIM.s!=='man'){const t=nearestEnemy(10,null,0);if(t){let d=Math.atan2(t.y-P.y,t.x-P.x)-gt.ba;d=Math.atan2(Math.sin(d),Math.cos(d));gt.ba+=clamp(d,-.2,.2);}return;}if(U.inA!=null){let d=U.inA-gt.ba;d=Math.atan2(Math.sin(d),Math.cos(d));gt.ba+=clamp(d,-.16,.16);}};
    uAt(0,()=>{sfx('swing3');for(const s of[-1,1])FX.push({k:'u',t:0,dur:.5,draw:f=>{const k=f.t/f.dur,[sx,sy]=iso(P.x+s*.25,P.y,30+Math.sin(k*PI_)*90);ctx.save();ctx.translate(sx,sy);ctx.rotate(k*20*s);ctx.fillStyle='#3b3e62';ctx.fillRect(-6,-1.5,12,3);ctx.fillStyle='#6a3a18';ctx.fillRect(-6,0,4,6);ctx.fillStyle='#e8bb55';ctx.fillRect(-2,-1.5,2,3);ctx.restore();}});});
    uAt(.22,()=>{gt.on=1;gt.t0=U.t;u.pose=UPOSE.hold;uCol(P.x+Math.cos(a0)*.6,P.y+Math.sin(a0)*.6,'255,170,120',10,.3);sfx('slam');G.shake=Math.max(G.shake,7);});
    FX.push({k:'uL',t:0,dur:3.1,dy:()=>P.y+Math.sin(P.face)*.3+.01,draw:()=>{if(!gt.on)return;const k=clamp((U.t-gt.t0)/.12,0,1),al=U.t>2.75?clamp((3.05-U.t)/.3,0,1):1,a=P.face,kb=gt.kick*.1,x=P.x+Math.cos(a)*(.82-kb),y=P.y+Math.sin(a)*(.82-kb);
      SS.draw(gt.spin&&Math.floor(T*40)%2?'gatling2':'gatling',x,y,lerp(70,1,eIn(k)),a,al);
      if(gt.heat>0){const[mx,my]=iso(x+Math.cos(a)*.7,y+Math.sin(a)*.7,15);ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,110,60,${.45*gt.heat*al})`;ctx.beginPath();ctx.arc(mx,my,6+gt.heat*7,0,TAU);ctx.fill();ctx.restore();}}});
-   for(let i=0;i<58;i++)uAt(.4+i*.03,()=>{gt.spin=1;gAim();P.face=gt.ba+Math.sin(i*.16)*(U.inA!=null?.3:.75);gt.kick=1;FX.push({k:'u',t:0,dur:.03,draw:f=>{gt.kick=1-f.t/f.dur;}});SHOT_SRC='skill';fireShot({look:'bullet',spd:28,life:.45,kb:1.4,n_:2,spread:.09,jit:.05},S.atk*.52);
+   for(let i=0;i<58;i++)uAt(.4+i*.03,()=>{gt.spin=1;gAim();P.face=gt.ba+Math.sin(i*.16)*(AIM.s!=='man'?.04:U.inA!=null?.3:.75);gt.kick=1;FX.push({k:'u',t:0,dur:.03,draw:f=>{gt.kick=1-f.t/f.dur;}});SHOT_SRC='skill';fireShot({look:'bullet',spd:28,life:.45,kb:1.4,n_:2,spread:AIM.s!=='man'?.035:.09,jit:AIM.s!=='man'?.012:.05},S.atk*.52);
      const mx=P.x+Math.cos(P.face)*1.68,my=P.y+Math.sin(P.face)*1.68;uStar(mx,my,15,i%2?11:17,'255,220,150',.05);
      if(i%2){const pa=P.face+PI_/2;addP({kind:'chunk',x:P.x+Math.cos(pa)*.35,y:P.y+Math.sin(pa)*.35,z:15,vx:Math.cos(pa)*rnd(2,4),vy:Math.sin(pa)*rnd(2,4),vz:rnd(80,170),dur:.7,s:2,c:'#e8bb55',bounce:1});}
      if(i%6===0)smoke(mx,my,1);G.shake=Math.max(G.shake,3.5);gt.heat=Math.min(1,i/50);if(i%2)sfx('gun');});
-   uAt(2.2,()=>{gt.spin=0;const t=nearestEnemy(9,null,0);P.face=U.inA!=null?U.inA:t?Math.atan2(t.y-P.y,t.x-P.x):gt.ba;U.lines=.35;sfx('bCharge');});
+   uAt(2.2,()=>{gt.spin=0;const t=nearestEnemy(9,null,0);P.face=AIM.s!=='man'?(t?Math.atan2(t.y-P.y,t.x-P.x):gt.ba):U.inA!=null?U.inA:t?Math.atan2(t.y-P.y,t.x-P.x):gt.ba;U.lines=.35;sfx('bCharge');});
    uAt(2.42,()=>{const mx=P.x+Math.cos(P.face)*1.68,my=P.y+Math.sin(P.face)*1.68;uSector(6.5,.5,6,'255,120,90',{launch:200,kb:12,sh:18});uLine(mx,my,mx+Math.cos(P.face)*6.5,my+Math.sin(P.face)*6.5,1,0,'255,150,90',{wd:40,dur:.5,z:15});
      for(let i=1;i<=5;i++)uAt(U.t+i*.04,()=>uBoomFx(mx+Math.cos(P.face)*i*1.2,my+Math.sin(P.face)*i*1.2,.9+i*.15,'255,120,90'));uImpact(mx,my,'255,120,90',.9,15);gt.heat=0;sfx('gun');sfx('slam');});}},
  // 채찍술사(남): 가시 장미 감옥 — 채찍으로 땅을 치면 바닥 전체로 가시 덩굴이 퍼져 화면 안 모든 적을 묶고, 장미가 하나씩 피어날 때마다 그 자리의 적을 찌름(묶기·지속, 마무리 일격 없음)
