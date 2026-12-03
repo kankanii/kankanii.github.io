@@ -2948,21 +2948,34 @@ const C2L={
  knuck:{f:[.5,.42],h:.26,box:[2,4,98,96],sl:'135deg',sx:'40px',sy:'-40px',T:[[2,4,49,47],[51,4,98,47],[2,53,49,96],[51,53,98,96]].map((b,i)=>({d:i*110,o:((b[0]+b[2])/2)+'% '+((b[1]+b[3])/2)+'%',k:[{offset:0,clipPath:c2P([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]),transform:'scale(1.4)',opacity:0},{offset:.1,transform:'scale(1)',opacity:1},{offset:.85,transform:'scale(1)',opacity:1},{offset:1,clipPath:c2P([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]),transform:'scale(.95)',opacity:0}]})),m:['scale(1.1)','scale(1)'],shk:[0,6]},
  claw:{f:[.5,.44],h:.24,box:[0,0,100,100],sl:'-62deg',sx:'-22px',sy:'44px',T:[0,1,2].map(i=>{const x=30+24*i;return{d:i*85,k:[{offset:0,clipPath:c2P([[x,0],[x+10,0],[x+10,0],[x,0]])},{offset:.13,clipPath:c2P([[x,0],[x+10,0],[x-14,100],[x-24,100]])},{offset:.8,clipPath:c2P([[x,0],[x+10,0],[x-14,100],[x-24,100]]),opacity:1},{offset:1,clipPath:c2P([[x-14,100],[x-4,100],[x-14,100],[x-24,100]]),opacity:.6}]};}),m:['translate(3%,-3%) scale(1.1)','translate(-3%,3%) scale(1)'],shk:[0,8]}
 };
-// 28차: 영상(16:9)일 때 세로 조각 키트는 같은 움직임을 가로 띠로(세로 화면=가운데 띠, 가로 화면=거의 전체 높이)
 const c2Q=(a,b,c,d)=>c2P([[a,b],[c,b],[c,d],[a,d]]);
-const C2LV={
- bow:pt=>{const[y0,y1]=pt?[31,67]:[22,78],ym=(y0+y1)/2;return{box:[0,y0,100,y1],sl:'90deg',sx:'0px',T:[{k:c2Wipe([[0,y0],[100,y0],[100,y1],[0,y1]],[[0,ym],[100,ym],[100,ym],[0,ym]],null,.1)}],m:['scale(1)','scale(1.22)']};},
- rapier:pt=>{const[y0,y1]=pt?[31,65]:[24,76];const k=(a,b,tr)=>[{offset:0,clipPath:c2Q(50,y0,50,y1)},{offset:.16,clipPath:c2Q(a,y0,b,y1),transform:'none',opacity:1},{offset:.78,clipPath:c2Q(a,y0,b,y1),transform:'none',opacity:1},{offset:1,clipPath:c2Q(a,y0,b,y1),transform:tr,opacity:0}];
-  return{box:[0,y0,100,y1],sl:'0deg',sx:'0px',sy:'48px',T:[{k:k(0,50,'translate(-16vw,4vh) rotate(-4deg)')},{k:k(50,100,'translate(16vw,-4vh) rotate(4deg)')}],m:['scale(1.08)','scale(1)']};},
- spear:pt=>{const[y0,y1]=pt?[29,65]:[24,76];return{box:[0,y0,100,y1],sl:'0deg',sx:'0px',sy:'-48px',T:[{k:c2Wipe([[0,y0],[100,y0],[100,y1],[0,y1]],[[0,y1],[100,y1],[100,y1],[0,y1]],[[0,y0],[100,y0],[100,y0],[0,y0]])}],m:['translateY(3%)','translateY(-3%)']};},
- gsword:pt=>{const[y0,y1]=pt?[24,60]:[22,78];const q=c2Q(0,y0,100,y1);return{box:[0,y0,100,y1],sl:'0deg',sx:'0px',sy:'60px',T:[{k:[{offset:0,clipPath:q,transform:'translateY(-100vh)',opacity:1},{offset:.1,transform:'translateY(0) scale(1,1)'},{offset:.14,transform:'translateY(0) scale(1.06,.9)'},{offset:.2,transform:'translateY(0) scale(1,1)'},{offset:.82,clipPath:q,transform:'translateY(0) scale(1,1)',opacity:1},{offset:1,clipPath:c2Q(0,y1,100,y1),transform:'translateY(0) scale(1,1)',opacity:1}]}],m:['scale(1.08)','scale(1)'],org:'50% '+y1+'%',shk:[125,16]};},
- knuck:pt=>{const[y0,y1]=pt?[31,67]:[22,78],q=c2Q(0,y0,100,y1),ym=(y0+y1)/2;// 29차: 한 칸(예전 4칸은 조잡) — 가운데서 '쾅' 열리고 흔들림
-  return{box:[0,y0,100,y1],sl:'135deg',sx:'40px',sy:'-40px',T:[{o:'50% '+ym+'%',k:[{offset:0,clipPath:c2Q(0,ym,100,ym),transform:'scale(1.25)'},{offset:.09,clipPath:q,transform:'scale(1)'},{offset:.13,transform:'translate(-1.4vw,.8vh)'},{offset:.17,transform:'translate(1.2vw,-.6vh)'},{offset:.21,transform:'translate(-.6vw,.3vh)'},{offset:.25,transform:'none'},{offset:.84,clipPath:q,transform:'none',opacity:1},{offset:1,clipPath:c2Q(0,ym,100,ym),transform:'none',opacity:1}]}],m:['scale(1.18)','scale(1)']};},
- claw:pt=>{const[y0,y1]=pt?[26,70]:[20,80];return{box:[0,y0,100,y1],sl:'-62deg',sx:'-22px',sy:'44px',T:[0,1,2].map(i=>{const x=24+31*i,W=20;return{d:i*85,k:[{offset:0,clipPath:c2P([[x,y0],[x+W,y0],[x+W,y0],[x,y0]])},{offset:.13,clipPath:c2P([[x,y0],[x+W,y0],[x-24+W,y1],[x-24,y1]])},{offset:.8,clipPath:c2P([[x,y0],[x+W,y0],[x-24+W,y1],[x-24,y1]]),opacity:1},{offset:1,clipPath:c2P([[x-24+W,y1],[x-24+W,y1],[x-24+W,y1],[x-24,y1]]),opacity:.6}]};}),m:['translate(2%,-2%) scale(1.06)','translate(-2%,2%) scale(1)'],shk:[0,8]};}
-};
+// 32차: 영상 컷씬은 모두 영상 비율(16:9) 그대로의 가로 상자 — 잘리지 않고 얼굴이 통째로 보임. 사선 없이 가로·세로 움직임만(키트마다 열리는 방향이 다름)
+// 세로 화면 = 화면 폭 전체 띠(높이 = 폭×9/16), 가로 화면 = 높이 62% 상자를 가운데에
+function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=100;bh=vw*9/16/vh*100;}else{bh=62;bw=vh*.62*16/9/vw*100;if(bw>96){bw=96;bh=vw*.96*9/16/vh*100;}}
+ const cy=pt?44:50,x0=50-bw/2,x1=50+bw/2,y0=cy-bh/2,y1=cy+bh/2,xm=50,ym=cy,F=c2Q(x0,y0,x1,y1),
+  K=(st,en,o,ex)=>[{offset:0,clipPath:st,transform:'none',opacity:1},{offset:o||.14,clipPath:F,transform:'none',opacity:1},{offset:.82,clipPath:F,transform:'none',opacity:1},Object.assign({offset:1,clipPath:en||st,transform:'none',opacity:1},ex||{})],
+  shk=(a)=>[{offset:0,clipPath:c2Q(x0,ym,x1,ym),transform:'scale(1.12)'},{offset:.1,clipPath:F,transform:'scale(1)'},{offset:.14,transform:'translate(-'+a+'vw,.8vh)'},{offset:.19,transform:'translate('+a*.8+'vw,-.6vh)'},{offset:.24,transform:'translate(-'+a*.4+'vw,.3vh)'},{offset:.3,transform:'none'},{offset:.84,clipPath:F,transform:'none'},{offset:1,clipPath:c2Q(x0,ym,x1,ym),transform:'none'}],
+  drop=[{offset:0,clipPath:F,transform:'translateY(-100vh)',opacity:1},{offset:.11,transform:'translateY(0)'},{offset:.16,transform:'translateY(-2.5vh)'},{offset:.22,transform:'translateY(0)'},{offset:.82,clipPath:F,transform:'translateY(0)',opacity:1},{offset:1,clipPath:F,transform:'translateY(-6vh)',opacity:0}];
+ const B={box:[x0,y0,x1,y1],full:1,sl:'90deg',sx:'48px',sy:'0px',m:['scale(1.05)','scale(1)']};
+ const S={
+  sword:{T:[{k:K(c2Q(x0,y0,x0,y1),c2Q(x1,y0,x1,y1))}]},
+  silk:{sx:'-48px',T:[{k:K(c2Q(x1,y0,x1,y1),c2Q(x0,y0,x0,y1))}]},
+  glaive:{T:[{k:K(c2Q(x0,y0,x0,y1),F,.14,{transform:'translateX(40vw)',opacity:0})}]},
+  spear:{sl:'0deg',sx:'0px',sy:'-48px',T:[{k:K(c2Q(x0,y1,x1,y1),c2Q(x0,y0,x1,y0))}]},
+  bow:{sx:'0px',T:[{k:K(c2Q(x0,ym,x1,ym),null,.1)}],m:['scale(1)','scale(1.06)']},
+  xbow:{sx:'0px',T:[{k:K(c2Q(x0,ym,x1,ym),null,.12)}],m:['scale(1)','scale(1.08)']},
+  pistol:{sl:'0deg',sx:'40px',sy:'40px',T:[{k:K(c2Q(xm,ym,xm,ym),F,.14,{opacity:0,transform:'scale(1.15)'})}]},
+  whip:{sl:'0deg',sx:'40px',sy:'40px',T:[{k:K(c2Q(xm,ym,xm,ym),c2Q(xm,ym,xm,ym),.16)}]},
+  gun:{sl:'0deg',sx:'0px',sy:'48px',T:[{k:drop}],shk:[130,10]},
+  gsword:{sl:'0deg',sx:'0px',sy:'60px',T:[{k:drop.map((f,i)=>i===5?{offset:1,clipPath:c2Q(x0,y1,x1,y1),transform:'translateY(0)',opacity:1}:f)}],shk:[130,16]},
+  hammer:{sx:'0px',T:[{k:shk(1.6)}],shk:[150,14]},
+  knuck:{sl:'135deg',sx:'40px',sy:'-40px',T:[{k:shk(1.4)}],m:['scale(1.08)','scale(1)']},
+  rapier:{sl:'0deg',sx:'0px',sy:'48px',T:[[x0,xm,'translateX(-18vw)'],[xm,x1,'translateX(18vw)']].map(([a,b,tr])=>({k:K(c2Q(xm,y0,xm,y1),c2Q(a,y0,b,y1),.16,{transform:tr,opacity:0})}))},
+  claw:{sl:'0deg',sx:'0px',sy:'48px',T:[0,1,2].map(i=>{const a=x0+bw*i/3,b=x0+bw*(i+1)/3;return{d:i*90,k:K(c2Q(a,y0,b,y0),c2Q(a,y1,b,y1),.14)};}),shk:[0,8]}};
+ return Object.assign(B,S[k]||S.sword);}
 const C2={kit:'',src:'',tok:0,L:null};
 function c2Src(){const w=CH.w,f=C2F[w];return f==='v'?['v','rl_vid/cut2_'+w+'.mp4']:f==='i'?['i','rl_img/cut2_'+w+'.webp']:['f',imgP(CH,'full',SEL.g)];}
-function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'&&C2LV[CH.w]?C2LV[CH.w](pt):C2L[CH.w],key=CH.w+'|'+sr[1]+'|'+pt;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
+function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'?c2Std(CH.w,pt):C2L[CH.w],key=CH.w+'|'+sr[1]+'|'+innerWidth+'x'+innerHeight;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
  for(const T of L.T){const t=document.createElement('div');t.className='c2t';t.style.setProperty('--sl',L.sl||'90deg');t.style.setProperty('--sx',L.sx||'40px');t.style.setProperty('--sy',L.sy||'0px');if(T.o||L.org)t.style.transformOrigin=T.o||L.org;
   const m=document.createElement('div');m.className='c2m';let el;if(sr[0]==='v'){el=document.createElement('video');el.muted=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.src=sr[1];}else{el=new Image();el.alt='';el.onload=()=>c2Fit(el,L,sr[0]);if(sr[0]==='f')setImg(el,sr[1],fbP(CH,SEL.g));else el.src=sr[1];}
   el.className='c2i';m.appendChild(el);t.appendChild(m);w.appendChild(t);}
@@ -2970,6 +2983,7 @@ function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(
 // 그림 자리: 전용 컷씬 그림은 조각 상자(box, 화면 %)를 덮게(cover), 일러스트는 얼굴을 f(화면 비율)에, 얼굴 높이 = 짧은 변 × h
 function c2Fit(el,L,kind,tb){const vw=innerWidth,vh=innerHeight,nw=el.naturalWidth||el.videoWidth||661,nh=el.naturalHeight||el.videoHeight||900;let w,h,x,y;
  if(kind==='f'){const F=UFACE[CH.id+'_'+SEL.g]||[.5,.18,.14],fh=Math.min(vh,vw*1.7)*L.h;h=fh/F[2];w=h*nw/nh;x=L.f[0]*vw-F[0]*w;y=L.f[1]*vh-F[1]*h;}
+ else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.01,F=C2V[CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
  else if(kind==='v'){// 영상: 조각 상자를 덮되 눈·얼굴(C2V)을 상자 가운데로, 가장자리가 안 보이게 범위 제한
   const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=C2V[CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
   x=clamp(bx+bw/2-F[0]*w,bx+bw-w+mg,bx-mg);y=clamp(by+bh/2-F[1]*h,by+bh-h+mg,by-mg);}
