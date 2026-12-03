@@ -136,9 +136,9 @@ const SEL={c:'sword',g:'m',p:{}};try{const v=JSON.parse(localStorage.getItem('qk
  if(v.p){if(typeof v.p.m==='number'||typeof v.p.f==='number')v.p={sword:v.p};for(const c in v.p){const q=v.p[c]||{};SEL.p[c]={m:q.m===2?2:1,f:q.f===2?2:1};}}}catch(e){}
 // 스테이지: 5방씩, 5번째 방은 보스
 const STG=[
- {id:1,en:'PRISON ESCAPE',ko:'감옥 탈출',boss:'STONE WARDEN',ko2:'돌 간수',bgm:'st1',bossBgm:'boss_stone'},
- {id:2,en:'FOREST TO CASTLE',ko:'숲에서 성으로',boss:'THORN WARDEN',ko2:'가시 간수',bgm:'st2',bossBgm:'boss_thorn'},
- {id:3,en:'INTO THE KEEP',ko:'성 진입',boss:'FALLEN KING',ko2:'몰락한 왕',bgm:'keep',bossBgm:'boss_king'}];
+ {id:1,en:'PRISON ESCAPE',ko:'지하 감옥',boss:'STONE WARDEN',ko2:'돌 간수',bgm:'st1',bossBgm:'boss_stone'},
+ {id:2,en:'FOREST TO CASTLE',ko:'가시 숲',boss:'THORN WARDEN',ko2:'가시 간수',bgm:'st2',bossBgm:'boss_thorn'},
+ {id:3,en:'INTO THE KEEP',ko:'성의 알현실',boss:'FALLEN KING',ko2:'몰락한 왕 벨리안',bgm:'keep',bossBgm:'boss_king'}];
 const BKS=['stone','thorn','king'];
 const stageOf=n=>STG[clamp(Math.floor((n-1)/5),0,STG.length-1)];
 
@@ -6159,7 +6159,7 @@ function goTitle(){try{if(TUT.on)tutRestore(false);TK.on=false;$('talk').hidden=
  newRun();G.state='title';G.fade=1;$('title').hidden=false;playBgm('title');renderChars();bgfxOn();}
 $('toTitle').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.k!=='1'){b.dataset.k='1';b.textContent=TUT.on?'한 번 더 누르면 건너뜀':'한 번 더 누르면 타이틀로';sfx('uiTap');return;}sfx('uiBack');
  if(TUT.on){$('settings').hidden=true;TK.on=false;$('talk').hidden=true;SQ.length=0;tutRestore(true);newRun();G.state='play';G.fade=1;return;}goTitle();});
-$('storyBtn').addEventListener('click',()=>{sfx('uiTap');$('settings').hidden=true;goTitle();STORY={tut:0,camp:0,b:{}};storySave();startTut();});
+$('storyBtn').addEventListener('click',()=>{sfx('uiTap');$('settings').hidden=true;goTitle();STORY={tut:0,camp:0,b:{},s:{},cc:0};storySave();startTut();});
 $('deadTitle').addEventListener('click',()=>{au();sfx('uiBack');goTitle();});
 $('shClose').addEventListener('click',()=>{au();closeShop();});
 $('fgClose').addEventListener('click',()=>{au();closeForge();});
@@ -6209,7 +6209,7 @@ for(const ev of['pointerdown','touchend','click'])document.addEventListener(ev,(
 requestAnimationFrame(frame);
 // ===== 32차: 대화창 · 말풍선 · 요정 루미 · 스토리 · 튜토리얼(고대 기사) · 상점 =====
 // 저장 qk.story.v1 = {tut:1(튜토리얼 끝), camp:1(캠프 첫 대화), b:{b1:1…}(보스 첫 대화)}. 화면 위 설명 문구 대신 모두 대사로.
-var STORY={tut:0,camp:0,b:{}};try{const v=localStorage.getItem('qk.story.v1');if(v==='1')STORY.tut=STORY.camp=1;else if(v){const o=JSON.parse(v);if(o&&typeof o==='object')STORY=Object.assign(STORY,o,{b:Object.assign({},o.b||{})});}}catch(e){}
+var STORY={tut:0,camp:0,b:{},s:{},cc:0};try{const v=localStorage.getItem('qk.story.v1');if(v==='1')STORY.tut=STORY.camp=1;else if(v){const o=JSON.parse(v);if(o&&typeof o==='object')STORY=Object.assign(STORY,o,{b:Object.assign({},o.b||{}),s:Object.assign({},o.s||{})});}}catch(e){}
 function storySave(){try{localStorage.setItem('qk.story.v1',JSON.stringify(STORY));}catch(e){}}
 // --- 도트 초상화(일러스트 파일이 오기 전 임시): 32×32를 손으로 찍은 모양 ---
 const NPCF={}; // 일러스트가 생기면 여기 등록: {mer:'rl_img/npc_merchant.webp', fairy:'rl_img/npc_fairy.webp', anc:'rl_img/portrait_ancient_m.webp'}
@@ -6290,35 +6290,43 @@ function drawFai(L){if(!FAI.on)return;const x=FAI.x,y=FAI.y;shadow(x,y,.1,FAI.z,
   if(FAI.st==='back'){R(-1,5,3,3,'#9a6f22');R(-1,5,2,2,'#e8bb55');R(-1,5,1,1,'#fff0b0');}}});}
 // --- 대사 모음 ---
 const LN={
- tutIntro:[['fairy','아우렐, 정신 차려! 왕의 저주가 성 전체로 번지고 있어.'],['anc','…알고 있다. 오늘 밤 이 저주를 끝낸다.'],['fairy','그 전에 몸부터 풀자. 화면 왼쪽을 누른 채 끌면 걸을 수 있어.']],
- tutAtk:[['fairy','좋아! 저기, 저주에 물든 것들이 떨어진다!'],['fairy','오른쪽 아래 가장 큰 버튼을 눌러서 베어 버려. 연달아 누르면 이어서 휘둘러.']],
- tutHold:[['anc','…한때는 이 성의 백성이었겠지.'],['fairy','슬퍼할 시간 없어. 이번엔 공격 버튼을 꾹 눌렀다가 떼 봐. 힘을 모은 일격이 나가.'],['fairy','저 허수아비한테 해 봐!']],
- tutSkill:[['fairy','바로 그거야!'],['fairy','공격 버튼 둘레의 작은 버튼 세 개는 기술이야. 하나씩 모두 써 봐.']],
- tutDash:[['fairy','멋져! 기술은 쓰고 나면 잠깐 쉬어야 해.'],['fairy','위험할 땐 공격 버튼 위의 화살표 버튼! 순간 몸을 빼는 동안엔 아무것도 너를 못 건드려.']],
- tutUlt:[['anc','…온다. 성문을 지키던 것들이 한꺼번에.'],['fairy','맨 위의 빛나는 버튼이 필살기야! 지금이야, 아우렐!']],
- tutEnd:[['anc','길이 열렸다. 왕의 방으로 간다.'],['fairy','아우렐… 정말 봉인할 거야? 그러면 너도…'],['anc','내 빛은 다음 사람에게 남겨 두면 된다.'],['anc','루미. 그 사람을… 부탁한다.']],
- camp:[['fairy','…일어났어? 다행이다.'],['p','여긴… 어디지?'],['fairy','감옥 밑 야영지야. 나는 루미. 천 년 동안 잠들어 있었어.'],['fairy','네 안에서 아우렐의 빛이 느껴져. 몰락한 왕의 저주가 다시 깨어났거든.'],['fairy','모닥불 곁에서 나아갈 모습을 고를 수 있어. 준비되면 문으로 나가자.'],['p','…좋아. 일단 여기서 나가자.']],
- b1:[['stone','탈옥수인가. 이 감옥은 천 년 동안 아무도 나가지 못했다.'],['p','그럼 내가 처음이겠네.'],['stone','…그 빛. 낯이 익군. 부숴 주마.'],['fairy','저 돌 몸은 왕의 저주로 움직여. 조심해!']],
- b2:[['thorn','숲은 성으로 가는 자를 삼킨다. 장미의 거름이 되어라.'],['p','길을 비켜. 성에 볼일이 있어.'],['thorn','왕께서 허락하지 않으셨다!'],['fairy','가시에 너무 오래 붙어 있지 마!']],
- b3:[['king','그 빛… 아우렐인가. 아니, 그 녀석이 남긴 찌꺼기로군.'],['p','당신이 몰락한 왕.'],['king','나는 이 나라를 지키려 했을 뿐이다. 저주가 나를 영원하게 했지.'],['fairy','속지 마! 저주는 왕을 삼켰어. 이제 끝내자!']],
- b1e:[['stone','…빛이… 그 빛은… 고대의…'],['p','고대의…? 루미가 말한 아우렐인가.']],
- b2e:[['thorn','왕께서… 기다리신다… 천 년을…'],['p','기다리게 둬. 곧 간다.']],
- b3e:[['king','…드디어… 잠들 수 있겠군.'],['king','고맙다… 빛을 이은 자여.'],['fairy','아우렐… 보고 있어? 끝났어.'],['p','아니. 이 성 어딘가에 저주의 뿌리가 아직 남아 있어.']],
- bR:{stone:[['stone','또 왔나. 이번엔 돌무덤에 묻어 주마.'],['p','몇 번이든 부숴 줄게.']],thorn:[['thorn','장미가 네 피를 기억한다.'],['p','이번엔 다 잘라 버린다.']],king:[['king','몇 번이고 오는군. 아우렐도 그랬다.'],['p','그럼 결말도 같겠지.']]},
- st:{1:['축축하고 차갑다…','쇠사슬 소리… 누가 있나?','여기서 얼마나 갇혀 있던 거지.','벽 너머에서 뭔가 긁는 소리가…'],2:['숲 냄새… 오랜만이다.','성이 저 너머에 보여.','가시가 살아 움직이는 것 같아.','새소리도 안 들리네.'],3:['달빛이 이상하게 차갑네.','왕좌가 가까워진다.','이 성… 꿈에서 본 것 같아.','갑옷이 혼자 움직인다고?']},
- clr:['후… 정리됐다.','다음 방으로.','숨 좀 돌리자.','아직 끝이 아니야.'],
- low:['위험해…','조금만 더 버티자.'],
- tip:['체력이 낮으면 하트를 찾아봐. 적이 가끔 떨어뜨려.','금빛 왕관을 쓴 정예를 잡으면 좋은 게 나와!','벽에 금 간 곳이 있으면 때려 봐. 숨은 방이 있을지도.','모은 금화 일부는 캠프로 가져갈 수 있어. 대장간에서 써!','필살기 버튼이 반짝이면 준비된 거야.','꾹 누르는 기술은 오래 누를수록 세져.','몸을 빼는 동안엔 공격을 맞지 않아.','멀리 떨어진 금화는 내가 주워 올게!','방을 다 정리하면 문이 열려.','같은 결정 버프를 또 주우면 겹쳐서 세져.'],
- sec:['어? 이 근처 벽에서 바람이 새어 나와.','이 방… 어딘가 비어 있는 소리가 나.'],
- mer:['상인이다! 금화가 있으면 들러 보자.'],
- fLow:['조심해! 체력이 얼마 안 남았어.']};
+ tutIntro:[['fairy','아우렐, 정신 차려요! 저주가 성 전체로 번져요.'],['anc','…알고 있다. 오늘 밤, 벨리안을 막는다.'],['fairy','왕을… 정말 베실 거예요?'],['anc','친구였기에 내가 가야 한다.'],['fairy','그럼 몸부터 풀어요. 화면 왼쪽을 끌면 걸어요.']],
+ tutAtk:[['fairy','저기! 저주에 물든 것들이에요!'],['fairy','가장 큰 버튼으로 베어요. 연달아 누르면 이어져요.']],
+ tutHold:[['anc','…한때는 아르덴의 백성이었겠지.'],['fairy','이번엔 공격 버튼을 꾹 눌렀다 떼 봐요.'],['fairy','힘을 모은 일격이 나가요. 저 허수아비에!']],
+ tutSkill:[['fairy','바로 그거예요!'],['fairy','둘레의 작은 버튼 셋은 기술이에요. 다 써 봐요.']],
+ tutDash:[['fairy','기술은 쓰고 나면 잠깐 쉬어야 해요.'],['fairy','위험하면 화살표 버튼! 피하는 동안엔 안 맞아요.']],
+ tutUlt:[['anc','…온다. 성문을 지키던 것들이.'],['fairy','맨 위 빛나는 버튼이 필살기예요! 지금이에요!']],
+ tutEnd:[['anc','심연까지는… 닿지 못하겠군.'],['fairy','뿌리를 못 끊으면… 봉인밖에 없어요.'],['anc','벨리안은 봉인한다. 뿌리는 다음 사람이.'],['fairy','그럼 아우렐은요…?'],['anc','내 빛은 다음 사람에게 남겨 두면 된다.'],['anc','루미. 그 사람을… 부탁한다.']],
+ camp:[['fairy','…일어났어요? 다행이다.'],['p','여긴… 어디지.'],['fairy','감옥 밑 야영지예요. 저는 루미.'],['fairy','천 년 동안 잠들어 있었어요.'],['fairy','당신한테서 아우렐의 빛이 느껴져요.'],['p','아우렐? 처음 듣는 이름인데.'],['fairy','아르덴 제일의 기사요. 왕을 봉인한 사람.'],['fairy','그 봉인이 깨지고 있어요. 저주가 다시 번져요.'],['fairy','모닥불 곁에서 싸울 모습을 고를 수 있어요.'],['p','…일단 여기서 나가자.']],
+ c1:[['fairy','감옥을 빠져나왔어요!'],['fairy','돌 간수가 아우렐을 기억하고 있었어요.'],['p','천 년이나 지났는데.'],['fairy','저주는 시간을 멈춰 버리거든요.']],
+ c2:[['fairy','성문이 열렸어요. 이제 알현실이에요.'],['p','벨리안은 어떤 왕이었지?'],['fairy','백성을 정말 아끼던 분이었어요.'],['fairy','그래서 더… 슬퍼요.']],
+ c3:[['fairy','왕은 잠들었는데… 저주가 그대로예요.'],['p','왕은 그릇이었을 뿐이야.'],['fairy','뿌리는 성 더 깊은 곳에 있을 거예요.'],['p','그럼 더 들어가면 되지.']],
+ in1:[['p','축축하고 차갑다.'],['fairy','아르덴의 지하 감옥이에요.'],['fairy','갇힌 사람들… 다 돌이 됐어요.']],
+ in2:[['fairy','여긴 옛 왕실 정원이었어요.'],['p','정원치곤 가시가 많네.'],['fairy','왕비님이 아끼던 장미였는데…']],
+ in3:[['fairy','알현실이에요. 벨리안 왕이 저 안에.'],['p','저주의 주인인가.'],['fairy','아니에요. 그분도 저주에 먹힌 거예요.']],
+ b1:[['stone','탈옥수인가.'],['stone','이 감옥은 천 년 동안 아무도 나가지 못했다.'],['p','그럼 내가 처음이겠네.'],['stone','…그 빛. 낯이 익군. 부숴 주마.'],['fairy','저주로 움직이는 돌이에요. 조심해요!']],
+ b2:[['thorn','성으로 가는 자. 장미의 거름이 되어라.'],['p','길 비켜. 위에 볼일이 있어.'],['thorn','왕께서 허락하지 않으셨다!'],['fairy','가시에 오래 붙어 있으면 안 돼요!']],
+ b3:[['king','그 빛… 아우렐인가.'],['king','아니, 그 녀석이 남긴 찌꺼기로군.'],['p','당신이 벨리안.'],['king','나는 아르덴을 지키려 했을 뿐이다.'],['king','저주가 나를 영원하게 했지.'],['fairy','속지 마요! 저주가 왕을 삼킨 거예요!']],
+ b1e:[['stone','…빛이… 그 빛은… 고대의…'],['p','고대의…? 아우렐 말인가.'],['fairy','다들… 아직 기억하고 있어요.']],
+ b2e:[['thorn','왕께서… 기다리신다… 천 년을…'],['p','기다리게 둬. 곧 간다.'],['fairy','성문이 열려요…']],
+ b3e:[['king','…드디어… 잠들 수 있겠군.'],['king','고맙다… 빛을 이은 자여.'],['fairy','아우렐… 보고 있어요? 끝났어요.'],['p','아니. 끝나지 않았어.'],['p','왕좌 뒤에… 문이 열렸다.'],['fairy','저주가 그대로예요… 왜…?'],['p','저주의 뿌리가 아직 남아 있다.']],
+ bR:{stone:[['stone','또 왔나. 돌무덤에 묻어 주마.'],['p','몇 번이든 부숴 줄게.']],thorn:[['thorn','장미가 네 피를 기억한다.'],['p','이번엔 다 잘라 버린다.']],king:[['king','몇 번이고 오는군. 아우렐도 그랬다.'],['p','그럼 결말도 같겠지.']]},
+ st:{1:['축축하고 차갑다…','쇠사슬 소리… 누가 있나?','벽 너머에서 뭔가 긁는다.','돌이 된 사람들… 표정이 그대로네.','여기서 얼마나 갇혀 있던 거지.'],2:['꽃향기… 피 냄새도 섞였어.','가시가 살아 움직인다.','새소리가 하나도 안 들려.','정원이었다고? 믿기 어렵네.','성이 저 너머에 보여.'],3:['달빛이 이상하게 차갑다.','갑옷이 혼자 움직인다고?','왕좌가 가까워진다.','이 성… 꿈에서 본 것 같아.','벽에 아르덴 문장이 남아 있네.']},
+ clr:['후… 정리됐다.','다음 방으로.','숨 좀 돌리자.','아직 끝이 아니야.','조용해졌군.'],
+ low:['위험해…','조금만 더 버티자.','…아직이다.'],
+ tip:['체력이 낮으면 하트를 찾아봐요.','금빛 왕관을 쓴 정예는 좋은 걸 줘요!','금 간 벽은 때려 봐요. 숨은 방이 있을지도.','금화 일부는 캠프로 가져갈 수 있어요.','대장간에서 무기랑 날개를 살 수 있어요.','필살기 버튼이 반짝이면 준비된 거예요.','꾹 누르는 기술은 오래 누를수록 세요.','피하는 동안엔 공격을 안 맞아요.','멀리 떨어진 금화는 제가 주워 올게요!','같은 버프 결정을 또 주우면 겹쳐요.','보스가 보호막을 쓰면 졸개부터요!','빛나는 원이 생기면 그 안으로요!'],
+ sec:['어? 이 벽에서 바람이 새어 나와요.','이 방… 어딘가 비어 있는 소리가 나요.','저 금 간 벽, 수상해요!'],
+ mer:['상인이에요! 금화 있으면 들러 봐요.','저 상인… 어디서 본 것 같은데.'],
+ fLow:['조심해요! 체력이 얼마 안 남았어요.','하트를 찾아봐요, 빨리!']};
 const pick1=a=>a[ri(0,a.length-1)];
 // --- 스토리 진행 ---
 const SQ=[];function sq(t,fn){SQ.push({t,fn});}
 let lowSaid=0;
 function storyRoom(){bubClear();SQ.length=0;lowSaid=0;const m=G.map;if(!m||m.prev||TUT.on)return;
- if(m.camp){if(STORY.tut&&!STORY.camp)sq(.9,()=>{if(!G.map.camp)return;talk(LN.camp,()=>{STORY.camp=1;storySave();});});return;}
+ if(m.camp){if(STORY.tut&&!STORY.camp)sq(.9,()=>{if(!G.map.camp)return;talk(LN.camp,()=>{STORY.camp=1;STORY.cc=STCLR;storySave();});});
+  else if(STORY.camp&&STCLR>(STORY.cc||0)&&LN['c'+STCLR])sq(.9,()=>{if(!G.map.camp)return;const k=STCLR;talk(LN['c'+k],()=>{STORY.cc=k;storySave();});});return;}
  if(m.boss)return;const st=stageOf(G.room).id;
+ if(G.room%5===1&&!STORY.s[st]&&LN['in'+st]){sq(.7,()=>talk(LN['in'+st],()=>{STORY.s[st]=1;storySave();}));return;}
  if(Math.random()<.3)sq(.9,()=>bark('p',pick1(LN.st[st]||LN.st[1])));
  if(m.sec&&!m.sec.open&&Math.random()<.55)sq(3.2,()=>{if(G.map===m&&!m.sec.open)bark('fairy',pick1(LN.sec),3.2,1);});
  else if(Math.random()<.38)sq(4.5,()=>bark('fairy',pick1(LN.tip),3.6));}
@@ -6356,8 +6364,8 @@ function tutEnd(){TUT.st=9;G.flash=1;sfx('uGlass');G.state='cut32';const el=$('c
 function tutRestore(done){if(!TUT.on)return;TUT.on=false;TUT.mine=[];if(TUT.sv){SEL.c=TUT.sv.c;SEL.g=TUT.sv.g;}applySel();if(done){STORY.tut=1;storySave();}}
 // --- 상점(32차): 나무 진열대(선반 칸·매달린 가격표) + 상인 초상화 + 아래 대화창. 강화 선택 창과 다른 모양 ---
 let SHS=-1,SHTT=0;
-const MERL={hi:['필요한 게 있나?','어서 오게. 오늘 물건은 좋다네.','금화만 있다면야, 뭐든 내주지.','자네 같은 모험가를 기다렸지.'],
- tip:['도움이 될 거다.','가끔 벽 너머에 숨은 방이 있지. 금 간 벽을 잘 보게.','정예 놈들은 좋은 걸 떨어뜨린다네.','몰락한 왕… 그 이름은 함부로 부르지 말게.','물약은 아껴 두지 말게. 죽으면 다 소용없으니.','그 요정, 금화 냄새를 잘 맡는군. 흐흐.'],
+const MERL={hi:['필요한 게 있나?','어서 오게. 오늘 물건은 좋다네.','금화만 있다면야 뭐든 내주지.','또 만났군. 살아 있어서 다행이야.'],
+ tip:['도움이 될 거다.','가끔 벽 너머에 숨은 방이 있지.','금 간 벽을 잘 보게. 흐흐.','정예 놈들은 좋은 걸 떨어뜨린다네.','벨리안 왕… 그 이름은 함부로 부르지 말게.','아르덴의 기록은 거의 다 불타 버렸지.','그 요정, 금화 냄새를 잘 맡는군.','아우렐의 빛이라… 오래 살고 볼 일이군.','물약은 아끼지 말게. 죽으면 소용없어.'],
  buy:['좋은 선택이야.','거래 고맙네!','잘 쓰게나.','흐흐, 단골이 되겠군.'],poor:['금화가 모자라군.','외상은 안 된다네.'],full:['지금은 필요 없어 보이는데?'],sold:['그건 이미 팔렸다네.']};
 function shSay(t){const el=$('shTalk');el.dataset.f=t;el.textContent='';SHTT=0;}
 function shTick(dt){const el=$('shTalk');if(!el||$('shop').hidden)return;const f=el.dataset.f||'';if(el.textContent.length<f.length){SHTT+=dt*36;el.textContent=f.slice(0,Math.floor(SHTT));}}
