@@ -2957,7 +2957,7 @@ function uLines(ox,oy,psx,psy){const k=Math.min(1,U.lines/.25),c=U.lx?iso(U.lx[0
   lctx.beginPath();lctx.moveTo(cx+ca*R-sa*w,cy+sa*R+ca*w);lctx.lineTo(cx+ca*r0,cy+sa*r0);lctx.lineTo(cx+ca*R+sa*w,cy+sa*R-ca*w);lctx.closePath();lctx.fill();}
  lctx.restore();}
 // 임팩트 프레임: 아주 짧게 화면 색 반전
-function uImpFrame(){if(0&&U.imp>0){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.globalCompositeOperation='difference';lctx.fillStyle='#ffffff';lctx.fillRect(0,0,LW,LH);lctx.restore();}}
+function uImpFrame(){if(U.imp>0){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.globalCompositeOperation='difference';lctx.fillStyle='#ffffff';lctx.fillRect(0,0,LW,LH);lctx.restore();}}
 // 필살기 자세
 const UPOSE={raise:o=>Object.assign(o,{swH:0,swE:1.45,hF:.06,hS:.04,hZ:33,glow:1}),thrust:o=>Object.assign(o,{swH:0,swE:.05,hF:.44,hS:.08,hZ:18,lean:10,glow:1,stF:.26}),
  slash:o=>Object.assign(o,{swH:Math.sin(T*38)*1.6,swE:.05,hS:.2,hF:.2,hZ:17,glow:1,lean:6}),spin:o=>Object.assign(o,{swH:1.55,swE:-.05,hS:.24,hF:.12,hZ:16,glow:1}),
