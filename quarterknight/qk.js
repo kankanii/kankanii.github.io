@@ -2764,8 +2764,8 @@ function separate(){
 // → 마무리 uImpact(임팩트 프레임·집중선·고리 겹·빛기둥·바닥 그을음). 연출 중 세상은 멈춤. 색은 필살기마다 col
 const ULT_CD=210,ultCd=()=>TEST?15:ULT_CD,UCUT=1.1; // UCUT = 컷씬 길이(초)
 const U={on:false,ph:'',t:0,dark:0,ev:[],pose:null,d:null,imp:0,lines:0,col:'255,236,170'};
-function ultReset(){G.bu=null;eyeDom(false);c2Hide();U.on=false;U.ph='';U.dark=0;U.ev=[];U.pose=null;U.tick=null;U.imp=0;U.lines=0;U.lx=null;U.ov=null;U.post=null;if(typeof USUM!=='undefined'){USUM=[];UQ.length=0;}const el=$('ultIn');if(el)el.hidden=true;if(P&&P.st==='ult'){P.st='idle';P.t=0;P.z=0;P.hide=0;}}
-function startUlt(){const d=ULT[CH.w];if(!d||U.on)return;U.on=true;U.d=d;U.col=GE?GE.fx:(d.col||'255,236,170');U.ph='gather';U.t=0;U.ev=[];U.tick=null;U.ov=null;U.post=null;U.hsm=null;U.imp=0;U.lines=0;U.lx=null;U.pose=null;U.ox=P.x;U.oy=P.y;U.face=P.face;U.pose=UPOSE.cry;
+function ultReset(){G.bu=null;U.free=null;eyeDom(false);c2Hide();U.on=false;U.ph='';U.dark=0;U.ev=[];U.pose=null;U.tick=null;U.imp=0;U.lines=0;U.lx=null;U.ov=null;U.post=null;if(typeof USUM!=='undefined'){USUM=[];UQ.length=0;}const el=$('ultIn');if(el)el.hidden=true;if(P&&P.st==='ult'){P.st='idle';P.t=0;P.z=0;P.hide=0;}}
+function startUlt(){const d=ULT[CH.w];if(!d||U.on)return;U.on=true;U.free=null;U.d=d;U.col=GE?GE.fx:(d.col||'255,236,170');U.ph='gather';U.t=0;U.ev=[];U.tick=null;U.ov=null;U.post=null;U.hsm=null;U.imp=0;U.lines=0;U.lx=null;U.pose=null;U.ox=P.x;U.oy=P.y;U.face=P.face;U.pose=UPOSE.cry;
  P.cdU=ultCd();P.st='ult';P.t=0;P.vx=P.vy=0;P.inv=99;P.buf=0;P.qk=[0,0,0,0];P.qD=0;sfx('tink');sfx('swing3');sfx('bCharge');uRune(P.x,P.y,1.8,U.col,1.7);}
 // 연출(세상 멈춤): gather 0.5초 → burst → cut 0.86초
 function ultPre(dt){U.t+=dt;const t=U.t;if(U.imp>0)U.imp-=dt;if(U.lines>0)U.lines-=dt;
@@ -2792,7 +2792,7 @@ function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;
 // 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)도 시전 컷씬 = 눈 영상(29차, 발동 중 눈 띠는 미리보기에서만)
 // 28차: 사용자 영상 13개(CX-01~14, 궁수 제외) → rl_vid/cut2_무기.mp4(2배속·무음·640×360). C2V = 영상 안 눈·얼굴 중심(비율)
 const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v'},C2T=1250;
-const C2V={sword:[.5,.55],rapier:[.4,.45],spear:[.47,.5],glaive:[.7,.5],xbow:[.62,.45],gun:[.62,.5],pistol:[.5,.55],whip:[.42,.5],silk:[.6,.5],gsword:[.55,.56],hammer:[.5,.5],knuck:[.5,.55],claw:[.56,.5],bow:[.5,.5]};
+const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.62],hammer:[.5,.45],knuck:[.48,.55],claw:[.45,.45],bow:[.45,.45]}; // 31차: 영상 프레임에서 다시 잰 눈 자리
 const c2P=a=>'polygon('+a.map(q=>q[0]+'% '+q[1]+'%').join(',')+')';
 function c2Wipe(full,st,en,o){return[{offset:0,clipPath:c2P(st)},{offset:o||.15,clipPath:c2P(full)},{offset:.8,clipPath:c2P(full)},{offset:1,clipPath:c2P(en||st)}];}
 const C2L={
@@ -2835,7 +2835,7 @@ function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(
 function c2Fit(el,L,kind,tb){const vw=innerWidth,vh=innerHeight,nw=el.naturalWidth||el.videoWidth||661,nh=el.naturalHeight||el.videoHeight||900;let w,h,x,y;
  if(kind==='f'){const F=UFACE[CH.id+'_'+SEL.g]||[.5,.18,.14],fh=Math.min(vh,vw*1.7)*L.h;h=fh/F[2];w=h*nw/nh;x=L.f[0]*vw-F[0]*w;y=L.f[1]*vh-F[1]*h;}
  else if(kind==='v'){// 영상: 조각 상자를 덮되 눈·얼굴(C2V)을 상자 가운데로, 가장자리가 안 보이게 범위 제한
-  const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.14,F=C2V[CH.w]||[.5,.5],mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s;
+  const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=C2V[CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
   x=clamp(bx+bw/2-F[0]*w,bx+bw-w+mg,bx-mg);y=clamp(by+bh/2-F[1]*h,by+bh-h+mg,by-mg);}
  else{const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.04;w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;}
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=x+'px';el.style.top=y+'px';}
@@ -2849,8 +2849,11 @@ function ultAct(dt){U.t+=dt;const t=U.t;if(U.imp>0)U.imp-=dt;if(U.lines>0)U.line
  while(U.ev.length&&U.ev[0][0]<=t){const e=U.ev.shift();e[1]();}
  if(U.tick)U.tick(dt,t);
  if(!P.hide&&Math.random()<.7)addP({kind:'mote',x:P.x+rnd(-.35,.35),y:P.y+rnd(-.2,.2),z:P.z+rnd(4,30),vx:0,vy:0,vz:rnd(40,90),g:0,dur:rnd(.4,.7),s:rnd(1.5,2.6),c:Math.random()<.6?U.col:'255,255,255'});
- for(const e of E)if(!e.dead&&!heavyE(e))e.stun=Math.max(e.stun,.25);
- P.inv=99;P.vx=P.vy=0;if(t>=U.end){U.on=false;U.ph='';U.dark=0;U.tick=null;U.pose=null;U.lx=null;U.ov=null;U.post=null;eyeDom(false);P.st='idle';P.t=0;P.z=0;P.hide=0;P.inv=.6;}}
+ // 31차: 장판형 필살기(U.free)는 판정이 시작되면 주인공을 풀어 줌 — 장판·연출은 그대로 이어짐
+ if(U.free!=null&&t>=U.free&&P.st==='ult'){P.st='idle';P.t=0;P.z=0;P.hide=0;P.inv=.6;U.pose=null;}
+ const held=P.st==='ult';
+ if(held){for(const e of E)if(!e.dead&&!heavyE(e))e.stun=Math.max(e.stun,.25);P.inv=99;P.vx=P.vy=0;}
+ if(t>=U.end){U.on=false;U.ph='';U.dark=0;U.tick=null;U.pose=null;U.lx=null;U.ov=null;U.post=null;U.free=null;eyeDom(false);if(held){P.st='idle';P.t=0;P.z=0;P.hide=0;P.inv=.6;}}}
 function uAt(t,fn){U.ev.push([t,fn]);U.ev.sort((a,b)=>a[0]-b[0]);}
 // ---- 도우미 ----
 function uEn(R,x,y){x=x==null?P.x:x;y=y==null?P.y:y;return E.filter(e=>!e.dead&&!e.hide&&e.st!=='drop'&&Math.hypot(e.x-x,e.y-y)<R+e.r).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));}
@@ -3068,6 +3071,18 @@ function uMoonD(b){const col='190,240,255';ctx.save();ctx.globalCompositeOperati
 function uBflies(x,y,z,n,R){const L=[];for(let i=0;i<n;i++)L.push({a:rnd(0,TAU),sp:rnd(1.2,3.2)*(R||1),vz:rnd(20,70),ph:rnd(0,6),c:['214,190,255','244,166,184','255,255,255','168,138,230'][i%4],s:rnd(.8,1.3)});
  FX.push({k:'u',t:0,dur:1.4,draw:f=>{const t=f.t,al=1-eIn(t/f.dur);ctx.save();for(const b of L){const[sx,sy]=iso(x+Math.cos(b.a)*b.sp*t,y+Math.sin(b.a)*b.sp*t,z+b.vz*t+Math.sin(t*9+b.ph)*5),w=(1.6+2.6*Math.abs(Math.sin(T*24+b.ph)))*b.s;
   ctx.fillStyle=`rgba(${b.c},${al})`;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+s*w,sy-3*b.s);ctx.lineTo(sx+s*w*.8,sy+1.5*b.s);ctx.closePath();ctx.fill();}ctx.fillStyle=`rgba(40,20,60,${al})`;ctx.fillRect(Math.round(sx),Math.round(sy-2),1,3);}ctx.restore();}});}
+// 31차: 비단 나비 떼 — 장막이 걷힌 뒤 화면 곳곳에 반투명하게 반짝이며 너울너울 날아다니는 나비(빛 번짐 + 반짝이)
+function uSwarm(dur,n){const L=[];for(let i=0;i<n;i++){const p=uPt();L.push({x:p[0],y:p[1],z:rnd(14,70),a:rnd(0,TAU),sp:rnd(.5,1.4),ph:rnd(0,9),s:rnd(1.5,2.6),c:['214,190,255','244,166,184','255,240,255','168,138,230','190,220,255'][i%5],d0:rnd(0,.7)});}
+ FX.push({k:'u',t:0,dur,draw:f=>{const t=f.t;ctx.save();
+  for(const b of L){const lt=t-b.d0;if(lt<0)continue;const al=Math.min(1,lt/.4)*clamp((f.dur-t)/.6,0,1)*.72;if(al<=0)continue;
+   b.a+=Math.sin(T*1.7+b.ph)*.03;const x=b.x+Math.cos(b.a)*b.sp*lt+Math.sin(T*2+b.ph)*.25,y=b.y+Math.sin(b.a)*b.sp*lt*.7,z=b.z+lt*10+Math.sin(T*5+b.ph)*7,[sx,sy]=iso(x,y,z),fl=Math.abs(Math.sin(T*16+b.ph)),w=(2+4*fl)*b.s,h=4*b.s;
+   ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(sx,sy,0,sx,sy,12*b.s);g.addColorStop(0,`rgba(${b.c},${.35*al})`);g.addColorStop(1,`rgba(${b.c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,12*b.s,0,TAU);ctx.fill();
+   ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgba(${b.c},${al})`;
+   for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+sd*w,sy-h);ctx.lineTo(sx+sd*w*1.1,sy-h*.2);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+sd*w*.75,sy+h*.6);ctx.lineTo(sx+sd*w*.3,sy+h*.7);ctx.closePath();ctx.fill();}
+   ctx.fillStyle=`rgba(255,255,255,${al})`;ctx.fillRect(Math.round(sx),Math.round(sy-h*.5),1,Math.round(h));
+   if(Math.sin(T*9+b.ph*3)>.82){ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,255,255,${al*1.4})`;ctx.fillRect(Math.round(sx)-2,Math.round(sy-h)-1,5,1);ctx.fillRect(Math.round(sx),Math.round(sy-h)-3,1,5);}
+   if(Math.random()<.04)addP({kind:'tw',x,y,z:z-3,vx:0,vy:0,vz:-14,g:0,dur:rnd(.4,.8),s:rnd(1.6,2.6),c:Math.random()<.5?b.c:'255,255,255'});}
+  ctx.restore();}});}
 // 비단 고치(월드, 적을 감쌈)
 function uCocoonD(c){if(!c.on)return;const x=c.e&&!c.e.dead?c.e.x:c.x,y=c.e&&!c.e.dead?c.e.y:c.y,[sx,sy0]=iso(x,y,0),s=c.s,h=24*s,w=10*s,sh=c.shk?Math.sin(T*70)*1.2:0,sx2=sx+sh,sy=sy0-h*.5-2;ctx.save();
  const g=ctx.createLinearGradient(sx2-w,sy-h*.5,sx2+w,sy+h*.5);g.addColorStop(0,'#fbf5ff');g.addColorStop(.55,'#d8c8f8');g.addColorStop(1,'#8c74c8');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(sx2,sy,w,h*.5,0,0,TAU);ctx.fill();
@@ -3677,7 +3692,7 @@ const ULT={
       g.beginPath();g.moveTo(s.p[0][0],s.p[0][1]);g.lineTo(s.p[1][0],s.p[1][1]);g.lineTo(s.p[2][0],s.p[2][1]);g.closePath();g.save();g.clip();g.drawImage(c,vx,vy);g.restore();g.strokeStyle='rgba(235,244,255,.85)';g.lineWidth=1;g.stroke();g.restore();}}
     g.restore();};}},
  // 창술사(남): 용아 승천 — 창을 땅에 내리꽂으면 그 자리에서 하늘빛 용(복셀)이 일직선으로 길게 솟구쳐 오름. 땅에서 푸른 불꽃·파편이 흩어지고, 몸이 지속시간 내내 이어서 솟다가 꼬리가 빠져나가며 승천 마무리
- spear:{n:'용아 승천',col:'143,227,255',d:'땅에 꽂은 창에서 하늘빛 용이 일직선으로 길게 솟구쳐 푸른 불꽃을 흩뿌리고, 끝까지 이어져 하늘로 승천',go(u){u.end=4.1;u.pose=UPOSE.raise;
+ spear:{n:'용아 승천',col:'143,227,255',d:'땅에 꽂은 창에서 하늘빛 용이 일직선으로 길게 솟구쳐 푸른 불꽃을 흩뿌리고, 끝까지 이어져 하늘로 승천',go(u){u.end=4.1;u.pose=UPOSE.raise;u.free=.5;
    const e0=uStrong(7),[cx,cy]=uWalk(e0?e0.x:P.x+Math.cos(U.face)*2.2,e0?e0.y:P.y+Math.sin(U.face)*2.2),V=560,T0=.5,TT=3,D={cx,cy,hz:0,gap:11,n:Math.round(V*(TT-T0)/11),ph:rnd(0,6),a0:rnd(0,TAU)},hitT=new Map();let acc=0;
    uAt(0,()=>{sfx('swing3');FX.push({k:'u',t:0,dur:.3,draw:f=>{const k=eIn(Math.min(1,f.t/f.dur));uSpearD(lerp(P.x,cx,k),lerp(P.y,cy,k),1,'143,227,255',0);}});});
    uAt(.3,()=>{u.pose=UPOSE.slam;FX.push({k:'crack',x:cx,y:cy,R:2.6,t:0,dur:3.8,seed:Math.random()*99});uRune(cx,cy,2.7,'143,227,255',3.6);dustRing(cx,cy,16,2);debris(cx,cy,10);G.shake=Math.max(G.shake,12);sfx('slam');
@@ -3768,7 +3783,7 @@ const ULT={
    uAt(2.42,()=>{const mx=P.x+Math.cos(P.face)*1.68,my=P.y+Math.sin(P.face)*1.68;uSector(6.5,.5,6,'255,120,90',{launch:200,kb:12,sh:18});uLine(mx,my,mx+Math.cos(P.face)*6.5,my+Math.sin(P.face)*6.5,1,0,'255,150,90',{wd:40,dur:.5,z:15});
      for(let i=1;i<=5;i++)uAt(U.t+i*.04,()=>uBoomFx(mx+Math.cos(P.face)*i*1.2,my+Math.sin(P.face)*i*1.2,.9+i*.15,'255,120,90'));uImpact(mx,my,'255,120,90',.9,15);gt.heat=0;sfx('gun');sfx('slam');});}},
  // 채찍술사(남): 가시 장미 감옥 — 채찍으로 땅을 치면 바닥 전체로 가시 덩굴이 퍼져 화면 안 모든 적을 묶고, 장미가 하나씩 피어날 때마다 그 자리의 적을 찌름(묶기·지속, 마무리 일격 없음)
- whip:{n:'가시 장미 감옥',col:'244,166,184',d:'바닥 전체로 가시 덩굴이 퍼져 모든 적을 묶고, 장미가 하나씩 피어날 때마다 그 자리의 적을 찌름',go(u){u.end=3.9;u.pose=UPOSE.slam;
+ whip:{n:'가시 장미 감옥',col:'244,166,184',d:'바닥 전체로 가시 덩굴이 퍼져 모든 적을 묶고, 장미가 하나씩 피어날 때마다 그 자리의 적을 찌름',go(u){u.end=3.9;u.pose=UPOSE.slam;u.free=.2;
    const[vx,vy,vw,vh]=uView(),Rw=Math.hypot(vw/2/WS/TX,vh/2/WS/TY)*.92,vines=[],bound=[],roses=[],GROW=.85;
    for(let i=0;i<16;i++){let a=i/16*TAU+rnd(-.15,.15),x=P.x,y=P.y;const pts=[[x,y]],L=Rw*rnd(.75,1.05);let d=0;while(d<L){a+=rnd(-.35,.35);x+=Math.cos(a)*.35;y+=Math.sin(a)*.35;d+=.35;pts.push([x,y]);}vines.push({pts,st:0});}
    for(let i=0;i<22;i++){const v=vines[i%16],j=Math.floor(rnd(.2,.8)*v.pts.length),p=v.pts[j];let a=rnd(0,TAU),x=p[0],y=p[1];const pts=[[x,y]];for(let k=0;k<6;k++){a+=rnd(-.5,.5);x+=Math.cos(a)*.3;y+=Math.sin(a)*.3;pts.push([x,y]);}vines.push({pts,st:j/v.pts.length});}
@@ -3796,15 +3811,16 @@ const ULT={
       ctx.fillStyle='#e0475f';ctx.beginPath();ctx.arc(sx,sy-1,R*.48,0,TAU);ctx.fill();ctx.strokeStyle='#8a2034';ctx.lineWidth=1;ctx.beginPath();ctx.arc(sx,sy-1,R*.25,.5,5);ctx.stroke();ctx.fillStyle='#f4a6b8';ctx.fillRect(Math.round(sx-R*.3),Math.round(sy-R*.4),1,1);
       if(f.t<.3){ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,180,200,${.5*(1-f.t/.3)})`;ctx.beginPath();ctx.arc(sx,sy,R*1.6,0,TAU);ctx.fill();}ctx.restore();}});});}},
  // 비단술사(채찍술사 여): 비단 나비 무도 — 비단 장막이 화면을 덮었다 걷히면 적들이 나비 고치에 갇혀 있고, 고치가 차례로 터지며 나비 떼가 흩어짐(비단 휘날리는 소리)
- silk:{n:'비단 나비 무도',col:'214,190,255',d:'비단 장막이 화면을 덮었다 걷히면 적들이 나비 고치에 갇혀 있고, 고치가 차례로 터지며 나비 떼가 흩어짐',go(u){u.end=3.9;u.pose=UPOSE.spin;
+ silk:{n:'비단 나비 무도',col:'214,190,255',d:'비단 장막이 화면을 덮었다 걷히면 적들이 나비 고치에 갇혀 있고, 고치가 차례로 터지며 나비 떼가 흩어짐',go(u){u.end=3.9;u.pose=UPOSE.spin;u.free=.62;
    FX.push({k:'uL',t:0,dur:3.8,dy:()=>P.y-.05,draw:f=>uWings(f)});
+   uAt(.9,()=>uSwarm(4.8,30));uAt(2.2,()=>uSwarm(3.6,16));
    const cv={k:0},coc=[];
    uAt(0,()=>{sfx('uSilk');});
    uAt(.62,()=>{for(const e of uScrEn()){e.stun=Math.max(e.stun,4);coc.push({e,x:e.x,y:e.y,s:e.type==='boss'?2.1:heavyE(e)?1.4:1,on:1});}
      if(!coc.length)for(let i=0;i<4;i++){const p=uPt();coc.push({e:null,x:p[0],y:p[1],s:.8,on:1});}
      for(const c of coc)FX.push({k:'uL',t:0,dur:3.3,dy:()=>(c.e&&!c.e.dead?c.e.y:c.y)+.03,draw:()=>uCocoonD(c)});});
    uAt(.95,()=>sfx('uSilk'));
-   u.tick=(dt,t)=>{cv.k=t<.55?eOut(t/.55):t<.95?1:Math.max(0,1-eIn(Math.min(1,(t-.95)/.5)));U.dark=Math.min(U.dark,.2);if(t>.9&&t<1.3)P.face+=dt*10;
+   u.tick=(dt,t)=>{cv.k=t<.55?eOut(t/.55):t<.95?1:Math.max(0,1-eIn(Math.min(1,(t-.95)/.5)));U.dark=Math.min(U.dark,.2);if(t>.9&&t<1.3&&P.st==='ult')P.face+=dt*10;
     for(const c of coc)if(c.e&&!c.e.dead&&c.on){c.e.vx=c.e.vy=0;c.x=c.e.x;c.y=c.e.y;}};
    U.ov=()=>uCurtainD(cv.k,U.t);
    uAt(1.5,()=>{coc.sort((a,b)=>a.x-b.x||a.y-b.y);const iv=Math.min(.16,1.6/Math.max(1,coc.length));coc.forEach((c,i)=>{uAt(U.t+i*iv-.18,()=>{c.shk=1;});uAt(U.t+i*iv,()=>{c.on=0;const x=c.e&&!c.e.dead?c.e.x:c.x,y=c.e&&!c.e.dead?c.e.y:c.y;
@@ -5738,7 +5754,8 @@ function fbP(c,g){if(c.id==='sword')return 'data:image/svg+xml,'+encodeURICompon
 // 24차: 몸·무기가 오른쪽으로 뻗은 그림은 왼쪽으로(칸 폭 비율, 몸 무게중심 기준으로 잡음)
 const CSX={xbow_m:-.16,xbow_f:-.14,gun_f:-.14,whip_f:-.12,gun_m:-.07,gsword_m:-.06,gsword_f:-.06};
 function cselFit(){const im=$('cImg');if(!im||!im.naturalWidth)return;const box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height;if(bw<2||bh<2)return;const f=UFACE[CH.id+'_'+SEL.g]||[.5,.25,.14],nw=im.naturalWidth,nh=im.naturalHeight,
- fh=Math.min(bh*.19,bw*.42),hd=fh/f[2],wd=hd*nw/nh;im.style.width=wd+'px';im.style.height=hd+'px';im.style.left=(bw*(.42+(CSX[CH.id+'_'+SEL.g]||0))-f[0]*wd)+'px';im.style.top=(bh*.3-f[1]*hd)+'px';}
+ cr=document.querySelector('#csel .cright'),rl=cr?cr.getBoundingClientRect().left-box.left:bw,vis=clamp(rl,bw*.3,bw),nar=vis<bw*.84, // 31차: 세로 화면은 오른쪽 상자에 가리지 않는 칸 가운데에 얼굴
+ fh=Math.min(bh*.19,(nar?vis:bw)*.42),hd=fh/f[2],wd=hd*nw/nh,fx=nar?vis*(.5+(CSX[CH.id+'_'+SEL.g]||0)*.5):bw*(.42+(CSX[CH.id+'_'+SEL.g]||0));im.style.width=wd+'px';im.style.height=hd+'px';im.style.left=(fx-f[0]*wd)+'px';im.style.top=(bh*.3-f[1]*hd)+'px';}
 function fitOpen(){try{if(!$('csel').hidden)cselFit();if(!$('smap').hidden)mapFit();}catch(e){}}addEventListener('resize',fitOpen);
 function setImg(im,src,fb){im.onerror=()=>{im.onerror=null;im.src=fb;};im.src=src;}
 function setPortrait(){const g=SEL.g;setImg($('pimg'),imgP(CH,'portrait',g),fbP(CH,g));}
