@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="62848cb";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="9fc035b";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -61,13 +61,13 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .card .k{position:absolute;right:10px;top:8px;font:700 11px var(--px);letter-spacing:.06em;color:var(--ink);background:var(--gold);padding:2px 6px;box-shadow:inset 0 -2px 0 var(--goldD)}
 @media (max-width:520px){.card{width:100%;min-height:0}}
 /* 위 오른쪽 작은 버튼 */
-#mute,#gear{position:fixed;top:calc(6px + var(--vt,0px) + env(safe-area-inset-top,0px));width:39px;height:39px;border:0;border-radius:0;background:var(--stone);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:6;font:700 16px var(--px);
+#mute,#gear{position:fixed;top:calc(max(14px, env(safe-area-inset-top,0px) + 8px) + var(--vt,0px));width:39px;height:39px;border:0;border-radius:0;background:var(--stone);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:6;font:700 16px var(--px);
   box-shadow:var(--pxo),inset 0 var(--u) 0 0 var(--stoneL),inset 0 calc(var(--u)*-1) 0 0 var(--stoneD),0 calc(var(--u)*2) 0 0 var(--ink)}
 #mute:active,#gear:active{transform:translateY(var(--u))}
 #mute{display:none!important}
 #gear{right:calc(10px + env(safe-area-inset-right,0px))}
 /* 왼쪽 위 초상화: 픽셀 액자 */
-#hudP{position:fixed;top:calc(6px + var(--vt,0px) + env(safe-area-inset-top,0px));left:calc(8px + var(--vl,0px) + env(safe-area-inset-left,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
+#hudP{position:fixed;top:calc(max(14px, env(safe-area-inset-top,0px) + 8px) + var(--vt,0px));left:calc(8px + var(--vl,0px) + env(safe-area-inset-left,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
   box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--gold),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
 .pf{position:absolute;inset:calc(var(--u)*2);overflow:hidden;background:linear-gradient(180deg,#5a4670,#2e2238)}
 .pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -263,6 +263,13 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 /* 죽음 */
 #dead h2{background:#3a1a2a}
 @media (prefers-reduced-motion:reduce){.cill img{animation:none}.card{transition:none}}
+
+/* 35차: 잠긴 클래스 획득 방법 = 일러스트 아래 ? 버튼 → 말풍선 · 화면을 돌려도 오른쪽 상자가 스크롤로 다 보이게 */
+#cHow{position:absolute;left:34%;bottom:12px;transform:translateX(-50%);pointer-events:auto;z-index:3;width:40px;height:40px;padding:0;border:0;border-radius:0;background:var(--stone);color:var(--ink);font:700 20px var(--px);cursor:pointer;box-shadow:var(--pxo,0 0 0 2px #2a1a24)}
+#cHow[aria-expanded="true"]{background:var(--gold)}
+#cHowP{position:absolute;left:4%;bottom:62px;z-index:4;max-width:min(70%,320px);font-size:12px;line-height:1.5;padding:8px 10px!important;pointer-events:auto}
+#csel{overflow:hidden}#csel .cpanel{max-height:100%;min-height:0}#csel .cright{max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+@media (orientation:landscape) and (max-height:600px){#cHow{left:50%;bottom:8px;width:34px;height:34px;font-size:17px}#cHowP{left:2%;bottom:50px;max-width:46%}}
 </style>
 
 <canvas id="c"></canvas>
@@ -349,8 +356,8 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
 /* 가로 화면(폰 가로): 창을 2단으로, 높이에 맞춰 줄임 */
 #keyBlur{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.45) saturate(1.2);z-index:4;display:none;pointer-events:none}
 @media (orientation:landscape) and (max-height:600px){
- #hudP{top:calc(4px + var(--vt,0px) + env(safe-area-inset-top,0px));width:48px;height:48px}
- #mute,#gear{top:calc(4px + var(--vt,0px) + env(safe-area-inset-top,0px))}
+ #hudP{top:calc(max(10px, env(safe-area-inset-top,0px) + 6px) + var(--vt,0px));width:48px;height:48px}
+ #mute,#gear{top:calc(max(10px, env(safe-area-inset-top,0px) + 6px) + var(--vt,0px))}
  .ov{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
  .ov h2{font-size:17px;padding:5px 18px 7px}
  .panel{gap:8px;width:min(100%,760px)}
@@ -406,7 +413,7 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
 </div>
 <div class="ov" id="csel" hidden>
  <div class="cpanel">
-  <div class="cleft"><div class="cill"><img id="cImg" alt=""></div></div>
+  <div class="cleft"><div class="cill"><img id="cImg" alt=""></div><button type="button" id="cHow" class="chow" hidden aria-label="획득 방법">?</button></div><div id="cHowP" class="chowp box" hidden></div>
   <div class="cright">
    <section class="csel box" aria-label="캐릭터 선택">
     <div class="cdot"><canvas id="cDot" width="48" height="56" aria-hidden="true"></canvas></div>
@@ -521,6 +528,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=62848cb"></script>
+<script src="qk.js?v=9fc035b"></script>
 
 </body></html>
