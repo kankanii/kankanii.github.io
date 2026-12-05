@@ -2285,7 +2285,7 @@ function buCut(b){const el=$('ultIn'),im=$('ultImg'),side=Math.random()<.5?'l':'
  el.hidden=false;const r=el.getBoundingClientRect();b.band=[r.top/PX,r.height/PX,side];if(im.complete&&im.naturalWidth)buImgFit(im,b.k);void el.offsetWidth;el.classList.add('on');
  setTimeout(()=>{if(G.bu===b&&(b.ph==='cut'||b.ph==='act'))el.hidden=true;},UCUT*1000+150);}
 // 보스 그림: 머리~가슴이 띠를 채우게(그림 위쪽 가운데)
-const BUF={stone:[.56,.25],thorn:[.56,.19],king:[.52,.2],belian:[.5,.2]}; // 보스 그림 속 얼굴 자리(가로, 세로 비율)
+const BUF={stone:[.56,.25],thorn:[.56,.19],king:[.52,.2],belian:[.49,.14],guard:[.5,.13],vulca:[.36,.22]}; // 보스 그림 속 얼굴 자리(가로, 세로 비율)
 function buImgFit(im,k){const f=BUF[k]||[.5,.25],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||688,nh=im.naturalHeight||880,hd=bh*1.8,wd=hd*nw/nh;
  im.style.width=wd+'px';im.style.height=hd+'px';im.style.left=(bw*.5-f[0]*wd)+'px';im.style.top=(bh*.42-f[1]*hd)+'px';im.style.transform='none';}
 function buAt(b,t,fn){b.ev.push([t,fn]);b.ev.sort((x,y)=>x[0]-y[0]);}
@@ -3155,7 +3155,7 @@ function ultPre(dt){U.t+=dt;const t=U.t;if(U.imp>0)U.imp-=dt;if(U.lines>0)U.line
  P.pose=knightPose(P);updScarf(dt);}
 // 컷씬: 어두운 사선 띠(캔버스 uBand) 위로 일러스트 상반신이 위쪽 왼편/오른편에서 미끄러져 지나감 + 큰 이름(도장 찍듯)
 // 일러스트 안 얼굴 위치(전신 그림 비율: 가로, 세로, 얼굴 크기/그림 높이). tools/rl_img.py --faces 가 출력 → 새 일러스트를 받으면 다시 만들어 붙여 넣기
-const UFACE={sword_m:[0.644,0.392,0.145],sword_f:[0.676,0.247,0.132],spear_m:[0.539,0.325,0.138],spear_f:[0.501,0.295,0.132],xbow_m:[0.348,0.318,0.132],xbow_f:[0.379,0.397,0.138],gun_m:[0.425,0.263,0.138],gun_f:[0.39,0.255,0.138],whip_m:[0.554,0.264,0.132],whip_f:[0.421,0.239,0.132],gsword_m:[0.486,0.464,0.145],gsword_f:[0.46,0.247,0.131],knuck_m:[0.571,0.364,0.166],knuck_f:[0.501,0.366,0.145]};
+const UFACE={sword_m:[0.644,0.392,0.145],sword_f:[0.676,0.247,0.132],spear_m:[0.539,0.325,0.138],spear_f:[0.501,0.295,0.132],xbow_m:[0.348,0.318,0.132],xbow_f:[0.379,0.397,0.138],gun_m:[0.425,0.263,0.138],gun_f:[0.39,0.255,0.138],whip_m:[0.554,0.264,0.132],whip_f:[0.421,0.239,0.132],gsword_m:[0.486,0.464,0.145],gsword_f:[0.46,0.247,0.131],knuck_m:[0.571,0.364,0.166],knuck_f:[0.501,0.366,0.145],soul_f:[0.552,0.224,0.126]};
 // 컷씬 일러스트 자리: 얼굴이 칸 가운데(가로 50%·세로 38%)에 오고 얼굴 높이가 칸의 40%가 되게. 얼굴 정보가 없으면 위쪽 가운데
 function ultImgFit(im,side){const f=UFACE[CH.id+'_'+SEL.g],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||661,nh=im.naturalHeight||900,full=side==='f',fh=full?Math.min(bh*.26,bw*.42):bh*.4;
  let hd,fx=.5,fy=.18;if(f){hd=fh/f[2];fx=f[0];fy=f[1];}else hd=bh*2.2;const wd=hd*nw/nh,mx=side==='r'?1-fx:fx;
@@ -3167,8 +3167,8 @@ function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;
 // 첫 컷씬(#ultIn) 뒤 발동 순간에 1.25초. 키트마다 공격 모양을 따라 다른 조각: 가로로 베는 띠·가운데 세로선이 갈라짐·아래에서 솟음·사선·조준 확대·위에서 떨어짐·가운데서 터짐·조여 드는 원·내리꽂힘·흔들림·네 칸·세 줄 발톱
 // 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)도 시전 컷씬 = 눈 영상(29차, 발동 중 눈 띠는 미리보기에서만)
 // 28차: 사용자 영상 13개(CX-01~14, 궁수 제외) → rl_vid/cut2_무기.mp4(2배속·무음·640×360). C2V = 영상 안 눈·얼굴 중심(비율)
-const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v'},C2T=1250;
-const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.62],hammer:[.5,.45],knuck:[.48,.55],claw:[.45,.45],bow:[.45,.45]}; // 31차: 영상 프레임에서 다시 잰 눈 자리
+const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v',soul:'i'},C2T=1250;
+const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.62],hammer:[.5,.45],knuck:[.48,.55],claw:[.45,.45],bow:[.45,.45],soul:[.5,.5]}; // 31차: 영상 프레임에서 다시 잰 눈 자리
 const c2P=a=>'polygon('+a.map(q=>q[0]+'% '+q[1]+'%').join(',')+')';
 function c2Wipe(full,st,en,o){return[{offset:0,clipPath:c2P(st)},{offset:o||.15,clipPath:c2P(full)},{offset:.8,clipPath:c2P(full)},{offset:1,clipPath:c2P(en||st)}];}
 const C2L={
@@ -3186,6 +3186,7 @@ const C2L={
  gsword:{f:[.5,.3],h:.2,box:[28,0,72,80],sl:'0deg',sx:'0px',sy:'60px',T:[{k:[{offset:0,clipPath:c2P([[28,0],[72,0],[72,80],[28,80]]),transform:'translateY(-100vh)',opacity:1},{offset:.1,transform:'translateY(0) scale(1,1)'},{offset:.14,transform:'translateY(0) scale(1.06,.9)'},{offset:.2,transform:'translateY(0) scale(1,1)'},{offset:.82,clipPath:c2P([[28,0],[72,0],[72,80],[28,80]]),transform:'translateY(0) scale(1,1)',opacity:1},{offset:1,clipPath:c2P([[28,80],[72,80],[72,80],[28,80]]),transform:'translateY(0) scale(1,1)',opacity:1}]}],m:['scale(1.12)','scale(1)'],org:'50% 80%',shk:[125,16]},
  hammer:{f:[.5,.5],h:.18,box:[0,34,100,66],sl:'90deg',sx:'0px',sy:'0px',T:[{k:[{offset:0,clipPath:c2P([[0,50],[100,50],[100,50],[0,50]]),transform:'translate(0,0)'},{offset:.13,clipPath:c2P([[0,34],[100,34],[100,66],[0,66]]),transform:'translate(0,0)'},{offset:.19,transform:'translate(-1.6vw,.9vh)'},{offset:.25,transform:'translate(1.5vw,-.7vh)'},{offset:.31,transform:'translate(-.9vw,.5vh)'},{offset:.38,transform:'translate(.4vw,0)'},{offset:.44,transform:'translate(0,0)'},{offset:.8,clipPath:c2P([[0,34],[100,34],[100,66],[0,66]]),transform:'translate(0,0)'},{offset:1,clipPath:c2P([[0,50],[100,50],[100,50],[0,50]]),transform:'translate(0,0)'}]}],m:['scale(1.15)','scale(1)'],shk:[150,14]},
  knuck:{f:[.5,.42],h:.26,box:[2,4,98,96],sl:'135deg',sx:'40px',sy:'-40px',T:[[2,4,49,47],[51,4,98,47],[2,53,49,96],[51,53,98,96]].map((b,i)=>({d:i*110,o:((b[0]+b[2])/2)+'% '+((b[1]+b[3])/2)+'%',k:[{offset:0,clipPath:c2P([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]),transform:'scale(1.4)',opacity:0},{offset:.1,transform:'scale(1)',opacity:1},{offset:.85,transform:'scale(1)',opacity:1},{offset:1,clipPath:c2P([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]),transform:'scale(.95)',opacity:0}]})),m:['scale(1.1)','scale(1)'],shk:[0,6]},
+ soul:{f:[.5,.4],h:.2,box:[0,30,100,66],T:[{k:[]}]},
  claw:{f:[.5,.44],h:.24,box:[0,0,100,100],sl:'-62deg',sx:'-22px',sy:'44px',T:[0,1,2].map(i=>{const x=30+24*i;return{d:i*85,k:[{offset:0,clipPath:c2P([[x,0],[x+10,0],[x+10,0],[x,0]])},{offset:.13,clipPath:c2P([[x,0],[x+10,0],[x-14,100],[x-24,100]])},{offset:.8,clipPath:c2P([[x,0],[x+10,0],[x-14,100],[x-24,100]]),opacity:1},{offset:1,clipPath:c2P([[x-14,100],[x-4,100],[x-14,100],[x-24,100]]),opacity:.6}]};}),m:['translate(3%,-3%) scale(1.1)','translate(-3%,3%) scale(1)'],shk:[0,8]}
 };
 const c2Q=(a,b,c,d)=>c2P([[a,b],[c,b],[c,d],[a,d]]);
@@ -3211,11 +3212,12 @@ function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=100;
   hammer:{sx:'0px',T:[{k:shk(1.6)}],shk:[150,14]},
   knuck:{sl:'135deg',sx:'40px',sy:'-40px',T:[{k:shk(1.4)}],m:['scale(1.08)','scale(1)']},
   rapier:{sl:'0deg',sx:'0px',sy:'48px',T:[[x0,xm,'translateX(-18vw)'],[xm,x1,'translateX(18vw)']].map(([a,b,tr])=>({k:K(c2Q(xm,y0,xm,y1),c2Q(a,y0,b,y1),.16,{transform:tr,opacity:0})}))},
+  soul:{sl:'0deg',sx:'0px',sy:'-40px',T:[{k:K(c2Q(xm,ym,xm,ym),F,.16,{opacity:0,transform:'scale(1.12)'})}],m:['scale(1.1)','scale(1)']},
   claw:{sl:'0deg',sx:'0px',sy:'48px',T:[0,1,2].map(i=>{const a=x0+bw*i/3,b=x0+bw*(i+1)/3;return{d:i*90,k:K(c2Q(a,y0,b,y0),c2Q(a,y1,b,y1),.14)};}),shk:[0,8]}};
  return Object.assign(B,S[k]||S.sword);}
 const C2={kit:'',src:'',tok:0,L:null};
 function c2Src(){const w=CH.w,f=C2F[w];return f==='v'?['v','rl_vid/cut2_'+w+'.mp4']:f==='i'?['i','rl_img/cut2_'+w+'.webp']:['f',imgP(CH,'full',SEL.g)];}
-function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'?c2Std(CH.w,pt):C2L[CH.w],key=CH.w+'|'+sr[1]+'|'+innerWidth+'x'+innerHeight;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
+function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'||sr[0]==='i'?c2Std(CH.w,pt):C2L[CH.w],key=CH.w+'|'+sr[1]+'|'+innerWidth+'x'+innerHeight;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
  for(const T of L.T){const t=document.createElement('div');t.className='c2t';t.style.setProperty('--sl',L.sl||'90deg');t.style.setProperty('--sx',L.sx||'40px');t.style.setProperty('--sy',L.sy||'0px');if(T.o||L.org)t.style.transformOrigin=T.o||L.org;
   const m=document.createElement('div');m.className='c2m';let el;if(sr[0]==='v'){el=document.createElement('video');el.muted=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.src=sr[1];}else{el=new Image();el.alt='';el.onload=()=>c2Fit(el,L,sr[0]);if(sr[0]==='f')setImg(el,sr[1],fbP(CH,SEL.g));else el.src=sr[1];}
   el.className='c2i';m.appendChild(el);t.appendChild(m);w.appendChild(t);}
@@ -6472,7 +6474,7 @@ function bossArt(c,bk){c.width=150;c.height=160;const e={type:'boss',bk:bk||'sto
  const prev=ctx;ctx=sctx;SPR=true;try{drawBoss(e);}catch(_){}finally{SPR=false;ctx=prev;CO=null;}
  sctx.setTransform(1,0,0,1,0,0);outline1(sctx,w,h,'#2a1a24');const g=c.getContext('2d');g.clearRect(0,0,150,160);g.drawImage(SC,0,0);}
 // 28차: 바스트 컷 — 그림 속 [가로 중심, 세로 중심, 보이는 높이 비율](머리 꼭대기~가슴)
-const BBUST={stone:[.55,.33,.44],thorn:[.5,.21,.36],king:[.46,.25,.4],belian:[.48,.25,.4]},BCOL={stone:'255,150,70',thorn:'230,80,100',king:'176,140,255',belian:'240,90,200'};
+const BBUST={stone:[.55,.33,.44],thorn:[.5,.21,.36],king:[.46,.25,.4],belian:[.5,.24,.36],guard:[.5,.24,.36],vulca:[.42,.3,.4]},BCOL={stone:'255,150,70',thorn:'230,80,100',king:'176,140,255',belian:'240,90,200'};
 const BXN={belian:{boss:'KING BELIAN',ko2:'심연의 왕 벨리안'}}; // 스테이지와 따로 쓰는 보스 이름
 const BAU={};function bossArtURL(k){if(!BAU[k]){const c=document.createElement('canvas');bossArt(c,k);BAU[k]=c.toDataURL();}return BAU[k];}
 function bossBustFit(el,k){const B=BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
