@@ -2285,7 +2285,7 @@ function buCut(b){if(bvCut(b)){b.cutT=C2T/1000;return;}const el=$('ultIn'),im=$(
  el.hidden=false;const r=el.getBoundingClientRect();b.band=[r.top/PX,r.height/PX,side];if(im.complete&&im.naturalWidth)buImgFit(im,b.k,bu);void el.offsetWidth;el.classList.add('on');
  setTimeout(()=>{if(G.bu===b&&(b.ph==='cut'||b.ph==='act'))el.hidden=true;},UCUT*1000+150);}
 // 12/05: 모든 보스 영상 컷씬 + 상반신 그림(rl_img/bust_키.webp, 있으면 등장 바스트 컷·필살기 그림 띠에 우선). 보스는 플레이어 클래스처럼 영상 컷씬(rl_vid/bcut_키.mp4) — 파일이 있으면 자동으로 영상, 없으면 일러스트 띠
-const BHUM={stone:{st:'knuck',v:[.5,.45]},thorn:{st:'whip',v:[.5,.45]},king:{st:'sword',v:[.5,.45]},belian:{st:'rapier',v:[.5,.45]},guard:{st:'hammer',v:[.5,.45]},vulca:{st:'gsword',v:[.5,.45]}},BVOK={},BVTRY={};
+const BHUM={stone:{st:'knuck',v:[.52,.4]},thorn:{st:'whip',v:[.5,.36]},king:{st:'sword',v:[.48,.3]},belian:{st:'rapier',v:[.5,.4]},guard:{st:'hammer',v:[.45,.36]},vulca:{st:'gsword',v:[.47,.32]}},BVOK={},BVTRY={};
 function bvPrep(k){if(!BHUM[k]||BVTRY[k])return;BVTRY[k]=1;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src='rl_vid/bcut_'+k+'.mp4';try{v.load();}catch(_){}}
 function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v','rl_vid/bcut_'+b.k+'.mp4']};C2.kit='';c2Show();
