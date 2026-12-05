@@ -4536,8 +4536,10 @@ const HSTY={
  whip:{m:{bang:'slick',len:-.4,side:-.05,fl:0},f:{bang:'part',len:-.75,side:-.7,fl:2}},
  gsword:{m:{bang:'spiky',len:-.6,side:-.35,fl:2},f:{bang:'blunt',len:-.7,side:-.6,fl:1}},
  knuck:{m:{bang:'spiky',len:-.35,side:-.05,fl:2,ah:1},f:{bang:'blunt',len:-.6,side:-.6,fl:1}}};
-const FACE={sword:{m:{e:'base'},f:{e:'base'}},spear:{m:{e:'sharp'},f:{e:'cat'}},xbow:{m:{e:'base',x:'lower'},f:{e:'big',x:'freckle'}},
- gun:{m:{e:'sharp',x:'patch'},f:{e:'lid',x:'mole'}},whip:{m:{e:'base',x:'mask'},f:{e:'lid',wing:1}},gsword:{m:{e:'fierce',x:'scar'},f:{e:'fierce',x:'paint'}},knuck:{m:{e:'fierce',x:'band'},f:{e:'big',x:'blush'}}};
+// 37차: 성별이 아니라 클래스 컨셉으로 눈·입(m:'s' 작은 입). e: base 기본 · thin 얇고 긴 · narrow 작은(세로 짧음) · slit 실눈 · big 크고 똘망 · sharp 날카로운 · cat 고양이 · lid 나른한 · fierce 사나운
+const FACE={sword:{m:{e:'base'},f:{e:'thin',wing:1,m:'s'}},spear:{m:{e:'sharp'},f:{e:'slit',m:'s'}},xbow:{m:{e:'narrow',x:'lower'},f:{e:'big',x:'freckle'}},
+ gun:{m:{e:'sharp',x:'patch'},f:{e:'cat',x:'mole'}},whip:{m:{e:'narrow',x:'mask'},f:{e:'lid',wing:1,m:'s'}},gsword:{m:{e:'fierce',x:'scar'},f:{e:'big',x:'paint'}},knuck:{m:{e:'fierce',x:'band'},f:{e:'cat',x:'blush'}},
+ soul:{m:{e:'narrow',m:'s'},f:{e:'narrow',m:'s'}},ancient:{m:{e:'sharp'},f:{e:'sharp'}}};
 const FCOL={xbow:{x:'#2f8a46',X:'#1d5030',y:'#5cc46a'},gun:{x:'#4e4560',X:'#2c2436',y:'#ffc85a'},whip:{x:'#2c2436',X:'#14121f',y:'#ffc85a'},gsword:{z:'#c4475f',zf:'#2c2436'}};
 const tri01=t=>{t=t-Math.floor(t);return 1-Math.abs(t*2-1);};
 // 앞머리 아래 끝 높이(바깥 껍질 위 el, -1~1). az = 얼굴 정면에서 돈 각
@@ -4605,15 +4607,18 @@ function buildHead(id,gd,helm,yi){
  const ov={},put=(x,y,ch,force)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=N||y>=N)return;if(!force&&!isS(g[y][x]))return;ov[y*N+x]=ch;};
  const RF=yi===0?HRF[0]:HRF[1],azF=a=>Math.sign(a)*Math.asin(Math.min(.97,Math.abs(Math.sin(a))*RF*.8/IN.r[0])); // 예전 머리에서 a만큼 돈 자리 = 같은 픽셀 간격
  const eyeT=-.2,eyeA=azF(EYA),es=F.e||'base',eyes=[];
- for(const sd of[-1,1]){const e=fp(sd*eyeA,eyeT);if(e.vis<.2)continue;const f=e.fx,w=f>.72?4:f>.4?3:f>.15?2:1,x0=Math.round(e.x-w/2),y0=Math.round(e.y-2),outer=sd>0?x0+w:x0-1;
+ for(const sd of[-1,1]){const e=fp(sd*eyeA,eyeT);if(e.vis<.2)continue;const f=e.fx,w0=yi===0?(f>.72?4:f>.4?3:f>.15?2:1):(f>.8?3:f>.45?2:1),wx=es==='thin'&&w0>=3?1:0,w=w0+wx,x0=Math.round(e.x-w0/2)-(sd<0?wx:0),y0=Math.round(e.y-2),outer=sd>0?x0+w:x0-1; // 37차: 대각·옆은 눈 가로 1칸 좁게, thin은 바깥쪽으로 1칸 길게
   eyes.push({x0,y0,w,sd});
-  const row=(r,s)=>{const q=w===1?s[1]:w===2?s[0]+s[2]:w===4?s[0]+s[1]+s[1]+s[2]:s;for(let k=0;k<w;k++)if(q[k]!=='.')put(x0+k,y0+r,q[k],1);};
-  if(es==='lid'){row(0,'sss');row(1,'lll');put(outer,y0+1,'l');if(F.wing)put(outer+sd,y0,'l');row(2,'IIg');row(3,'Iii');row(4,'jjk');}
+  const row=(r,s)=>{const q=w===1?s[1]:w===2?s[0]+s[2]:w===4?s[0]+s[1]+s[1]+s[2]:w===5?s[0]+s[1]+s[1]+s[1]+s[2]:s;for(let k=0;k<w;k++)if(q[k]!=='.')put(x0+k,y0+r,q[k],1);};
+  if(es==='thin'){row(1,'lll');put(outer,y0+1,'l');put(outer+sd,y0,'l');if(F.wing)put(outer+sd*2,y0,'l');row(2,'gIi');row(3,'jjk');}
+  else if(es==='narrow'){row(1,'lll');put(outer,y0+1,'l');row(2,'gII');row(3,'iii');row(4,'jjk');}
+  else if(es==='slit'){row(2,'.l.');row(3,'l.l');}
+  else if(es==='lid'){row(0,'sss');row(1,'lll');put(outer,y0+1,'l');if(F.wing)put(outer+sd,y0,'l');row(2,'IIg');row(3,'Iii');row(4,'jjk');}
   else if(es==='sharp'){row(0,'lll');put(outer,y0,'l');put(outer+sd,y0-1,'l');row(1,'gII');row(2,'Iii');row(3,'jik');}
   else if(es==='cat'){row(0,'lll');put(outer,y0,'l');put(outer+sd,y0-1,'l');row(1,'gpI');row(2,'ipi');row(3,'ipi');row(4,'jpk');}
   else{row(0,'lll');put(outer,y0,'l');row(1,es==='big'?'ggI':'gII');row(2,'Iii');row(3,'iii');row(4,es==='big'?'jkg':'jjk');
    if(es==='fierce'){put(outer,y0-1,'e',1);put(x0+(sd>0?w-1:0),y0-1,'e',1);put(x0+(sd>0?0:w-1),y0,'e',1);}}}
- const mo=fp(0,-.62);if(mo.vis>.3){const w=mo.fx>.85?2:1;for(let k=0;k<w;k++)put(Math.round(mo.x-w/2)+k,mo.y,'q');}
+ const mo=fp(0,-.62);if(mo.vis>.3){const w=mo.fx>.85&&F.m!=='s'?2:1;for(let k=0;k<w;k++)put(Math.round(mo.x-w/2)+k,mo.y,'q');}
  for(const sd of[-1,1]){const b=fp(sd*azF(.66),-.43);if(b.vis>.3){const n=(b.fx>.5?2:1)+(F.x==='blush'?1:0);for(let k=0;k<n;k++)put(Math.round(b.x)-1+k,b.y,'b');}}
  // 얼굴 장식
  const eyeSet=new Set(Object.keys(ov).map(Number)),eRow=eyes.length?eyes[0].y0:Math.round(fp(0,eyeT).y-2);
