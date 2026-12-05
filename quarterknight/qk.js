@@ -3215,7 +3215,7 @@ const C2L={
 const c2Q=(a,b,c,d)=>c2P([[a,b],[c,b],[c,d],[a,d]]);
 // 32차: 영상 컷씬은 모두 영상 비율(16:9) 그대로의 가로 상자 — 잘리지 않고 얼굴이 통째로 보임. 사선 없이 가로·세로 움직임만(키트마다 열리는 방향이 다름)
 // 세로 화면 = 화면 폭 전체 띠(높이 = 폭×9/16), 가로 화면 = 높이 62% 상자를 가운데에
-function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=100;bh=vw*9/16/vh*100;}else{bh=62;bw=vh*.62*16/9/vw*100;if(bw>96){bw=96;bh=vw*.96*9/16/vh*100;}}
+function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=94;bh=vw*.94*9/16/vh*100;}else{bh=62;bw=vh*.62*16/9/vw*100;if(bw>90){bw=90;bh=vw*.9*9/16/vh*100;}} // 37차: 세로도 양옆 3% 여백(화면 끝·둥근 모서리에 안 잘리게)
  const cy=pt?44:50,x0=50-bw/2,x1=50+bw/2,y0=cy-bh/2,y1=cy+bh/2,xm=50,ym=cy,F=c2Q(x0,y0,x1,y1),
   K=(st,en,o,ex)=>[{offset:0,clipPath:st,transform:'none',opacity:1},{offset:o||.14,clipPath:F,transform:'none',opacity:1},{offset:.82,clipPath:F,transform:'none',opacity:1},Object.assign({offset:1,clipPath:en||st,transform:'none',opacity:1},ex||{})],
   shk=(a)=>[{offset:0,clipPath:c2Q(x0,ym,x1,ym),transform:'scale(1.12)'},{offset:.1,clipPath:F,transform:'scale(1)'},{offset:.14,transform:'translate(-'+a+'vw,.8vh)'},{offset:.19,transform:'translate('+a*.8+'vw,-.6vh)'},{offset:.24,transform:'translate(-'+a*.4+'vw,.3vh)'},{offset:.3,transform:'none'},{offset:.84,clipPath:F,transform:'none'},{offset:1,clipPath:c2Q(x0,ym,x1,ym),transform:'none'}],
@@ -3237,7 +3237,7 @@ function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=100;
   rapier:{sl:'0deg',sx:'0px',sy:'48px',T:[[x0,xm,'translateX(-18vw)'],[xm,x1,'translateX(18vw)']].map(([a,b,tr])=>({k:K(c2Q(xm,y0,xm,y1),c2Q(a,y0,b,y1),.16,{transform:tr,opacity:0})}))},
   soul:{sl:'0deg',sx:'0px',sy:'-40px',T:[{k:K(c2Q(xm,ym,xm,ym),F,.16,{opacity:0,transform:'scale(1.12)'})}],m:['scale(1.1)','scale(1)']},
   claw:{sl:'0deg',sx:'0px',sy:'48px',T:[0,1,2].map(i=>{const a=x0+bw*i/3,b=x0+bw*(i+1)/3;return{d:i*90,k:K(c2Q(a,y0,b,y0),c2Q(a,y1,b,y1),.14)};}),shk:[0,8]}};
- return Object.assign(B,S[k]||S.sword);}
+ const r=Object.assign(B,S[k]||S.sword);r.m=['none','none'];return r;} // 37차: 영상은 확대 없이 상자에 꼭 맞게(양 끝 안 잘림)
 const C2={kit:'',src:'',tok:0,L:null};
 // 12/05: 인간형 보스 영상 컷씬 — C2O가 있으면 c2 시스템을 보스 영상으로 빌려 씀
 let C2O=null;
@@ -3250,7 +3250,7 @@ function c2Prep(){const w=$('c2w'),kw=C2O?C2O.st:CH.w;if(!C2L[kw]||!w)return nul
 // 그림 자리: 전용 컷씬 그림은 조각 상자(box, 화면 %)를 덮게(cover), 일러스트는 얼굴을 f(화면 비율)에, 얼굴 높이 = 짧은 변 × h
 function c2Fit(el,L,kind,tb){const vw=innerWidth,vh=innerHeight,nw=el.naturalWidth||el.videoWidth||661,nh=el.naturalHeight||el.videoHeight||900;let w,h,x,y;
  if(kind==='f'){const F=UFACE[CH.id+'_'+SEL.g]||[.5,.18,.14],fh=Math.min(vh,vw*1.7)*L.h;h=fh/F[2];w=h*nw/nh;x=L.f[0]*vw-F[0]*w;y=L.f[1]*vh-F[1]*h;}
- else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.01,F=(C2O&&C2O.v)||C2V[CH.id==='ancient'?'ancient':CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
+ else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.min(bw/nw,bh/nh),F=(C2O&&C2O.v)||C2V[CH.id==='ancient'?'ancient':CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
  else if(kind==='v'){// 영상: 조각 상자를 덮되 눈·얼굴(C2V)을 상자 가운데로, 가장자리가 안 보이게 범위 제한
   const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=(C2O&&C2O.v)||C2V[CH.id==='ancient'?'ancient':CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
   x=clamp(bx+bw/2-F[0]*w,bx+bw-w+mg,bx-mg);y=clamp(by+bh/2-F[1]*h,by+bh-h+mg,by-mg);}
