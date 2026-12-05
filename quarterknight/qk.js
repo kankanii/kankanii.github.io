@@ -4527,7 +4527,7 @@ const HRF=[10.8,9.6]; // 이목구비 기준 반지름(20차 크기): 눈·볼·
 function headYi(fsx,fsy){const l=Math.hypot(fsx,fsy)||1,ang=Math.atan2(Math.abs(fsx)/l,fsy/l);return clamp(Math.round(ang/(Math.PI/8)),0,8);}
 const hrOf=yi=>yi===0?HR:HR2;
 let BSC=1.06; // 몸 크기 배율
-let EYA=.56; // 두 눈 사이(얼굴 정면에서 돈 각)
+let EYA=.43; // 두 눈 사이(얼굴 정면에서 돈 각). 37차: .56→.43 미간 5칸→3칸
 const HSTY={
  sword:{m:{bang:'part',len:-.45,side:-.05,fl:1,ah:1},f:{bang:'part',len:-.95,side:-.8,fl:1}},
  spear:{m:{bang:'spiky',len:-.55,side:-.25,fl:2},f:{bang:'swept',len:-.6,side:-.75,fl:1}},
