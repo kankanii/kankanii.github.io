@@ -3184,8 +3184,8 @@ function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;
 // 첫 컷씬(#ultIn) 뒤 발동 순간에 1.25초. 키트마다 공격 모양을 따라 다른 조각: 가로로 베는 띠·가운데 세로선이 갈라짐·아래에서 솟음·사선·조준 확대·위에서 떨어짐·가운데서 터짐·조여 드는 원·내리꽂힘·흔들림·네 칸·세 줄 발톱
 // 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)도 시전 컷씬 = 눈 영상(29차, 발동 중 눈 띠는 미리보기에서만)
 // 28차: 사용자 영상 13개(CX-01~14, 궁수 제외) → rl_vid/cut2_무기.mp4(2배속·무음·640×360). C2V = 영상 안 눈·얼굴 중심(비율)
-const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v',soul:'v',ancient:'f'};let C2T=1250;const C2T_P=1250,C2T_B=1900; // 12/05: 보스 컷씬은 클래스보다 길게(1.25→1.9초). ancient(아우렐): 영상 받기 전엔 일러스트 확대('f'), 받으면 'v'
-const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.62],hammer:[.5,.45],knuck:[.48,.55],claw:[.45,.45],bow:[.45,.45],soul:[.5,.46]}; // 31차: 영상 프레임에서 다시 잰 눈 자리
+const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v',soul:'v',ancient:'v'};let C2T=1250;const C2T_P=1250,C2T_B=1900; // 12/05: 보스 컷씬은 클래스보다 길게(1.25→1.9초). ancient(아우렐): 영상 받기 전엔 일러스트 확대('f'), 받으면 'v'
+const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.62],hammer:[.5,.45],knuck:[.48,.55],claw:[.45,.45],bow:[.45,.45],soul:[.5,.46],ancient:[.54,.5]}; // 31차: 영상 프레임에서 다시 잰 눈 자리
 const c2P=a=>'polygon('+a.map(q=>q[0]+'% '+q[1]+'%').join(',')+')';
 function c2Wipe(full,st,en,o){return[{offset:0,clipPath:c2P(st)},{offset:o||.15,clipPath:c2P(full)},{offset:.8,clipPath:c2P(full)},{offset:1,clipPath:c2P(en||st)}];}
 const C2L={
@@ -3244,9 +3244,9 @@ function c2Prep(){const w=$('c2w'),kw=C2O?C2O.st:CH.w;if(!C2L[kw]||!w)return nul
 // 그림 자리: 전용 컷씬 그림은 조각 상자(box, 화면 %)를 덮게(cover), 일러스트는 얼굴을 f(화면 비율)에, 얼굴 높이 = 짧은 변 × h
 function c2Fit(el,L,kind,tb){const vw=innerWidth,vh=innerHeight,nw=el.naturalWidth||el.videoWidth||661,nh=el.naturalHeight||el.videoHeight||900;let w,h,x,y;
  if(kind==='f'){const F=UFACE[CH.id+'_'+SEL.g]||[.5,.18,.14],fh=Math.min(vh,vw*1.7)*L.h;h=fh/F[2];w=h*nw/nh;x=L.f[0]*vw-F[0]*w;y=L.f[1]*vh-F[1]*h;}
- else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.01,F=(C2O&&C2O.v)||C2V[CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
+ else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.01,F=(C2O&&C2O.v)||C2V[CH.id==='ancient'?'ancient':CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
  else if(kind==='v'){// 영상: 조각 상자를 덮되 눈·얼굴(C2V)을 상자 가운데로, 가장자리가 안 보이게 범위 제한
-  const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=(C2O&&C2O.v)||C2V[CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
+  const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=(C2O&&C2O.v)||C2V[CH.id==='ancient'?'ancient':CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
   x=clamp(bx+bw/2-F[0]*w,bx+bw-w+mg,bx-mg);y=clamp(by+bh/2-F[1]*h,by+bh-h+mg,by-mg);}
  else{const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.04;w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;}
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=x+'px';el.style.top=y+'px';}
