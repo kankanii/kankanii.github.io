@@ -1037,7 +1037,7 @@ function newRun(){
  G.room=0;G.kills=0;G.gold=0;G.goldE=0;G.carried=0;G.shopN=0;newRoom();
 }
 function resetScarf(){P.scarf=[];for(let i=0;i<6;i++)P.scarf.push({x:P.x,y:P.y+.02*i,z:27-i*2});}
-function newRoom(){
+function newRoom(){try{bvPrep(G.forceBk||BKS[stageOf(G.room).id-1]);}catch(_){}
  ultReset();
  const m=genRoom(G.room);G.map=m;try{storyRoom();}catch(e){}G.floorDirty=true;E=[];B=[];FX=[];TG=[];TXT=[];GH=[];DEAD=[];
  P.x=m.w/2;P.y=m.h-2.2;P.vx=P.vy=0;P.z=0;P.st='idle';P.t=0;P.face=-Math.PI/2;resetScarf();
@@ -2277,13 +2277,20 @@ function buPre(dt){const b=G.bu,e=b.e;b.t+=dt;P.vx=P.vy=0;
   else if(Math.random()<.5)addP({kind:'chunk',x:e.x+rnd(-3,3),y:e.y+rnd(-2.5,2.5),z:rnd(160,260),vx:0,vy:0,vz:0,dur:1,s:rnd(1.5,3),c:'#8a7f6c',bounce:1});
   if(b.t>=.8){b.ph='cut';b.t=0;G.flash=Math.max(G.flash,.55);G.shake=Math.max(G.shake,12);sfx('crit');sfx('bSlam');
    for(let i=0;i<3;i++)FX.push({k:'ring',x:e.x,y:e.y,R:1.8+i*1.2,t:-i*.05,dur:.38,c:i?b.col:'255,255,255'});dustRing(e.x,e.y,16,2.2);buCut(b);}}
- else if(b.ph==='cut'){e.t+=dt;b.des=Math.max(0,.3-b.t*.6);if(b.t>=UCUT){b.ph='act';b.t=0;b.des=0;e.st='ult';e.t=0;buGo(b);}}
+ else if(b.ph==='cut'){e.t+=dt;b.des=Math.max(0,.3-b.t*.6);if(b.t>=(b.cutT||UCUT)){b.ph='act';b.t=0;b.des=0;e.st='ult';e.t=0;buGo(b);}}
  if(b.ph==='gather'||b.ph==='cut')updFX(dt);
  P.pose=knightPose(P);updScarf(dt);}
-function buCut(b){const el=$('ultIn'),im=$('ultImg'),side=Math.random()<.5?'l':'r';el.className='u'+side;el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];
+function buCut(b){if(bvCut(b)){b.cutT=C2T/1000;return;}const el=$('ultIn'),im=$('ultImg'),side=Math.random()<.5?'l':'r';el.className='u'+side;el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];
  im.onload=()=>buImgFit(im,b.k);if(BIMG[b.k])im.src=BIMG[b.k];else{const c=document.createElement('canvas');bossArt(c,b.k);im.src=c.toDataURL();}
  el.hidden=false;const r=el.getBoundingClientRect();b.band=[r.top/PX,r.height/PX,side];if(im.complete&&im.naturalWidth)buImgFit(im,b.k);void el.offsetWidth;el.classList.add('on');
  setTimeout(()=>{if(G.bu===b&&(b.ph==='cut'||b.ph==='act'))el.hidden=true;},UCUT*1000+150);}
+// 12/05: 인간형 보스는 플레이어 클래스처럼 영상 컷씬(rl_vid/bcut_키.mp4) — 파일이 있으면 자동으로 영상, 없으면 일러스트 띠
+const BHUM={king:{st:'sword',v:[.5,.45]},belian:{st:'rapier',v:[.5,.45]},guard:{st:'hammer',v:[.5,.45]},vulca:{st:'gsword',v:[.5,.45]}},BVOK={},BVTRY={};
+function bvPrep(k){if(!BHUM[k]||BVTRY[k])return;BVTRY[k]=1;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src='rl_vid/bcut_'+k+'.mp4';try{v.load();}catch(_){}}
+function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v','rl_vid/bcut_'+b.k+'.mp4']};C2.kit='';c2Show();
+ const el=$('ultIn');el.className='ul';el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');
+ setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');},C2T+150);return true;}
 // 보스 그림: 머리~가슴이 띠를 채우게(그림 위쪽 가운데)
 const BUF={stone:[.56,.25],thorn:[.56,.19],king:[.52,.2],belian:[.49,.14],guard:[.5,.13],vulca:[.36,.22]}; // 보스 그림 속 얼굴 자리(가로, 세로 비율)
 function buImgFit(im,k){const f=BUF[k]||[.5,.25],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||688,nh=im.naturalHeight||880,hd=bh*1.8,wd=hd*nw/nh;
@@ -3216,8 +3223,10 @@ function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=100;
   claw:{sl:'0deg',sx:'0px',sy:'48px',T:[0,1,2].map(i=>{const a=x0+bw*i/3,b=x0+bw*(i+1)/3;return{d:i*90,k:K(c2Q(a,y0,b,y0),c2Q(a,y1,b,y1),.14)};}),shk:[0,8]}};
  return Object.assign(B,S[k]||S.sword);}
 const C2={kit:'',src:'',tok:0,L:null};
-function c2Src(){const w=CH.w,f=C2F[w];return f==='v'?['v','rl_vid/cut2_'+w+'.mp4']:f==='i'?['i','rl_img/cut2_'+w+'.webp']:['f',imgP(CH,'full',SEL.g)];}
-function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'||sr[0]==='i'?c2Std(CH.w,pt):C2L[CH.w],key=CH.w+'|'+sr[1]+'|'+innerWidth+'x'+innerHeight;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
+// 12/05: 인간형 보스 영상 컷씬 — C2O가 있으면 c2 시스템을 보스 영상으로 빌려 씀
+let C2O=null;
+function c2Src(){if(C2O)return C2O.src;const w=CH.w,f=C2F[w];return f==='v'?['v','rl_vid/cut2_'+w+'.mp4']:f==='i'?['i','rl_img/cut2_'+w+'.webp']:['f',imgP(CH,'full',SEL.g)];}
+function c2Prep(){const w=$('c2w'),kw=C2O?C2O.st:CH.w;if(!C2L[kw]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'||sr[0]==='i'?c2Std(kw,pt):C2L[kw],key=kw+'|'+sr[1]+'|'+innerWidth+'x'+innerHeight;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
  for(const T of L.T){const t=document.createElement('div');t.className='c2t';t.style.setProperty('--sl',L.sl||'90deg');t.style.setProperty('--sx',L.sx||'40px');t.style.setProperty('--sy',L.sy||'0px');if(T.o||L.org)t.style.transformOrigin=T.o||L.org;
   const m=document.createElement('div');m.className='c2m';let el;if(sr[0]==='v'){el=document.createElement('video');el.muted=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.src=sr[1];}else{el=new Image();el.alt='';el.onload=()=>c2Fit(el,L,sr[0]);if(sr[0]==='f')setImg(el,sr[1],fbP(CH,SEL.g));else el.src=sr[1];}
   el.className='c2i';m.appendChild(el);t.appendChild(m);w.appendChild(t);}
@@ -3225,18 +3234,18 @@ function c2Prep(){const w=$('c2w');if(!C2L[CH.w]||!w)return null;const sr=c2Src(
 // 그림 자리: 전용 컷씬 그림은 조각 상자(box, 화면 %)를 덮게(cover), 일러스트는 얼굴을 f(화면 비율)에, 얼굴 높이 = 짧은 변 × h
 function c2Fit(el,L,kind,tb){const vw=innerWidth,vh=innerHeight,nw=el.naturalWidth||el.videoWidth||661,nh=el.naturalHeight||el.videoHeight||900;let w,h,x,y;
  if(kind==='f'){const F=UFACE[CH.id+'_'+SEL.g]||[.5,.18,.14],fh=Math.min(vh,vw*1.7)*L.h;h=fh/F[2];w=h*nw/nh;x=L.f[0]*vw-F[0]*w;y=L.f[1]*vh-F[1]*h;}
- else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.01,F=C2V[CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
+ else if(kind==='v'&&L.full){const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.01,F=(C2O&&C2O.v)||C2V[CH.w]||[.5,.5];w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;if(el.parentNode)el.parentNode.style.transformOrigin=(x+F[0]*w)+'px '+(y+F[1]*h)+'px';}
  else if(kind==='v'){// 영상: 조각 상자를 덮되 눈·얼굴(C2V)을 상자 가운데로, 가장자리가 안 보이게 범위 제한
-  const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=C2V[CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
+  const b=tb||L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,F=(C2O&&C2O.v)||C2V[CH.w]||[.5,.5],s0=Math.max(bw/nw,bh/nh)*1.14,s=Math.min(s0*2.2,Math.max(s0,bw/(2*Math.max(.12,Math.min(F[0],1-F[0])-.02)*nw),bh/(2*Math.max(.12,Math.min(F[1],1-F[1])-.02)*nh))),mg=.03*Math.max(vw,vh);w=nw*s;h=nh*s; // 31차: 눈이 상자 가운데에 오도록 필요하면 더 확대
   x=clamp(bx+bw/2-F[0]*w,bx+bw-w+mg,bx-mg);y=clamp(by+bh/2-F[1]*h,by+bh-h+mg,by-mg);}
  else{const b=L.box,bx=b[0]/100*vw,by=b[1]/100*vh,bw=(b[2]-b[0])/100*vw,bh=(b[3]-b[1])/100*vh,s=Math.max(bw/nw,bh/nh)*1.04;w=nw*s;h=nh*s;x=bx+bw/2-w/2;y=by+bh/2-h/2;}
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=x+'px';el.style.top=y+'px';}
-function c2Show(){if(PRV.on)return;const L=c2Prep();if(!L)return;const el=$('cut2'),w=$('c2w');el.style.setProperty('--uc',U.col||'255,214,120');el.hidden=false;const tok=++C2.tok,ts=[...w.children];
+function c2Show(){if(PRV.on)return;const L=c2Prep();if(!L)return;const el=$('cut2'),w=$('c2w');el.style.setProperty('--uc',(C2O&&C2O.col)||U.col||'255,214,120');el.hidden=false;const tok=++C2.tok,ts=[...w.children];
  ts.forEach((t,i)=>{const T=L.T[i],me=t.firstChild.firstChild;if(C2.src[0]!=='v'){if(me.complete&&me.naturalWidth)c2Fit(me,L,C2.src[0]);}else{const go=()=>{c2Fit(me,L,'v',T.b);me.playbackRate=Math.min(2.5,Math.max(1,(me.duration||1.2)/(C2T/1000)));try{me.currentTime=0;}catch(_){}const pr=me.play();if(pr&&pr.catch)pr.catch(()=>{});};if(me.readyState>=1)go();else me.addEventListener('loadedmetadata',go,{once:true});}
   const d=T.d||0;if(t.animate){t.getAnimations&&t.getAnimations().forEach(a=>a.cancel());t.animate(T.k.map(f=>Object.assign({easing:'cubic-bezier(.25,.7,.35,1)'},f)),{duration:C2T-d,delay:d,fill:'both'});t.firstChild.animate(L.m.map(tr=>({transform:tr})),{duration:C2T,easing:'ease-out',fill:'both'});}});
- if(L.shk)setTimeout(()=>{if(C2.tok===tok&&U.on)G.shake=Math.max(G.shake,L.shk[1]);},L.shk[0]);
+ if(L.shk)setTimeout(()=>{if(C2.tok===tok&&(U.on||C2O))G.shake=Math.max(G.shake,L.shk[1]);},L.shk[0]);
  setTimeout(()=>{if(C2.tok===tok)c2Hide();},C2T+60);}
-function c2Hide(){const el=$('cut2');if(!el)return;C2.tok++;if(!el.hidden){el.hidden=true;for(const v of el.querySelectorAll('video'))v.pause();}}
+function c2Hide(){const el=$('cut2');if(!el)return;C2.tok++;C2O=null;if(!el.hidden){el.hidden=true;for(const v of el.querySelectorAll('video'))v.pause();}}
 function ultAct(dt){U.t+=dt;const t=U.t;if(U.imp>0)U.imp-=dt;if(U.lines>0)U.lines-=dt;U.dark=t<.25?lerp(.5,.32,t/.25):clamp(.32*(U.end-t)/.4,0,.32);
  while(U.ev.length&&U.ev[0][0]<=t){const e=U.ev.shift();e[1]();}
  if(U.tick)U.tick(dt,t);
@@ -6479,9 +6488,14 @@ const BXN={belian:{boss:'KING BELIAN',ko2:'심연의 왕 벨리안'}}; // 스테
 const BAU={};function bossArtURL(k){if(!BAU[k]){const c=document.createElement('canvas');bossArt(c,k);BAU[k]=c.toDataURL();}return BAU[k];}
 function bossBustFit(el,k){const B=BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=(bw*.56-B[0]*w)+'px';el.style.top=(bh*.5-B[1]*h)+'px';}
-function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]||'thorn',st=BXN[k]||stageOf(G.room),el=$('bossIn'),im=$('bossImg'),c=$('bossC');$('bNm').textContent=st.boss;$('bKo').textContent=st.ko2||'';
+function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]||'thorn',st=BXN[k]||stageOf(G.room),el=$('bossIn'),im=$('bossImg'),c=$('bossC');bvPrep(k);
+ let bv=$('bossVid');if(bv){bv.pause();bv.hidden=true;}
+ if(BVOK[k]){if(!bv){bv=document.createElement('video');bv.id='bossVid';bv.muted=true;bv.playsInline=true;bv.setAttribute('playsinline','');bv.preload='auto';im.parentNode.appendChild(bv);}
+  const fit=()=>{const cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=bv.videoWidth||640,nh=bv.videoHeight||360,sc=Math.max(bw/nw,bh/nh)*1.04,w=nw*sc,h=nh*sc,F=BHUM[k].v;bv.style.width=w+'px';bv.style.height=h+'px';bv.style.left=clamp(bw*.56-F[0]*w,bw-w,0)+'px';bv.style.top=clamp(bh*.5-F[1]*h,bh-h,0)+'px';};
+  if(!bv.src.endsWith('bcut_'+k+'.mp4'))bv.src='rl_vid/bcut_'+k+'.mp4';bv.hidden=false;
+  const go=()=>{fit();try{bv.currentTime=0;}catch(_){}bv.playbackRate=1.2;setTimeout(()=>{if(G.bi){const p=bv.play();if(p&&p.catch)p.catch(()=>{});}},1250);};if(bv.readyState>=1)go();else bv.addEventListener('loadedmetadata',go,{once:true});}$('bNm').textContent=st.boss;$('bKo').textContent=st.ko2||'';
  $('bCut').style.setProperty('--bc',BCOL[k]||'255,170,90');el.hidden=false;
- if(BIMG[k]){im.onload=()=>bossBustFit(im,k);im.src=BIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k);}else{im.hidden=true;c.hidden=false;bossArt(c,k);bossBustFit(c,k);}
+ if(BVOK[k]){im.hidden=true;c.hidden=true;}else if(BIMG[k]){im.onload=()=>bossBustFit(im,k);im.src=BIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k);}else{im.hidden=true;c.hidden=false;bossArt(c,k);bossBustFit(c,k);}
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
 function bossIntroTick(dt){const b=G.bi,e=G.boss;b.t+=dt;if(!b.on&&b.t>=.35){b.on=1;bossIntroShow();}
  if(b.on===1&&b.t>=.35+1.3){b.on=2;G.shake=Math.max(G.shake,6);if(e){dustRing(e.x,e.y,14,2.2);FX.push({k:'ring',x:e.x,y:e.y,R:2.6,t:0,dur:.4,c:'255,200,150'});}sfx('land');}
