@@ -292,9 +292,12 @@ const FKIT={sword:{n:'펜서',w:'rapier',sk:['pierce','grace','fleche']},spear:{
 // 캐릭터: 전용 무기 + 고유 스킬 4개. 해금은 캐릭터 단위(열리면 남·여 둘 다). 거리가 멀수록 공격력(dps)·체력은 낮게, def = 받는 피해 배율
 // st = 공격력·체력·방어력·민첩성·조작 난이도(1~5, 표시용). pal/hair = 도트 색(옷·갑옷·머리·눈), helm = 투구
 const EYE={bl:{irisD:'#2a3a7a',iris:'#3f5cb8',irisL:'#5f86e0',irisH:'#a6c4ff'},vi:{irisD:'#46307e',iris:'#7458c0',irisL:'#b08cff',irisH:'#e4d6ff'},gr:{irisD:'#1d5030',iris:'#2f8a46',irisL:'#5cc46a',irisH:'#a6ffb8'},
- go:{irisD:'#6a3a18',iris:'#a8642a',irisL:'#e8963a',irisH:'#fff0b0'},rd:{irisD:'#5c1a2a',iris:'#9a2a3c',irisL:'#e0475f',irisH:'#ffc0c6'},cy:{irisD:'#102a40',iris:'#2f7fa8',irisL:'#4fb3d9',irisH:'#c8f4ff'}};
+ go:{irisD:'#6a3a18',iris:'#a8642a',irisL:'#e8963a',irisH:'#fff0b0'},rd:{irisD:'#5c1a2a',iris:'#9a2a3c',irisL:'#e0475f',irisH:'#ffc0c6'},cy:{irisD:'#102a40',iris:'#2f7fa8',irisL:'#4fb3d9',irisH:'#c8f4ff'},
+ em:{irisD:'#1d5a40',iris:'#2fa070',irisL:'#6ae0a0',irisH:'#c8ffe0'},pi:{irisD:'#7a2050',iris:'#c04a8a',irisL:'#ff8ac4',irisH:'#ffd6ec'}};
 const HC={bk:{hair:'#2f3050',hairL:'#5d6590',hairD:'#1d1b2e',hairO:'#14121f'},bn:{hair:'#6a3a18',hairL:'#a8642a',hairD:'#3a200e',hairO:'#3a200e'},bd:{hair:'#e8963a',hairL:'#ffc85a',hairD:'#a8642a',hairO:'#6a3a18'},
- sv:{hair:'#b9c4de',hairL:'#e6ecf7',hairD:'#7480a8',hairO:'#4a5078'},pk:{hair:'#f4a6b8',hairL:'#ffc0c6',hairD:'#c4475f',hairO:'#6e1f33'},rd:{hair:'#9a2a3c',hairL:'#e0475f',hairD:'#5c1a2a',hairO:'#2e0f1a'},pu:{hair:'#7458c0',hairL:'#b08cff',hairD:'#46307e',hairO:'#2a1848'}};
+ sv:{hair:'#b9c4de',hairL:'#e6ecf7',hairD:'#7480a8',hairO:'#4a5078'},pk:{hair:'#f4a6b8',hairL:'#ffc0c6',hairD:'#c4475f',hairO:'#6e1f33'},rd:{hair:'#9a2a3c',hairL:'#e0475f',hairD:'#5c1a2a',hairO:'#2e0f1a'},pu:{hair:'#7458c0',hairL:'#b08cff',hairD:'#46307e',hairO:'#2a1848'},
+ pl:{hair:'#e0cc8a',hairL:'#fff2c0',hairD:'#a8904e',hairO:'#5e4a22'},tl:{hair:'#2f7f86',hairL:'#5cc4c0',hairD:'#1d4a56',hairO:'#102a30'},nv:{hair:'#2e3f86',hairL:'#5a78cc',hairD:'#1a2656',hairO:'#0e1430'},
+ or:{hair:'#e0602a',hairL:'#ff9a4a',hairD:'#9a3a18',hairO:'#5a200e'},cp:{hair:'#b4562e',hairL:'#e88a5a',hairD:'#7a3420',hairO:'#46180e'}};
 const CHAR=[
  {id:'sword',n:'검사',w:'sword',rt:'근~중거리',hp:110,def:.9,dps:1,spd:4.4,helm:1,sk:['cross','oath','parry'],st:[3,4,4,3,2]},
  {id:'spear',n:'창술사',w:'spear',rt:'중~근거리',hp:104,def:.95,dps:.97,spd:4.4,sk:['skewer','thrusts','repel'],st:[3,3,3,3,3],
@@ -310,6 +313,9 @@ const CHAR=[
  {id:'knuck',n:'격투가',w:'knuck',rt:'초근접',hp:138,def:.85,dps:1.2,spd:4.8,sk:['upper','flurry','suplex'],st:[5,5,4,5,4],
   pal:{cloth:'#e8963a',clothD:'#a8642a',clothL:'#ffc85a',steel:'#f2e7d6',steelL:'#fbf5ea',steelD:'#cbc2d6',steelH:'#ffffff',steelK:'#a89b84',glove:'#93a0c4',pants:'#2f3050',scarf:'#e0475f'},hair:{m:Object.assign({},HC.bk,EYE.go),f:Object.assign({},HC.rd,EYE.go)}}];
 CHAR.forEach(c=>{c.f=FKIT[c.id];});
+// 37차: 클래스(캐릭터×성별)마다 머리색·눈색을 겹치지 않게
+{const H37={sword:[['bn','bl'],['pl','em']],spear:[['tl','go'],['sv','cy']],xbow:[['bn','gr'],['bd','gr']],gun:[['sv','rd'],['nv','go']],whip:[['bk','vi'],['pk','pi']],gsword:[['rd','go'],['cp','cy']],knuck:[['bk','rd'],['or','go']]};
+ CHAR.forEach(c=>{const h=H37[c.id];if(h)c.hair={m:Object.assign({},HC[h[0][0]],EYE[h[0][1]]),f:Object.assign({},HC[h[1][0]],EYE[h[1][1]])};});}
 const kw=(c,g)=>((g||SEL.g)==='f'&&c.f)?c.f.w:c.w; // 그 성별의 무기
 const RANGED=w=>!!WEP[w].combo[0].shot;
 // 대시(14차): 캐릭터마다 다른 회피기, 쿨타임 6~8초. kind: dash 돌진 · vault 창 짚고 뛰어넘기 · roll 구르기 · blink 연막 이동 · whipfly 채찍으로 바닥 튕겨 날기 · guard 대검 세워 막기(이동 없음) · step 두 번 내딛기
@@ -4528,14 +4534,17 @@ function headYi(fsx,fsy){const l=Math.hypot(fsx,fsy)||1,ang=Math.atan2(Math.abs(
 const hrOf=yi=>yi===0?HR:HR2;
 let BSC=1.06; // 몸 크기 배율
 let EYA=.43; // 두 눈 사이(얼굴 정면에서 돈 각). 37차: .56→.43 미간 5칸→3칸
+// 37차: 앞머리 다양화 — bang(part 가르마·spiky·swept·slick·messy·blunt·center 가운데 길게·hime 옆머리 긴 일자) · cov 한쪽 눈 가림(±1) · asym 비대칭 · tips 가닥 끝이 눈까지 · gl 윤기(0 푸석·1 보통·2 윤기) · len 뒷머리 길이
 const HSTY={
- sword:{m:{bang:'part',len:-.45,side:-.05,fl:1,ah:1},f:{bang:'part',len:-.95,side:-.8,fl:1}},
- spear:{m:{bang:'spiky',len:-.55,side:-.25,fl:2},f:{bang:'swept',len:-.6,side:-.75,fl:1}},
- xbow:{m:{bang:'messy',len:-.5,side:-.15,fl:1},f:{bang:'part',len:-.85,side:-.7,fl:1,ah:1}},
- gun:{m:{bang:'swept',len:-.45,side:-.15,fl:1},f:{bang:'blunt',len:-.8,side:-.85,fl:0}},
- whip:{m:{bang:'slick',len:-.4,side:-.05,fl:0},f:{bang:'part',len:-.75,side:-.7,fl:2}},
- gsword:{m:{bang:'spiky',len:-.6,side:-.35,fl:2},f:{bang:'blunt',len:-.7,side:-.6,fl:1}},
- knuck:{m:{bang:'spiky',len:-.35,side:-.05,fl:2,ah:1},f:{bang:'blunt',len:-.6,side:-.6,fl:1}}};
+ sword:{m:{bang:'part',len:-.45,side:-.05,fl:1,ah:1,tips:1,gl:1},f:{bang:'swept',len:-.98,side:-.85,fl:1,asym:.5,tips:1,gl:2}},
+ spear:{m:{bang:'spiky',len:-.55,side:-.25,fl:2,tips:1,gl:0},f:{bang:'center',len:-.98,side:-.85,fl:0,gl:2}},
+ xbow:{m:{bang:'messy',len:-.5,side:-.15,fl:1,tips:1,gl:0},f:{bang:'part',len:-.85,side:-.7,fl:1,ah:1,tips:1,gl:1}},
+ gun:{m:{bang:'swept',len:-.45,side:-.15,fl:1,asym:-.6,gl:1},f:{bang:'hime',len:-.85,side:-.85,fl:0,cov:1,gl:2}},
+ whip:{m:{bang:'slick',len:-.4,side:-.05,fl:0,gl:2},f:{bang:'swept',len:-.98,side:-.85,fl:2,asym:-.4,tips:1,gl:2}},
+ gsword:{m:{bang:'spiky',len:-.6,side:-.35,fl:2,gl:0},f:{bang:'messy',len:-.5,side:-.3,fl:1,tips:1,gl:1}},
+ knuck:{m:{bang:'spiky',len:-.35,side:-.05,fl:2,ah:1,gl:0},f:{bang:'messy',len:-.72,side:-.5,fl:2,tips:1,gl:0}},
+ soul:{m:{bang:'part',len:-.95,side:-.8,fl:0,cov:-1,gl:1},f:{bang:'part',len:-.98,side:-.85,fl:0,cov:-1,gl:1}},
+ ancient:{m:{bang:'swept',len:-.6,side:-.4,fl:1,tips:1,asym:.3,gl:2},f:{bang:'swept',len:-.6,side:-.4,fl:1,tips:1,gl:2}}};
 // 37차: 성별이 아니라 클래스 컨셉으로 눈·입(m:'s' 작은 입). e: base 기본 · thin 얇고 긴 · narrow 작은(세로 짧음) · slit 실눈 · big 크고 똘망 · sharp 날카로운 · cat 고양이 · lid 나른한 · fierce 사나운
 const FACE={sword:{m:{e:'base'},f:{e:'thin',wing:1,m:'s'}},spear:{m:{e:'sharp'},f:{e:'slit',m:'s'}},xbow:{m:{e:'narrow',x:'lower'},f:{e:'big',x:'freckle'}},
  gun:{m:{e:'sharp',x:'patch'},f:{e:'cat',x:'mole'}},whip:{m:{e:'narrow',x:'mask'},f:{e:'lid',wing:1,m:'s'}},gsword:{m:{e:'fierce',x:'scar'},f:{e:'big',x:'paint'}},knuck:{m:{e:'fierce',x:'band'},f:{e:'cat',x:'blush'}},
@@ -4543,6 +4552,14 @@ const FACE={sword:{m:{e:'base'},f:{e:'thin',wing:1,m:'s'}},spear:{m:{e:'sharp'},
 const FCOL={xbow:{x:'#2f8a46',X:'#1d5030',y:'#5cc46a'},gun:{x:'#4e4560',X:'#2c2436',y:'#ffc85a'},whip:{x:'#2c2436',X:'#14121f',y:'#ffc85a'},gsword:{z:'#c4475f',zf:'#2c2436'}};
 const tri01=t=>{t=t-Math.floor(t);return 1-Math.abs(t*2-1);};
 // 앞머리 아래 끝 높이(바깥 껍질 위 el, -1~1). az = 얼굴 정면에서 돈 각
+function bang37(st,az){const aa=Math.abs(az);let el;
+ if(st.bang==='center'){el=.36-.12*tri01(az/.5+.5);if(aa<.17)el=Math.min(el,-.2+aa/.17*.4);}
+ else if(st.bang==='hime'){el=.16+.04*tri01(az/.13);if(aa>.7&&Math.sign(az)!==st.cov)el=Math.min(el,-.62);}
+ else el=bangEl(st.bang,az);
+ if(st.asym)el+=st.asym*az*.28;
+ if(st.tips){let fr=(az/.27+.37)%1;if(fr<0)fr+=1;if(fr<.24)el-=.2*(1-fr/.24);}
+ if(st.cov&&Math.sign(az)===st.cov&&aa<.82){const t=clamp((aa-.02)/.12,0,1)*clamp((.82-aa)/.18,0,1);el=Math.min(el,el+(-.5-el)*t);}
+ return el;}
 function bangEl(b,az){
  if(b==='spiky')return .36-.34*tri01(az/.5+.5);
  if(b==='blunt')return .12+.05*tri01(az/.3);
@@ -4551,7 +4568,8 @@ function bangEl(b,az){
  if(b==='messy')return .3-.24*tri01(az/.38+.3)-.06*Math.sin(az*9);
  return .32+.1*az-.2*tri01(az/.45+.15); // part 가르마
 }
-const HMAP={};
+const HMAP={},MIXC={};
+function mixC(a,b,t){const k=a+b+t;if(MIXC[k])return MIXC[k];const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),A=p(a),B=p(b);return MIXC[k]='#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
 function buildHead(id,gd,helm,yi){
  const R=hrOf(yi),key=id+gd+(helm?1:0)+'_'+yi+'_'+R;if(HMAP[key])return HMAP[key];
  const st=(HSTY[id]||HSTY.sword)[gd],F=(FACE[id]||{})[gd]||{},N=Math.ceil(R*2.9)|1,C=(N-1)/2,a=yi*Math.PI/8,pt=.2;
@@ -4567,7 +4585,7 @@ function buildHead(id,gd,helm,yi){
   const t=(-B-Math.sqrt(D))/(2*A),p=[0,1,2].map(k=>o[k]+d[k]*t),u=[0,1,2].map(k=>(p[k]-E.c[k])/E.r[k]),n=[0,1,2].map(k=>u[k]/E.r[k]),l=Math.hypot(...n);
   return{p,u,n:n.map(q=>q/l)};};
  const hairCov=u=>{const az=Math.atan2(u[0],u[2]),el=u[1],aa=Math.abs(az);
-  if(aa<1.3){if(el>bangEl(st.bang,az))return 1;if(aa>.86&&el>st.side)return 1;if(aa>1.12&&el>st.len)return 1;return 0;}
+  if(aa<1.3){if(el>bang37(st,az))return 1;if(aa>.86&&el>st.side)return 1;if(aa>1.12&&el>st.len)return 1;return 0;}
   return el>st.len?1:0;};
  const g=[];for(let j=0;j<N;j++)g.push(new Array(N).fill('.'));
  const L=[-.45,.72,.53],Ll=Math.hypot(...L);
@@ -4577,12 +4595,12 @@ function buildHead(id,gd,helm,yi){
   const ho=hit(OUT,o,DIR),hi=hit(IN,o,DIR);let ch='.',m=ho?hairCov(ho.u):0;
   if(m){const n=toW(...ho.n),ny=n[1]*up[1]+n[2]*up[2],nz=n[1]*cam[1]+n[2]*cam[2],lum=(n[0]*L[0]+ny*L[1]+nz*L[2])/Ll;
    if(m===2)ch=ny>.62&&ny<.86&&n[0]<.3?'w':lum>.62?'M':lum>.2?'m':'n';
-   else{ch=lum>.12?'h':'d';const az=Math.atan2(ho.u[0],ho.u[2]);if(ny>.5&&ny<.74&&lum>.25)ch='H';
-    let fr=(az/.42+.15)%1;if(fr<0)fr+=1;if(Math.abs(az)<1.5&&ho.u[1]<.62&&ho.u[1]>-.2&&fr<.14&&ch!=='H')ch='d';
+   else{ch=lum>.12?'h':'d';const az=Math.atan2(ho.u[0],ho.u[2]),gl=st.gl==null?1:st.gl;if(gl===2?(ny>.46&&ny<.8&&lum>.14):gl===1?(ny>.5&&ny<.74&&lum>.25):(ny>.58&&ny<.66&&lum>.45))ch='H';if(gl===2&&ny>.57&&ny<.65&&lum>.4)ch='G';
+    let fr=(az/.42+.15)%1;if(fr<0)fr+=1;if(Math.abs(az)<1.5&&ho.u[1]<.62&&ho.u[1]>-.2&&fr<.14&&ch!=='H'&&ch!=='G')ch='d';
     let fb=(az*2.2+10)%1;if(Math.abs(az)>1.6&&ho.u[1]<.45&&fb<.18)ch='d';}}
   else if(hi){const n=toW(...hi.n),lum=n[0]*-.35+(n[1]*cam[1]+n[2]*cam[2])*.6;ch=lum<.12?'S':'s';}
   g[j][i]=ch;}
- const at=(i,j)=>i<0||j<0||i>=N||j>=N?'.':g[j][i],isH=c=>'hHd'.includes(c),isS=c=>'sS'.includes(c);
+ const at=(i,j)=>i<0||j<0||i>=N||j>=N?'.':g[j][i],isH=c=>'hHdG'.includes(c),isS=c=>'sS'.includes(c);
  const proj=(x,y,z)=>scr(toW(x,y,z));
  // 옆으로 뻗친 끝(fl)·긴 머리 끝 · 바보털(ah): 빈 칸에만 그림
  const triF=(A,B,Cp)=>{const s=(p,q,r)=>(p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]),top=Math.min(A[1],B[1]),bot=Math.max(A[1],B[1],Cp[1]);
@@ -4607,7 +4625,7 @@ function buildHead(id,gd,helm,yi){
  const ov={},put=(x,y,ch,force)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=N||y>=N)return;if(!force&&!isS(g[y][x]))return;ov[y*N+x]=ch;};
  const RF=yi===0?HRF[0]:HRF[1],azF=a=>Math.sign(a)*Math.asin(Math.min(.97,Math.abs(Math.sin(a))*RF*.8/IN.r[0])); // 예전 머리에서 a만큼 돈 자리 = 같은 픽셀 간격
  const eyeT=-.2,eyeA=azF(EYA),es=F.e||'base',eyes=[];
- for(const sd of[-1,1]){const e=fp(sd*eyeA,eyeT);if(e.vis<.2)continue;const f=e.fx,w0=yi===0?(f>.72?4:f>.4?3:f>.15?2:1):(f>.8?3:f>.45?2:1),wx=es==='thin'&&w0>=3?1:0,w=w0+wx,x0=Math.round(e.x-w0/2)-(sd<0?wx:0),y0=Math.round(e.y-2),outer=sd>0?x0+w:x0-1; // 37차: 대각·옆은 눈 가로 1칸 좁게, thin은 바깥쪽으로 1칸 길게
+ for(const sd of[-1,1]){if(st.cov===sd)continue;const e=fp(sd*eyeA,eyeT);if(e.vis<.2)continue;const f=e.fx,w0=yi===0?(f>.72?4:f>.4?3:f>.15?2:1):(f>.8?3:f>.45?2:1),wx=es==='thin'&&w0>=3?1:0,w=w0+wx,x0=Math.round(e.x-w0/2)-(sd<0?wx:0),y0=Math.round(e.y-2),outer=sd>0?x0+w:x0-1; // 37차: 대각·옆은 눈 가로 1칸 좁게, thin은 바깥쪽으로 1칸 길게
   eyes.push({x0,y0,w,sd});
   const row=(r,s)=>{const q=w===1?s[1]:w===2?s[0]+s[2]:w===4?s[0]+s[1]+s[1]+s[2]:w===5?s[0]+s[1]+s[1]+s[1]+s[2]:s;for(let k=0;k<w;k++)if(q[k]!=='.')put(x0+k,y0+r,q[k],1);};
   if(es==='thin'){row(1,'lll');put(outer,y0+1,'l');put(outer+sd,y0,'l');if(F.wing)put(outer+sd*2,y0,'l');row(2,'gIi');row(3,'jjk');}
@@ -4639,7 +4657,7 @@ function drawHead(hx,hy,fsx,fsy,pal,gd){
  const yi=headYi(fsx,fsy),mir=fsx<0&&yi>0&&yi<8,R=hrOf(yi);
  const id=CH?CH.id:'sword',hm=buildHead(id,gd,!!PK.helm,yi),N=hm.N,m=ctx.getTransform(),X=m.a*hx+m.c*hy+m.e,Y=m.b*hx+m.d*hy+m.f;
  const sc=Math.hypot(m.c,m.d)||WS,x0=Math.round(X-hm.C),y0=Math.round(Y+6.4*sc-R*.95-hm.C),blink=!CO&&((T%3.3)<.12||(U.on&&U.d&&U.d.eyes&&U.t<U.d.eyes&&P.st==='ult')),fc=FCOL[id]||{};
- const Cm={o:pal.hairO,h:pal.hair,H:pal.hairL,d:pal.hairD,s:pal.skin,S:pal.skinD,l:'#14121f',I:pal.irisD,i:pal.iris,j:pal.irisL,k:pal.irisH,p:'#14121f',g:'#ffffff',b:'#ff9aa8',q:'#a8324a',
+ const Cm={o:pal.hairO,h:pal.hair,H:pal.hairL,G:pal.hairG||mixC(pal.hairL,'#ffffff',.55),d:pal.hairD,s:pal.skin,S:pal.skinD,l:'#14121f',I:pal.irisD,i:pal.iris,j:pal.irisL,k:pal.irisH,p:'#14121f',g:'#ffffff',b:'#ff9aa8',q:'#a8324a',
   n:pal.steelD,m:pal.steel,M:pal.steelL,w:pal.steelH,v:pal.steelK,x:fc.x||'#2c2436',X:fc.X||'#14121f',y:fc.y||'#ffc85a',e:pal.hairO,z:gd==='f'&&fc.zf?fc.zf:(fc.z||'#c4475f'),f:'#c08a5a',u:'#fbf5ea'};
  if(SPR)HBX=[x0,y0,x0+N,y0+N];
  ctx.save();ctx.setTransform(1,0,0,1,0,0);
