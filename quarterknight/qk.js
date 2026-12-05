@@ -2281,11 +2281,11 @@ function buPre(dt){const b=G.bu,e=b.e;b.t+=dt;P.vx=P.vy=0;
  if(b.ph==='gather'||b.ph==='cut')updFX(dt);
  P.pose=knightPose(P);updScarf(dt);}
 function buCut(b){if(bvCut(b)){b.cutT=C2T/1000;return;}const el=$('ultIn'),im=$('ultImg'),side=Math.random()<.5?'l':'r';el.className='u'+side;el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];
- im.onload=()=>buImgFit(im,b.k);if(BIMG[b.k])im.src=BIMG[b.k];else{const c=document.createElement('canvas');bossArt(c,b.k);im.src=c.toDataURL();}
- el.hidden=false;const r=el.getBoundingClientRect();b.band=[r.top/PX,r.height/PX,side];if(im.complete&&im.naturalWidth)buImgFit(im,b.k);void el.offsetWidth;el.classList.add('on');
+ const bu=!!BBIMG[b.k];im.onload=()=>buImgFit(im,b.k,bu);if(bu)im.src=BBIMG[b.k];else if(BIMG[b.k])im.src=BIMG[b.k];else{const c=document.createElement('canvas');bossArt(c,b.k);im.src=c.toDataURL();}
+ el.hidden=false;const r=el.getBoundingClientRect();b.band=[r.top/PX,r.height/PX,side];if(im.complete&&im.naturalWidth)buImgFit(im,b.k,bu);void el.offsetWidth;el.classList.add('on');
  setTimeout(()=>{if(G.bu===b&&(b.ph==='cut'||b.ph==='act'))el.hidden=true;},UCUT*1000+150);}
-// 12/05: 인간형 보스는 플레이어 클래스처럼 영상 컷씬(rl_vid/bcut_키.mp4) — 파일이 있으면 자동으로 영상, 없으면 일러스트 띠
-const BHUM={king:{st:'sword',v:[.5,.45]},belian:{st:'rapier',v:[.5,.45]},guard:{st:'hammer',v:[.5,.45]},vulca:{st:'gsword',v:[.5,.45]}},BVOK={},BVTRY={};
+// 12/05: 모든 보스 영상 컷씬 + 상반신 그림(rl_img/bust_키.webp, 있으면 등장 바스트 컷·필살기 그림 띠에 우선). 보스는 플레이어 클래스처럼 영상 컷씬(rl_vid/bcut_키.mp4) — 파일이 있으면 자동으로 영상, 없으면 일러스트 띠
+const BHUM={stone:{st:'knuck',v:[.5,.45]},thorn:{st:'whip',v:[.5,.45]},king:{st:'sword',v:[.5,.45]},belian:{st:'rapier',v:[.5,.45]},guard:{st:'hammer',v:[.5,.45]},vulca:{st:'gsword',v:[.5,.45]}},BVOK={},BVTRY={};
 function bvPrep(k){if(!BHUM[k]||BVTRY[k])return;BVTRY[k]=1;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src='rl_vid/bcut_'+k+'.mp4';try{v.load();}catch(_){}}
 function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v','rl_vid/bcut_'+b.k+'.mp4']};C2.kit='';c2Show();
@@ -2293,7 +2293,7 @@ function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,
  setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');},C2T+150);return true;}
 // 보스 그림: 머리~가슴이 띠를 채우게(그림 위쪽 가운데)
 const BUF={stone:[.56,.25],thorn:[.56,.19],king:[.52,.2],belian:[.49,.14],guard:[.5,.13],vulca:[.36,.22]}; // 보스 그림 속 얼굴 자리(가로, 세로 비율)
-function buImgFit(im,k){const f=BUF[k]||[.5,.25],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||688,nh=im.naturalHeight||880,hd=bh*1.8,wd=hd*nw/nh;
+function buImgFit(im,k,bu){const f=bu?[.5,.32]:BUF[k]||[.5,.25],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||688,nh=im.naturalHeight||880,hd=bh*(bu?1.25:1.8),wd=hd*nw/nh;
  im.style.width=wd+'px';im.style.height=hd+'px';im.style.left=(bw*.5-f[0]*wd)+'px';im.style.top=(bh*.42-f[1]*hd)+'px';im.style.transform='none';}
 function buAt(b,t,fn){b.ev.push([t,fn]);b.ev.sort((x,y)=>x[0]-y[0]);}
 function buRoom(){const m=G.map,r=m.reg&&m.reg[0];return r?{x0:r.x0,y0:r.y0,x1:r.x1+1,y1:r.y1+1}:{x0:1,y0:1,x1:m.w-1,y1:m.h-1};}
@@ -5086,7 +5086,7 @@ function bossCloth(e,o){const NU=5,NV=6,ph=(e.seed||0)*3.1,vx=e.vx||0,vy=e.vy||0
 function drawBoss(e){
  if(CHR){const c=CHR,f=e.face;CHR=null;e.face=c.f0!=null?c.f0:f;try{drawBoss(e);}finally{CHR=c;e.face=f;}return;}
  if(e.bk==='king'||e.bk==='belian'){drawKing(e);return;}
- if(e.bk==='guard'){drawGuard(e);return;}if(e.bk==='vulca'){drawVulca(e);return;}
+ if(e.bk==='guard'){drawGuardB(e);return;}if(e.bk==='vulca'){drawVulca(e);return;}
  const th=e.bk==='thorn',st=BALI[e.st]||e.st,po=bossPose(e),{lean,sqy,fz,fF,fS,jx,rock,tw,lift,fzR,fFR,roar}=po;
  const dx=Math.cos(e.face),dy=Math.sin(e.face),px=-dy,py=dx;
  const walk=st==='chase'&&Math.hypot(e.vx,e.vy)>.3?1:0,ph=T*(th?5:6),bob=walk?Math.abs(Math.sin(ph))*3.4:0;
@@ -6477,6 +6477,7 @@ function openClear(){G.state='clear';touchAtk=mouseAtk=false;joy=null;roles.clea
 $('clBtn').addEventListener('click',()=>{au();sfx('uiGo');$('clear').hidden=true;G.stNew=false;newRun();G.state='play';G.fade=1;});
 // ===== 보스 등장(14차): 보스는 처음부터 서 있음 → 반투명 경고 띠 3번 깜빡 → 보스 일러스트·이름이 미끄러지듯 지나감 → 전투
 // 일러스트 rl_img/boss_stone.webp · boss_thorn.webp(바깥 투명)가 있으면 그걸, 없으면 게임 속 보스를 크게 그린 임시 도트 그림
+const BBIMG={};for(const k of['stone','thorn','king','belian','guard','vulca']){const im=new Image();im.onload=()=>{BBIMG[k]=im.src;};im.src='rl_img/bust_'+k+'.webp';}
 const BIMG={};for(const k of['stone','thorn','king','belian']){const im=new Image();im.onload=()=>{BIMG[k]=im.src;};im.src='rl_img/boss_'+k+'.webp';}
 function bossArt(c,bk){c.width=150;c.height=160;const e={type:'boss',bk:bk||'stone',x:0,y:0,z:0,vx:0,vy:0,face:PI_/2,st:'intro',t:0,enr:false,land:0,seed:0,r:.78};
  const w=SC.width,h=SC.height;sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,w,h);sctx.setTransform(.8,0,0,.8,SAX,SAY+18);
@@ -6486,7 +6487,7 @@ function bossArt(c,bk){c.width=150;c.height=160;const e={type:'boss',bk:bk||'sto
 const BBUST={stone:[.55,.33,.44],thorn:[.5,.21,.36],king:[.46,.25,.4],belian:[.5,.24,.36],guard:[.5,.24,.36],vulca:[.42,.3,.4]},BCOL={stone:'255,150,70',thorn:'230,80,100',king:'176,140,255',belian:'240,90,200'};
 const BXN={belian:{boss:'KING BELIAN',ko2:'심연의 왕 벨리안'}}; // 스테이지와 따로 쓰는 보스 이름
 const BAU={};function bossArtURL(k){if(!BAU[k]){const c=document.createElement('canvas');bossArt(c,k);BAU[k]=c.toDataURL();}return BAU[k];}
-function bossBustFit(el,k){const B=BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
+function bossBustFit(el,k,bu){const B=bu?[.5,.46,.98]:BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=(bw*.56-B[0]*w)+'px';el.style.top=(bh*.5-B[1]*h)+'px';}
 function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]||'thorn',st=BXN[k]||stageOf(G.room),el=$('bossIn'),im=$('bossImg'),c=$('bossC');bvPrep(k);
  let bv=$('bossVid');if(bv){bv.pause();bv.hidden=true;}
@@ -6495,7 +6496,7 @@ function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]|
   if(!bv.src.endsWith('bcut_'+k+'.mp4'))bv.src='rl_vid/bcut_'+k+'.mp4';bv.hidden=false;
   const go=()=>{fit();try{bv.currentTime=0;}catch(_){}bv.playbackRate=1.2;setTimeout(()=>{if(G.bi){const p=bv.play();if(p&&p.catch)p.catch(()=>{});}},1250);};if(bv.readyState>=1)go();else bv.addEventListener('loadedmetadata',go,{once:true});}$('bNm').textContent=st.boss;$('bKo').textContent=st.ko2||'';
  $('bCut').style.setProperty('--bc',BCOL[k]||'255,170,90');el.hidden=false;
- if(BVOK[k]){im.hidden=true;c.hidden=true;}else if(BIMG[k]){im.onload=()=>bossBustFit(im,k);im.src=BIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k);}else{im.hidden=true;c.hidden=false;bossArt(c,k);bossBustFit(c,k);}
+ if(BVOK[k]){im.hidden=true;c.hidden=true;}else if(BBIMG[k]){im.onload=()=>bossBustFit(im,k,1);im.src=BBIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k,1);}else if(BIMG[k]){im.onload=()=>bossBustFit(im,k);im.src=BIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k);}else{im.hidden=true;c.hidden=false;bossArt(c,k);bossBustFit(c,k);}
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
 function bossIntroTick(dt){const b=G.bi,e=G.boss;b.t+=dt;if(!b.on&&b.t>=.35){b.on=1;bossIntroShow();}
  if(b.on===1&&b.t>=.35+1.3){b.on=2;G.shake=Math.max(G.shake,6);if(e){dustRing(e.x,e.y,14,2.2);FX.push({k:'ring',x:e.x,y:e.y,R:2.6,t:0,dur:.4,c:'255,200,150'});}sfx('land');}
@@ -7235,7 +7236,7 @@ Object.assign(BBUST,{guard:[.5,.25,.42],vulca:[.5,.27,.44]});Object.assign(BCOL,
 for(const k of['guard','vulca']){const im=new Image();im.onload=()=>{BIMG[k]=im.src;};im.src='rl_img/boss_'+k+'.webp';}
 const GCOL='214,140,90',VCOL='255,130,50';
 // 그리기: 근위대장 — 기사 몸(gc*) + 깃 투구 + 왼손 탑 방패(막기·돌진 땐 앞으로) + 오른손 미늘창(서 있을 땐 세워 짚음)
-function drawGuard(e){const st=BALI[e.st]||e.st,po=bossPose(e),{lean,sqy,fz,fF,fS,jx,tw,lift,fzR,fFR,roar}=po,F=e.face;
+function drawGuardB(e){const st=BALI[e.st]||e.st,po=bossPose(e),{lean,sqy,fz,fF,fS,jx,tw,lift,fzR,fFR,roar}=po,F=e.face;
  const dx=Math.cos(F),dy=Math.sin(F),px=-dy,py=dx,mv=Math.hypot(e.vx,e.vy),walk=st==='chase'&&mv>.3?1:0,ph=T*5.6,bob=walk?Math.abs(Math.sin(ph))*2.8:0;
  const calm=(st==='chase'||st==='intro'||st==='dizzy')?1:.35,br=Math.sin(T*1.6)*calm,sway=walk?Math.sin(ph)*.05:0,L0=lean+4*calm,es=e.st,blk=es==='gBlk'||es==='gShW'||es==='gCh'||es==='gChW'||es==='gBk'||es==='gSh';
  const plant=(st==='intro'||(st==='chase'&&!walk))&&!blk;
