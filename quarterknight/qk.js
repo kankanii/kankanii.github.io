@@ -8183,18 +8183,18 @@ function krsBar(x,y){const w=25,c=x+12,n=Math.round(Math.abs(KRS)/100*12),bl=G.k
  SS.make('curseO',7,7,7,(x,y,z)=>{const r=Math.hypot(x-3,y-3,(z-3)*1.1);if(r>3.3)return null;if(Math.abs(z-3)<.6)return y>=5&&Math.abs(x-3)<1.2?'#ffe0ff':'#e0a8ff';return ((x+y+z)&1)?'#5a2080':'#3a1450';},{vs:1/16,ao:.2});
 })();
 // --- 엔딩(프롤로그 화면을 빌려 씀) ---
-const ENDS={dawn:[[4,'마지막 저주가 흩어졌다.'],[4.2,'성을 감싸던 보랏빛이 걷혀 간다.'],[4.4,'천 년의 밤 끝에, 아르덴에 새벽이 왔다.'],[4.8,'빛을 이은 자와 루미는 다시 길을 나섰다.'],[5,'— 새벽 엔딩 —']],
- curse:[[4,'마지막 저주가 쓰러졌다.'],[4.2,'흩어진 저주가 갈 곳을 찾아 모여들었다.'],[4.4,'빛을 이은 자의 그림자가 짙어졌다.'],[4.8,'성은 새 주인을 맞았다. 밤은 끝나지 않는다.'],[5,'— 저주 엔딩 —']]};
+const ENDS={dawn:[[4,'마지막 저주가 흩어졌다.'],[4.2,'성을 감싸던 보랏빛이 걷혀 간다.'],[4.4,'천 년의 밤 끝에, 아르덴에 새벽이 왔다.'],[4.8,'빛을 이은 자와 루미는 다시 길을 나섰다.'],[4.6,'— 새벽 엔딩 —'],[5.2,'이 이야기는 끝났지만, 길은 아직 이어진다.']],
+ curse:[[4,'마지막 저주가 쓰러졌다.'],[4.2,'흩어진 저주가 갈 곳을 찾아 모여들었다.'],[4.4,'빛을 이은 자의 그림자가 짙어졌다.'],[4.8,'성은 새 주인을 맞았다. 밤은 끝나지 않는다.'],[4.6,'— 저주 엔딩 —'],[5.2,'왕좌는 다음 빛이 올 날을 기다린다.']]};
 {const oc0=openClear;openClear=function(){const id=G.stDone||stageOf(G.room).id;
  if(id>=STG.length&&!G.endDone&&!TUT.on&&G.map&&G.map.boss&&!G.map.prev){G.endDone=1;const v=KRS>=K_END?'curse':'dawn';talk(LN36['end_'+v],()=>endStart(v,oc0));return;}oc0();};}
 function endStart(v,done){au();for(const id of['csel','smap','dead','clear','choose','shop','settings','ask'])$(id).hidden=true;proModels();
- PRO.end={v,done,img:null};const im=new Image();im.onload=()=>{if(PRO.end)PRO.end.img=im;};im.src='rl_img/end_'+v+'.webp';
+ PRO.end={v,done,img:null,cr:null};$('proCr').hidden=true;
  PRO.c=$('proC');PRO.W=0;proSize();PRO.on=true;PRO.t=0;PRO.a=0;PRO.i=0;PRO.cap=-1;PRO.pt=[];PRO.bat=[];PRO.beat=0;PRO.bolt=0;PRO.fl=0;PRO.ep=null;$('pro').hidden=false;G.state='pro';playBgm('end_'+v);
  try{const o=JSON.parse(localStorage.getItem('qk.end.v1')||'{}');o[v]=(o[v]||0)+1;localStorage.setItem('qk.end.v1',JSON.stringify(o));}catch(e){}}
 {const f0=proFrame;proFrame=function(dt){if(PRO.on&&PRO.end){endFrame(dt);return;}f0(dt);};}
 {const e0=proEnd;proEnd=function(){if(PRO.end){if(!PRO.on)return;PRO.on=false;$('pro').hidden=true;$('proCap').classList.remove('on');const d=PRO.end.done;PRO.end=null;G.state='play';if(d)d();return;}e0();};}
-{const n0=proNext;proNext=function(){if(PRO.end){if(!PRO.on)return;const L=ENDS[PRO.end.v];if(PRO.i>=L.length-1){proEnd();return;}PRO.i++;PRO.t=0;PRO.pt.length=0;sfx('uiTap');return;}n0();};}
-function endFrame(dt){proSize();PRO.t+=dt;PRO.a+=dt;const L=ENDS[PRO.end.v];if(PRO.t>=L[PRO.i][0]){if(PRO.i>=L.length-1){proEnd();return;}PRO.i++;PRO.t=0;PRO.pt.length=0;}
+{const n0=proNext;proNext=function(){if(PRO.end){if(!PRO.on)return;const L=ENDS[PRO.end.v];if(PRO.end.cr){crTap();return;}if(PRO.i>=L.length-1){crStart();return;}PRO.i++;PRO.t=0;PRO.pt.length=0;sfx('uiTap');return;}n0();};}
+function endFrame(dt){proSize();PRO.t+=dt;PRO.a+=dt;const L=ENDS[PRO.end.v];if(PRO.end.cr){crFrame(dt,L);return;}if(PRO.t>=L[PRO.i][0]){if(PRO.i>=L.length-1){crStart();return;}PRO.i++;PRO.t=0;PRO.pt.length=0;}
  if(PRO.cap!==PRO.i){PRO.cap=PRO.i;const c=$('proCap');c.classList.remove('on');c.textContent=L[PRO.i][1];void c.offsetWidth;c.classList.add('on');}
  if(PRO.t>L[PRO.i][0]-.4&&PRO.i<L.length-1)$('proCap').classList.remove('on');endDraw(dt,L);}
 const BAY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -8233,7 +8233,7 @@ function endDraw(dt,L){const g=PRO.g,W2=PRO.W,H2=PRO.H,i=PRO.i,t=PRO.t,yaw=-.5+P
    proMoon(g,Math.round(W2/2),Math.round(sy),sr,'#fff2c8','#ffd27a');proHills(g,H2*.62,H2*.06,.03,'#5a4a6a',0);
    g.fillStyle='#2a2036';for(let x=0;x<W2;x++){const y=H2*.76-Math.sin(x/W2*Math.PI)*H2*.06;g.fillRect(x,Math.round(y),1,H2);}
    const run=i===3&&t>2.6,ax=run?W2*(.5+.5*(t-2.6)/2.2):W2*.5,ay=H2*.76;endAur(g,ax,ay,dt,run,run?-.5:-PI_/2);proLumi(g,Math.round(ax+14+Math.sin(PRO.a*3)*6),Math.round(ay-58+Math.sin(PRO.a*4.3)*4));
-   if(i===4)endArt(g,Math.min(1,t/.8));}}
+   }}
  else{
   if(i===0){g.drawImage(proSky('u',SKU),0,0);proStars(g,.35,'#e0b0ff');proMoon(g,Math.round(W2*.78),Math.round(H2*.12),Math.max(6,W2*.045|0),'#e8a0e0','#a05ab0');proHills(g,H2*.62,H2*.08,.03,'#1e0e2e',PRO.a*.05);
    const kp=proKeep(g,'pkeepC',yaw,1);PRO.bolt-=dt;if(PRO.bolt<=0&&t>.4){PRO.bolt=1.2+Math.random()*.6;PRO.fl=.4;PRO.bx=W2*(.2+Math.random()*.6);sfx('bQuake');}if(PRO.fl>.25)proBolt(g,PRO.bx,0,W2/2+(Math.random()-.5)*20,kp.top+kp.h*.25);
@@ -8247,11 +8247,22 @@ function endDraw(dt,L){const g=PRO.g,W2=PRO.W,H2=PRO.H,i=PRO.i,t=PRO.t,yaw=-.5+P
    g.globalCompositeOperation='lighter';proGlow(g,ax,ay-34,i>=2?34+4*Math.sin(PRO.a*5):22,'rgba(180,70,255,A)',i>=2?.5:.3);g.globalCompositeOperation='source-over';
    const tk=i===1?clamp(t/3,0,1)*.45:i===2?.5:.62;endAur(g,ax,ay,dt,false,i>=3?-PI_/2:PI_/2,`rgba(70,20,110,${tk})`);
    if(i>=2){g.globalAlpha=.55+.15*Math.sin(PRO.a*2);proLumi(g,Math.round(ax+22+Math.sin(PRO.a*2)*3),Math.round(ay-50+Math.sin(PRO.a*2.6)*3));g.globalAlpha=1;}
-   if(i===4)endArt(g,Math.min(1,t/.8));}}
+   }}
  proParts(g,dt);
  if(PRO.fl>0){g.fillStyle='rgba(255,240,255,'+(PRO.fl*.45)+')';g.fillRect(0,0,W2,H2);PRO.fl=Math.max(0,PRO.fl-dt*2.6);}
+ if(PRO.end.cr){const k=Math.min(1,PRO.end.cr.t/1.2)*.55;g.fillStyle='rgba(5,3,10,'+k+')';g.fillRect(0,0,W2,H2);const bh=Math.round(H2*.07);g.fillStyle='#05030a';g.fillRect(0,0,W2,bh);g.fillRect(0,H2-bh,W2,bh);return;}
  const Ld=L[i][0],fi=Math.min(1,t/.45),fo=i===L.length-1?Math.min(1,Math.max(0,(Ld-t)/.8)):Math.min(1,Math.max(0,(Ld-t)/.35));if(fi*fo<1){g.fillStyle='rgba(5,3,10,'+(1-fi*fo)+')';g.fillRect(0,0,W2,H2);}
  const bh=Math.round(H2*.07);g.fillStyle='#05030a';g.fillRect(0,0,W2,bh);g.fillRect(0,H2-bh,W2,bh);}
+// 37차: 엔딩 크레딧(그림 대신 도트 장면 위로 글자가 올라감). 탭하면 빨리 감기, 다 오르면 '끝' → 탭으로 닫기
+const CREDS=[['h','QUARTER KNIGHT'],['s','쿼터나이트'],['g'],['r','만든 곳'],['n','스튜디오 한칸'],['g'],['r','기획 · 연출'],['n','스튜디오 한칸'],['g'],['r','프로그래밍 · 도트'],['n','Claude'],['g'],['r','일러스트'],['n','ChatGPT'],['g'],['r','컷씬 영상 · 음악'],['n','Gemini'],['g'],['r','글꼴'],['n','갈무리 (Galmuri)'],['g'],['r','등장인물'],['n','아우렐 · 루미 · 상인'],['n','돌 간수 · 가시 간수'],['n','몰락한 왕 · 녹슨 근위대장'],['n','강철 대장장이 불카'],['n','심연의 왕 벨리안'],['g'],['g'],['n','그리고, 끝까지 함께 걸어 준 당신'],['g'],['s','고마워요.']];
+function crStart(){const c=$('proCr');if(!PRO.end)return;$('proCap').classList.remove('on');PRO.end.cr={t:0,sp:1,done:0,y:0};
+ const v=PRO.end.v;c.innerHTML='<div class="cr-in">'+CREDS.map(([k,t])=>k==='g'?'<div class="cr-g"></div>':`<div class="cr-${k}">${t}</div>`).join('')+'</div><div class="cr-end"><b>끝</b><span>'+(v==='dawn'?'새벽 엔딩':'저주 엔딩')+'</span></div>';
+ c.className=v;c.hidden=false;PRO.t=Math.min(PRO.t,ENDS[v][PRO.i][0]-.01);}
+function crFrame(dt,L){const C=PRO.end.cr,c=$('proCr'),inn=c.firstChild,ed=c.lastChild;C.t+=dt;PRO.t=Math.min(PRO.t,L[PRO.i][0]-.01);
+ const H=c.clientHeight||innerHeight,h=inn.offsetHeight,sp=Math.max(26,H/9)*C.sp;if(C.t>1.2&&!C.done){C.y+=sp*dt;if(C.y>H+h){C.done=1;C.dt=0;}}
+ inn.style.transform='translateY('+Math.round(H-C.y)+'px)';if(C.done){C.dt+=dt;ed.classList.add('on');}endDraw(dt,L);}
+function crTap(){const C=PRO.end.cr;if(C.done){if(C.dt>.6){$('proCr').hidden=true;proEnd();}return;}C.sp=C.sp>1?1:4;}
+{const e0=proEnd;proEnd=function(){$('proCr').hidden=true;e0();};}
 Object.assign(window.__qk,{k36:()=>({KRS,plan:G.plan,fcR:G.fcR,kind:G.map&&G.map.kind36,f36:STORY.f36}),setK:v=>{KRS=clamp(v,-100,100);try{localStorage.setItem('qk.curse.v1',String(KRS));}catch(e){}},kind:k=>{G.forceKind=k||null;},
- ending:v=>endStart(v||'dawn',()=>{}),bossAsk:id=>bossAsk(id||2),fairyAsk:()=>fairyAsk(),f36Reset:()=>{STORY.f36={};storySave();},clear:()=>openClear(),RPS});
+ ending:v=>endStart(v||'dawn',()=>{}),crSkip:()=>{if(PRO.end){PRO.i=ENDS[PRO.end.v].length-1;crStart();}},bossAsk:id=>bossAsk(id||2),fairyAsk:()=>fairyAsk(),f36Reset:()=>{STORY.f36={};storySave();},clear:()=>openClear(),RPS});
 })();
