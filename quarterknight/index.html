@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="d2cb253";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="2af6a83";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -199,6 +199,13 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 #editBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top,0px));z-index:6;display:flex;gap:10px;align-items:center;color:var(--cream);font:700 12px var(--px);max-width:calc(100vw - 32px);flex-wrap:wrap;justify-content:center;box-sizing:border-box;padding:10px 12px}
 #editBar button{font:700 12px var(--px);padding:8px 12px;min-height:40px}
 /* 32차: 대화창(아래, 누르면 넘김) · 말풍선 · 장 넘김 글자 */
+#ask{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(14,8,20,0) 45%,rgba(14,8,20,.72))}
+#ask .akw{width:min(calc(100% - 20px),620px);margin:0 0 calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;animation:tkIn .18s steps(3)}
+#askQ{margin:0;text-align:center;font:700 15px var(--px);color:var(--cream);text-shadow:0 2px 0 var(--ink),0 0 8px rgba(0,0,0,.6)}
+#ask .ako{display:flex;gap:10px}#ask .ab{flex:1 1 0;min-width:0;min-height:50px;font-size:15px;padding-left:6px;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ask .ab.cu{color:#f6e6ff;text-shadow:0 2px 0 #2a0e40;background:#7a3aa8;box-shadow:var(--pxo),inset 0 var(--u) 0 0 #b070e0,inset 0 calc(var(--u)*-1) 0 0 #3a1458,0 calc(var(--u)*2) 0 0 var(--ink)}
+#ask .ab.ho{color:var(--ink);text-shadow:0 1px 0 var(--goldL);background:var(--gold);box-shadow:var(--pxo),inset 0 var(--u) 0 0 var(--goldL),inset 0 calc(var(--u)*-1) 0 0 var(--goldD),0 calc(var(--u)*2) 0 0 var(--ink)}
+#itT.cu i{color:#d49aff!important}.card.cu{box-shadow:var(--pxo),inset 0 0 0 var(--u) #b070e0,inset 0 calc(var(--u)*7) 0 0 rgba(122,58,168,.7),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.55)}
 #talk{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(14,8,20,0) 50%,rgba(14,8,20,.62));cursor:pointer;--sc:#ffe08a}
 .tkw{display:flex;gap:10px;align-items:flex-end;width:min(calc(100% - 20px),620px);margin:0 0 calc(14px + env(safe-area-inset-bottom,0px));animation:tkIn .18s steps(3)}
 #talk.tr .tkw{flex-direction:row-reverse}
@@ -475,6 +482,7 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
   <div class="shbtns"><button class="btn gold k" id="shBuy" type="button">구매</button><button class="btn sub k" id="shClose" type="button">떠나기</button></div>
  </div>
 </div>
+<div id="ask" hidden><div class="akw"><p id="askQ"></p><div id="askO" class="ako"></div></div></div>
 <div id="talk" hidden><div class="tkw"><div class="tkp"><img id="tkI" alt=""></div><div class="tkb"><b id="tkN"></b><p id="tkT"></p><i id="tkM" hidden></i></div></div></div>
 <div id="bubs" aria-live="polite"></div>
 <div id="chap" hidden></div>
@@ -529,6 +537,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=d2cb253"></script>
+<script src="qk.js?v=2af6a83"></script>
 
 </body></html>
