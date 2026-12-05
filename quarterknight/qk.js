@@ -8254,7 +8254,7 @@ function endDraw(dt,L){const g=PRO.g,W2=PRO.W,H2=PRO.H,i=PRO.i,t=PRO.t,yaw=-.5+P
  const Ld=L[i][0],fi=Math.min(1,t/.45),fo=i===L.length-1?Math.min(1,Math.max(0,(Ld-t)/.8)):Math.min(1,Math.max(0,(Ld-t)/.35));if(fi*fo<1){g.fillStyle='rgba(5,3,10,'+(1-fi*fo)+')';g.fillRect(0,0,W2,H2);}
  const bh=Math.round(H2*.07);g.fillStyle='#05030a';g.fillRect(0,0,W2,bh);g.fillRect(0,H2-bh,W2,bh);}
 // 37차: 엔딩 크레딧(그림 대신 도트 장면 위로 글자가 올라감). 탭하면 빨리 감기, 다 오르면 '끝' → 탭으로 닫기
-const CREDS=[['h','QUARTER KNIGHT'],['s','쿼터나이트'],['g'],['r','만든 곳'],['n','스튜디오 한칸'],['g'],['r','기획 · 연출'],['n','스튜디오 한칸'],['g'],['r','프로그래밍 · 도트'],['n','Claude'],['g'],['r','일러스트'],['n','ChatGPT'],['g'],['r','컷씬 영상 · 음악'],['n','Gemini'],['g'],['r','글꼴'],['n','갈무리 (Galmuri)'],['g'],['r','등장인물'],['n','아우렐 · 루미 · 상인'],['n','돌 간수 · 가시 간수'],['n','몰락한 왕 · 녹슨 근위대장'],['n','강철 대장장이 불카'],['n','심연의 왕 벨리안'],['g'],['g'],['n','그리고, 끝까지 함께 걸어 준 당신'],['g'],['s','고마워요.']];
+const CREDS=[['h','QUARTER KNIGHT'],['s','쿼터나이트'],['g'],['r','만든 곳'],['n','스튜디오 한칸'],['g'],['r','기획 · 연출'],['n','스튜디오 한칸'],['g'],['r','글꼴'],['n','갈무리 (Galmuri)'],['g'],['r','등장인물'],['n','아우렐 · 루미 · 상인'],['n','돌 간수 · 가시 간수'],['n','몰락한 왕 · 녹슨 근위대장'],['n','강철 대장장이 불카'],['n','심연의 왕 벨리안'],['g'],['g'],['n','그리고, 끝까지 함께 걸어 준 당신'],['g'],['s','고마워요.']];
 function crStart(){const c=$('proCr');if(!PRO.end)return;$('proCap').classList.remove('on');PRO.end.cr={t:0,sp:1,done:0,y:0};
  const v=PRO.end.v;c.innerHTML='<div class="cr-in">'+CREDS.map(([k,t])=>k==='g'?'<div class="cr-g"></div>':`<div class="cr-${k}">${t}</div>`).join('')+'</div><div class="cr-end"><b>끝</b><span>'+(v==='dawn'?'새벽 엔딩':'저주 엔딩')+'</span></div>';
  c.className=v;c.hidden=false;PRO.t=Math.min(PRO.t,ENDS[v][PRO.i][0]-.01);}
