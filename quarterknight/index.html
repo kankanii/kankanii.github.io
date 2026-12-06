@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="4483e59";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="343e520";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -116,7 +116,8 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .stats i b.on{background:var(--crimL);box-shadow:inset 0 -3px 0 var(--crim),inset 0 0 0 1px var(--ink)}
 .stats i.dif b.on{background:var(--goldL);box-shadow:inset 0 -3px 0 var(--goldD),inset 0 0 0 1px var(--ink)}
 #startBtn,#goBtn{min-width:210px;font-size:20px;flex:none}
-#startBtn{margin-bottom:4px}
+#startBtn{margin-bottom:4px}#startBtn:disabled{opacity:.45;filter:grayscale(.6)}
+#ldW{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px}#ldW[hidden]{display:none}.ldb{width:210px;height:8px;background:#1d1424;box-shadow:0 0 0 2px #2a1a24,0 0 0 4px #6a5a80;overflow:hidden}#ldBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b83a,#ffe07a);transition:width .15s steps(4)}#ldTx{font:700 11px var(--px);color:#d8d0ea;letter-spacing:.08em}
 /* 보유 기술 아이콘(누르면 미리보기) */
 .skrow{display:flex;justify-content:center;gap:9px}
 .skrow button{position:relative;width:min(44px,11vw);height:min(44px,11vw);padding:0;border:0;border-radius:0;cursor:pointer;background:var(--pnl2);box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--stoneD)}
@@ -182,6 +183,7 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 @keyframes bpan{0%{transform:translateX(7%) scale(1.1)}100%{transform:translateX(-5%) scale(1.02)}}
 .bimg img,.bimg canvas,.bimg video{position:absolute;max-width:none;max-height:none;image-rendering:auto;filter:drop-shadow(0 0 14px rgba(var(--bc),.55))}
 .bimg canvas{image-rendering:pixelated}
+#bossIn.bv16 .bimg{animation:none!important}#bossIn.bv16 .bband{clip-path:none}#bossIn.bv16 .bimg video{filter:none}#bossIn.bv16 .bnm{bottom:auto;top:100%;margin-top:6px;left:2vw}
 .bnm{position:absolute;left:8vw;bottom:2%;display:flex;flex-direction:column;align-items:flex-start;gap:0;white-space:nowrap;opacity:0;transform-origin:left bottom}
 #bossIn.on .bnm{animation:bnmI 1.75s cubic-bezier(.2,.8,.3,1) 1.3s forwards}
 @keyframes bnmI{0%,12%{opacity:0;transform:scale(1.9) translateY(-8px)}20%{opacity:1;transform:scale(.96)}25%{transform:scale(1)}84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
@@ -419,6 +421,7 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  <div class="tpanel">
   <canvas id="logoC" role="img" aria-label="QUARTER KNIGHT"></canvas>
   <button class="btn" id="startBtn">시작</button>
+  <div id="ldW" hidden><div class="ldb"><i id="ldBar"></i></div><span id="ldTx">불러오는 중</span></div>
  </div>
 </div>
 <div class="ov" id="csel" hidden>
@@ -539,6 +542,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=4483e59"></script>
+<script src="qk.js?v=343e520"></script>
 
 </body></html>

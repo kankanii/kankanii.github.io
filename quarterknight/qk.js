@@ -1984,7 +1984,7 @@ function updBelian(e,dt,d,toP,ux,uy,TF,pAlive){
  }
  return false;}
 // 분신 그리기(깊이 목록)
-function blClones(L){const e=G.boss;if(!e||!e.cl)return;for(const c of e.cl){if(c.al<=.02)continue;L.push({d:c.y,f:()=>{const[ax,ay]=iso(c.x,c.y,0);try{sprite(ax,ay,()=>withChr(c,()=>drawKing(c)),c.al);}catch(_){}}});}}
+function blClones(L){const e=G.boss;if(!e||!e.cl)return;for(const c of e.cl){if(c.al<=.02)continue;L.push({d:c.y,f:()=>{const[ax,ay]=iso(c.x,c.y,0);try{sprite(ax,ay,()=>withChr(c,()=>HUMB[c.bk||e.bk]?drawHumBoss(Object.assign({bk:e.bk,t:0,vx:0,vy:0,z:0},c)):drawKing(c)),c.al);}catch(_){}}});}}
 // 테스트·후반부용: 지금 방을 왕의 방으로 바꿔 벨리안과 싸움
 function belianFight(hp){ultReset();G.forceTheme='abyss';G.forceBk='belian';G.forceSec='none';G.room=3*RPS;newRoom();G.forceSec=null;G.forceTheme=null;G.forceBk=null;if(G.boss&&hp){G.boss.hp=G.boss.max=hp;}G.state='play';G.fade=1;}
 // ===== 24차: 스테이지 3 몬스터 =====
@@ -2305,8 +2305,8 @@ function buCut(b){if(bvCut(b)){b.cutT=C2T/1000;return;}const el=$('ultIn'),im=$(
 // 12/05: 모든 보스 영상 컷씬 + 상반신 그림(rl_img/bust_키.webp, 있으면 등장 바스트 컷·필살기 그림 띠에 우선). 보스는 플레이어 클래스처럼 영상 컷씬(rl_vid/bcut_키.mp4) — 파일이 있으면 자동으로 영상, 없으면 일러스트 띠
 const BHUM={stone:{st:'knuck',v:[.52,.4]},thorn:{st:'whip',v:[.5,.36]},king:{st:'sword',v:[.48,.3]},belian:{st:'rapier',v:[.5,.4]},guard:{st:'hammer',v:[.45,.36]},vulca:{st:'gsword',v:[.47,.32]}},BVOK={},BVTRY={};
 function bvPrep(k){if(!BHUM[k]||BVTRY[k])return;BVTRY[k]=1;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
- v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src='rl_vid/bcut_'+k+'.mp4';try{v.load();}catch(_){}}
-function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v','rl_vid/bcut_'+b.k+'.mp4']};C2.kit='';c2Show();
+ v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src=vsrc('rl_vid/bcut_'+k+'.mp4');try{v.load();}catch(_){}}
+function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v',vsrc('rl_vid/bcut_'+b.k+'.mp4')]};C2.kit='';c2Show();
  const el=$('ultIn');el.className='ul';el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
  setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');el.style.top='';},C2T+150);return true;}
 // 보스 그림: 머리~가슴이 띠를 채우게(그림 위쪽 가운데)
@@ -3192,7 +3192,7 @@ function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;
 function unmPos(){const el=$('ultIn'),nm=$('ultNm'),w=$('c2w');if(!el||!nm)return;nm.style.fontSize='';{const vw=innerWidth,vh=innerHeight,pt=vh>=vw;let bh;if(pt)bh=vw*.94*9/16;else{bh=vh*.62;if(vh*.62*16/9>vw*.9)bh=vw*.9*9/16;}const bot=(pt?.44:.5)*vh+bh/2;el.style.top=Math.round(Math.min(vh-60,bot+8))+'px';}
  const mw=innerWidth*.94,sw=nm.scrollWidth;if(sw>mw){const fs=parseFloat(getComputedStyle(nm).fontSize);nm.style.fontSize=Math.floor(fs*mw/sw)+'px';}}
 // 12/06: 클래스 컷씬 아래 가운데에 클래스 이름(작게) + 필살기 이름(크게) — 보스 영상 컷씬과 같은 자리(unmOnly)
-function ultNmShow(){const el=$('ultIn'),d=U.d;if(!el||!d||!d.n)return;el.className='ul';el.style.setProperty('--uc',U.col);$('ultNm').innerHTML='<small>'+(CH.n||'')+'</small>'+d.n;$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
+function ultNmShow(){const el=$('ultIn'),d=U.d;if(!el||!d||!d.n)return;el.className='ul';el.style.setProperty('--uc',U.col);$('ultNm').innerHTML='<small>'+(CH.id==='ancient'?'아우렐':(CH.n||''))+'</small>'+d.n;$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
  const tk=C2.tok;setTimeout(()=>{if(!G.bu)el.hidden=true;el.classList.remove('unmOnly');el.style.top='';$('ultNm').textContent='';},C2T+150);}
 // ===== 27차: 필살기 두 번째 컷씬 =====
 // 첫 컷씬(#ultIn) 뒤 발동 순간에 1.25초. 키트마다 공격 모양을 따라 다른 조각: 가로로 베는 띠·가운데 세로선이 갈라짐·아래에서 솟음·사선·조준 확대·위에서 떨어짐·가운데서 터짐·조여 드는 원·내리꽂힘·흔들림·네 칸·세 줄 발톱
@@ -3249,7 +3249,7 @@ function c2Std(k,pt){const vw=innerWidth,vh=innerHeight;let bw,bh;if(pt){bw=94;b
 const C2={kit:'',src:'',tok:0,L:null};
 // 12/05: 인간형 보스 영상 컷씬 — C2O가 있으면 c2 시스템을 보스 영상으로 빌려 씀
 let C2O=null;
-function c2Src(){if(C2O)return C2O.src;const w=CH.id==='ancient'?'ancient':CH.w,f=C2F[w];return f==='v'?['v','rl_vid/cut2_'+w+'.mp4']:f==='i'?['i','rl_img/cut2_'+w+'.webp']:['f',imgP(CH,'full',SEL.g)];}
+function c2Src(){if(C2O)return C2O.src;const w=CH.id==='ancient'?'ancient':CH.w,f=C2F[w];return f==='v'?['v',vsrc('rl_vid/cut2_'+w+'.mp4')]:f==='i'?['i','rl_img/cut2_'+w+'.webp']:['f',imgP(CH,'full',SEL.g)];}
 function c2Prep(){const w=$('c2w'),kw=C2O?C2O.st:CH.w;if(!C2L[kw]||!w)return null;const sr=c2Src(),pt=innerHeight>=innerWidth,L=sr[0]==='v'||sr[0]==='i'?c2Std(kw,pt):C2L[kw],key=kw+'|'+sr[1]+'|'+innerWidth+'x'+innerHeight;if(C2.kit===key)return C2.L;C2.kit=key;C2.src=sr;C2.L=L;w.innerHTML='';
  for(const T of L.T){const t=document.createElement('div');t.className='c2t';t.style.setProperty('--sl',L.sl||'90deg');t.style.setProperty('--sx',L.sx||'40px');t.style.setProperty('--sy',L.sy||'0px');if(T.o||L.org)t.style.transformOrigin=T.o||L.org;
   const m=document.createElement('div');m.className='c2m';let el;if(sr[0]==='v'){el=document.createElement('video');el.muted=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.src=sr[1];}else{el=new Image();el.alt='';el.onload=()=>c2Fit(el,L,sr[0]);if(sr[0]==='f')setImg(el,sr[1],fbP(CH,SEL.g));else el.src=sr[1];}
@@ -4541,7 +4541,7 @@ const PG=Object.fromEntries(Object.keys(PK).map(k=>[k,'#8fe3ff']));
 // 문자: h/H/d 머리(기본·빛·그늘) o 머리 안쪽 선 s/S 피부 l 속눈썹 I/i/j/k 홍채(어둠→밝음) p 동공 g 반짝임 b 볼터치 q 입 e 눈썹
 //       n/m/M/w/v 투구(그늘·기본·밝음·광택·챙) x/X/y 복면·가면·안대(기본·어둠·테) z 흉터·칠 f 주근깨 u 반창고
 // 바깥 외곽선은 sprite()가 부위 색을 어둡게 해서 둘러 줌(머리는 짙은 머리색)
-let HR=9; // 12/05: 머리·몸 전체 1.2배(눈 크기에 맞춰)
+let HR=9,HSCB=1; // 12/05: 머리·몸 전체 1.2배(눈 크기에 맞춰)
 // // 머리 껍질 반지름(px). 정면(아래를 볼 때)만 이 크기. 21차: 9 → 7.5(머리만 작게, 이목구비 픽셀은 그대로)
 let HR2=8.4;// // 정면 외 방향 머리 껍질 반지름. 20차 8 → 21차 7
 const HRF=[10.8,9.6]; // 이목구비 기준 반지름(20차 크기): 눈·볼·장식의 가로 간격(px)을 예전 그대로 두려고 따로 둠
@@ -5021,7 +5021,7 @@ function drawKnight(p,o,pal){
  if(OF.neckB&&fsy<.6)OF.neckB(K);
  const hd=bh37(K,OF.head?OF.head(K):null);
  // 21차: 머리 장식은 머리보다 조금 크게(머리 가운데 기준 AKS배) 띄우고, 앞에 그리는 장식은 아래로 1px 그늘(머리카락·얼굴과 떨어져 '쓴' 느낌)
- const hr0=hrOf(headYi(fsx,fsy)),hk=hr0/(6*BSC),hm0=ctx.getTransform(),hsc=Math.hypot(hm0.c,hm0.d)||WS,hcY=hy+6.4-hr0*.95/hsc,
+ const hr0=hrOf(headYi(fsx,fsy)),hk=hr0/(6*BSC*HSCB),hm0=ctx.getTransform(),hsc=Math.hypot(hm0.c,hm0.d)||WS,hcY=hy+6.4-hr0*.95/hsc,
   hAcc=(f,sh)=>{ctx.save();ctx.translate(hx,hcY);ctx.scale(AKS,AKS);ctx.translate(-hx,-hcY);ctx.translate(hx,hy+6.4);ctx.scale(hk,hk);ctx.translate(-hx,-(hy+6.4));
    try{if(sh&&!CO){const m=ctx.getTransform();CO=ACC_SH;try{for(const[dx,dy]of[[0,1]]){ctx.setTransform(m.a,m.b,m.c,m.d,m.e+dx,m.f+dy);f(1);}}finally{CO=null;ctx.setTransform(m);}}f();}finally{ctx.restore();}};
  if(hd)hAcc(hd[0]);
@@ -5164,7 +5164,9 @@ function bossCloth(e,o){const NU=5,NV=6,ph=(e.seed||0)*3.1,vx=e.vx||0,vy=e.vy||0
  if(o.tr&&!CO){ctx.strokeStyle=o.tr;ctx.lineWidth=1.3;ctx.beginPath();for(let j=0;j<=NV;j++)ctx.lineTo(R[j][0][0],R[j][0][1]);for(let i=1;i<=NU;i++)ctx.lineTo(R[NV][i][0],R[NV][i][1]);for(let j=NV-1;j>=0;j--)ctx.lineTo(R[j][NU][0],R[j][NU][1]);ctx.stroke();}}
 // 28차: 보스 위엄 — 상체를 앞으로 숙인 무게 있는 자세 · 어깨→팔꿈치→주먹으로 이어진 팔 · 숨 쉴 때 견갑·가슴이 크게 오르내림 · 걸을 때 몸이 좌우로 실림
 function drawBoss(e){
+ if(HUMB[e.bk]&&!e.cl0){drawHumBoss(e);return;}
  if(CHR){const c=CHR,f=e.face;CHR=null;e.face=c.f0!=null?c.f0:f;try{drawBoss(e);}finally{CHR=c;e.face=f;}return;}
+ if(HUMB[e.bk]&&!e.cl0){drawHumBoss(e);return;}
  if(e.bk==='king'||e.bk==='belian'){drawKing(e);return;}
  if(e.bk==='guard'){drawGuardB(e);return;}if(e.bk==='vulca'){drawVulca(e);return;}
  const th=e.bk==='thorn',st=BALI[e.st]||e.st,po=bossPose(e),{lean,sqy,fz,fF,fS,jx,rock,tw,lift,fzR,fFR,roar}=po;
@@ -6250,6 +6252,18 @@ function openChoose(bonus){
  $('choose').hidden=false;
 }
 function gameOver(){G.state='dead';achBump('death',1);const c=stageEnd();$('deadStat').textContent=`STAGE ${stageOf(G.room).id}-${rIn(G.room)} · 처치 ${G.kills} · 번 금화 ${G.goldE||0} · 반출 +${c} G`;$('dead').hidden=false;playBgm('over');}
+// 12/06: 컷씬 영상 전부 미리 받기(처음 필살기에서 늦게 뜨던 것) — 받은 건 blob 주소로 바로 재생. 받는 동안 타이틀에 로딩바, 다 받으면(또는 25초 지나면) 시작 버튼 켜짐
+const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
+(function vPreload(){const L=[...Object.keys(BHUM).map(k=>'rl_vid/bcut_'+k+'.mp4'),...Object.keys(C2F).filter(w=>C2F[w]==='v').map(w=>'rl_vid/cut2_'+w+'.mp4')];
+ const sb=$('startBtn'),W=$('ldW'),bar=$('ldBar'),tx=$('ldTx');if(!window.fetch||!window.URL||location.protocol==='file:'){VLD.done=true;return;}
+ const pr=L.map(()=>0);let fin=0;sb.disabled=true;W.hidden=false;
+ const ui=()=>{const f=pr.reduce((a,b)=>a+b,0)/L.length;bar.style.width=Math.round(f*100)+'%';tx.textContent='불러오는 중 '+Math.round(f*100)+'%';};
+ const end=()=>{if(VLD.done)return;VLD.done=true;sb.disabled=false;W.hidden=true;};setTimeout(end,25000);
+ const one=async(p,i)=>{try{const r=await fetch(p);if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0;let b;
+   if(n&&r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;pr[i]=Math.min(.99,got/n);ui();}b=new Blob(ch,{type:'video/mp4'});}
+   else b=await r.blob();VBLOB[p]=URL.createObjectURL(b);const m=p.match(/bcut_(\w+)\.mp4/);if(m)BVOK[m[1]]=1;}catch(_){}
+  pr[i]=1;fin++;ui();if(fin>=L.length)end();};
+ let q=0;const run=async()=>{while(q<L.length){const i=q++;await one(L[i],i);}};for(let k=0;k<4;k++)run();})();
 $('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
 function openCsel(){if(G.state!=='play')return;CLK=null;if(!isOpen(clsKey())){SEL.c='sword';SEL.g='m';applySel();campSwap();}G.state='csel';touchAtk=mouseAtk=false;joy=null;roles.clear();P.buf=0;P.vx=P.vy=0;sfx('uiOpen');CCAT=-1;renderChars();$('csel').hidden=false;document.body.classList.add('ovcsel');}
@@ -6584,11 +6598,15 @@ const BXN={belian:{boss:'KING BELIAN',ko2:'심연의 왕 벨리안'}}; // 스테
 const BAU={};function bossArtURL(k){if(!BAU[k]){const c=document.createElement('canvas');bossArt(c,k);BAU[k]=c.toDataURL();}return BAU[k];}
 function bossBustFit(el,k,bu){const B=bu?[.5,.46,.98]:BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=(bw*.56-B[0]*w)+'px';el.style.top=(bh*.5-B[1]*h)+'px';}
-function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]||'thorn',st=BXN[k]||stageOf(G.room),el=$('bossIn'),im=$('bossImg'),c=$('bossC');bvPrep(k);
+// 12/06: 영상이 있으면 등장 띠를 16:9 상자(필살기 컷씬과 같은 크기)로 — 영상은 상자 안에 다 보이게(잘림 없음)
+function bossBox16(on){const cut=$('bCut'),el=$('bossIn');if(!cut)return;el.classList.toggle('bv16',!!on);if(!on){cut.style.left=cut.style.right=cut.style.width=cut.style.height='';return;}
+ const vw=innerWidth,vh=innerHeight,pt=vh>=vw;let bw,bh;if(pt){bw=vw*.94;bh=bw*9/16;}else{bh=vh*.62;bw=bh*16/9;if(bw>vw*.9){bw=vw*.9;bh=bw*9/16;}}
+ cut.style.left=Math.round((vw-bw)/2)+'px';cut.style.right='auto';cut.style.width=Math.round(bw)+'px';cut.style.height=Math.round(bh)+'px';}
+function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]||'thorn',st=BXN[k]||stageOf(G.room),el=$('bossIn'),im=$('bossImg'),c=$('bossC');bvPrep(k);bossBox16(BVOK[k]);
  let bv=$('bossVid');if(bv){bv.pause();bv.hidden=true;}
  if(BVOK[k]){if(!bv){bv=document.createElement('video');bv.id='bossVid';bv.muted=true;bv.playsInline=true;bv.setAttribute('playsinline','');bv.preload='auto';im.parentNode.appendChild(bv);}
-  const fit=()=>{const cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=bv.videoWidth||640,nh=bv.videoHeight||360,sc=Math.max(bw/nw,bh/nh)*1.04,w=nw*sc,h=nh*sc,F=BHUM[k].v;bv.style.width=w+'px';bv.style.height=h+'px';bv.style.left=clamp(bw*.56-F[0]*w,bw-w,0)+'px';bv.style.top=clamp(bh*.5-F[1]*h,bh-h,0)+'px';};
-  if(!bv.src.endsWith('bcut_'+k+'.mp4'))bv.src='rl_vid/bcut_'+k+'.mp4';bv.hidden=false;
+  const fit=()=>{const cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=bv.videoWidth||640,nh=bv.videoHeight||360,sc=Math.min(bw/nw,bh/nh),w=nw*sc,h=nh*sc;bv.style.width=w+'px';bv.style.height=h+'px';bv.style.left=(bw-w)/2+'px';bv.style.top=(bh-h)/2+'px';};
+  if(bv.dataset.k!==k){bv.dataset.k=k;bv.src=vsrc('rl_vid/bcut_'+k+'.mp4');}bv.hidden=false;
   const go=()=>{fit();try{bv.currentTime=0;}catch(_){}bv.playbackRate=1.2;setTimeout(()=>{if(G.bi){const p=bv.play();if(p&&p.catch)p.catch(()=>{});}},1250);};if(bv.readyState>=1)go();else bv.addEventListener('loadedmetadata',go,{once:true});}$('bNm').textContent=st.boss;$('bKo').textContent=st.ko2||'';
  $('bCut').style.setProperty('--bc',BCOL[k]||'255,170,90');el.hidden=false;
  if(BVOK[k]){im.hidden=true;c.hidden=true;}else if(BBIMG[k]){im.onload=()=>bossBustFit(im,k,1);im.src=BBIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k,1);}else if(BIMG[k]){im.onload=()=>bossBustFit(im,k);im.src=BIMG[k];im.hidden=false;c.hidden=true;if(im.complete&&im.naturalWidth)bossBustFit(im,k);}else{im.hidden=true;c.hidden=false;bossArt(c,k);bossBustFit(c,k);}
@@ -8331,6 +8349,45 @@ function crFrame(dt,L){const C=PRO.end.cr,c=$('proCr'),inn=c.firstChild,ed=c.las
  inn.style.transform='translateY('+Math.round(H-C.y)+'px)';if(C.done){C.dt+=dt;ed.classList.add('on');}endDraw(dt,L);}
 function crTap(){const C=PRO.end.cr;if(C.done){if(C.dt>.6){$('proCr').hidden=true;proEnd();}return;}C.sp=C.sp>1?1:4;}
 {const e0=proEnd;proEnd=function(){$('proCr').hidden=true;e0();};}
+// ===== 12/06: 인간형 보스 = 플레이어 클래스처럼(drawKnight·코드 생성 머리) — 클래스 틀(OUTF)·팔레트·얼굴·무기만 보스마다, 크기는 소형 1.45 · 중형 1.75 · 대형 2.1 =====
+// 몰락한 왕 벨리안(king, 중형)·심연의 왕 벨리안(belian, 대형, 천 년 전 같은 인물)·녹슨 근위대장(guard, 소형)·강철 대장장이 불카(vulca, 대형). 돌 간수·가시 간수는 괴물이라 그대로
+function crownHead(K,col,colD,gem,h){const pl=K.pal,pre=[],post=[],N=10,f0=.13,s0=.165,u0=h||7.4;
+ for(let i=0;i<N;i++){const a=i/N*TAU,a2=(i+1)/N*TAU,f=Math.cos(a)*f0,sd=Math.sin(a)*s0,fm=Math.cos((a+a2)/2)*f0,sm=Math.sin((a+a2)/2)*s0;
+  const b0=hP(K,f,sd,u0),b1=hP(K,Math.cos(a2)*f0,Math.sin(a2)*s0,u0),tp=hP(K,fm*1.06,sm*1.06,u0+3.4),g=hP(K,fm*1.03,sm*1.03,u0+.9);
+  (hDep(K,fm,sm)<0?pre:post).push(()=>{ctx.fillStyle=CO||col;ctx.beginPath();ctx.moveTo(b0[0],b0[1]+1.2);ctx.lineTo(b0[0],b0[1]);ctx.lineTo(tp[0],tp[1]);ctx.lineTo(b1[0],b1[1]);ctx.lineTo(b1[0],b1[1]+1.2);ctx.closePath();ctx.fill();
+   if(!CO){ln(b0,b1,1,colD);if(i%2===0)el(g[0],g[1],.8,.8,gem);}});}
+ return HQ(pre,post);}
+OUTF.bking=Object.assign({},OUTF.sword,{pal:{cape:'#3a1e5a',capeD:'#1e0e30',lin:'#7a4aa8',trim:'#e8c860',trimD:'#9a7428',gem:'#b08cff',acc:'#7a4aa8',accD:'#3a1e5a',accL:'#b08cff'},head:K=>crownHead(K,'#e8c860','#7a5418','#b08cff')});
+OUTF.bbelian=Object.assign({},OUTF.soul,{pal:{cape:'#261a32',capeD:'#120a1a',lin:'#d04ab8',trim:'#d04ab8',trimD:'#7a1a6a',acc:'#ff8ae0',accD:'#a02a90',accL:'#ffd0f4',gem:'#ff6ad8'},head:K=>crownHead(K,'#3a2a4a','#120a1a','#ff6ad8',7.6)});
+OUTF.bguard=Object.assign({},OUTF.gsword,{pal:{cape:'#5a2420',capeD:'#2a100e',lin:'#3a2618',trim:'#c89a5a',gem:'#e0603a',fur:'#8a7a6a',furD:'#5a4a3a',acc:'#a8907a',accD:'#5a4a3a'}});
+OUTF.bvulca=Object.assign({},OUTF.knuck,{head:null,pal:{trim:'#ffb040',acc:'#ff7a2a',accD:'#a83a12',accL:'#ffc070',wrap:'#4a3424',wrapD:'#2a1a12'}});
+Object.assign(HSTY,{bking:{m:{bang:'swept',len:-.8,side:-.6,fl:1,tips:1,asym:.3,gl:1}},bbelian:{m:{bang:'swept',len:-.98,side:-.85,fl:0,tips:1,asym:.4,gl:2}},
+ bguard:{m:{bang:'messy',len:-.5,side:-.3,fl:1,gl:0}},bvulca:{m:{bang:'spiky',len:-.4,side:-.1,fl:2,gl:0,crown:2}}});
+Object.assign(FACE,{bking:{m:{e:'lid',x:'scar'}},bbelian:{m:{e:'sharp',wing:1}},bguard:{m:{e:'fierce',x:'scar',nb:1}},bvulca:{m:{e:'fierce',x:'band',nb:1}}});
+BH37.bbelian_m='longX';
+const HUMB={
+ king:{id:'bking',w:'gsword',sc:1.75,helm:0,pal:{skin:'#e6c4ae',skinD:'#c49a86',hair:'#c8c8d8',hairL:'#f2f2ff',hairD:'#8a8aa0',hairO:'#4a4a5e',irisD:'#3a2a6a',iris:'#7a5ac0',irisL:'#b08cff',irisH:'#e4d6ff',
+  cloth:'#4a2a6a',clothL:'#7a4aa8',clothD:'#2a1440',steel:'#8a8aa8',steelL:'#b4b4cc',steelD:'#5a5a78',steelH:'#e0e0f0',steelK:'#2e2e44',blade:'#c4c0dc',bladeE:'#2a2440',bladeH:'#f4f0ff',glove:'#5a5a78',pants:'#2a1e3a',shoe:'#3a2a4a',shoeD:'#1e1426'}},
+ belian:{id:'bbelian',w:'gsword',sc:2.1,helm:0,pal:{skin:'#e0c0b4',skinD:'#b8948a',hair:'#2a1e3a',hairL:'#5a3a7a',hairD:'#160e22',hairO:'#0a0612',irisD:'#7a1060',iris:'#d04ab8',irisL:'#ff8ae0',irisH:'#ffd0f4',
+  cloth:'#2a1a3a',clothL:'#4a2a5e',clothD:'#140a1e',steel:'#4a3a5e',steelL:'#6e5a8a',steelD:'#2a1e3a',steelH:'#c8a0e0',steelK:'#140a1e',blade:'#e06ad0',bladeE:'#4a0a40',bladeH:'#ffd0f4',glove:'#2a1e3a',pants:'#1a1024',shoe:'#2a1e3a',shoeD:'#120a1a'}},
+ guard:{id:'bguard',w:'spear',sc:1.45,helm:1,pal:{skin:'#d8b098',skinD:'#b08470',hair:'#4a3a30',hairL:'#7a6250',hairD:'#2a2018',hairO:'#1a120c',irisD:'#3a2a1a',iris:'#8a5a2a',irisL:'#c88a4a',irisH:'#f0d0a0',
+  cloth:'#6a2a24',clothL:'#9a4a3a',clothD:'#3a1410',steel:'#9a7a5a',steelL:'#c8a07a',steelD:'#6a4a32',steelH:'#e8c8a0',steelK:'#3a2618',blade:'#b89878',bladeE:'#3a2618',bladeH:'#e8d0b0',glove:'#6a4a32',pants:'#3a2a24',shoe:'#4a3424',shoeD:'#2a1a12'}},
+ vulca:{id:'bvulca',w:'hammer',sc:2.1,helm:0,pal:{skin:'#d89a6a',skinD:'#a8704a',hair:'#d8502a',hairL:'#ff8a4a',hairD:'#8a2a12',hairO:'#4a1408',irisD:'#6a2a08',iris:'#e07a1a',irisL:'#ffb040',irisH:'#ffe0a0',
+  cloth:'#4a3424',clothL:'#7a5636',clothD:'#2a1a12',steel:'#5a5a6a',steelL:'#8a8a9a',steelD:'#3a3a4a',steelH:'#d0d0e0',steelK:'#1e1e2a',blade:'#6a6a7a',bladeE:'#1e1e2a',bladeH:'#ffb060',glove:'#3a3a4a',pants:'#3a2a20',shoe:'#2a1e16',shoeD:'#140e0a',metal:'#6a6a7a',metalD:'#2a2a36',wood:'#6a4a2a',woodD:'#3a2414'}}};
+function drawHumBoss(e){const H=HUMB[e.bk],sv={CH,g:SEL.g,PK,GEW,GWG,GPV,HR,HR2,HSCB,f0:HRF[0],f1:HRF[1]},bp=bossPose(e),sc=H.sc*(e.enr?1.04:1);
+ const mv=Math.hypot(e.vx||0,e.vy||0),st=(BALI[e.st]||e.st)==='chase'&&mv>.3?'run':'idle';
+ const p={x:e.x,y:e.y,z:(e.z||0)+Math.max(0,bp.lift)*.35,face:e.face,vx:e.vx||0,vy:e.vy||0,st,t:0,runP:T*7.5+(e.seed||0),cur:null,inv:0};
+ try{CH=Object.assign({},sv.CH||{},{id:H.id,w:H.w,helm:H.helm,n:''});SEL.g='m';PK=Object.assign({},PKB,HAIR.m,OUTF[H.id].pal,H.pal,{helm:!!H.helm});GEW=null;GWG=null;GPV=null;
+  HR=Math.round(9*sc);HR2=Math.round(8.4*sc*10)/10;HRF[0]=10.8*sc;HRF[1]=9.6*sc;HSCB=sc;
+  const o=knightPose0(p),fz=bp.fzR!=null?bp.fzR:bp.fz,k=clamp((fz-24)/90,0,1),fF=bp.fFR!=null?bp.fFR:bp.fF;
+  o.hZ+=20*k;o.swH=lerp(o.swH,0,k)+bp.tw*1.7;o.swE=lerp(o.swE,1.15,k)-(fF-.35)*1.3*(1-k);o.hF+=(fF-.35)*.45;o.lean+=bp.lean*.6;o.sqx*=bp.sqx;o.sqy*=bp.sqy;
+  if(bp.roar>0||bp.arms)o.oh=[.04,-.26,15+26*Math.max(bp.roar,bp.arms?1:0)];if(k>.5)o.two=.25;
+  const[gx,gy]=iso(e.x,e.y,0);shadow(e.x,e.y,.32*sc,0,.42);ctx.save();ctx.translate(gx+(bp.jx||0),gy);ctx.scale(sc,sc);ctx.translate(-gx,-gy);
+  try{drawKnight(p,o,PK);}finally{ctx.restore();}}
+ finally{CH=sv.CH;SEL.g=sv.g;PK=sv.PK;GEW=sv.GEW;GWG=sv.GWG;GPV=sv.GPV;HR=sv.HR;HR2=sv.HR2;HSCB=sv.HSCB;HRF[0]=sv.f0;HRF[1]=sv.f1;}}
+Object.assign(window.__qk,{humPv:(k,face,st,t)=>{const c=document.createElement('canvas');c.width=360;c.height=420;const g=c.getContext('2d');g.fillStyle='#3a3448';g.fillRect(0,0,360,420);const prev=ctx;ctx=g;
+  const e={type:'boss',bk:k,x:0,y:0,z:0,vx:0,vy:0,face:face,st:st||'idle',t:t||0,seed:1,r:.8,enr:false,land:0};if(st==='chase'){e.vx=Math.cos(face)*1.5;e.vy=Math.sin(face)*1.5;}
+  try{g.setTransform(WS,0,0,WS,180,380);withChr(e,()=>drawBoss(e));}finally{ctx=prev;CO=null;}return c.toDataURL();}});
 Object.assign(window.__qk,{k36:()=>({KRS,plan:G.plan,fcR:G.fcR,kind:G.map&&G.map.kind36,f36:STORY.f36}),setK:v=>{KRS=clamp(v,-100,100);try{localStorage.setItem('qk.curse.v1',String(KRS));}catch(e){}},kind:k=>{G.forceKind=k||null;},
  ending:v=>endStart(v||'dawn',()=>{}),crSkip:()=>{if(PRO.end){PRO.i=ENDS[PRO.end.v].length-1;crStart();}},bossAsk:id=>bossAsk(id||2),fairyAsk:()=>fairyAsk(),f36Reset:()=>{STORY.f36={};storySave();},clear:()=>openClear(),RPS});
 })();
