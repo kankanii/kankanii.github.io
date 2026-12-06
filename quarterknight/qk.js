@@ -2307,8 +2307,8 @@ const BHUM={stone:{st:'knuck',v:[.52,.4]},thorn:{st:'whip',v:[.5,.36]},king:{st:
 function bvPrep(k){if(!BHUM[k]||BVTRY[k])return;BVTRY[k]=1;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src='rl_vid/bcut_'+k+'.mp4';try{v.load();}catch(_){}}
 function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v','rl_vid/bcut_'+b.k+'.mp4']};C2.kit='';c2Show();
- const el=$('ultIn');el.className='ul';el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');
- setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');},C2T+150);return true;}
+ const el=$('ultIn');el.className='ul';el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
+ setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');el.style.top='';},C2T+150);return true;}
 // 보스 그림: 머리~가슴이 띠를 채우게(그림 위쪽 가운데)
 const BUF={stone:[.56,.25],thorn:[.56,.19],king:[.52,.2],belian:[.49,.14],guard:[.5,.13],vulca:[.36,.22]}; // 보스 그림 속 얼굴 자리(가로, 세로 비율)
 function buImgFit(im,k,bu){const f=bu?[.5,.32]:BUF[k]||[.5,.25],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||688,nh=im.naturalHeight||880,hd=bh*(bu?1.25:1.8),wd=hd*nw/nh;
@@ -3187,7 +3187,13 @@ function ultImgFit(im,side){const f=UFACE[CH.id+'_'+SEL.g],box=im.parentNode.get
  im.style.width=wd+'px';im.style.height=hd+'px';im.style.left=(bw*.5-mx*wd)+'px';im.style.top=(bh*(full?.36:.38)-fy*hd)+'px';im.style.transform=side==='r'?'scaleX(-1)':'none';}
 // 컷씬: 어두운 사선 띠(캔버스 uBand) 위로 일러스트 상반신(얼굴 중심)이 크게 들어와 지나감 + 큰 이름(도장 찍듯)
 // 29차: 시전 직후 컷씬 = 영상 컷씬(c2Show, 세상 멈춘 동안 C2T). 예전 일러스트 띠(#ultIn)와 발동 뒤 두 번째 컷씬은 안 씀(공격 모션을 가려서). 영상 조각이 없는 키트(궁수)는 바로 발동
-function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;if(PRV.on)return;try{if(c2Prep()){c2Show();U.cutT=C2T/1000;}}catch(_){}}
+function ultCut(){U.band=null;U.cutT=0;const el=$('ultIn');if(el)el.hidden=true;if(PRV.on)return;try{if(c2Prep()){c2Show();U.cutT=C2T/1000;ultNmShow();}}catch(_){}}
+// 12/06: 이름 띠를 컷씬 상자 바로 아래에 붙이고, 화면 폭을 넘으면 글자 크기를 줄임
+function unmPos(){const el=$('ultIn'),nm=$('ultNm'),w=$('c2w');if(!el||!nm)return;nm.style.fontSize='';{const vw=innerWidth,vh=innerHeight,pt=vh>=vw;let bh;if(pt)bh=vw*.94*9/16;else{bh=vh*.62;if(vh*.62*16/9>vw*.9)bh=vw*.9*9/16;}const bot=(pt?.44:.5)*vh+bh/2;el.style.top=Math.round(Math.min(vh-60,bot+8))+'px';}
+ const mw=innerWidth*.94,sw=nm.scrollWidth;if(sw>mw){const fs=parseFloat(getComputedStyle(nm).fontSize);nm.style.fontSize=Math.floor(fs*mw/sw)+'px';}}
+// 12/06: 클래스 컷씬 아래 가운데에 클래스 이름(작게) + 필살기 이름(크게) — 보스 영상 컷씬과 같은 자리(unmOnly)
+function ultNmShow(){const el=$('ultIn'),d=U.d;if(!el||!d||!d.n)return;el.className='ul';el.style.setProperty('--uc',U.col);$('ultNm').innerHTML='<small>'+(CH.n||'')+'</small>'+d.n;$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
+ const tk=C2.tok;setTimeout(()=>{if(!G.bu)el.hidden=true;el.classList.remove('unmOnly');el.style.top='';$('ultNm').textContent='';},C2T+150);}
 // ===== 27차: 필살기 두 번째 컷씬 =====
 // 첫 컷씬(#ultIn) 뒤 발동 순간에 1.25초. 키트마다 공격 모양을 따라 다른 조각: 가로로 베는 띠·가운데 세로선이 갈라짐·아래에서 솟음·사선·조준 확대·위에서 떨어짐·가운데서 터짐·조여 드는 원·내리꽂힘·흔들림·네 칸·세 줄 발톱
 // 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)도 시전 컷씬 = 눈 영상(29차, 발동 중 눈 띠는 미리보기에서만)
@@ -3885,12 +3891,19 @@ function hsMore(){const p=P,s=p.sd;if(!s||!s.hs||p.hsI==null||p.hsI<0)return fal
 function hsEnd(){const p=P;if(p.hsI==null||p.hsI<0)return;const s=p.sd,el=T-p.hsT0,ex=s&&s.hs?Math.max(0,el-(p.hsB==null?el:p.hsB))*s.hs.cd:0;if(ex>0)p.cdk[p.hsI]+=ex;p.hsI=-1;}
 
 // ---- 건 카타(쌍권총사): 제자리에서 몸을 돌리며 가까운 적부터 360° 자동 난사, 꾹 유지 ----
-function startKata(s){const p=P;p.st='kata';p.t=0;p.kF=0;p.kI=0;p.kA=p.face;p.kB=p.face+PI_;p.kTot=0;p.kF0=p.face;p.kD=p.face;p.kPs=0;p.vx*=.2;p.vy*=.2;sfx('swing3');const K=KF();uDRing(p.x,p.y,1.4,K.b,.3,2);}
+function startKata(s){const p=P;p.st='kata';p.t=0;p.kF=0;p.kI=0;p.kA=p.face;p.kB=p.face+PI_;p.kTot=0;p.kF0=p.face;p.kD=p.face;p.kPs=0;p.vx*=.2;p.vy*=.2;sfx('swing3');const K=KF();uDRing(p.x,p.y,1.4,K.b,.3,2);
+ for(const bk of[1,0])FX.push({k:'uL',t:0,dur:99,dy:()=>P.y+(bk?-.02:.02),draw:f=>{if(P.st!=='kata'){f.dur=0;return;}kataWind(bk,f.t,K);}});}
+// 12/06: 건 카타 회오리 — 몸을 감싸는 깔때기(층마다 다른 반지름·속도로 도는 바람 줄, 뒤 반은 캐릭터 뒤·앞 반은 앞) + 층 끝 1px 칸 맞춤
+function kataWind(bk,t,K){const[sx,sy]=iso(P.x,P.y,0),fi=Math.min(1,t/.15);ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='butt';
+ for(let L=0;L<7;L++){const z=4+L*7.5,rx=(.42+L*.085)*TX,ry=rx*.45,sp=T*(15+L*1.6)+L*.9,cy=sy-z;
+  for(let k=0;k<3;k++){let a0=sp+k*TAU/3,a1=a0+1.5;const seg=[];for(let i=0;i<=10;i++){const a=a0+(a1-a0)*i/10,sa=Math.sin(a);if(bk?sa>0:sa<=0)continue;seg.push([Math.round(sx+Math.cos(a)*rx),Math.round(cy-sa*ry)]);}
+   if(seg.length<2)continue;const al=(bk?.5:.9)*fi*(1-L*.06);ctx.strokeStyle=`rgba(${k?K.b:'255,255,255'},${al})`;ctx.lineWidth=k?2.6:1.6;ctx.beginPath();ctx.moveTo(seg[0][0],seg[0][1]);for(const q of seg)ctx.lineTo(q[0],q[1]);ctx.stroke();}}
+ ctx.restore();}
 // 31차: 빙빙 돌지 않고 0.22초마다 새 자세로 홱 — 몸·머리가 오른손 총구 쪽을 보고, 왼손은 다른 쪽을 겨눔(총알은 안 보임, 판정은 둘레 펄스)
 function updKata(dt,mv,wx,wy){const p=P,s=p.sd,K=KF();
  if(mv){const k=1-Math.exp(-8*dt);p.vx=lerp(p.vx,wx*S.spd*.3,k);p.vy=lerp(p.vy,wy*S.spd*.3,k);}else{const f=Math.exp(-12*dt);p.vx*=f;p.vy*=f;}
- p.kPs-=dt;if(p.kPs<=0){p.kPs=.22/Math.min(1.6,aspdNow());p.kD=p.kD+(Math.random()<.5?1:-1)*rnd(1,2.6);p.kA=p.kD+rnd(-.2,.2);p.kB=p.kD+(Math.random()<.5?1:-1)*rnd(1.1,2.3);}
- {let d=p.kD-p.face;d=Math.atan2(Math.sin(d),Math.cos(d));p.face+=d*(1-Math.exp(-28*dt));}p.kF-=dt;
+  // 12/06: 홱홱 대신 빠르게 계속 회전(초당 약 2.6바퀴) — 양손 총구는 몸 앞·뒤로
+ p.kD+=dt*TAU*2.6*Math.min(1.5,aspdNow());p.face=p.kD;p.kA=p.kD+rnd(-.15,.15);p.kB=p.kD+PI_+rnd(-.15,.15);p.kF-=dt;
  while(p.kF<=0){p.kF+=s.iv/aspdNow();p.kTot++;const sd=p.kTot%2?1:-1;
   // 쏠 때마다 그 손의 총구를 새 방향으로(몸 기준 앞 반원 + 가끔 뒤로 넘겨 쏘기)
   const na=(sd>0?p.kA:p.kB)+rnd(-.12,.12);
