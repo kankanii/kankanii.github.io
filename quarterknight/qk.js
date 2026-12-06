@@ -4857,12 +4857,14 @@ const OUTF={
    if(fsy>-.3){const x=bx+fsx*tw*.42,y=by-3*o.sqy;poly([[x-4.6,y-4],[x+4.6,y-4],[x+3.6,y+2.6],[x,y+4.2],[x-3.6,y+2.6]],grad(x-4,y-4,x+4,y+4,pal.steelL,pal.steelD));if(!CO){el(x,y-.4,1.5,1.4,pal.gem);el(x-.4,y-.9,.6,.5,'#ffffff');ln([x-4.6,y-4],[x+4.6,y-4],1,pal.trim);}}
    oBelt(K,pal.steelD,pal.steelL,pal.gem,1.6);},
   over(K){const{bx,by,o,pal,W3,p,dx,dy,px,py,z}=K;
-   oRibbon(K,{s:W3(-.06,.07,24),x:p.x-dx*.06+px*.07,y:p.y-dy*.06+py*.07,z:z+24-o.bob},{n:6,sg:.07,w0:3.4,w1:2,col:pal.acc,colL:pal.accL,drop:2.1,f:8});
-   oRibbon(K,{s:W3(-.06,-.05,23.5),x:p.x-dx*.06-px*.05,y:p.y-dy*.06-py*.05,z:z+23.5-o.bob},{n:5,sg:.06,w0:3,w1:1.8,col:pal.accD,drop:2.4,ph:1.3,f:8.6});
+   oRibbon(K,{s:W3(-.1,.05,19),x:p.x-dx*.1+px*.05,y:p.y-dy*.1+py*.05,z:z+19-o.bob},{n:6,sg:.07,w0:3.4,w1:2,col:pal.acc,colL:pal.accL,drop:2.1,f:8});
+   oRibbon(K,{s:W3(-.1,-.04,18.6),x:p.x-dx*.1-px*.04,y:p.y-dy*.1-py*.04,z:z+18.6-o.bob},{n:5,sg:.06,w0:3,w1:1.8,col:pal.accD,drop:2.4,ph:1.3,f:8.6});
    el(bx,by-8.6*o.sqy,5.6,2.4,pal.acc);},
   head(K){const pl=K.pal,pre=[],post=[];
-   const band=()=>{const q=[];for(let i=0;i<=8;i++){const a=-PI_*.55+i/8*PI_*1.1;q.push(hP(K,Math.cos(a)*.2,Math.sin(a)*.21,6.5));}polyS(q,1.6,pl.steelL);};
-   for(const sd of[-1,1]){const b=hP(K,-.01,sd*.21,7),m=hP(K,-.05,sd*.3,8.4),t=hP(K,-.12,sd*.35,10.2);(hDep(K,-.05,sd*.22)<0?pre:post).push(()=>{ln(b,m,2.8,pl.accD);ln(m,t,1.7,pl.accD);if(!CO){ln(b,m,1,pl.accL);el(b[0],b[1],1.4,1.4,pl.steelL);}});}
+   // 12/06: 서클렛을 이마 피부가 아닌 머리카락 위로(앞은 살짝 V로 내려와 보석) · 머리 폭에 맞게 · 날개는 관자놀이에서 작게 뒤로
+   const band=()=>{const q=[];for(let i=0;i<=10;i++){const a=-PI_*.5+i/10*PI_;q.push(hP(K,Math.cos(a)*.1,Math.sin(a)*.15,8.6-Math.cos(a)**4*.4));}polyS(q,1.4,pl.steelL);
+    if(!CO&&hDep(K,.16,0)>=0){const g=hP(K,.105,0,8.1);el(g[0],g[1],1.5,1.5,pl.accD);el(g[0],g[1],1,1,pl.acc);el(g[0]-.4,g[1]-.5,.45,.45,'#ffffff');}};
+   for(const sd of[-1,1]){const b=hP(K,-.01,sd*.15,8.6),m=hP(K,-.05,sd*.17,9.4),t=hP(K,-.1,sd*.175,10.2);(hDep(K,-.05,sd*.2)<0?pre:post).push(()=>{ln(b,m,2.2,pl.accD);ln(m,t,1.3,pl.accD);if(!CO){ln(b,m,.9,pl.accL);el(b[0],b[1],1.1,1.1,pl.steelL);}});}
    post.push(band);return HQ(pre,post);}},
  // 석궁수: 숲의 순찰자 — 잎 모양 단의 녹색 어깨 망토 + 등 두건, 가죽 조끼·교차 끈, 등 화살통, 깃털 모자. 여: 잎 머리띠 + 땋은 머리
  xbow:{pal:{trim:'#ffc85a',acc:'#e0475f',accL:'#fbf5ea',lin:'#1d5030',cape:'#2f8a46',capeD:'#1d5030'},
