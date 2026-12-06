@@ -3742,7 +3742,8 @@ function kImpact(x,y,R,big){const K=KF();uLight(x,y,K.b,R*(big?1.5:1.1),big?.55:
 function kHit(x,y,z,crit,tier){const K=KF(),[ax,ay]=iso(P.x,P.y,0),[bx,by]=iso(x,y,0),big=tier&&tier!=='light';
  kParts(x,y,z,(big?5:3)+(crit?3:0),K.m,Math.atan2(y-P.y,x-P.x),big?1.2:1);if(crit||tier==='skill')uPix(x,y,z,crit?6:3,K.a);return Math.atan2(by-ay,bx-ax)||0;}
 // 타격 모양(Squash & Stretch): x 십자 베기 · pierce 늘어난 찌르기 · claw 세 줄 · burst 터짐 · petal 꽃잎 · cres 초승달 · 그 외 별
-function kHitDraw(f){const k=f.t/f.dur,[sx,sy]=iso(f.x,f.y,f.z),r=(9+16*eOut(k))*f.s,c=f.c||'255,255,240',a=1-k,W=tintW(c,.45); // 27차: 가운데도 흰색 대신 키트 색을 옅게ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(sx,sy);
+function kHitDraw(f){const k=f.t/f.dur,[sx,sy]=iso(f.x,f.y,f.z),r=(9+16*eOut(k))*f.s,c=f.c||'255,255,240',a=1-k,W=tintW(c,.45); // 27차: 가운데도 흰색 대신 키트 색을 옅게
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(sx,sy); // 12/07: 이 줄이 주석 뒤에 붙어 있어 이동이 안 돼 맵 왼쪽 위(0,0)에 그려지던 것 고침
  if(f.ring){ctx.strokeStyle=`rgba(${c},${.75*a})`;ctx.lineWidth=2.2*a+.6;ctx.beginPath();ctx.ellipse(0,0,r*1.15,r*.88,0,0,TAU);ctx.stroke();}
  ctx.rotate(f.a||0);
  if(f.sh==='x'){for(const s of[-1,1]){ctx.save();ctx.rotate(s*.8);const L=r*1.25,w=3.4*a+1;ctx.fillStyle=`rgba(${c},${.9*a})`;ctx.beginPath();ctx.moveTo(-L,0);ctx.lineTo(0,-w);ctx.lineTo(L,0);ctx.lineTo(0,w);ctx.closePath();ctx.fill();ctx.fillStyle=`rgba(${W},${a})`;ctx.fillRect(-L*.7,-.6,L*1.4,1.2);ctx.restore();}}
