@@ -5018,25 +5018,52 @@ const OUTF={
 const GSF=['bbelian_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
- const L={};for(const nm in F){const m=nm.match(/^([A-Z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
+ const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
 function gsOf(id,g){if(SDOFF===2)return null;return GSM[id+'_'+g]||null;}
-const GSDIR=['S','SE','E','NE','N'],GSFB={S:['SE'],SE:['S','E'],E:['SE','NE','S'],NE:['N','E'],N:['NE']};
-// 지금 보여 줄 프레임 고르기: 동작 → 방향 걷기/서기
-function gsPick(M,K,act,t){const{fsx,fsy,p}=K,mir=fsx<-.05;
- if(act&&M.L[act]){const L=M.L[act];return{v:L[Math.min(L.length-1,Math.floor(t*10))%L.length],mir};}
- const a=Math.abs(Math.atan2(fsx,fsy)),d=GSDIR[clamp(Math.round(a/(Math.PI/4)),0,4)];let L=M.L[d];if(!L)for(const f of GSFB[d])if(M.L[f]){L=M.L[f];break;}if(!L)L=M.L.S||Object.values(M.L)[0];
- const mv=Math.hypot(p.vx||0,p.vy||0)>.3,i=mv?Math.floor((p.runP||T*8)*.9)%L.length:(Math.floor(T*1.6)%2&&L.length>1?1:0);return{v:L[i],mir};}
+const GSDIR=['S','SE','E','NE','N'],GSFB={S:['SE'],SE:['S','E'],E:['SE','NE','S'],NE:['N','E'],N:['NE']},GSMEM=new WeakMap();
+// 12/07 프레임 이음: 동작은 경과 시간(p.t)으로 준비→타격→마무리 프레임을 차례로, 프레임이 바뀔 땐 짧게 겹쳐 바꿈(GSX),
+// 그 위에 코드 캐릭터와 같은 자세 뼈대(knightPose: 숙임 lean·늘이기 sqx/sqy·손 높이 hZ·출렁 bob)로 그림을 허리에서 굽히고 늘임(gsRig).
+const GSX=.09;
+function gsL(M,n){return M.L[n]&&M.L[n].length?M.L[n]:null;}
+function gsDir(M,fsx,fsy){const a=Math.abs(Math.atan2(fsx,fsy));if(gsL(M,'Si')||gsL(M,'Sw')){return a<Math.PI*.3?'S':a>Math.PI*.72?'N':'E';}
+ return GSDIR[clamp(Math.round(a/(Math.PI/4)),0,4)];}
+// 동작별 프레임 순서: [프레임 이름, 끝나는 시각(초)] … 마지막은 계속
+const GSSEQ={A:[['A1',.07],['A0',.2],['A2',9]],A2:[['A1',.07],['A2',.2],['A0',9]],K:[['C0',.14],['K0',.32],['C2',9]],C:[['C0',.16],['C1',.5],['C2',9]],
+ H:[['H0',.1],['H1',9]],D:[['H0',.12],['D0',9]],U:[['U0',.35],['U2',.7],['U1',9]],Dh:[['Dh0',9]],J:[['J1',9]]};
+const GSST={A:.055,K:.08,C:.09,H:.08,D:.12,U:.15};
+function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy),boss=p.bst!=null;
+ if(act&&d==='N'&&/^[AKC]$/.test(act)&&gsL(M,'Ni'))act=null; // 뒤를 볼 땐 뒷모습 그대로 + 자세로 동작
+ if(act){const AL=gsL(M,act);if(AL&&AL.length>=4){const st=GSST[act]||.07;return{v:AL[Math.min(AL.length-1,Math.floor(t/st))],mir,d,act:1};} // 세분화 시트: 단계별로 차례로, 마지막 프레임 유지
+  const sq=GSSEQ[act==='A'&&mem.n%2?'A2':act]||[[act+'0',9]];for(const[nm,e]of sq){if(t<e||e===9){const L=M.F[nm]?[M.F[nm]]:gsL(M,nm.replace(/\d+$/,''));if(L)return{v:L[0],mir,d,act:1};break;}}
+  const L=gsL(M,act);if(L)return{v:L[Math.min(L.length-1,Math.floor(t*10))%L.length],mir,d,act:1};}
+ const mv=Math.hypot(p.vx||0,p.vy||0)>.3;
+ if(gsL(M,d+'i')){const L=mv?(gsL(M,d+(boss?'w':'r'))||gsL(M,d+'w')||gsL(M,d+'i')):gsL(M,d+'i');
+  const i=mv?Math.floor(((p.runP||T*8)/(Math.PI*2))*L.length*1.0+L.length*8)%L.length:(()=>{const n=L.length,f=Math.floor(T*5)%(n*2-2||1);return f<n?f:n*2-2-f;})();return{v:L[i],mir,d};}
+ let L=M.L[d];if(!L)for(const f of GSFB[d]||[])if(M.L[f]){L=M.L[f];break;}if(!L)L=M.L.S||M.L.Si||Object.values(M.L)[0];
+ const i=mv?Math.floor((p.runP||T*8)*.9)%L.length:(Math.floor(T*1.6)%2&&L.length>1?1:0);return{v:L[i],mir,d};}
 function gsAct(p){const s=p.bst||p.st;if(!s)return null;
- if(s==='dead')return'D';if(s==='hurt'||s==='stun')return'H';if(s==='ult')return'U';if(/^(auto|atk|charge|kata|swing|slash|spin|lunge|counter|burst|grab|act)$/.test(s))return'A';if(s==='skill'||s==='skc')return'K';if(s==='cast'||s==='parry'||s==='gguard')return'C';
- if(p.bst&&!/idle|chase|walk|run|wait|intro|back/.test(s))return /cast|roar|summon|call|orb|rain|nova/.test(s)?'C':'A';return null;}
+ if(s==='dead')return'D';if(s==='hurt'||s==='stun')return'H';if(s==='ult')return'U';if(s==='dash')return'Dh';if(/^(auto|atk|charge|kata|swing|slash|spin|lunge|counter|burst|grab|act)$/.test(s))return'A';if(s==='skill'||s==='skc')return'K';if(s==='cast'||s==='parry'||s==='gguard')return'C';
+ if(p.bst&&!/idle|chase|walk|run|wait|intro|back/.test(s))return /cast|roar|summon|call|orb|rain|nova/.test(s)?'C':'A';if((p.z||0)>3)return'J';return null;}
+// 자세 뼈대 → 그림 변형 값(그림 좌표: 오른쪽이 앞)
+function gsPose(o,fsx,fsy,isAct){const side=Math.min(1,Math.abs(fsx)*1.3),fr=1-side,ln=clamp(o.lean||0,-14,16),up=clamp(((o.hZ||15)-15)/10,-.6,1.4);
+ return{rot:ln*.011*side,bend:ln*.022*side+(isAct?0:0),sqx:1+((o.sqx||1)-1)*.8,sqy:(1+((o.sqy||1)-1)*.8)*(1-Math.abs(ln)*.004*fr),up:1+up*.05-(ln>0?ln*.004*fr:0),bob:o.bob||0};}
+// 허리(발에서 45% 위)를 기준으로 아래는 그대로, 위는 굽히고(bend) 늘여서(up) 그림. s = 그림 1칸의 화면 크기
+function gsRig(g,img,iw,ih,ax,ay,s,R,mir){const pv=Math.max(1,Math.round(ay*.55));
+ g.save();g.scale(mir,1);if(R.rot)g.rotate(R.rot);g.scale(R.sqx,R.sqy);
+ g.drawImage(img,0,pv,iw,ih-pv,-ax*s,(pv-ay)*s,iw*s,(ih-pv)*s);
+ g.translate(0,(pv-ay)*s);if(R.bend)g.rotate(R.bend);if(R.up!==1)g.scale(1,R.up);g.drawImage(img,0,0,iw,pv+1,-ax*s,-pv*s,iw*s,(pv+1)*s);g.restore();}
 // drawKnight 좌표계(발=gx,gy-z)에서 호출. 크기: 정면 키 M.H칸 = 44 화면 칸(보스는 몸 배율만큼 더)
-function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsAct(p),{v,mir:mr}=gsPick(M,K,act,p.bt!=null?p.bt:(p.t||0)),mir=mr?-1:1;
- const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,s=Math.hypot(m.a,m.b),k=44/M.H*s/(WS*BSC),bob=(o.bob||0)*s*.4;
+function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsAct(p),key=p.key||p;let mem=GSMEM.get(key);if(!mem){mem={st:null,n:0,v:null,pv:null,ft:-9};GSMEM.set(key,mem);}
+ const st=p.bst||p.st;if(st!==mem.st){if(/^(atk|auto)$/.test(st))mem.n++;mem.st=st;}
+ const tt=p.bt!=null?p.bt:(p.t||0),pk=gsPick(M,K,act,tt,mem),v=pk.v,mir=pk.mir?-1:1;
+ if(v!==mem.v){mem.pv=mem.v;mem.pm=mem.mir;mem.v=v;mem.mir=mir;mem.ft=T;}const xa=mem.pv?clamp((T-mem.ft)/GSX,0,1):1;
+ const R=gsPose(o,K.fsx,K.fsy,pk.act);
+ const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,sc=Math.hypot(m.a,m.b),k=44/M.H*sc/(WS*BSC),bob=R.bob*sc*.4;
  const Hl=v.h*k,lc=sdLow(v,Math.round(Hl)),lk=lc.height/v.h;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(Math.round(X),Math.round(Y-bob));ctx.scale(mir,1);ctx.imageSmoothingEnabled=false;ctx.drawImage(CO?sdTint(lc,CO,v.tint):lc,Math.round(-v.ax*lk),Math.round(-v.ay*lk),lc.width,lc.height);ctx.restore();
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(Math.round(X),Math.round(Y-bob));ctx.imageSmoothingEnabled=false;gsRig(ctx,CO?sdTint(lc,CO,v.tint):lc,lc.width,lc.height,v.ax*lk,v.ay*lk,1,R,mir);ctx.restore();
  if(!SPR||CO||(SPT.g&&!(SPT.k>1)))return;
- const x0=Math.floor(X-Math.max(v.ax,v.w-v.ax)*k-3),x1=Math.ceil(X+Math.max(v.ax,v.w-v.ax)*k+3),y0=Math.floor(Y-bob-v.ay*k-3),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+3);
- const e={v,mir,X:Math.round(X),Y:Math.round(Y-bob),ang:0,sh:0,sqx:1,sqy:1,Hl,k,ay:v.ay,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
+ const ext=Math.max(v.ax,v.w-v.ax)*k*1.15+Math.abs(R.bend)*v.h*k*.6+4,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.12-5),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+4);
+ const e={v,mir,X:Math.round(X),Y:Math.round(Y-bob),ang:0,sh:0,sqx:1,sqy:1,Hl,k,ay:v.ay,R,pv:xa<1?mem.pv:null,pm:mem.pm,xa,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
 // ===== 12/06 복셀 캐릭터(스프라이트 스태킹) =====
 // tools/rl_vox.py가 도트 3면도로 깎은 부위별 복셀(머리·몸·팔·다리)을 방향(VXN)마다 한 번 그려 두고(레이 마칭, 1칸=화면 1칸),
 // drawKnight의 뼈대(걸음 위상·손 위치·무기)에 붙여 그림. 팔·다리는 어깨/엉덩이를 축으로 손·발 쪽으로 돌림(RotSprite식 칸 회전).
@@ -6135,7 +6162,9 @@ function sdDraw(e,dst,K,dx,dy){if(!SDT){SDT=document.createElement('canvas');SDM
   const tw=e.rw*K,th=e.rh*K;if(SDT.width<tw)SDT.width=tw;if(SDT.height<th)SDT.height=th;const g=SDT.getContext('2d');
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,tw,th);g.setTransform(K,0,0,K,-e.rx*K,-e.ry*K);
   g.translate(e.X,e.Y);if(e.ang)g.rotate(e.ang);g.transform(1,0,e.sh,1,0,0);g.scale(e.mir*e.sqx,e.sqy);const k=e.k||e.Hl/e.v.h;g.imageSmoothingEnabled=k*K<.99;g.imageSmoothingQuality='high';
-  if(e.k){g.setTransform(1,0,0,1,0,0);const ox=Math.round((e.X-e.rx)*K),oy=Math.round((e.Y-e.ry)*K),kk=Math.max(1,Math.round(e.k*K));g.translate(ox,oy);g.scale(e.mir,1);g.drawImage(e.v.img,-Math.round(e.v.ax*kk),-Math.round(e.ay*kk),e.v.w*kk,e.v.h*kk);}
+  if(e.k){g.setTransform(1,0,0,1,0,0);const ox=Math.round((e.X-e.rx)*K),oy=Math.round((e.Y-e.ry)*K),kk=Math.max(1,Math.round(e.k*K));g.translate(ox,oy);g.imageSmoothingEnabled=false;
+   if(e.R){if(e.pv){g.globalAlpha=1-e.xa;gsRig(g,e.pv.img,e.pv.w,e.pv.h,e.pv.ax,e.pv.ay,kk,e.R,e.pm||e.mir);g.globalAlpha=e.xa;}gsRig(g,e.v.img,e.v.w,e.v.h,e.v.ax,e.v.ay,kk,e.R,e.mir);g.globalAlpha=1;}
+   else{g.scale(e.mir,1);g.drawImage(e.v.img,-Math.round(e.v.ax*kk),-Math.round(e.ay*kk),e.v.w*kk,e.v.h*kk);}}
   else g.drawImage(e.v.img,-e.v.ax*k,-e.Hl,e.v.w*k,e.Hl);
   SDM.width=e.rw;SDM.height=e.rh;const mg=SDM.getContext('2d'),md=mg.createImageData(e.rw,e.rh),d=md.data;for(let i=0;i<e.occ.length;i++)if(!e.occ[i])d[i*4+3]=255;mg.putImageData(md,0,0);
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=false;g.drawImage(SDM,0,0,tw,th);g.globalCompositeOperation='source-over';
@@ -8594,7 +8623,7 @@ const HUMB={
   cloth:'#5a3e2a',clothL:'#7a5636',clothD:'#33221a',steel:'#3a3438',steelL:'#5a5258',steelD:'#241f24',steelH:'#8a8090',steelK:'#141012',glove:'#2a2628',pants:'#2a2224',shoe:'#2e2a2c',shoeD:'#141012',hamK:'#141012',hamM:'#3a3438',hamH:'#6a6268',hamR:'#ff8a2a',hamG:'#ffd070',hamBox:1,leather:'#5a3e2a',leatherD:'#33221a'}}};
 function drawHumBoss(e){const H=HUMB[e.bk],sv={CH,g:SEL.g,PK,GEW,GWG,GPV,HR,HR2,HSCB,f0:HRF[0],f1:HRF[1]},bp=bossPose(e),sc=H.sc*(e.enr?1.04:1);
  const mv=Math.hypot(e.vx||0,e.vy||0),st=(BALI[e.st]||e.st)==='chase'&&mv>.3?'run':'idle';
- const p={x:e.x,y:e.y,z:(e.z||0)+Math.max(0,bp.lift)*.35,face:e.face,vx:e.vx||0,vy:e.vy||0,st,t:0,runP:T*7.5+(e.seed||0),cur:null,inv:0,bst:BALI[e.st]||e.st,bt:e.t||0};
+ const p={x:e.x,y:e.y,z:(e.z||0)+Math.max(0,bp.lift)*.35,face:e.face,vx:e.vx||0,vy:e.vy||0,st,t:0,runP:T*7.5+(e.seed||0),cur:null,inv:0,bst:BALI[e.st]||e.st,bt:e.t||0,key:e};
  try{CH=Object.assign({},sv.CH||{},{id:H.id,w:H.w,helm:H.helm,n:''});SEL.g='m';PK=Object.assign({},PKB,HAIR.m,OUTF[H.id].pal,H.pal,{helm:!!H.helm});GEW=null;GWG=null;GPV=null;
   HR=Math.round(9*sc);HR2=Math.round(8.4*sc*10)/10;HRF[0]=10.8*sc;HRF[1]=9.6*sc;HSCB=sc;
   const o=knightPose0(p),fz=bp.fzR!=null?bp.fzR:bp.fz,k=clamp((fz-24)/90,0,1),fF=bp.fFR!=null?bp.fFR:bp.fF;
