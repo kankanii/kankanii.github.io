@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="676271a";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="b718509";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -175,15 +175,13 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 #bossIn.on .bcut{animation:bcIn 1.75s cubic-bezier(.2,.8,.3,1) 1.3s forwards}
 @keyframes bcIn{0%{transform:translate(110%,-50%)}11%{transform:translate(-1.5%,-50%)}15%{transform:translate(0,-50%)}84%{transform:translate(0,-50%);opacity:1}100%{transform:translate(-112%,-50%);opacity:.9}}
 .bband{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%);background:radial-gradient(ellipse at 56% 40%,rgba(var(--bc),.5),rgba(26,14,30,.96) 64%),#120c1e}
-.bband::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(var(--bc),.07) 9px 10px)}
-.bband::after{content:'';position:absolute;inset:-40px;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(255,255,255,.13) 30px 32px,transparent 32px 61px);mix-blend-mode:screen;animation:bsp .26s linear infinite}
 @keyframes bsp{to{transform:translateX(-61px)}}
 .bimg{position:absolute;inset:0}
 #bossIn.on .bimg{animation:bpan 1.75s linear 1.3s both}
 @keyframes bpan{0%{transform:translateX(7%) scale(1.1)}100%{transform:translateX(-5%) scale(1.02)}}
 .bimg img,.bimg canvas,.bimg video{position:absolute;max-width:none;max-height:none;image-rendering:auto;filter:drop-shadow(0 0 14px rgba(var(--bc),.55))}
 .bimg canvas{image-rendering:pixelated}
-#bossIn.bv16 .bimg{animation:none!important}#bossIn.bv16 .bband{clip-path:none}#bossIn.bv16 .bimg video{filter:none}#bossIn.bv16 .bnm{bottom:auto;top:100%;margin-top:6px;left:2vw}
+#bossIn.bv16 .bimg{animation:none!important}#bossIn.bv16 .bband{clip-path:none}#bossIn.bv16 .bimg video,#bossIn.bv16 .bimg img{filter:none}#bossIn.bv16 .bnm{bottom:auto;top:100%;margin-top:6px;left:2vw}
 .bnm{position:absolute;left:8vw;bottom:2%;display:flex;flex-direction:column;align-items:flex-start;gap:0;white-space:nowrap;opacity:0;transform-origin:left bottom}
 #bossIn.on .bnm{animation:bnmI 1.75s cubic-bezier(.2,.8,.3,1) 1.3s forwards}
 @keyframes bnmI{0%,12%{opacity:0;transform:scale(1.9) translateY(-8px)}20%{opacity:1;transform:scale(.96)}25%{transform:scale(1)}84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
@@ -354,7 +352,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
 #cut2 .c2t{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(var(--uc),.42),#120c1e 70%);will-change:clip-path,transform,opacity}
 #cut2 .c2m{position:absolute;inset:0}
 #cut2 .c2m img,#cut2 .c2m video{position:absolute;max-width:none;max-height:none;image-rendering:auto}
-#cut2 .c2t::after{content:'';position:absolute;inset:-40px;background:repeating-linear-gradient(var(--sl,90deg),transparent 0 22px,rgba(255,255,255,.16) 22px 24px,transparent 24px 47px);mix-blend-mode:screen;animation:c2sl .32s linear infinite}
 @keyframes c2sl{to{transform:translate(var(--sx,40px),var(--sy,0))}}
 /* 22차 2: 궁수 사냥꾼의 눈 — 일러스트를 원래 해상도로(캔버스 도트 처리 안 거침) */
 #eyeCut{position:fixed;left:0;right:0;overflow:hidden;pointer-events:none;z-index:5;background:#0b0a12;box-shadow:0 -2px 0 rgba(166,255,184,.9),0 2px 0 rgba(166,255,184,.9),0 0 18px rgba(166,255,184,.45)}
@@ -542,6 +539,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=676271a"></script>
+<script src="qk.js?v=b718509"></script>
 
 </body></html>

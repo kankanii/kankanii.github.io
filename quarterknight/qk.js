@@ -6394,6 +6394,14 @@ var SAFE=null,SAFEk='';function safeIns(){const k=W+'x'+H;if(SAFE&&SAFEk===k)ret
 // 12/07 스킬 종류 표시: 모으기(hc·gt) = 아이콘 아래 칸 게이지(모으는 중엔 채워짐) · 연속(hs 누르는 동안 반복, 총 난사) = 오른쪽 위 하늘색 점 3개 · 한 번에 나가는 스킬은 표시 없음
 function skKind(s){return s.hc||s.gt?'chg':s.hs?'rep':'tap';}
 function skType(b,k,i){if(!b||k==='tap')return;const cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX);
+  // 12/07: 테두리 색으로 구분 — 모으기 = 주황 고리(모이는 만큼 금색으로 채워짐), 연속 = 하늘색 점선 고리(누르는 동안 돎)
+ {const N=Math.max(24,Math.round(r*7)),on=k==='chg'?null:((i>=0&&P.hsI===i&&P.sd&&P.sd.hs)||(i<0&&P.st==='charge'));let g=0;
+  if(k==='chg'){if(i>=0&&P.st==='skc'&&P.scI===i){const h=P.scS.hc;g=h?clamp((P.t-SKC_T)/(h.n*h.t),0,1):clamp(P.t/.9,0,1);}else if(i<0&&P.st==='charge')g=clamp(P.t/holdCh(WEP[CH.w].hold),0,1);}
+  const rot=on?T*2.4:0;
+  for(let j=0;j<N;j++){const f=j/N,an=f*Math.PI*2-Math.PI/2;let col;
+   if(k==='chg')col=g>=1?(Math.floor(T*16)%2?'#ffffff':'#ffe08a'):f<g?'#ffd24a':'#e07a1e';
+   else{if(Math.floor(((f+rot/(Math.PI*2))%1+1)%1*12)%2)continue;col=on?'#c8f0ff':'#46c0ff';}
+   for(const rr of[r+1,r,r-1]){lctx.fillStyle=col;lctx.fillRect(Math.round(cx+Math.cos(an)*rr),Math.round(cy+Math.sin(an)*rr),1,1);}}}
  if(k==='chg'){const sk=i>=0?SKL[i]:null,n=sk&&sk.hc?sk.hc.n:3,w=Math.max(9,Math.round(r*1.15)),x0=cx-(w>>1),y0=cy+Math.round(r*.5),sw=(w-(n-1))/n;let g=0;
   if(i>=0&&P.st==='skc'&&P.scI===i){const h=P.scS.hc;g=h?clamp((P.t-SKC_T)/(h.n*h.t),0,1):clamp(P.t/.9,0,1);}else if(i<0&&P.st==='charge')g=clamp(P.t/holdCh(WEP[CH.w].hold),0,1);
   lctx.fillStyle='#1d1424';lctx.fillRect(x0-1,y0-1,w+2,4);for(let j=0;j<n;j++){const a=Math.round(x0+j*(sw+1)),bw=Math.max(1,Math.round(sw)),f=clamp(g*n-j,0,1);lctx.fillStyle='#4a3a5e';lctx.fillRect(a,y0,bw,2);if(f>0){lctx.fillStyle=g>=1&&Math.floor(T*16)%2?'#ffffff':'#ffc85a';lctx.fillRect(a,y0,Math.max(1,Math.round(bw*f)),2);}else{lctx.fillStyle='#7a6a3a';lctx.fillRect(a,y0,bw,1);}}}
@@ -6851,11 +6859,11 @@ function bossArt(c,bk){c.width=150;c.height=160;const e={type:'boss',bk:bk||'sto
 const BBUST={stone:[.55,.33,.44],thorn:[.5,.21,.36],king:[.46,.25,.4],belian:[.5,.24,.36],guard:[.5,.24,.36],vulca:[.42,.3,.4]},BCOL={stone:'255,150,70',thorn:'230,80,100',king:'176,140,255',belian:'240,90,200'};
 const BXN={belian:{boss:'KING BELIAN',ko2:'심연의 왕 벨리안'}}; // 스테이지와 따로 쓰는 보스 이름
 const BAU={};function bossArtURL(k){if(!BAU[k]){const c=document.createElement('canvas');bossArt(c,k);BAU[k]=c.toDataURL();}return BAU[k];}
-function bossBustFit(el,k,bu){const B=bu?[.5,.46,.98]:BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
+function bossBustFit(el,k,bu){if(bu){const cut=$('bCut'),nw=el.naturalWidth||4,nh=el.naturalHeight||5;bossBox16(1,nw/nh);el.style.width=cut.style.width;el.style.height=cut.style.height;el.style.left=el.style.top='0px';return;}const B=bu?[.5,.46,.98]:BBUST[k]||[.5,.3,.42],cut=$('bCut'),bw=cut.offsetWidth,bh=cut.offsetHeight,nw=el.naturalWidth||el.width||688,nh=el.naturalHeight||el.height||880,h=bh*1.06/B[2],w=h*nw/nh;
  el.style.width=w+'px';el.style.height=h+'px';el.style.left=(bw*.56-B[0]*w)+'px';el.style.top=(bh*.5-B[1]*h)+'px';}
 // 12/06: 영상이 있으면 등장 띠를 16:9 상자(필살기 컷씬과 같은 크기)로 — 영상은 상자 안에 다 보이게(잘림 없음)
-function bossBox16(on){const cut=$('bCut'),el=$('bossIn');if(!cut)return;el.classList.toggle('bv16',!!on);if(!on){cut.style.left=cut.style.right=cut.style.width=cut.style.height='';return;}
- const vw=innerWidth,vh=innerHeight,pt=vh>=vw;let bw,bh;if(pt){bw=vw*.94;bh=bw*9/16;}else{bh=vh*.62;bw=bh*16/9;if(bw>vw*.9){bw=vw*.9;bh=bw*9/16;}}
+function bossBox16(on,asp){const cut=$('bCut'),el=$('bossIn');if(!cut)return;el.classList.toggle('bv16',!!on);if(!on){cut.style.left=cut.style.right=cut.style.width=cut.style.height='';return;}
+ const A=asp||16/9,vw=innerWidth,vh=innerHeight,pt=vh>=vw;let bw=vw*(pt?.94:.9),bh=bw/A;const mh=vh*(pt?.56:.72);if(bh>mh){bh=mh;bw=bh*A;}
  cut.style.left=Math.round((vw-bw)/2)+'px';cut.style.right='auto';cut.style.width=Math.round(bw)+'px';cut.style.height=Math.round(bh)+'px';}
 function bossIntroShow(){const k=(G.boss&&G.boss.bk)||BKS[stageOf(G.room).id-1]||'thorn',st=BXN[k]||stageOf(G.room),el=$('bossIn'),im=$('bossImg'),c=$('bossC');bvPrep(k);const UV=BVOK[k]&&!BBIMG[k];bossBox16(UV); // 12/06(3): 등장은 상반신 그림, 영상은 필살기 때만(그림 없을 때만 영상)
  let bv=$('bossVid');if(bv){bv.pause();bv.hidden=true;}
