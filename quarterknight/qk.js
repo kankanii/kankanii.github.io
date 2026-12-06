@@ -4581,7 +4581,7 @@ function buildHead(id,gd,helm,yi){
  const scr=w=>[C+w[0],C-(w[1]*up[1]+w[2]*up[2])];
  const OUT={c:[0,0,0],r:[R-.5,R*.98,R*.97]},IN={c:[0,-R*.13,R*.08],r:[R*.8-.5,R*.8,R*.84]},DIR=toL(0,-sp,-cp);
  // 21차: 투구 = 머리보다 한 칸 큰 껍질(머리 위에 얹혀 테두리 아래로 머리카락이 보임 → 쓴 느낌)
- const HL=helm?{c:[0,R*.2,-R*.03],r:[R+1.15,R*.96+.9,R*.97+1.15]}:null,helmAt=u=>{const az=Math.atan2(u[0],u[2]),aa=Math.abs(az);return u[1]>(aa<1.15?.12:.12-(aa-1.15)*.36);};
+ const HL=helm?{c:[0,R*.16,-R*.03],r:[R+.75,R*.96+.8,R*.97+.75]}:null,helmTh=aa=>aa<.62?.14:aa<1.42?-.42:aa<1.9?-.42+(aa-1.42)*.4:-.25,helmAt=u=>{const aa=Math.abs(Math.atan2(u[0],u[2]));return u[1]>helmTh(aa);};
  const ray=(i,j)=>{const u=i-C,v=C-j;return toL(u+up[0]*v+cam[0]*60,up[1]*v+cam[1]*60,up[2]*v+cam[2]*60);};
  const hit=(E,o,d)=>{const oo=[0,1,2].map(k=>(o[k]-E.c[k])/E.r[k]),dd=[0,1,2].map(k=>d[k]/E.r[k]);
   const A=dd[0]**2+dd[1]**2+dd[2]**2,B=2*(oo[0]*dd[0]+oo[1]*dd[1]+oo[2]*dd[2]),Cc=oo[0]**2+oo[1]**2+oo[2]**2-1,D=B*B-4*A*Cc;if(D<0)return null;
@@ -4594,7 +4594,13 @@ function buildHead(id,gd,helm,yi){
  const L=[-.45,.72,.53],Ll=Math.hypot(...L);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   const o=ray(i,j),hm2=HL?hit(HL,o,DIR):null;
-  if(hm2&&helmAt(hm2.u)){const n=toW(...hm2.n),ny=n[1]*up[1]+n[2]*up[2],nz=n[1]*cam[1]+n[2]*cam[2],lum=(n[0]*L[0]+ny*L[1]+nz*L[2])/Ll;g[j][i]=ny>.62&&ny<.86&&n[0]<.3?'w':lum>.62?'M':lum>.2?'m':'n';continue;}
+  if(hm2&&helmAt(hm2.u)){const n=toW(...hm2.n),ny=n[1]*up[1]+n[2]*up[2],nz=n[1]*cam[1]+n[2]*cam[2],lum=(n[0]*L[0]+ny*L[1]+nz*L[2])/Ll,u=hm2.u,az=Math.atan2(u[0],u[2]),aa=Math.abs(az),th=helmTh(aa);
+   let c=lum>.66?'M':lum>.22?'m':'n';
+   // 22차→: 뚜껑 대신 기사 투구 — 가운데 볏(밝은 줄+어두운 양옆)·이마 띠+리벳·코 가리개·볼 가리개·눈 틈
+   const rx=Math.abs(u[0]);if(u[1]>.2){if(rx<.09)c=lum>.3?'w':'M';else if(rx<.17)c='n';}
+   if(aa<1.42&&u[1]>.14&&u[1]<.3){c=lum>.4?'m':'n';let rq=(az/.36+10.5)%1;if(rq<.22&&lum>.2)c='w';}
+   if(aa>=.62&&aa<1.42&&u[1]<.14){c=lum>.4?'M':lum>.15?'m':'n';if(aa<.74||u[1]<th+.1)c='n';}
+   g[j][i]=c;continue;}
   const ho=hit(OUT,o,DIR),hi=hit(IN,o,DIR);let ch='.',m=ho?hairCov(ho.u):0;
   if(m){const n=toW(...ho.n),ny=n[1]*up[1]+n[2]*up[2],nz=n[1]*cam[1]+n[2]*cam[2],lum=(n[0]*L[0]+ny*L[1]+nz*L[2])/Ll;
    if(m===2)ch=ny>.62&&ny<.86&&n[0]<.3?'w':lum>.62?'M':lum>.2?'m':'n';
@@ -4617,6 +4623,14 @@ function buildHead(id,gd,helm,yi){
   for(const az of L2c){const el=st.crown>1?.5:.56;spikes.push([pt(az-.3,el,.98),pt(az+.3,el,.98),pt(az+.12,el+.2,st.crown>1?1.42:1.32)]);}}
  if(!helm&&st.len<-.7)for(const sd of[-1,1]){const az=sd*1.25,r=[R*Math.sin(az),-R*.93*.62,R*.97*Math.cos(az)];spikes.push([proj(r[0],r[1]+R*.3,r[2]),proj(r[0]-sd*R*.15,r[1]-R*.05,r[2]),proj(r[0]+sd*R*.3,r[1]-R*.4,r[2])]);}
  for(const[A,B,Cp]of spikes)triF(A,B,Cp);
+ // 투구 장식(검사 깃털 장식 r/t · 대검사 뿔 c/C): 빈 칸에만
+ if(helm){const fill=(A,B,Cp,c1,c2)=>{const s=(p,q,r)=>(p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]),top=Math.min(A[1],B[1],Cp[1]),bot=Math.max(A[1],B[1],Cp[1]);
+   for(let y=Math.floor(top-1);y<=Math.ceil(bot+1);y++)for(let x=Math.floor(Math.min(A[0],B[0],Cp[0])-1);x<=Math.ceil(Math.max(A[0],B[0],Cp[0])+1);x++){
+    if(x<0||y<0||x>=N||y>=N||g[y][x]!=='.')continue;const P=[x,y],d1=s(P,A,B),d2=s(P,B,Cp),d3=s(P,Cp,A);if(!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0)))g[y][x]=y>top+(bot-top)*.5?c2:c1;}};
+  const hp=(az,el,k)=>proj(HL.c[0]+HL.r[0]*Math.sin(az)*Math.cos(el)*k,HL.c[1]+HL.r[1]*Math.sin(el)*k,HL.c[2]+HL.r[2]*Math.cos(az)*Math.cos(el)*k);
+  if(id==='gsword')for(const sd of[-1,1]){const az=sd*1.35,b1=hp(az-sd*.25,.32,.95),b2=hp(az+sd*.2,.12,.95),m1=hp(az,.32,1.45),t=hp(az-sd*.15,.85,1.6);fill(b1,b2,m1,'c','C');fill(b1,m1,t,'c','c');}
+  else{const c=HL.c,r=HL.r;for(let th=-.25;th<=2.05;th+=.04){const kk=1.62-.3*Math.abs(th-.7)/1.35;for(let k=.98;k<=kk;k+=.04)for(const x of[-1,-.4,.3,.9]){
+    const q=proj(x,c[1]+r[1]*Math.cos(th)*k,c[2]-r[2]*Math.sin(th)*k),X=Math.round(q[0]),Y=Math.round(q[1]);if(X<0||Y<0||X>=N||Y>=N||g[Y][X]!=='.')continue;g[Y][X]=x>.5||k>kk-.08?'t':'r';}}}}
  if(st.ah&&!helm){const b=proj(R*.05,R*.9,R*.15),t=proj(R*.3,R*1.25,-R*.05),t2=proj(R*.55,R*1.15,-R*.2);for(const q of[[b,t],[t,t2]])for(let k=0;k<=4;k++){const x=Math.round(lerp(q[0][0],q[1][0],k/4)),y=Math.round(lerp(q[0][1],q[1][1],k/4));if(x>=0&&y>=0&&x<N&&y<N&&g[y][x]==='.')g[y][x]='h';}}
  // 머리 안쪽 선(아래가 피부인 머리칸 o) · 투구 챙(아래가 머리·피부 v) · 앞머리 그늘(S)
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=g[j][i];if(isH(c)&&isS(at(i,j+1)))g[j][i]='o';}
@@ -4663,7 +4677,7 @@ function drawHead(hx,hy,fsx,fsy,pal,gd){
  const id=CH?CH.id:'sword',hm=buildHead(id,gd,!!PK.helm,yi),N=hm.N,m=ctx.getTransform(),X=m.a*hx+m.c*hy+m.e,Y=m.b*hx+m.d*hy+m.f;
  const sc=Math.hypot(m.c,m.d)||WS,x0=Math.round(X-hm.C),y0=Math.round(Y+6.4*sc-R*.95-hm.C),blink=!CO&&((T%3.3)<.12||(U.on&&U.d&&U.d.eyes&&U.t<U.d.eyes&&P.st==='ult')),fc=FCOL[id]||{};
  const Cm={o:pal.hairO,h:pal.hair,H:pal.hairL,G:pal.hairG||mixC(pal.hairL,'#ffffff',.55),d:pal.hairD,s:pal.skin,S:pal.skinD,l:'#14121f',I:pal.irisD,i:pal.iris,j:pal.irisL,k:pal.irisH,p:'#14121f',g:'#ffffff',b:'#ff9aa8',q:'#a8324a',
-  n:pal.steelD,m:pal.steel,M:pal.steelL,w:pal.steelH,v:pal.steelK,x:fc.x||'#2c2436',X:fc.X||'#14121f',y:fc.y||'#ffc85a',e:pal.hairO,z:gd==='f'&&fc.zf?fc.zf:(fc.z||'#c4475f'),f:'#c08a5a',u:'#fbf5ea'};
+  n:pal.steelD,m:pal.steel,M:pal.steelL,w:pal.steelH,v:pal.steelK,x:fc.x||'#2c2436',X:fc.X||'#14121f',y:fc.y||'#ffc85a',e:pal.hairO,z:gd==='f'&&fc.zf?fc.zf:(fc.z||'#c4475f'),f:'#c08a5a',u:'#fbf5ea',r:'#d84a52',t:'#8a2234',c:'#ece0c4',C:'#9a8668'};
  if(SPR)HBX=[x0,y0,x0+N,y0+N];
  ctx.save();ctx.setTransform(1,0,0,1,0,0);
  for(let j=0;j<N;j++){const row=hm.g[j];for(let i=0;i<N;i++){const si=mir?N-1-i:i;let ch=row[si];if(ch==='.')continue;if(blink&&'gIijkp'.includes(ch))ch=j>0&&hm.g[j-1][si]==='l'?'S':'s';ctx.fillStyle=CO||Cm[ch];ctx.fillRect(x0+i,y0+j,1,1);}}
