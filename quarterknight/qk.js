@@ -2260,8 +2260,8 @@ function forgeRender(){const k=CH.w,D=GEARD[k],box=$('fgCards');if(!D)return;box
    gearSave();applyGear();forgeRender();});box.appendChild(b);}
  forgePv();}
 function fDotDraw(){const c=$('fDot');if(!c||$('forge').hidden)return;const k=dotK(c,64,64),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);
- g.fillStyle='rgba(20,12,26,.45)';g.fillRect(32-10,64-7,20,3);
- DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.k=k;SPT.x=32;SPT.y=64-6;
+ const fw=c.width/k,fh=c.height/k;g.fillStyle='rgba(20,12,26,.45)';g.fillRect(fw/2-10,fh-7,20,3);
+ DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.k=k;SPT.x=fw/2;SPT.y=fh-6;
  try{sprite(0,0,()=>withChr(DOTP,()=>drawKnight(DOTP,knightPose(DOTP),PK)));}finally{SPT.g=null;SPT.k=1;SPAL=null;}}
 function drawForgeMark(q){const[sx,sy]=iso(q.x,q.y,44+Math.sin(T*4)*3),x=Math.round(sx),y=Math.round(sy);ctx.save();ctx.fillStyle='#2a1a24';ctx.fillRect(x-5,y-1,11,8);ctx.fillStyle='#e8bb55';ctx.fillRect(x-4,y,9,6);ctx.fillStyle='#5d6590';ctx.fillRect(x-3,y+1,5,2);ctx.fillRect(x-1,y+3,1,2);ctx.fillStyle='#8a5a34';ctx.fillRect(x+1,y+3,3,1);ctx.restore();}
 function shotGlow(b){const[sx,sy]=iso(b.x,b.y,b.z),r=6+GE.t*2.5,g=ctx.createRadialGradient(sx,sy,0,sx,sy,r);ctx.save();ctx.globalCompositeOperation='lighter';g.addColorStop(0,`rgba(${GE.fx},.55)`);g.addColorStop(1,`rgba(${GE.fx},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,r,0,TAU);ctx.fill();
@@ -5012,13 +5012,73 @@ const OUTF={
    post.push(band);return HQ(pre,post);}}
 };
 // 주인공: 망토(앞을 볼 때) → 치마 먼 쪽 → 다리 → 치마 가까운 쪽 → 뒤쪽 팔 → 몸통 → (뒤를 볼 때 망토) → 앞쪽 팔 → 어깨 장식 → 머리 + 머리 장식, 무기는 깊이에 따라 앞/뒤
+// ===== 12/06 복셀 캐릭터(스프라이트 스태킹) =====
+// tools/rl_vox.py가 도트 3면도로 깎은 부위별 복셀(머리·몸·팔·다리)을 방향(VXN)마다 한 번 그려 두고(레이 마칭, 1칸=화면 1칸),
+// drawKnight의 뼈대(걸음 위상·손 위치·무기)에 붙여 그림. 팔·다리는 어깨/엉덩이를 축으로 손·발 쪽으로 돌림(RotSprite식 칸 회전).
+const VXF=[];const VXM={},VXA={},VXN=32,VXK=.42,VXL=(()=>{const l=[-.5,.55,.68],n=Math.hypot(...l);return l.map(v=>v/n);})();
+for(const k of VXF)fetch('rl_vox/'+k+'.json').then(r=>r.json()).then(j=>{vxPrep(j);VXM[k]=j;vxWarm(j);}).catch(()=>{});
+// 방향 그림을 한가할 때 미리(처음 돌 때 끊김 없게)
+function vxWarm(j){const L=[];for(const nm in j.parts)for(let k=0;k<VXN;k++)L.push([nm,k]);const step=()=>{const t0=performance.now();while(L.length&&performance.now()-t0<4){const[nm,k]=L.shift();vxFrame(j,nm,k);}if(L.length)setTimeout(step,30);};setTimeout(step,500);}
+function vxPrep(j){j.P=j.pal.map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
+ for(const nm in j.parts){const p=j.parts[nm],b=atob(p.v),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);p.a=a;p.c={};
+  const[w,d,h]=p.s,N=new Float32Array(w*d*h*3),at=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<w&&y<d&&z<h&&a[(z*d+y)*w+x]?1:0;
+  for(let z=0;z<h;z++)for(let y=0;y<d;y++)for(let x=0;x<w;x++){const i=(z*d+y)*w+x;if(!a[i])continue;let nx=0,ny=0,nz=0;
+   for(let dz=-1;dz<=1;dz++)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(!at(x+dx,y+dy,z+dz)){nx+=dx;ny+=dy;nz+=dz;}
+   const l=Math.hypot(nx,ny,nz)||1;N[i*3]=nx/l;N[i*3+1]=ny/l;N[i*3+2]=nz/l;}p.N=N;}}
+function vxOf(id,g){const k=VXA[id+'_'+g]||id+'_'+g;return VXM[k]||null;}
+// 부위 한 방향 그림: 이음점(piv)이 (ax,ay)에 옴. 끝점(end) 화면 위치도 돌려줌
+function vxFrame(j,nm,k){const p=j.parts[nm];if(!p)return null;let f=p.c[k];if(f)return f;
+ const a=k/VXN*TAU,ca=Math.cos(a),sa=Math.sin(a),[w,d,h]=p.s,[ox,oy,oz]=p.o,[px,py,pz]=p.piv;
+ let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9,R=0;
+ for(const X of[ox,ox+w])for(const Y of[oy,oy+d])for(const Z of[oz,oz+h]){const rx=X-px,ry=Y-py,rz=Z-pz,u=rx*ca-ry*sa,yy=rx*sa+ry*ca,v=-rz+VXK*yy;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v);R=Math.max(R,Math.hypot(rx,ry));}
+ u0=Math.floor(u0)-1;v0=Math.floor(v0)-1;const W=Math.ceil(u1)-u0+2,H=Math.ceil(v1)-v0+2,c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d'),id=g.createImageData(W,H),D=id.data,A=new Uint8Array(W*H);
+ for(let iv=0;iv<H;iv++)for(let iu=0;iu<W;iu++){const u=u0+iu+.5,v=v0+iv+.5;
+  for(let t=R+1;t>=-R-1;t-=.34){const rz=VXK*t-v,rx=u*ca+t*sa,ry=-u*sa+t*ca,x=Math.floor(rx+px-ox),y=Math.floor(ry+py-oy),z=Math.floor(rz+pz-oz);
+   if(x<0||y<0||z<0||x>=w||y>=d||z>=h)continue;const i=(z*d+y)*w+x,ci=p.a[i];if(!ci)continue;
+   const nx=p.N[i*3],ny=p.N[i*3+1],nz=p.N[i*3+2],vx=nx*ca-ny*sa,vy=nx*sa+ny*ca,dt=vx*VXL[0]+vy*VXL[1]+nz*VXL[2],s=clamp(.9+.24*dt,.72,1.14),col=j.P[ci-1],q=(iv*W+iu)*4;
+   D[q]=Math.min(255,col[0]*s);D[q+1]=Math.min(255,col[1]*s);D[q+2]=Math.min(255,col[2]*s);D[q+3]=255;A[iv*W+iu]=1;break;}}
+ // 부위마다 1칸 외곽선(겹칠 때 경계가 보이게)
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(A[i])continue;if((x>0&&A[i-1])||(x<W-1&&A[i+1])||(y>0&&A[i-W])||(y<H-1&&A[i+W])){const q=i*4;D[q]=34;D[q+1]=22;D[q+2]=32;D[q+3]=255;}}
+ g.putImageData(id,0,0);
+ const ex=p.end[0]-px,ey=p.end[1]-py,ez=p.end[2]-pz;f={c,ax:-u0,ay:-v0,eu:ex*ca-ey*sa,ev:-ez+VXK*(ex*sa+ey*ca),t:{}};return p.c[k]=f;}
+function vxYaw(fsx,fsy){const a=Math.atan2(-fsx,fsy);return((Math.round(a/TAU*VXN)%VXN)+VXN)%VXN;}
+// ctx 좌표 점 → 장치 칸
+function vxDev(pt){const m=ctx.getTransform();return[m.a*pt[0]+m.c*pt[1]+m.e,m.b*pt[0]+m.d*pt[1]+m.f];}
+function vxImg(f){return CO?(f.t[CO]||(f.t[CO]=sdTint(f.c,CO,{}))):f.c;}
+// 몸·머리: 이음점에 그대로(1칸=1칸)
+function vxPut(f,pt,sc){if(!f)return;const[X,Y]=vxDev(pt);ctx.save();ctx.setTransform(sc,0,0,sc,Math.round(X-f.ax*sc),Math.round(Y-f.ay*sc));ctx.imageSmoothingEnabled=false;ctx.drawImage(vxImg(f),0,0);ctx.restore();}
+// 팔·다리: 이음점 → 목표점 방향으로 돌리고 길이를 조금 맞춤
+function vxLimb(f,from,to,sc){if(!f)return;const[X,Y]=vxDev(from),[TXd,TYd]=vxDev(to),tu=TXd-X,tv=TYd-Y,L0=Math.hypot(f.eu,f.ev)||1,L1=Math.hypot(tu,tv)/sc;
+ const r=Math.atan2(tv,tu)-Math.atan2(f.ev,f.eu),k=clamp(L1/L0,.8,1.25);ctx.save();ctx.setTransform(1,0,0,1,Math.round(X),Math.round(Y));ctx.rotate(r);ctx.scale(sc,sc*k);
+ // 길이 맞춤은 끝점 방향으로만: 회전 뒤 축이 (eu,ev) 방향 → 간단히 고르게 맞춤
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(vxImg(f),-f.ax,-f.ay);ctx.restore();}
+// drawKnight 안에서 호출: 뼈대 값(K·o·다리·손)으로 부위를 깊이 순서대로
+function vxBody(j,K,legs,hS,oh,swBehind,WP,tS,pal){const{p,o,fsx,fsy,sxp,z}=K,k=vxYaw(fsx,fsy),m=ctx.getTransform(),sc=Math.hypot(m.a,m.b);
+ const P=(zz,f,s)=>K.W3(f||0,s||0,zz),bob=o.bob||0;
+ const body=vxFrame(j,'body',k),head=vxFrame(j,'head',k),ca=Math.cos(k/VXN*TAU),sa=Math.sin(k/VXN*TAU);
+ // 모델 점(X,Y,Z) → ctx 화면: 모델 가운데 기준으로 돌려서 발 위치에 붙임
+ const MW=j.W/2,MD=(j.parts.body?j.parts.body.piv[1]:j.D/2),M2S=(X,Y,Z)=>{const rx=X-MW,ry=Y-MD,u=rx*ca-ry*sa,yy=rx*sa+ry*ca;const[fx,fy]=K.P3(p.x,p.y,z-bob);const[dx,dy]=vxDev([fx,fy]);return{dev:[dx+u*sc,dy+(-Z+VXK*yy)*sc]};};
+ const devPt=(pt)=>{const im=ctx.getTransform().inverse();return[im.a*pt[0]+im.c*pt[1]+im.e,im.b*pt[0]+im.d*pt[1]+im.f];};
+ const at=nm=>{const q=j.parts[nm];return q?devPt(M2S(q.piv[0],q.piv[1],q.piv[2]).dev):null;};
+ // 다리: 엉덩이(모델) → 뼈대 발(다리 길이에 맞게 줄임)
+ const LL=[];for(const[nm,sd]of[['legR',1],['legL',-1]]){const q=j.parts[nm];if(!q)continue;const hip=at(nm),lg=legs.find(l=>l.sd===sd)||legs[0];
+  const L=q.piv[2]-q.end[2],fx=lg.f[0]-lg.hp[0],fy=lg.f[1]-lg.hp[1],l0=Math.hypot(fx,fy)||1,kk=Math.min(1.2,L/l0*1.05);LL.push({f:vxFrame(j,nm,k),hip,to:[hip[0]+fx*kk,hip[1]+fy*kk],fr:lg.fr});}
+ LL.sort((a,b)=>a.fr-b.fr);for(const l of LL)vxLimb(l.f,l.hip,l.to,sc);
+ const AR=[];for(const[nm,sd]of[['armR',1],['armL',-1]]){if(!j.parts[nm])continue;const sh=at(nm);AR.push({f:vxFrame(j,nm,k),sh,to:sd>0?hS:oh,fr:sxp[1]*sd+(sd>0?.01:0)});}
+ for(const a of AR)if(a.fr<0)vxLimb(a.f,a.sh,a.to,sc);
+ if(swBehind&&!o.noW)gearWeapon(hS,tS,pal,WP.kind,o.glow);
+ vxPut(body,at('body'),sc);
+ const hp=at('head');if(hp){const hd=[hp[0]+(o.lean||0)*fsx*.2,hp[1]-(o.bob||0)*.2];vxPut(head,hd,sc);}
+ for(const a of AR)if(a.fr>=0)vxLimb(a.f,a.sh,a.to,sc);}
 function drawKnight(p,o,pal){
  const OF=OUTF[CH.id]||OUTF.sword,fem=SEL.g==='f';
  const[gx,gy]=iso(p.x,p.y,0),dx=Math.cos(p.face),dy=Math.sin(p.face),px=-dy,py=dx,[fsx,fsy]=scrDir(p.face),z=p.z+(o.jz||0);
  const lx=fsx*o.lean,ly=fsy*o.lean*.5,WP=WEP[CH.w];
  const P3=(x,y,zz)=>{const s=iso(x,y,zz);return[s[0]+lx,s[1]+ly];};
  const W3=(f,s,zz)=>P3(p.x+dx*f+px*s,p.y+dy*f+py*s,z+zz-o.bob);
- ctx.save();ctx.translate(gx,gy-z);ctx.scale(BSC,BSC);ctx.translate(-gx,-(gy-z)); // 몸은 조금 작게(18차 2번)
+ const VX=vxOf(CH.id,SEL.g),bsc=VX?1/WS:BSC; // 복셀 캐릭터: ctx 1단위 = 화면 1칸(44칸 키, 옛 몸의 약 1.5배)
+ ctx.save();ctx.translate(gx,gy-z);ctx.scale(bsc,bsc);ctx.translate(-gx,-(gy-z)); // 몸은 조금 작게(18차 2번)
  if(o.rot){ctx.save();ctx.translate(gx,gy-z);ctx.rotate(o.rot*(fsx>=0?-1:1));ctx.translate(-gx,-(gy-z));}
  const sxp=scrDir(p.face+Math.PI/2+(o.tw||0));ctx.lineCap='round';ctx.lineJoin='round';
  const vx=p.vx||0,vy=p.vy||0,vs=Math.hypot(vx,vy),spd=clamp(vs/4.6,0,1.3);let tx=-dx,ty=-dy;if(vs>.4){tx=lerp(tx,-vx/vs,.75);ty=lerp(ty,-vy/vs,.75);const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;}
@@ -5040,11 +5100,12 @@ function drawKnight(p,o,pal){
  const legs=[1,-1].map(sd=>{const ph=o.legP+(sd>0?0:Math.PI),sw=Math.sin(ph)*.16*o.legA,lift=Math.max(0,Math.cos(ph))*4.5*o.legA,ff=sw+stF*sd;
   let f=iso(p.x+px*stW*sd+dx*ff,p.y+py*stW*sd+dy*ff,z+lift);
   if(o.kick&&o.kick.s===sd)f=P3(p.x+dx*o.kick.f+px*.04*sd,p.y+dy*o.kick.f+py*.04*sd,z+o.kick.z-o.bob);
-  return{f,hp:P3(p.x+px*.07*sd+dx*stF*sd*.25,p.y+py*.07*sd+dy*stF*sd*.25,z+9*o.sqy-o.bob),fr:sxp[1]*sd};});
+  return{f,hp:P3(p.x+px*.07*sd+dx*stF*sd*.25,p.y+py*.07*sd+dy*stF*sd*.25,z+9*o.sqy-o.bob),fr:sxp[1]*sd,sd};});
  legs.sort((a,b)=>a.fr-b.fr);
  const LG=OF.leg(pal),AR=OF.arm(pal),SDB=sdOf(CH.id,SEL.g); // 12/06: SD 도트 스프라이트가 있으면 몸·머리는 그림으로, 무기만 코드로
  if(front)drawWings(K);
- if(SDB){if(swBehind&&!o.noW)gearWeapon(hS,tS,pal,WP.kind,o.glow);if(!front)drawWings(K);sdBody(SDB,K);}
+ if(VX){if(!front)drawWings(K);vxBody(VX,K,legs,hS,oh,swBehind,WP,tS,pal);}
+ else if(SDB){if(swBehind&&!o.noW)gearWeapon(hS,tS,pal,WP.kind,o.glow);if(!front)drawWings(K);sdBody(SDB,K);}
  else{
  if(front&&OF.back)OF.back(K);
  if(OF.skirt)OF.skirt(K,'pre');
@@ -6012,7 +6073,7 @@ const SPT={g:null,x:0,y:0}; // 다른 캔버스에 그리기(선택 창 도트 �
 // 덧그릴 때는 '그 뒤에 무언가가 그 칸을 덮었는지'를 저해상도 칸 비교(그리기 직후 ↔ 이후)로 알아내 가려진 칸은 빼고 그림.
 const SDF=['gsword_m_F','spear_f_F','spear_m_F','sword_f_F','sword_m_B','sword_m_F','whip_m_F','xbow_m_F']; // rl_sd/ 안의 파일(tools/rl_sd.py가 자동으로 고침)
 const SDI={},SDQ=[],SDH=46; // SDH: 발~머리 끝 높이(월드 단위, 몸 배율 전)
-let SDOFF=false;try{SDOFF=localStorage.getItem('qk.sd')==='0';}catch(_){}
+let SDOFF=true;try{SDOFF=localStorage.getItem('qk.sd')!=='1';}catch(_){} // 12/06: 덧그리기 방식은 꺼 둠(사용자: 움직임·방향·도트 느낌 없음)
 for(const f of SDF){const k=f.slice(0,-2),v=f.slice(-1),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
   const d=g.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height;let sx=0,n=0;for(let y=Math.floor(h*.9);y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>128){sx+=x;n++;}
   (SDI[k]=SDI[k]||{})[v]={img:im,c,w,h,ax:n?sx/n:w/2,low:{},tint:{}};};im.src='rl_sd/'+k+'_'+v+'.png';}
@@ -6372,9 +6433,9 @@ function closeCsel(){if(G.state!=='csel')return;CLK=null;$('csel').hidden=true;d
 function campSwap(){if(!P||!G.map||!G.map.camp)return;const x=P.x,y=P.y,f=P.face;newRun();P.x=x;P.y=y;P.face=f;resetScarf();}
 // 선택 창 도트 모습: 게임 속 그림 그대로(sprite) 8방향으로 돌며 숨쉼
 const DOTP={x:0,y:0,z:0,vx:0,vy:0,face:0,st:'idle',t:0,runP:0,scarf:[],inv:0};
-function dotK(c,w,h){const k=sdOf(CH.id,SEL.g)?4:1;if(c.width!==w*k){c.width=w*k;c.height=h*k;}return k;}
+function dotK(c,w,h){const k=sdOf(CH.id,SEL.g)?4:1,v=vxOf(CH.id,SEL.g)?1.45:1,W=Math.round(w*v)*k,H=Math.round(h*v)*k;if(c.width!==W||c.height!==H){c.width=W;c.height=H;}return k;}
 function cDotDraw(){const c=$('cDot');if(!c||$('csel').hidden)return;const k=dotK(c,48,56),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);
- const cw=48,ch=56;g.fillStyle='rgba(20,12,26,.45)';g.fillRect(cw/2-9,ch-6,18,3);g.fillRect(cw/2-6,ch-7,12,5);
+ const cw=c.width/k,ch=c.height/k;g.fillStyle='rgba(20,12,26,.45)';g.fillRect(cw/2-9,ch-6,18,3);g.fillRect(cw/2-6,ch-7,12,5);
  DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.k=k;SPT.x=cw/2;SPT.y=ch-5;
  try{sprite(0,0,()=>withChr(DOTP,()=>drawKnight(DOTP,knightPose(DOTP),PK)));}finally{SPT.g=null;SPT.k=1;SPAL=null;}}
 $('goBtn').addEventListener('click',()=>{au();closeCsel();});
@@ -8188,7 +8249,7 @@ $('cHow').addEventListener('click',e=>{e.stopPropagation();au();const p=$('cHowP
 $('csel').addEventListener('click',e=>{if(e.target.id!=='cHow'&&!$('cHowP').contains(e.target)&&!$('cHowP').hidden){$('cHowP').hidden=true;$('cHow').setAttribute('aria-expanded','false');}});
 addEventListener('orientationchange',()=>{setTimeout(()=>{const c=document.querySelector('#csel .cright');if(c)c.scrollTop=0;const d=document.querySelector('#csel .csel');if(d)d.scrollTop=0;},300);});
 
-window.__qk={BTN,hurtE:(e,d)=>hurtEnemy(e,d,1,0,0,0,0,false),talkL:l=>talk(l),gbu:()=>G.bu,gboss:()=>G.boss,c2t:()=>C2T,useSkill:i=>useSkill(i),startUlt:()=>startUlt(),skel:()=>SKEL,wmap:()=>MAP,skl:()=>SKL,uu:()=>U,tatk:()=>TATK,en:()=>E,pl:()=>P,ach:()=>ACH,achBump:(k,n)=>achBump(k,n),unl:()=>UNL2,belian:hp=>belianFight(hp),tutBoss:()=>tutBoss(),pro:()=>PRO,proStart:()=>proStart(),story:()=>STORY,tut:()=>TUT,startTut:()=>startTut(),talkOn:()=>TK.on,tkNext:()=>tkNext(),fai:()=>FAI,bark:(w,t)=>bark(w,t,3,1),shopBuy:()=>shopBuy(),shSel:i=>{SHS=i;shopRender();},EE:()=>E,eb:k=>ebGain(k),ebv:k=>ebv(k),mast:()=>MST,mg:x=>mGain(x),hitE:(e,d)=>hurtEnemy(e,d,0,1,0,0,0,false),St:()=>S,GOD:()=>GOD(),TG:()=>TG,c2:()=>{C2.kit='';c2Show();},escr:()=>{const e=G.boss;if(!e)return null;const[sx,sy]=iso(e.x,e.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM,ZOOM];},openMap:()=>openMap(),wdbg:()=>{try{const c=document.createElement('canvas');c.width=c.height=100;const K={bx:50,by:50,sxp:[1,0],fsx:0,fsy:1,o:{sqy:1,bob:0},spd:0};const old=ctx;ctx=c.getContext('2d');try{drawWings(K);}finally{ctx=old;}const d=c.getContext('2d').getImageData(0,0,100,100).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return 'px '+n+' GWG '+JSON.stringify(GWG)+' GPV '+JSON.stringify(GPV&&GPV[2]);}catch(e){return 'ERR '+e.message;}},forge:()=>{openForge();},gear:(w,g)=>{GEARS.w[CH.w]=w;GEARS.g[CH.w]=g;applyGear();},get GE(){return GE;},shop:()=>{merSpawnRun();},get mer(){return G.mer;},get CG(){return CG;},setCG:v=>{CG=v;cgSave();},stageEnd:()=>stageEnd(),csel:()=>{openCsel();},bossP:p=>{const e=G.boss;if(e){killTG(e);e.hide=0;e.rtS=0;e.z=0;e.forceP=p;e.st='chase';e.cd=0;e.t=0;}},prev:(k,i)=>openSkP(k,i||0),prevClose:()=>closeSkP(),bgm:{area:(k,i)=>bgmArea(k,i),chain:()=>bgmChain(BGM.n),play:n=>playBgm(n)},headPv:(id,g)=>{SEL.c=id;SEL.g=g;applySel();const n=Math.ceil(HR*2.9)|1,c2=document.createElement('canvas');c2.width=n*9;c2.height=n;const x2=c2.getContext('2d'),pv=ctx;ctx=x2;try{for(let i=0;i<9;i++){const a=i*Math.PI/8;ctx.setTransform(1,0,0,1,0,0);drawHead(n/2+i*n,n/2-6.4+HR*.95,Math.sin(a),Math.cos(a),PK,g);}}finally{ctx=pv;}return c2.toDataURL();},clean:v=>{CLEAN=v;},setHR:(r,b,e)=>{HR=r;if(b)BSC=b;if(e)EYA=e;for(const k in HMAP)delete HMAP[k];},stage:n=>{STCLR=n;try{localStorage.setItem('qk.stage.v1',String(n));}catch(e){}},PRV,MAP,get bi(){return G.bi;},bossPat:p=>{const e=G.boss;if(e){e.lastP='';e.st=p;e.t=0;}},ss:SS,SB,BGM,SEL,BTN,applySel,CHAR,SKD,get CH(){return CH;},pick:(id,g)=>{SEL.c=id;if(g)SEL.g=g;applySel();},hurt:(d,x,y)=>hurtPlayer(d,x,y),get map(){return G.map;},get U(){return U;},scr:()=>{const[sx,sy]=iso(P.x,P.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM];},G,get P(){return P;},get E(){return E;},get FX(){return FX;},get B(){return B;},kdb:(e,k,v)=>dbf(e,k,v),get S(){return S;},start:()=>$('startBtn').click(),room:n=>{G.room=n;newRoom();},lay:(l,sec,cache)=>{G.forceLay=l||null;G.forceSec=sec||null;G.forceCache=!!cache;},crack:()=>{const m=G.map;if(m.sec&&!m.sec.open){m.sec.crack.hp=1;m.sec.crack.cool=0;crackHit();}},get LOOT(){return LOOT;},ITEM,get IA(){return IA;},give:id=>gainItem(id||itemRoll()),scroll:()=>gainScroll(),drop:()=>dropItem(P.x+1,P.y),codex:openCodex,get IU(){return IU;},spawn:(t)=>{const e=mkEnemy(t,P.x+2,P.y-2);e.z=0;e.st='chase';E.push(e);return e;},setItems:ids=>{for(const id of [...S.items])itemDrop(id);ids.forEach(id=>itemAdd(id));},XFX,get TXT(){return TXT;},itemOk:id=>itemOk(ITEMI[id])};
+window.__qk={BTN,hurtE:(e,d)=>hurtEnemy(e,d,1,0,0,0,0,false),talkL:l=>talk(l),gbu:()=>G.bu,gboss:()=>G.boss,c2t:()=>C2T,useSkill:i=>useSkill(i),startUlt:()=>startUlt(),skel:()=>SKEL,wmap:()=>MAP,skl:()=>SKL,uu:()=>U,tatk:()=>TATK,en:()=>E,pl:()=>P,ach:()=>ACH,achBump:(k,n)=>achBump(k,n),unl:()=>UNL2,belian:hp=>belianFight(hp),tutBoss:()=>tutBoss(),pro:()=>PRO,proStart:()=>proStart(),story:()=>STORY,tut:()=>TUT,startTut:()=>startTut(),talkOn:()=>TK.on,tkNext:()=>tkNext(),fai:()=>FAI,bark:(w,t)=>bark(w,t,3,1),shopBuy:()=>shopBuy(),shSel:i=>{SHS=i;shopRender();},EE:()=>E,eb:k=>ebGain(k),ebv:k=>ebv(k),mast:()=>MST,mg:x=>mGain(x),hitE:(e,d)=>hurtEnemy(e,d,0,1,0,0,0,false),St:()=>S,GOD:()=>GOD(),TG:()=>TG,c2:()=>{C2.kit='';c2Show();},escr:()=>{const e=G.boss;if(!e)return null;const[sx,sy]=iso(e.x,e.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM,ZOOM];},openMap:()=>openMap(),wdbg:()=>{try{const c=document.createElement('canvas');c.width=c.height=100;const K={bx:50,by:50,sxp:[1,0],fsx:0,fsy:1,o:{sqy:1,bob:0},spd:0};const old=ctx;ctx=c.getContext('2d');try{drawWings(K);}finally{ctx=old;}const d=c.getContext('2d').getImageData(0,0,100,100).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return 'px '+n+' GWG '+JSON.stringify(GWG)+' GPV '+JSON.stringify(GPV&&GPV[2]);}catch(e){return 'ERR '+e.message;}},forge:()=>{openForge();},gear:(w,g)=>{GEARS.w[CH.w]=w;GEARS.g[CH.w]=g;applyGear();},get GE(){return GE;},shop:()=>{merSpawnRun();},get mer(){return G.mer;},get CG(){return CG;},setCG:v=>{CG=v;cgSave();},stageEnd:()=>stageEnd(),csel:()=>{openCsel();},bossP:p=>{const e=G.boss;if(e){killTG(e);e.hide=0;e.rtS=0;e.z=0;e.forceP=p;e.st='chase';e.cd=0;e.t=0;}},prev:(k,i)=>openSkP(k,i||0),prevClose:()=>closeSkP(),bgm:{area:(k,i)=>bgmArea(k,i),chain:()=>bgmChain(BGM.n),play:n=>playBgm(n)},vxAlias:(k,v)=>{VXA[k]=v;},vxm:()=>VXM,headPv:(id,g)=>{SEL.c=id;SEL.g=g;applySel();const n=Math.ceil(HR*2.9)|1,c2=document.createElement('canvas');c2.width=n*9;c2.height=n;const x2=c2.getContext('2d'),pv=ctx;ctx=x2;try{for(let i=0;i<9;i++){const a=i*Math.PI/8;ctx.setTransform(1,0,0,1,0,0);drawHead(n/2+i*n,n/2-6.4+HR*.95,Math.sin(a),Math.cos(a),PK,g);}}finally{ctx=pv;}return c2.toDataURL();},clean:v=>{CLEAN=v;},setHR:(r,b,e)=>{HR=r;if(b)BSC=b;if(e)EYA=e;for(const k in HMAP)delete HMAP[k];},stage:n=>{STCLR=n;try{localStorage.setItem('qk.stage.v1',String(n));}catch(e){}},PRV,MAP,get bi(){return G.bi;},bossPat:p=>{const e=G.boss;if(e){e.lastP='';e.st=p;e.t=0;}},ss:SS,SB,BGM,SEL,BTN,applySel,CHAR,SKD,get CH(){return CH;},pick:(id,g)=>{SEL.c=id;if(g)SEL.g=g;applySel();},hurt:(d,x,y)=>hurtPlayer(d,x,y),get map(){return G.map;},get U(){return U;},scr:()=>{const[sx,sy]=iso(P.x,P.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM];},G,get P(){return P;},get E(){return E;},get FX(){return FX;},get B(){return B;},kdb:(e,k,v)=>dbf(e,k,v),get S(){return S;},start:()=>$('startBtn').click(),room:n=>{G.room=n;newRoom();},lay:(l,sec,cache)=>{G.forceLay=l||null;G.forceSec=sec||null;G.forceCache=!!cache;},crack:()=>{const m=G.map;if(m.sec&&!m.sec.open){m.sec.crack.hp=1;m.sec.crack.cool=0;crackHit();}},get LOOT(){return LOOT;},ITEM,get IA(){return IA;},give:id=>gainItem(id||itemRoll()),scroll:()=>gainScroll(),drop:()=>dropItem(P.x+1,P.y),codex:openCodex,get IU(){return IU;},spawn:(t)=>{const e=mkEnemy(t,P.x+2,P.y-2);e.z=0;e.st='chase';E.push(e);return e;},setItems:ids=>{for(const id of [...S.items])itemDrop(id);ids.forEach(id=>itemAdd(id));},XFX,get TXT(){return TXT;},itemOk:id=>itemOk(ITEMI[id])};
 Object.assign(window.__qk,{beh:(e,k,pk)=>{e.bh=k;e.pk=pk||'poison';e.bcd=0;return e;},trapAt:(k,x,y)=>{const q={x,y,k,ri:0,st:0,t:0,cd:0,seed:1};G.map.trap.push(q);return q;},wamb:()=>G.map.wamb,traps:()=>G.map.trap,q35Room:()=>q35Room(),wallBurst:a=>wallBurst(a),mkE:(t,x,y)=>{const e=mkEnemy(t,x,y);e.z=0;e.st='chase';E.push(e);return e;},pull:()=>P.pull,BU:()=>G.bu});
 // ===================== 36차: 긴 스테이지 · 트랩 방 · 성소 · 저주의 방 · 저주/신성 수치 · 엔딩 분기 =====================
 // 스테이지 = RPS방(1 전투 … 마지막 보스). 스테이지 첫 방에서 방 계획(G.plan)을 짬: 트랩 방 1 · 성소/저주의 방 1~2 · 나머지 전투, 상인 최대 2번
@@ -8514,6 +8575,9 @@ function drawHumBoss(e){const H=HUMB[e.bk],sv={CH,g:SEL.g,PK,GEW,GWG,GPV,HR,HR2,
   const[gx,gy]=iso(e.x,e.y,0);shadow(e.x,e.y,.32*sc,0,.42);ctx.save();ctx.translate(gx+(bp.jx||0),gy);ctx.scale(sc,sc);ctx.translate(-gx,-gy);
   try{drawKnight(p,o,PK);}finally{ctx.restore();}}
  finally{CH=sv.CH;SEL.g=sv.g;PK=sv.PK;GEW=sv.GEW;GWG=sv.GWG;GPV=sv.GPV;HR=sv.HR;HR2=sv.HR2;HSCB=sv.HSCB;HRF[0]=sv.f0;HRF[1]=sv.f1;}}
+Object.assign(window.__qk,{chrPv:(id,g,face,st,t,runP)=>{SEL.c=id;SEL.g=g;applySel();const c=document.createElement('canvas');c.width=90;c.height=90;const x=c.getContext('2d');x.fillStyle='#3a3448';x.fillRect(0,0,90,90);
+  const P0={x:0,y:0,z:0,vx:st==='run'?Math.cos(face)*3:0,vy:st==='run'?Math.sin(face)*3:0,face,st:st||'idle',t:t||0,runP:runP||0,scarf:[],inv:0,mvL:0};SPAL=null;HBX=null;SPT.g=x;SPT.x=45;SPT.y=80;
+  try{sprite(0,0,()=>withChr(P0,()=>drawKnight(P0,knightPose(P0),PK)));}finally{SPT.g=null;}return c.toDataURL();}});
 Object.assign(window.__qk,{humPv:(k,face,st,t)=>{const c=document.createElement('canvas');c.width=360;c.height=420;const g=c.getContext('2d');g.fillStyle='#3a3448';g.fillRect(0,0,360,420);const prev=ctx;ctx=g;
   const e={type:'boss',bk:k,x:0,y:0,z:0,vx:0,vy:0,face:face,st:st||'idle',t:t||0,seed:1,r:.8,enr:false,land:0};if(st==='chase'){e.vx=Math.cos(face)*1.5;e.vy=Math.sin(face)*1.5;}
   try{g.setTransform(WS,0,0,WS,180,380);withChr(e,()=>drawBoss(e));}finally{ctx=prev;CO=null;}return c.toDataURL();}});
