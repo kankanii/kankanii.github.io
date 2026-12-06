@@ -2259,10 +2259,10 @@ function forgeRender(){const k=CH.w,D=GEARD[k],box=$('fgCards');if(!D)return;box
    else{const o=FG.tab==='w'?GEARS.w:GEARS.g;o[k]=eq?0:t;sfx(eq?'uiDrop':'uiItem');}
    gearSave();applyGear();forgeRender();});box.appendChild(b);}
  forgePv();}
-function fDotDraw(){const c=$('fDot');if(!c||$('forge').hidden)return;const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
- g.fillStyle='rgba(20,12,26,.45)';g.fillRect(c.width/2-10,c.height-7,20,3);
- DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.x=c.width/2;SPT.y=c.height-6;
- try{sprite(0,0,()=>withChr(DOTP,()=>drawKnight(DOTP,knightPose(DOTP),PK)));}finally{SPT.g=null;SPAL=null;}}
+function fDotDraw(){const c=$('fDot');if(!c||$('forge').hidden)return;const k=dotK(c,64,64),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);
+ g.fillStyle='rgba(20,12,26,.45)';g.fillRect(32-10,64-7,20,3);
+ DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.k=k;SPT.x=32;SPT.y=64-6;
+ try{sprite(0,0,()=>withChr(DOTP,()=>drawKnight(DOTP,knightPose(DOTP),PK)));}finally{SPT.g=null;SPT.k=1;SPAL=null;}}
 function drawForgeMark(q){const[sx,sy]=iso(q.x,q.y,44+Math.sin(T*4)*3),x=Math.round(sx),y=Math.round(sy);ctx.save();ctx.fillStyle='#2a1a24';ctx.fillRect(x-5,y-1,11,8);ctx.fillStyle='#e8bb55';ctx.fillRect(x-4,y,9,6);ctx.fillStyle='#5d6590';ctx.fillRect(x-3,y+1,5,2);ctx.fillRect(x-1,y+3,1,2);ctx.fillStyle='#8a5a34';ctx.fillRect(x+1,y+3,3,1);ctx.restore();}
 function shotGlow(b){const[sx,sy]=iso(b.x,b.y,b.z),r=6+GE.t*2.5,g=ctx.createRadialGradient(sx,sy,0,sx,sy,r);ctx.save();ctx.globalCompositeOperation='lighter';g.addColorStop(0,`rgba(${GE.fx},.55)`);g.addColorStop(1,`rgba(${GE.fx},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,r,0,TAU);ctx.fill();
  if(GE.t>=3&&Math.sin(T*20+b.t*30)>.3){ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(sx),Math.round(sy)-2,1,5);ctx.fillRect(Math.round(sx)-2,Math.round(sy),5,1);}ctx.restore();}
@@ -5042,8 +5042,10 @@ function drawKnight(p,o,pal){
   if(o.kick&&o.kick.s===sd)f=P3(p.x+dx*o.kick.f+px*.04*sd,p.y+dy*o.kick.f+py*.04*sd,z+o.kick.z-o.bob);
   return{f,hp:P3(p.x+px*.07*sd+dx*stF*sd*.25,p.y+py*.07*sd+dy*stF*sd*.25,z+9*o.sqy-o.bob),fr:sxp[1]*sd};});
  legs.sort((a,b)=>a.fr-b.fr);
- const LG=OF.leg(pal),AR=OF.arm(pal);
+ const LG=OF.leg(pal),AR=OF.arm(pal),SDB=sdOf(CH.id,SEL.g); // 12/06: SD 도트 스프라이트가 있으면 몸·머리는 그림으로, 무기만 코드로
  if(front)drawWings(K);
+ if(SDB){if(swBehind&&!o.noW)gearWeapon(hS,tS,pal,WP.kind,o.glow);if(!front)drawWings(K);sdBody(SDB,K);}
+ else{
  if(front&&OF.back)OF.back(K);
  if(OF.skirt)OF.skirt(K,'pre');
  for(const l of legs)oLeg(K,l,LG);
@@ -5066,6 +5068,7 @@ function drawKnight(p,o,pal){
  if(hd)hAcc(hd[0]);
  drawHead(hx,hy,fsx,fsy,pal,SEL.g);
  if(hd)hAcc(hd[1],1);
+ }
  if(!swBehind&&!o.noW)gearWeapon(hS,tS,pal,WP.kind,o.glow);
  if(WP.dual&&o.two==null&&!o.noW){if(o.ohA!=null){const A2=p.face+o.ohA,c2=Math.cos(o.swE),hp=[p.x+dx*o.oh[0]+px*o.oh[1],p.y+dy*o.oh[0]+py*o.oh[1],z+o.oh[2]-o.bob],t2=P3(hp[0]+Math.cos(A2)*c2*L,hp[1]+Math.sin(A2)*c2*L,hp[2]+Math.sin(o.swE)*L*ZU);gearWeapon(oh,t2,pal,WP.kind,o.glow);}else gearWeapon(oh,[oh[0]+(tS[0]-hS[0]),oh[1]+(tS[1]-hS[1])],pal,WP.kind,o.glow);} // 쌍권총·클로: 반대 손에도
  if(o.rot)ctx.restore();
@@ -6004,14 +6007,60 @@ function snapC(sp,r,g,b){const k=(r<<16)|(g<<8)|b;let v=sp.m.get(k);if(v!==undef
  for(let i=0;i<sp.L.length;i++){const q=sp.L[i],dr=r-q[0],dg=g-q[1],db=b-q[2],rm=(r+q[0])/2,d=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;if(d<bd){bd=d;v=i;}}
  sp.m.set(k,v);return v;}
 const SPT={g:null,x:0,y:0}; // 다른 캔버스에 그리기(선택 창 도트 모습)
+// ===== 12/06: SD 도트 스프라이트(안티그래비티가 그린 고해상도 SD 캐릭터) =====
+// 저해상도 화면(약 195칸)에는 줄인 몸을 평소처럼 그려 깊이·가림·효과를 다 따르고, 마지막에 폰 해상도 캔버스에 원본 도트를 덧그림.
+// 덧그릴 때는 '그 뒤에 무언가가 그 칸을 덮었는지'를 저해상도 칸 비교(그리기 직후 ↔ 이후)로 알아내 가려진 칸은 빼고 그림.
+const SDF=['gsword_m_F','spear_f_F','spear_m_F','sword_f_F','sword_m_B','sword_m_F','whip_m_F','xbow_m_F']; // rl_sd/ 안의 파일(tools/rl_sd.py가 자동으로 고침)
+const SDI={},SDQ=[],SDH=46; // SDH: 발~머리 끝 높이(월드 단위, 몸 배율 전)
+let SDOFF=false;try{SDOFF=localStorage.getItem('qk.sd')==='0';}catch(_){}
+for(const f of SDF){const k=f.slice(0,-2),v=f.slice(-1),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+  const d=g.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height;let sx=0,n=0;for(let y=Math.floor(h*.9);y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>128){sx+=x;n++;}
+  (SDI[k]=SDI[k]||{})[v]={img:im,c,w,h,ax:n?sx/n:w/2,low:{},tint:{}};};im.src='rl_sd/'+k+'_'+v+'.png';}
+function sdOf(id,g){if(SDOFF)return null;const s=SDI[id+'_'+g];return s&&s.F?(s.B?s:{F:s.F,B:s.F}):null;} // 뒷모습이 아직 없으면 앞모습을 좌우로만 뒤집어 씀
+// 줄인 몸(덜 덮인 칸은 버려서 원본 윤곽보다 살짝 안쪽 → 덧그린 원본이 다 덮음)
+function sdLow(v,H){H=Math.max(4,Math.round(H));if(v.low[H])return v.low[H];const W=Math.max(2,Math.round(v.w*H/v.h)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(v.c,0,0,W,H);const id=g.getImageData(0,0,W,H),d=id.data;for(let i=3;i<d.length;i+=4){if(d[i]<150){d[i]=0;continue;}const a=d[i]/255;d[i-3]/=a;d[i-2]/=a;d[i-1]/=a;d[i]=255;}
+ // 1칸 깎기: 외곽선이 원본 그림 가장자리 안쪽에 오도록(덧그린 원본이 저해상도 테두리를 덮음)
+ const A=new Uint8Array(W*H);for(let i=0;i<W*H;i++)A[i]=d[i*4+3]?1:0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(A[i]&&(x===0||y===0||x===W-1||!A[i-1]||!A[i+1]||!A[i-W]||(y<H-1&&!A[i+W])))d[i*4+3]=0;}g.putImageData(id,0,0);
+ return v.low[H]=c;}
+function sdTint(c,col,cache){if(cache[col])return cache[col];const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const g=t.getContext('2d');g.drawImage(c,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,t.width,t.height);return cache[col]=t;}
+// 몸 그리기: drawKnight 좌표계(발 = gx,gy-z) 안에서 호출
+function sdBody(S,K){const{p,o,fsx,fsy}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),v=fsy>-.2?S.F:S.B,mir=fsx<0?-1:1;
+ const m=ctx.getTransform(),fx=gx,fy=gy-z,X=m.a*fx+m.c*fy+m.e,Y=m.b*fx+m.d*fy+m.f,s=Math.hypot(m.a,m.b),ang=Math.atan2(m.b,m.a);
+ const Hl=SDH*s,bob=(o.bob||0)*s*.55,sh=-(fsx*(o.lean||0)*s*1.1)/Math.max(1,Hl),sqx=o.sqx||1,sqy=o.sqy||1,lc=sdLow(v,Hl),lk=Hl/v.h;
+ const T6=g=>{g.translate(X,Y-bob);if(ang)g.rotate(ang);g.transform(1,0,sh,1,0,0);g.scale(mir*sqx,sqy);};
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);T6(ctx);ctx.imageSmoothingEnabled=false;ctx.drawImage(CO?sdTint(lc,CO,v.tint):lc,-v.ax*lk,-lc.height,lc.width,lc.height);ctx.restore();
+ if(!SPR||CO||(SPT.g&&!(SPT.k>1)))return;
+ // 덧그릴 자리(저해상도 칸 사각형)
+ const hw=v.w*lk*sqx*.5+Math.abs(sh)*Hl+3,top=Hl*sqy+bob+3,x0=Math.floor(X-hw-v.w*lk*.1),x1=Math.ceil(X+hw+v.w*lk*.1),y0=Math.floor(Y-top),y1=Math.ceil(Y+3);
+ const e={v,mir,X,Y:Y-bob,ang,sh,sqx,sqy,Hl,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
+function sdDiff(e,a,b){const n=e.rw*e.rh,o=e.occ;for(let i=0,p=0;i<n;i++,p+=4)if(a[p]!==b[p]||a[p+1]!==b[p+1]||a[p+2]!==b[p+2]||a[p+3]!==b[p+3])o[i]=1;}
+function sdSnap(e){return lctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;}
+function sdMark(k){for(const e of SDQ)if(e.ok&&e.L){if(k==='a')e.a=sdSnap(e);else if(k==='b'&&e.a){sdDiff(e,e.a,sdSnap(e));e.a=null;}}}
+// 화면 전체 색이 바뀌는 순간(반전·붉은 번쩍·멈춘 세계 등)은 원본 덧그리기 쉼 → 저해상도 몸이 그대로 보임
+function sdSkip(){return !!(U.imp>0||G.red>.05||G.flash>.05||(G.bu&&G.bu.des>0)||U.ca>0||(U.on&&U.post)||G.photo>.5);}
+let SDT=null,SDM=null;
+function sdComposite(){if(!SDQ.length||sdSkip()){SDQ.length=0;return;}const K=PX*DPR;if(!SDT){SDT=document.createElement('canvas');SDM=document.createElement('canvas');}
+ for(const e of SDQ)if(e.ok&&e.L)sdDraw(e,mctx,K,0,0);
+ SDQ.length=0;}
+function sdDraw(e,dst,K,dx,dy){if(!SDT){SDT=document.createElement('canvas');SDM=document.createElement('canvas');}
+  const tw=e.rw*K,th=e.rh*K;if(SDT.width<tw)SDT.width=tw;if(SDT.height<th)SDT.height=th;const g=SDT.getContext('2d');
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,tw,th);g.setTransform(K,0,0,K,-e.rx*K,-e.ry*K);
+  g.translate(e.X,e.Y);if(e.ang)g.rotate(e.ang);g.transform(1,0,e.sh,1,0,0);g.scale(e.mir*e.sqx,e.sqy);const k=e.Hl/e.v.h;g.imageSmoothingEnabled=k*K<1;g.imageSmoothingQuality='high';
+  g.drawImage(e.v.img,-e.v.ax*k,-e.Hl,e.v.w*k,e.Hl);
+  SDM.width=e.rw;SDM.height=e.rh;const mg=SDM.getContext('2d'),md=mg.createImageData(e.rw,e.rh),d=md.data;for(let i=0;i<e.occ.length;i++)if(!e.occ[i])d[i*4+3]=255;mg.putImageData(md,0,0);
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=false;g.drawImage(SDM,0,0,tw,th);g.globalCompositeOperation='source-over';
+  dst.drawImage(SDT,0,0,tw,th,e.rx*K+dx,e.ry*K+dy,tw,th);}
 function sprite(ax,ay,fn,alpha,dis,seed){
+ const sdn=SDQ.length;
  const sx=CAMO[0]+ax*WS,sy=CAMO[1]+ay*WS,ix=Math.round(sx),iy=Math.round(sy),w=SC.width,h=SC.height;
  sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,w,h);
  sctx.setTransform(WS,0,0,WS,SAX-ax*WS+(sx-ix),SAY-ay*WS+(sy-iy));
  SGLOW.length=0;const prev=ctx;ctx=sctx;SPR=true;try{fn();}finally{SPR=false;ctx=prev;CO=null;}
+ for(let i=sdn;i<SDQ.length;i++){const e=SDQ[i];sdDiff(e,e.s0,sctx.getImageData(e.rx,e.ry,e.rw,e.rh).data);e.s0=null;e.rx+=ix-SAX;e.ry+=iy-SAY;e.X+=ix-SAX;e.Y+=iy-SAY;if((alpha!=null&&alpha<1)||dis>0||(SPT.g&&!(SPT.k>1)))e.ok=0;}
  const id=sctx.getImageData(0,0,w,h),d=id.data;if(!SA||SA.length!==w*h)SA=new Uint8Array(w*h);const A=SA;
  for(let i=0,n=w*h;i<n;i++)A[i]=d[i*4+3]>=96?1:0;
- if(SPAL){const sp=SPAL;for(let i=0,n=w*h;i<n;i++)if(A[i]){const p=i*4,q=sp.L[snapC(sp,d[p],d[p+1],d[p+2])];d[p]=q[0];d[p+1]=q[1];d[p+2]=q[2];}
+ if(SPAL&&sdn===SDQ.length){const sp=SPAL;for(let i=0,n=w*h;i<n;i++)if(A[i]){const p=i*4,q=sp.L[snapC(sp,d[p],d[p+1],d[p+2])];d[p]=q[0];d[p+1]=q[1];d[p+2]=q[2];}
   // 부위 경계 안쪽 선: 위·왼쪽 이웃보다 많이 어두운 칸을 한 단계 더 어둡게(머리 영역 제외)
   if(CLEAN>1){const lu=p=>d[p]*.3+d[p+1]*.59+d[p+2]*.11,hb=HBX,mk=[];
    for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=y*w+x;if(!A[i])continue;if(hb&&x>=hb[0]&&x<hb[2]&&y>=hb[1]&&y<hb[3])continue;const p=i*4,l0=lu(p);if(l0>185)continue;
@@ -6028,8 +6077,14 @@ function sprite(ax,ay,fn,alpha,dis,seed){
    const n=(((x*73856093)^((y+sd)*19349663))>>>0)%1000/1000*.6+((((x>>1)*83492791)^(((y>>1)+sd)*2654435761))>>>0)%1000/1000*.4;
    if(n<th)d[p+3]=0;else if(n<th+.07){d[p]=255;d[p+1]=240;d[p+2]=214;}}}
  sctx.setTransform(1,0,0,1,0,0);sctx.putImageData(id,0,0);
- if(SPT.g){SPT.g.drawImage(SC,Math.round(SPT.x-SAX),Math.round(SPT.y-SAY));if(SGLOW.length){const g=SPT.g;g.save();g.setTransform(1,0,0,1,0,0);for(const f of SGLOW)f(g,Math.round(SPT.x-SAX),Math.round(SPT.y-SAY));g.restore();SGLOW.length=0;}return;}
+ if(SPT.g){const k=SPT.k>1?SPT.k:1,ox=Math.round(SPT.x-SAX),oy=Math.round(SPT.y-SAY),g=SPT.g;
+  if(k>1){g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(SC,ox*k,oy*k,SC.width*k,SC.height*k);g.restore();}else g.drawImage(SC,ox,oy);
+  if(SGLOW.length){g.save();g.setTransform(k,0,0,k,0,0);for(const f of SGLOW)f(g,ox,oy);g.restore();SGLOW.length=0;}
+  // 선택 창·대장간: 원본 SD 그림을 k배 캔버스에 덧그림
+  if(k>1){g.save();g.setTransform(1,0,0,1,0,0);for(let i=sdn;i<SDQ.length;i++){const e=SDQ[i];if(e.ok)sdDraw(e,g,k,(ox-(ix-SAX))*k,(oy-(iy-SAY))*k);}g.restore();}
+  SDQ.length=sdn;return;}
  lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.globalAlpha=alpha==null?1:alpha;lctx.drawImage(SC,ix-SAX,iy-SAY);if(SGLOW.length&&!(dis>0)){for(const f of SGLOW)f(lctx,ix-SAX,iy-SAY);}SGLOW.length=0;lctx.restore();
+ for(let i=sdn;i<SDQ.length;i++){const e=SDQ[i];if(e.ok){e.L=1;e.a=sdSnap(e);}}
 }
 // 3x5 글꼴
 const FONT={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001010010','8':'111101111101111','9':'111101111001111',
@@ -6101,7 +6156,7 @@ function picon(k,cx,cy,sc,g){g=g||lctx;const a=ICON[k]||ICON.skill,h=a.length,w=
 
 // ================= 렌더 =================
 function render(){
- ctx=lctx;lctx.setTransform(1,0,0,1,0,0);lctx.globalAlpha=1;lctx.globalCompositeOperation='source-over';lctx.fillStyle=G.map&&G.map.theme==='abyss'?'#0c0614':'#1a1420';lctx.fillRect(0,0,LW,LH);if(G.map&&G.map.theme==='abyss')drawAbyssVoid();
+ SDQ.length=0;ctx=lctx;lctx.setTransform(1,0,0,1,0,0);lctx.globalAlpha=1;lctx.globalCompositeOperation='source-over';lctx.fillStyle=G.map&&G.map.theme==='abyss'?'#0c0614':'#1a1420';lctx.fillRect(0,0,LW,LH);if(G.map&&G.map.theme==='abyss')drawAbyssVoid();
  let ox=0,oy=0;
  if(G.map){
  if(G.floorDirty)buildFloor();
@@ -6145,6 +6200,7 @@ function render(){
  L.push({d:pd,f:()=>{if(P.hide)return;const[ax,ay]=iso(P.x,P.y,0);const blink=P.inv>0&&P.st!=='dash'&&P.st!=='skill'&&P.st!=='dead'&&Math.floor(T*20)%2;SPAL=CLEAN?chrPal():null;HBX=null;SAO=kSAO();try{sprite(ax,ay,()=>{if(P.flash>0)CO='#ffffff';withChr(P,()=>drawKnight(P,P.pose||knightPose(P),PK));},blink?.5:1);}finally{SPAL=null;SAO=false;}if(P.st==='parry')drawGuard();if(P.st==='gguard')drawGuardS();if(P.st==='charge')drawGauge();}});
  decorList(L);buList(L);
  L.sort((a,b)=>a.d-b.d);for(const it of L)it.f();
+ sdMark('b'); // 몸 뒤에 그려진 것(앞 물체)이 덮은 칸
  lctx.setTransform(WS,0,0,WS,ox,oy);
  // 빛
  ctx.save();ctx.globalCompositeOperation='lighter';for(const t of m.torches)drawTorchLight(t);decorLight(WINS);
@@ -6159,6 +6215,7 @@ function render(){
    if(e._eye){const[a2,b2]=iso(e._eye[0],e._eye[1],e._eye[2]),r2=10+Math.sin(T*7)*2,g2=ctx.createRadialGradient(a2,b2,0,a2,b2,r2);g2.addColorStop(0,e.enr?'rgba(255,90,90,.55)':kg?'rgba(190,160,255,.55)':th?'rgba(120,255,150,.5)':'rgba(255,200,110,.45)');g2.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(a2,b2,r2,0,TAU);ctx.fill();}}}
  ctx.restore();
  drawPortalBeam();
+ sdMark('a');
 for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
  else if(f.k==='hitf'){const k=f.t/f.dur,[sx,sy]=iso(f.x,f.y,f.z),r=(10+18*eOut(k))*f.s,c=f.c||'255,255,240',st=r0=>{ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r0*.22:r0;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*.8);}ctx.closePath();ctx.fill();};
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.translate(sx,sy);
@@ -6169,6 +6226,7 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
  else if(f.k==='poof'){const k=f.t/f.dur,[sx,sy]=iso(f.x,f.y,f.z);ctx.fillStyle=`rgba(255,255,255,${.8*(1-k)})`;ctx.beginPath();ctx.arc(sx,sy,(10+26*eOut(k))*f.s,0,TAU);ctx.fill();}
  lctx.setTransform(1,0,0,1,0,0);
  ultOverlay(ox,oy,psx,psy);kOverlay(ox,oy,psx,psy);
+ sdMark('b'); // 효과·덧씌움이 덮은 칸(빛은 뺌)
  decorGrade(ox+psx*WS,oy+(psy-20)*WS); // 23차: 테마별 색 보정
  if(G.red>0){lctx.fillStyle=`rgba(255,40,50,${G.red*.4})`;lctx.fillRect(0,0,LW,LH);}
  if(G.flash>0){lctx.fillStyle=`rgba(255,246,236,${Math.min(.28,G.flash)})`;lctx.fillRect(0,0,LW,LH);}
@@ -6178,12 +6236,15 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
  if(G.map&&U.ca>0)uCA(); // 23차: CRT 색수차
  if(G.map&&G.bu)buPost(); // 23차: 보스 필살기 — 멈춘 세상 회색
  if(G.map&&U.on&&U.post)U.post(); // 21차: 양자화 뒤 화면 그림(펜서 멈춘 세계·갈라짐·조각)
+ sdMark('a');
  if(G.map&&G.map.camp&&!(G.photo>.5)&&G.state!=='title'){const m=G.map,d=iso(m.door.x+.5,.4,74+Math.sin(T*3)*2);ptext('START',ox+d[0]*WS,oy+d[1]*WS,'#ffc85a',1,'c');const c=iso(5.6,2.1,64);ptext('ITEMS',ox+c[0]*WS,oy+c[1]*WS,'#c6b0f2',1,'c');
   let pi=0;const rec=ISN.slice(-8);for(const q of m.props)if(q.k==='pedestal'){const a=iso(q.x,q.y,40+Math.sin(T*2.4+q.x)*2.5),id=rec[pi++];if(id){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.drawImage(ITEMI[id].ic,Math.round(ox+a[0]*WS)-5,Math.round(oy+a[1]*WS)-8);lctx.restore();}else ptext('?',ox+a[0]*WS,oy+a[1]*WS,'#e4d6ff',1,'c');}}
  if(G.map){kIcons(ox,oy);for(const t of TXT){const k=t.t/t.dur,[ax,ay]=iso(t.x,t.y,t.z+eOut(k)*34);if(k>.8&&Math.floor(T*30)%2)continue;ptext(t.s,ox+ax*WS,oy+ay*WS,t.c,(k<.1||t.sc>1.2)?2:1,'c');}
   if(!G.frz)drawHUD();}
  if(G.fade>0){lctx.fillStyle=`rgba(26,20,32,${G.fade})`;lctx.fillRect(0,0,LW,LH);}
+ sdMark('b'); // 글자·HUD·암전이 덮은 칸
  mctx.setTransform(1,0,0,1,0,0);mctx.imageSmoothingEnabled=false;mctx.fillStyle='#1a1420';mctx.fillRect(0,0,cv.width,cv.height);mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);
+ sdComposite();
 }
 
 // ================= HUD / 터치 =================
@@ -6311,10 +6372,11 @@ function closeCsel(){if(G.state!=='csel')return;CLK=null;$('csel').hidden=true;d
 function campSwap(){if(!P||!G.map||!G.map.camp)return;const x=P.x,y=P.y,f=P.face;newRun();P.x=x;P.y=y;P.face=f;resetScarf();}
 // 선택 창 도트 모습: 게임 속 그림 그대로(sprite) 8방향으로 돌며 숨쉼
 const DOTP={x:0,y:0,z:0,vx:0,vy:0,face:0,st:'idle',t:0,runP:0,scarf:[],inv:0};
-function cDotDraw(){const c=$('cDot');if(!c||$('csel').hidden)return;const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
- g.fillStyle='rgba(20,12,26,.45)';g.fillRect(c.width/2-9,c.height-6,18,3);g.fillRect(c.width/2-6,c.height-7,12,5);
- DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.x=c.width/2;SPT.y=c.height-5;
- try{sprite(0,0,()=>withChr(DOTP,()=>drawKnight(DOTP,knightPose(DOTP),PK)));}finally{SPT.g=null;SPAL=null;}}
+function dotK(c,w,h){const k=sdOf(CH.id,SEL.g)?4:1;if(c.width!==w*k){c.width=w*k;c.height=h*k;}return k;}
+function cDotDraw(){const c=$('cDot');if(!c||$('csel').hidden)return;const k=dotK(c,48,56),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);
+ const cw=48,ch=56;g.fillStyle='rgba(20,12,26,.45)';g.fillRect(cw/2-9,ch-6,18,3);g.fillRect(cw/2-6,ch-7,12,5);
+ DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.k=k;SPT.x=cw/2;SPT.y=ch-5;
+ try{sprite(0,0,()=>withChr(DOTP,()=>drawKnight(DOTP,knightPose(DOTP),PK)));}finally{SPT.g=null;SPT.k=1;SPAL=null;}}
 $('goBtn').addEventListener('click',()=>{au();closeCsel();});
 $('retryBtn').addEventListener('click',()=>{au();sfx('uiGo');$('dead').hidden=true;newRun();G.state='play';G.fade=1;});
 // 초상화: rl_img/portrait_m.webp · portrait_f.webp (제미나이 일러스트를 넣으면 교체), 없으면 임시 그림
