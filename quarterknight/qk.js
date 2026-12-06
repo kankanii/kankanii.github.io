@@ -293,11 +293,13 @@ const FKIT={sword:{n:'펜서',w:'rapier',sk:['pierce','grace','fleche']},spear:{
 // st = 공격력·체력·방어력·민첩성·조작 난이도(1~5, 표시용). pal/hair = 도트 색(옷·갑옷·머리·눈), helm = 투구
 const EYE={bl:{irisD:'#2a3a7a',iris:'#3f5cb8',irisL:'#5f86e0',irisH:'#a6c4ff'},vi:{irisD:'#46307e',iris:'#7458c0',irisL:'#b08cff',irisH:'#e4d6ff'},gr:{irisD:'#1d5030',iris:'#2f8a46',irisL:'#5cc46a',irisH:'#a6ffb8'},
  go:{irisD:'#6a3a18',iris:'#a8642a',irisL:'#e8963a',irisH:'#fff0b0'},rd:{irisD:'#5c1a2a',iris:'#9a2a3c',irisL:'#e0475f',irisH:'#ffc0c6'},cy:{irisD:'#102a40',iris:'#2f7fa8',irisL:'#4fb3d9',irisH:'#c8f4ff'},
- em:{irisD:'#1d5a40',iris:'#2fa070',irisL:'#6ae0a0',irisH:'#c8ffe0'},pi:{irisD:'#7a2050',iris:'#c04a8a',irisL:'#ff8ac4',irisH:'#ffd6ec'}};
+ em:{irisD:'#1d5a40',iris:'#2fa070',irisL:'#6ae0a0',irisH:'#c8ffe0'},pi:{irisD:'#7a2050',iris:'#c04a8a',irisL:'#ff8ac4',irisH:'#ffd6ec'},br:{irisD:'#3a200e',iris:'#6a3a18',irisL:'#a8642a',irisH:'#f0d0a0'}};
 const HC={bk:{hair:'#2f3050',hairL:'#5d6590',hairD:'#1d1b2e',hairO:'#14121f'},bn:{hair:'#6a3a18',hairL:'#a8642a',hairD:'#3a200e',hairO:'#3a200e'},bd:{hair:'#e8963a',hairL:'#ffc85a',hairD:'#a8642a',hairO:'#6a3a18'},
  sv:{hair:'#b9c4de',hairL:'#e6ecf7',hairD:'#7480a8',hairO:'#4a5078'},pk:{hair:'#f4a6b8',hairL:'#ffc0c6',hairD:'#c4475f',hairO:'#6e1f33'},rd:{hair:'#9a2a3c',hairL:'#e0475f',hairD:'#5c1a2a',hairO:'#2e0f1a'},pu:{hair:'#7458c0',hairL:'#b08cff',hairD:'#46307e',hairO:'#2a1848'},
  pl:{hair:'#e0cc8a',hairL:'#fff2c0',hairD:'#a8904e',hairO:'#5e4a22'},tl:{hair:'#2f7f86',hairL:'#5cc4c0',hairD:'#1d4a56',hairO:'#102a30'},nv:{hair:'#2e3f86',hairL:'#5a78cc',hairD:'#1a2656',hairO:'#0e1430'},
- or:{hair:'#e0602a',hairL:'#ff9a4a',hairD:'#9a3a18',hairO:'#5a200e'},cp:{hair:'#b4562e',hairL:'#e88a5a',hairD:'#7a3420',hairO:'#46180e'}};
+ or:{hair:'#e0602a',hairL:'#ff9a4a',hairD:'#9a3a18',hairO:'#5a200e'},cp:{hair:'#b4562e',hairL:'#e88a5a',hairD:'#7a3420',hairO:'#46180e'},
+ bb:{hair:'#2a2026',hairL:'#4e3c46',hairD:'#181016',hairO:'#0c080c'},nb:{hair:'#232a4a',hairL:'#3f4c7e',hairD:'#141830',hairO:'#0a0c1a'},vr:{hair:'#c8304a',hairL:'#ff5a6a',hairD:'#7a1a2a',hairO:'#3a0c14'},
+ gd:{hair:'#e8b83a',hairL:'#ffe07a',hairD:'#a87a22',hairO:'#5a3e10'},hp:{hair:'#e8608e',hairL:'#ff9ac0',hairD:'#a8305a',hairO:'#5a1430'}};
 const CHAR=[
  {id:'sword',n:'검사',w:'sword',rt:'근~중거리',hp:110,def:.9,dps:1,spd:4.4,helm:1,sk:['cross','oath','parry'],st:[3,4,4,3,2]},
  {id:'spear',n:'창술사',w:'spear',rt:'중~근거리',hp:104,def:.95,dps:.97,spd:4.4,sk:['skewer','thrusts','repel'],st:[3,3,3,3,3],
@@ -314,7 +316,7 @@ const CHAR=[
   pal:{cloth:'#e8963a',clothD:'#a8642a',clothL:'#ffc85a',steel:'#f2e7d6',steelL:'#fbf5ea',steelD:'#cbc2d6',steelH:'#ffffff',steelK:'#a89b84',glove:'#93a0c4',pants:'#2f3050',scarf:'#e0475f'},hair:{m:Object.assign({},HC.bk,EYE.go),f:Object.assign({},HC.rd,EYE.go)}}];
 CHAR.forEach(c=>{c.f=FKIT[c.id];});
 // 37차: 클래스(캐릭터×성별)마다 머리색·눈색을 겹치지 않게
-{const H37={sword:[['bn','bl'],['rd','go']],spear:[['nv','cy'],['sv','bl']],xbow:[['bn','gr'],['bd','gr']],gun:[['sv','rd'],['bk','go']],whip:[['bk','vi'],['pk','pi']],gsword:[['rd','go'],['bk','rd']],knuck:[['bk','go'],['rd','go']]}; // 일러스트 머리색 기준
+{const H37={sword:[['bn','br'],['vr','rd']],spear:[['nb','bl'],['sv','bl']],xbow:[['bn','br'],['gd','gr']],gun:[['sv','rd'],['bb','go']],whip:[['bk','vi'],['hp','pi']],gsword:[['rd','go'],['bk','rd']],knuck:[['bk','go'],['rd','go']]}; // 일러스트 머리색 기준
  CHAR.forEach(c=>{const h=H37[c.id];if(h)c.hair={m:Object.assign({},HC[h[0][0]],EYE[h[0][1]]),f:Object.assign({},HC[h[1][0]],EYE[h[1][1]])};});}
 const kw=(c,g)=>((g||SEL.g)==='f'&&c.f)?c.f.w:c.w; // 그 성별의 무기
 const RANGED=w=>!!WEP[w].combo[0].shot;
@@ -4537,18 +4539,18 @@ let EYA=.43; // 두 눈 사이(얼굴 정면에서 돈 각). 37차: .56→.43 �
 // 37차: 앞머리 다양화 — bang(part 가르마·spiky·swept·slick·messy·blunt·center 가운데 길게·hime 옆머리 긴 일자) · cov 한쪽 눈 가림(±1) · asym 비대칭 · tips 가닥 끝이 눈까지 · gl 윤기(0 푸석·1 보통·2 윤기) · len 뒷머리 길이
 const HSTY={
  sword:{m:{bang:'part',len:-.45,side:-.05,fl:1,ah:1,tips:1,gl:1},f:{bang:'swept',len:-.98,side:-.85,fl:1,asym:.5,tips:1,gl:2}},
- spear:{m:{bang:'spiky',len:-.55,side:-.25,fl:2,tips:1,gl:0},f:{bang:'center',len:-.98,side:-.85,fl:0,gl:2}},
- xbow:{m:{bang:'messy',len:-.5,side:-.15,fl:1,tips:1,gl:0},f:{bang:'part',len:-.85,side:-.7,fl:1,ah:1,tips:1,gl:1}},
- gun:{m:{bang:'swept',len:-.45,side:-.15,fl:1,asym:-.6,gl:1},f:{bang:'hime',len:-.85,side:-.85,fl:0,cov:1,gl:2}},
- whip:{m:{bang:'slick',len:-.4,side:-.05,fl:0,gl:2},f:{bang:'swept',len:-.98,side:-.85,fl:2,asym:-.4,tips:1,gl:2}},
- gsword:{m:{bang:'spiky',len:-.6,side:-.35,fl:2,gl:0},f:{bang:'messy',len:-.5,side:-.3,fl:1,tips:1,gl:1}},
- knuck:{m:{bang:'spiky',len:-.35,side:-.05,fl:2,ah:1,gl:0},f:{bang:'messy',len:-.72,side:-.5,fl:2,tips:1,gl:0}},
+ spear:{m:{bang:'spiky',len:-.55,side:-.25,fl:2,tips:1,gl:0,crown:1},f:{bang:'center',len:-.98,side:-.85,fl:0,gl:2}},
+ xbow:{m:{bang:'messy',len:-.5,side:-.15,fl:1,tips:1,gl:1},f:{bang:'part',len:-.85,side:-.7,fl:1,tips:1,gl:1}},
+ gun:{m:{bang:'swept',len:-.45,side:-.15,fl:1,asym:-.6,gl:1},f:{bang:'hime',len:-.85,side:-.85,fl:0,gl:2}},
+ whip:{m:{bang:'part',len:-.45,side:-.15,fl:1,tips:1,drop:.16,gl:2},f:{bang:'swept',len:-.98,side:-.85,fl:2,asym:-.4,tips:1,gl:2}},
+ gsword:{m:{bang:'spiky',len:-.6,side:-.35,fl:2,gl:0,crown:1},f:{bang:'messy',len:-.5,side:-.3,fl:1,tips:1,gl:1}},
+ knuck:{m:{bang:'spiky',len:-.35,side:-.05,fl:2,ah:1,gl:0,crown:2},f:{bang:'messy',len:-.72,side:-.5,fl:2,tips:1,gl:0}},
  soul:{m:{bang:'part',len:-.95,side:-.8,fl:0,cov:-1,gl:1},f:{bang:'part',len:-.98,side:-.85,fl:0,cov:-1,gl:1}},
  ancient:{m:{bang:'swept',len:-.6,side:-.4,fl:1,tips:1,asym:.3,gl:2},f:{bang:'swept',len:-.6,side:-.4,fl:1,tips:1,gl:2}}};
 // 37차: 성별이 아니라 클래스 컨셉으로 눈·입(m:'s' 작은 입). e: base 기본 · thin 얇고 긴 · narrow 작은(세로 짧음) · slit 실눈 · big 크고 똘망 · sharp 날카로운 · cat 고양이 · lid 나른한 · fierce 사나운
-const FACE={sword:{m:{e:'base'},f:{e:'thin',wing:1,m:'s'}},spear:{m:{e:'sharp'},f:{e:'slit',m:'s'}},xbow:{m:{e:'narrow',x:'lower'},f:{e:'big',x:'freckle'}},
- gun:{m:{e:'sharp',x:'patch'},f:{e:'cat',x:'mole'}},whip:{m:{e:'narrow',x:'mask'},f:{e:'lid',wing:1,m:'s'}},gsword:{m:{e:'fierce',x:'scar'},f:{e:'big',x:'paint'}},knuck:{m:{e:'fierce',x:'band'},f:{e:'cat',x:'blush'}},
- soul:{m:{e:'narrow',m:'s'},f:{e:'narrow',m:'s'}},ancient:{m:{e:'sharp'},f:{e:'sharp'}}};
+const FACE={sword:{m:{e:'base'},f:{e:'sharp',wing:1,m:'s'}},spear:{m:{e:'sharp'},f:{e:'thin',m:'s'}},xbow:{m:{e:'narrow',x:'lower'},f:{e:'big',x:'freckle'}},
+ gun:{m:{e:'sharp',x:'patch'},f:{e:'cat',x:'mole'}},whip:{m:{e:'narrow',x:'mask'},f:{e:'lid',wing:1,m:'s'}},gsword:{m:{e:'sharp',x:'scar'},f:{e:'big',nb:1}},knuck:{m:{e:'fierce',x:'band'},f:{e:'cat',x:'blush'}},
+ soul:{m:{e:'narrow',m:'s',nb:1},f:{e:'narrow',m:'s',nb:1}},ancient:{m:{e:'sharp'},f:{e:'sharp'}}};
 const FCOL={xbow:{x:'#2f8a46',X:'#1d5030',y:'#5cc46a'},gun:{x:'#4e4560',X:'#2c2436',y:'#ffc85a'},whip:{x:'#2c2436',X:'#14121f',y:'#ffc85a'},gsword:{z:'#c4475f',zf:'#2c2436'}};
 const tri01=t=>{t=t-Math.floor(t);return 1-Math.abs(t*2-1);};
 // 앞머리 아래 끝 높이(바깥 껍질 위 el, -1~1). az = 얼굴 정면에서 돈 각
@@ -4557,6 +4559,7 @@ function bang37(st,az){const aa=Math.abs(az);let el;
  else if(st.bang==='hime'){el=.16+.04*tri01(az/.13);if(aa>.7&&Math.sign(az)!==st.cov)el=Math.min(el,-.62);}
  else el=bangEl(st.bang,az);
  if(st.asym)el+=st.asym*az*.28;
+ if(st.drop)el-=st.drop*(1-Math.min(1,aa/1.1));
  if(st.tips){let fr=(az/.27+.37)%1;if(fr<0)fr+=1;if(fr<.24)el-=.2*(1-fr/.24);}
  if(st.cov&&Math.sign(az)===st.cov&&aa<.82){const t=clamp((aa-.02)/.12,0,1)*clamp((.82-aa)/.18,0,1);el=Math.min(el,el+(-.5-el)*t);}
  return el;}
@@ -4595,7 +4598,7 @@ function buildHead(id,gd,helm,yi){
   const ho=hit(OUT,o,DIR),hi=hit(IN,o,DIR);let ch='.',m=ho?hairCov(ho.u):0;
   if(m){const n=toW(...ho.n),ny=n[1]*up[1]+n[2]*up[2],nz=n[1]*cam[1]+n[2]*cam[2],lum=(n[0]*L[0]+ny*L[1]+nz*L[2])/Ll;
    if(m===2)ch=ny>.62&&ny<.86&&n[0]<.3?'w':lum>.62?'M':lum>.2?'m':'n';
-   else{ch=lum>.12?'h':'d';const az=Math.atan2(ho.u[0],ho.u[2]),gl=st.gl==null?1:st.gl;if(gl===2?(ny>.46&&ny<.8&&lum>.14):gl===1?(ny>.5&&ny<.74&&lum>.25):(ny>.58&&ny<.66&&lum>.45))ch='H';if(gl===2&&ny>.57&&ny<.65&&lum>.4)ch='G';
+   else{ch=lum>.12?'h':'d';const az=Math.atan2(ho.u[0],ho.u[2]),gl=st.gl==null?1:st.gl;if(gl===2?(ny>.46&&ny<.8&&lum>.14):gl===1?(ny>.5&&ny<.74&&lum>.25):(ny>.58&&ny<.66&&lum>.45))ch='H';if(gl===2&&ny>.57&&ny<.65&&lum>.4){let gq=(az*5.2+10.3)%1;if(gq<.58)ch='G';}
     let fr=(az/.42+.15)%1;if(fr<0)fr+=1;if(Math.abs(az)<1.5&&ho.u[1]<.62&&ho.u[1]>-.2&&fr<.14&&ch!=='H'&&ch!=='G')ch='d';
     let fb=(az*2.2+10)%1;if(Math.abs(az)>1.6&&ho.u[1]<.45&&fb<.18)ch='d';}}
   else if(hi){const n=toW(...hi.n),lum=n[0]*-.35+(n[1]*cam[1]+n[2]*cam[2])*.6;ch=lum<.12?'S':'s';}
@@ -4610,6 +4613,8 @@ function buildHead(id,gd,helm,yi){
  const spikes=[];
  if(st.fl)for(const sd of[-1,1])for(const[el,ln]of(st.fl>1?[[-.05,.3],[-.45,.26]]:[[-.3,.3]])){const az=sd*1.45,r=[R*Math.sin(az)*.96,R*.98*el,R*.97*Math.cos(az)*.96];
   spikes.push([proj(r[0],r[1]+R*.26,r[2]),proj(r[0],r[1]-R*.2,r[2]),proj(r[0]+sd*R*ln,r[1]-R*.36,r[2]-R*.08)]);}
+ if(st.crown&&!helm){const pt=(az,el,k)=>proj(R*Math.sin(az)*Math.cos(el)*k,R*.98*Math.sin(el)*k,R*.97*Math.cos(az)*Math.cos(el)*k),L2c=st.crown>1?[-2.5,-1.7,-.9,-.2,.6,1.4,2.2,3.05]:[-2.3,-1.3,-.35,.6,1.6,2.6];
+  for(const az of L2c){const el=st.crown>1?.5:.56;spikes.push([pt(az-.3,el,.98),pt(az+.3,el,.98),pt(az+.12,el+.2,st.crown>1?1.42:1.32)]);}}
  if(!helm&&st.len<-.7)for(const sd of[-1,1]){const az=sd*1.25,r=[R*Math.sin(az),-R*.93*.62,R*.97*Math.cos(az)];spikes.push([proj(r[0],r[1]+R*.3,r[2]),proj(r[0]-sd*R*.15,r[1]-R*.05,r[2]),proj(r[0]+sd*R*.3,r[1]-R*.4,r[2])]);}
  for(const[A,B,Cp]of spikes)triF(A,B,Cp);
  if(st.ah&&!helm){const b=proj(R*.05,R*.9,R*.15),t=proj(R*.3,R*1.25,-R*.05),t2=proj(R*.55,R*1.15,-R*.2);for(const q of[[b,t],[t,t2]])for(let k=0;k<=4;k++){const x=Math.round(lerp(q[0][0],q[1][0],k/4)),y=Math.round(lerp(q[0][1],q[1][1],k/4));if(x>=0&&y>=0&&x<N&&y<N&&g[y][x]==='.')g[y][x]='h';}}
@@ -4637,7 +4642,7 @@ function buildHead(id,gd,helm,yi){
   else{row(0,'lll');put(outer,y0,'l');row(1,es==='big'?'ggI':'gII');row(2,'Iii');row(3,'iii');row(4,es==='big'?'jkg':'jjk');
    if(es==='fierce'){put(outer,y0-1,'e',1);put(x0+(sd>0?w-1:0),y0-1,'e',1);put(x0+(sd>0?0:w-1),y0,'e',1);}}}
  const mo=fp(0,-.62);if(mo.vis>.3){const w=mo.fx>.85&&F.m!=='s'?2:1;for(let k=0;k<w;k++)put(Math.round(mo.x-w/2)+k,mo.y,'q');}
- for(const sd of[-1,1]){const b=fp(sd*azF(.66),-.43);if(b.vis>.3){const n=(b.fx>.5?2:1)+(F.x==='blush'?1:0);for(let k=0;k<n;k++)put(Math.round(b.x)-1+k,b.y,'b');}}
+ for(const sd of[-1,1]){if(F.nb)break;const b=fp(sd*azF(.66),-.43);if(b.vis>.3){const n=(b.fx>.5?2:1)+(F.x==='blush'?1:0);for(let k=0;k<n;k++)put(Math.round(b.x)-1+k,b.y,'b');}}
  // 얼굴 장식
  const eyeSet=new Set(Object.keys(ov).map(Number)),eRow=eyes.length?eyes[0].y0:Math.round(fp(0,eyeT).y-2);
  const ring=(nx,ny,nz,d,th,ch)=>{for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=g[j][i];if(!(isH(c)||c==='o'))continue;const hh=hit(OUT,ray(i,j),DIR);if(!hh)continue;
@@ -4799,14 +4804,14 @@ function oQuiver(K){const{W3,pal}=K,a=W3(-.15,.05,8.5),b=W3(-.18,-.07,27);ln(a,b
 const BH37={sword_f:'long',spear_f:'ponyH',xbow_f:'braid',gun_f:'wavy',whip_f:'twin',gsword_f:'ponyL',knuck_f:'buns',soul_f:'longX',soul_m:'longX'};
 function bh37(K,hd){const t=BH37[(CH?CH.id:'')+'_'+(K.fem?'f':'m')];if(!t)return hd;const pl=K.pal,pre=[],post=[],put=(f,s,fn)=>(hDep(K,f,s)<0?pre:post).push(HAIRF(fn)),
  rib=(f,s,u,c)=>oRibbon(K,hW(K,f,s,u),Object.assign({col:pl.hair,colL:pl.hairL,tip:pl.hairD},c));
- if(t==='long'||t==='longX'){const L=t==='longX';for(const[s,ph]of[[-.11,.6],[.11,1.3],[0,0]])put(-.17,s,()=>rib(-.17,s,7,{n:L?7:6,sg:.04,w0:4.4,w1:L?3.2:2.6,drop:L?3.3:3,f:4,amp:.35,ph}));}
+ if(t==='long'||t==='longX'){const L=t==='longX';for(const[s,ph]of[[-.11,.6],[.11,1.3],[0,0]])put(-.17,s,()=>rib(-.19,s*.8,L?5.6:7,{n:L?7:6,sg:L?.03:.04,w0:4.4,w1:L?3.2:2.6,drop:L?3.4:3,f:4,amp:L?.25:.35,ph}));}
  else if(t==='ponyH'){put(-.16,0,()=>{const q=rib(-.16,0,11.5,{n:7,sg:.05,w0:4.2,w1:1.6,drop:3.1,f:6,amp:.9});if(!CO)el(q[0][0],q[0][1],1.6,1.4,pl.hairD);});}
  else if(t==='braid'){const sd=1;put(.02,sd*.2,()=>{const q=oRibbon(K,hW(K,-.02,sd*.21,5.5),{n:6,sg:.03,w0:3.4,w1:2.4,col:pl.hair,drop:2.5,f:5,amp:.4});
    if(!CO)for(let i=0;i<q.length-1;i++){const m=L2(q[i],q[i+1],.5);el(m[0],m[1],1.7,1.2,i%2?pl.hairD:pl.hairL);}const e=q[q.length-1];el(e[0],e[1],1.3,1.3,'#e8bb55');});}
  else if(t==='wavy'){for(const[s,ph]of[[-.12,0],[.12,2.1],[0,1]])put(-.17,s,()=>rib(-.17,s,7.5,{n:6,sg:.045,w0:4.6,w1:2.4,drop:2.9,f:5,amp:1.15,ph}));}
  else if(t==='twin'){for(const sd of[-1,1])put(-.08,sd*.22,()=>{const q=rib(-.08,sd*.22,10,{n:6,sg:.05,w0:4,w1:1.8,drop:2.8,f:7,amp:.9,ph:sd>0?1.2:0});
    if(!CO){const b=q[0];el(b[0]-2,b[1],1.8,1.3,'#2c2436');el(b[0]+2,b[1],1.8,1.3,'#2c2436');el(b[0],b[1],1,1,'#14121f');}});}
- else if(t==='ponyL'){put(-.18,0,()=>{rib(-.18,0,6,{n:6,sg:.05,w0:5.2,w1:2.6,drop:2.7,f:5,amp:.8});rib(-.18,-.06,6.4,{n:4,sg:.06,w0:2.4,w1:1.2,drop:2.3,f:6,amp:1,ph:1.4});rib(-.18,.06,6.4,{n:4,sg:.06,w0:2.4,w1:1.2,drop:2.3,f:6,amp:1,ph:2.6});});}
+ else if(t==='ponyL'){put(-.18,0,()=>{rib(-.18,0,6,{n:6,sg:.05,w0:5.2,w1:2.6,drop:2.7,f:5,amp:.8,col:pl.hairD,colL:pl.hair,tip:pl.hairO});rib(-.18,-.06,6.4,{n:4,sg:.06,w0:2.4,w1:1.2,drop:2.3,f:6,amp:1,ph:1.4});rib(-.18,.06,6.4,{n:4,sg:.06,w0:2.4,w1:1.2,drop:2.3,f:6,amp:1,ph:2.6});});}
  else if(t==='buns'){for(const sd of[-1,1]){const c=hP(K,-.05,sd*.17,12.6);put(-.05,sd*.17,()=>{el(c[0],c[1],3.4,3.1,pl.hairD);el(c[0]-.3,c[1]-.4,2.8,2.5,pl.hair);if(!CO)el(c[0]-1,c[1]-1.2,1.1,.8,pl.hairL);});}}
  const[a0,b0]=hd||[()=>{},()=>{}];return[()=>{pre.forEach(f=>f());a0();},sh=>{b0(sh);post.forEach(f=>{if(!(sh&&f.ns))f();});}];}
 const HQ=(pre,post)=>[()=>pre.forEach(f=>f()),sh=>post.forEach(f=>{if(!(sh&&f.ns))f();})],HAIRF=f=>(f.ns=1,f); // HAIRF: 머리카락(포니테일·경단 등)은 장식 그늘 안 줌
