@@ -3181,7 +3181,7 @@ function ultPre(dt){U.t+=dt;const t=U.t;if(U.imp>0)U.imp-=dt;if(U.lines>0)U.line
  P.pose=knightPose(P);updScarf(dt);}
 // 컷씬: 어두운 사선 띠(캔버스 uBand) 위로 일러스트 상반신이 위쪽 왼편/오른편에서 미끄러져 지나감 + 큰 이름(도장 찍듯)
 // 일러스트 안 얼굴 위치(전신 그림 비율: 가로, 세로, 얼굴 크기/그림 높이). tools/rl_img.py --faces 가 출력 → 새 일러스트를 받으면 다시 만들어 붙여 넣기
-const UFACE={ancient_m:[0.54,0.11,0.08],sword_m:[0.644,0.392,0.145],sword_f:[0.676,0.247,0.132],spear_m:[0.539,0.325,0.138],spear_f:[0.501,0.295,0.132],xbow_m:[0.348,0.318,0.132],xbow_f:[0.379,0.397,0.138],gun_m:[0.425,0.263,0.138],gun_f:[0.39,0.255,0.138],whip_m:[0.554,0.264,0.132],whip_f:[0.421,0.239,0.132],gsword_m:[0.486,0.464,0.145],gsword_f:[0.46,0.247,0.131],knuck_m:[0.571,0.364,0.166],knuck_f:[0.501,0.366,0.145],soul_f:[0.552,0.224,0.126]};
+const UFACE={ancient_m:[0.54,0.11,0.08],sword_m:[0.644,0.392,0.145],sword_f:[0.676,0.247,0.132],spear_m:[0.539,0.325,0.138],spear_f:[0.501,0.295,0.132],xbow_m:[0.348,0.318,0.132],xbow_f:[0.379,0.397,0.138],gun_m:[0.425,0.263,0.138],gun_f:[0.408,0.226,0.143],whip_m:[0.554,0.264,0.132],whip_f:[0.421,0.239,0.132],gsword_m:[0.486,0.464,0.145],gsword_f:[0.46,0.247,0.131],knuck_m:[0.571,0.364,0.166],knuck_f:[0.501,0.366,0.145],soul_f:[0.552,0.224,0.126]};
 // 컷씬 일러스트 자리: 얼굴이 칸 가운데(가로 50%·세로 38%)에 오고 얼굴 높이가 칸의 40%가 되게. 얼굴 정보가 없으면 위쪽 가운데
 function ultImgFit(im,side){const f=UFACE[CH.id+'_'+SEL.g],box=im.parentNode.getBoundingClientRect(),bw=box.width,bh=box.height,nw=im.naturalWidth||661,nh=im.naturalHeight||900,full=side==='f',fh=full?Math.min(bh*.26,bw*.42):bh*.4;
  let hd,fx=.5,fy=.18;if(f){hd=fh/f[2];fx=f[0];fy=f[1];}else hd=bh*2.2;const wd=hd*nw/nh,mx=side==='r'?1-fx:fx;
