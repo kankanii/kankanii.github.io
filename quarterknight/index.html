@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="8d79703";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="2ac0072";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -154,11 +154,14 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 .card.fgc{padding-right:84px}.card.fgc .k{top:auto;bottom:10px}.card.fgc.on{box-shadow:var(--pxo),inset 0 0 0 2px var(--gold)}.card.fgc.poor .k{background:#7e7490;box-shadow:inset 0 -2px 0 #4a4462}.card.fgc.t3 .t{color:#fff0b0;text-shadow:0 0 6px rgba(255,214,110,.8),0 2px 0 var(--ink)}
 .card.shc{padding-right:78px}.card.shc .k{top:auto;bottom:10px}.card.shc[aria-disabled=true]{filter:saturate(.45) brightness(.8)}.card.shc.sold{opacity:.5}.card.shc.hid{box-shadow:var(--pxo),inset 0 0 0 2px #b08cff,inset 0 0 18px rgba(176,140,255,.35)}
 .card .hk{position:absolute;right:10px;top:8px;font:700 11px var(--px);letter-spacing:.06em;color:#fff;background:#7458c0;padding:2px 6px;box-shadow:inset 0 -2px 0 #46307e}.card.icard>div{display:flex;flex-direction:column;gap:4px}
-.cxgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:10px;width:min(100%,360px)}
+.cxtabs{display:flex;gap:4px;width:min(100%,360px)}.cxtabs button{flex:1 1 0;font:700 11px var(--px);color:var(--lav);background:#2a1a24;border:0;padding:6px 4px;min-height:32px;cursor:pointer;box-shadow:inset 0 0 0 1px #4a4462;white-space:nowrap}.cxtabs button[aria-pressed=true]{color:var(--ink);background:var(--gold);box-shadow:inset 0 -2px 0 var(--goldD)}
+.cxgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:10px;width:min(100%,360px);max-height:42vh;overflow-y:auto;align-content:start}
 .cxi{aspect-ratio:1;border:0;padding:0;background:#2a1a24;color:#7e7490;font:700 12px var(--px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 0 0 1px #4a4462}
-.cxi canvas{width:80%;height:80%;image-rendering:pixelated}.cxi.s{background:#3e2a48;box-shadow:inset 0 0 0 1px #8a64d8}.cxi.x{background:#3a1c26;box-shadow:inset 0 0 0 1px #9a2a3c}.cxi.x.s{background:#4e2030;box-shadow:inset 0 0 0 1px #e0475f}.cxi.on{box-shadow:inset 0 0 0 2px var(--gold)}
+.cxi canvas{width:80%;height:80%;image-rendering:pixelated}.cxi.s{background:#3e2a48;box-shadow:inset 0 0 0 1px #8a64d8}.cxi.x{background:#3a1c26;box-shadow:inset 0 0 0 1px #9a2a3c}.cxi.x.s{background:#4e2030;box-shadow:inset 0 0 0 1px #e0475f}.cxi.ban{background:#22131c;box-shadow:inset 0 0 0 1px #9a2a3c}.cxi.on{box-shadow:inset 0 0 0 2px var(--gold)}.cxi.ban.on{box-shadow:inset 0 0 0 2px #ff7a8a}
+.cxempty{grid-column:1/-1;padding:18px 8px;font:700 12px var(--px);color:#7e7490;text-align:center}
 .cxinfo{width:min(100%,360px);min-height:62px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
 #cxN{font:700 15px var(--px);color:var(--goldL);text-shadow:0 2px 0 var(--ink)}#cxD{font-size:12px;color:var(--lav);line-height:1.6}
+.cxban{margin-top:4px;min-height:34px;padding:4px 12px;font-size:12px}.cxban.on{background:#7a2034;color:#ffd0d8;box-shadow:var(--pxo),inset 0 -2px 0 #46101e}
 #itT{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:4;pointer-events:none;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;
  background:rgba(42,26,36,.92);box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 4px var(--ink);max-width:min(92vw,360px)}
 #itT div{display:flex;flex-direction:column;gap:1px}#itT i{font:700 10px var(--px);font-style:normal;color:var(--gold);letter-spacing:.1em}#itT b{font:700 14px var(--px);color:var(--cream)}#itT span{font-size:11px;color:var(--lav);line-height:1.5}
@@ -383,8 +386,8 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  #settings .menu .btn{min-height:38px;padding-top:5px;padding-bottom:5px}
  .mpanel{display:grid;grid-template-columns:auto minmax(0,260px);grid-template-areas:"m h" "m i" "m v";gap:10px 16px;width:auto;align-items:center}
  .mpanel h2{grid-area:h;justify-self:center}#mapC{grid-area:m}.mpanel .minfo{grid-area:i}.mpanel .vbtns{grid-area:v}
- #codex .panel{display:grid;grid-template-columns:auto minmax(0,260px);grid-template-areas:"h h" "g s" "g i" "g x";gap:8px 14px;align-items:center}
- #codex h2{grid-area:h;justify-self:center}#cxC{grid-area:s}#cxGrid{grid-area:g;width:min(520px,60vw);grid-template-columns:repeat(17,1fr);gap:2px;padding:6px}#codex .cxinfo{grid-area:i}#cxClose{grid-area:x;justify-self:center}
+ #codex .panel{display:grid;grid-template-columns:auto minmax(0,260px);grid-template-areas:"h h" "g t" "g s" "g i" "g x";gap:6px 14px;align-items:center}
+ #codex h2{grid-area:h;justify-self:center}#cxTabs{grid-area:t;width:100%}#cxC{grid-area:s}#cxGrid{grid-area:g;width:min(520px,58vw);max-height:74vh;grid-template-columns:repeat(14,1fr);gap:2px;padding:6px}#codex .cxinfo{grid-area:i;width:100%}#cxClose{grid-area:x;justify-self:center}
  .skbox{display:grid;grid-template-columns:auto minmax(0,240px);grid-template-areas:"c t" "c n" "c p" "c x";gap:6px 14px;width:auto;align-items:center}
  #skC{grid-area:c;width:min(330px,48vw);height:min(203px,29.5vw)}#skT{grid-area:t}#skN{grid-area:n}.skbox p{grid-area:p;margin:0}#skClose{grid-area:x;justify-self:center}
  #csel .cpanel{width:min(100%,760px);height:100%}
@@ -503,8 +506,9 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  <div class="panel">
   <h2 class="kh">아이템 도감</h2>
   <div class="stat" id="cxC"></div>
+  <div class="cxtabs" id="cxTabs" role="tablist"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="seen" aria-pressed="false">얻음</button><button type="button" data-f="info" aria-pressed="false">정보</button><button type="button" data-f="lock" aria-pressed="false">미확인</button></div>
   <div class="cxgrid box" id="cxGrid"></div>
-  <div class="box cxinfo"><div id="cxN"></div><div id="cxD"></div></div>
+  <div class="box cxinfo"><div id="cxN"></div><div id="cxD"></div><button class="btn sub k cxban" type="button" id="cxBan" hidden>등장 제외</button></div>
   <button class="btn sub k" type="button" id="cxClose">닫기</button>
  </div>
 </div>
@@ -539,6 +543,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=8d79703"></script>
+<script src="qk.js?v=2ac0072"></script>
 
 </body></html>
