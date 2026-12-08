@@ -5095,11 +5095,10 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  if(v!==mem.v){mem.pv=mem.v;mem.pm=mem.mir;mem.v=v;mem.mir=mir;mem.ft=T;}const xa=mem.pv?clamp((T-mem.ft)/GSX,0,1):1;
  const R=gsPose(o,K.fsx,K.fsy,pk.act);if(act==='Q'){const g=clamp(tt/.9,0,1),w=Math.sin(T*(10+g*12));R.sqy*=1-.05*g+.018*w;R.sqx*=1+.035*g-.01*w;R.up*=1+.02*w;R.jx=g>.7?(Math.floor(T*25)%2?1:-1):0;R.bob=0;}
  const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,sc=Math.hypot(m.a,m.b),k=44/M.H*sc/(WS*BSC),bob=R.bob*sc*.4;
- const Hl=v.h*k,lc=sdLow(v,Math.round(Hl)),lk=lc.height/v.h;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(Math.round(X+(R.jx||0)),Math.round(Y-bob));ctx.imageSmoothingEnabled=false;gsRig(ctx,CO?sdTint(lc,CO,v.tint):lc,lc.width,lc.height,v.ax*lk,v.ay*lk,1,R,mir);ctx.restore();
- if(!SPR||CO||(SPT.g&&!(SPT.k>1)))return;
- const ext=Math.max(v.ax,v.w-v.ax)*k*1.15+Math.abs(R.bend)*v.h*k*.6+4,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.12-5),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+4);
- const e={v,mir,X:Math.round(X+(R.jx||0)),Y:Math.round(Y-bob),ang:0,sh:0,sqx:1,sqy:1,Hl,k,ay:v.ay,R,pv:xa<1?mem.pv:null,pm:mem.pm,xa,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
+ const Hl=v.h*k,hi=SPR&&!CO&&!SPR_LO;
+ if(!hi){const lc=sdLow(v,Math.round(Hl)),lk=lc.height/v.h;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(Math.round(X+(R.jx||0)),Math.round(Y-bob));ctx.imageSmoothingEnabled=false;gsRig(ctx,CO?sdTint(lc,CO,v.tint):lc,lc.width,lc.height,v.ax*lk,v.ay*lk,1,R,mir);ctx.restore();return;}
+ const ext=Math.max(v.ax,v.w-v.ax)*k*1.2+Math.abs(R.bend)*v.h*k*.6+5,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.16-6),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+5);
+ const e={v,mir,X:Math.round(X+(R.jx||0)),Y:Math.round(Y-bob),ang:0,sh:0,sqx:1,sqy:1,Hl,k,ay:v.ay,R,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1,s0:null,occ:new Uint8Array((x1-x0)*(y1-y0))};SDQ.push(e);}
 // ===== 12/07 도트 이펙트 시트(FX/FXB): 무기·스킬·공통·보스 패턴 =====
 const FXF=['common','sword','rapier','spear','glaive','xbow','bow','gun','pistol','whip','silk','gsword','hammer','knuck','claw','soul','b_stone','b_thorn','b_king','b_belian','b_guard','b_vulca'],FXM={},FXLD=new Set();
 function fxLoad(k){if(!k||FXLD.has(k)||!FXF.includes(k))return;FXLD.add(k);
@@ -5215,8 +5214,8 @@ function drawKnight(p,o,pal){
   return{f,hp:P3(p.x+px*.07*sd+dx*stF*sd*.25,p.y+py*.07*sd+dy*stF*sd*.25,z+9*o.sqy-o.bob),fr:sxp[1]*sd,sd};});
  legs.sort((a,b)=>a.fr-b.fr);
  const LG=OF.leg(pal),AR=OF.arm(pal),SDB=sdOf(CH.id,SEL.g),GSB=VX?null:gsOf(CH.id,SEL.g); // 12/06: SD 도트 스프라이트가 있으면 몸·머리는 그림으로, 무기만 코드로
- if(front)drawWings(K);
- if(GSB){if(!front)drawWings(K);gsBody(GSB,K);}
+ if(!GSB&&front)drawWings(K);
+ if(GSB){gsBody(GSB,K);}
  else if(VX){if(!front)drawWings(K);vxBody(VX,K,legs,hS,oh,swBehind,WP,tS,pal);}
  else if(SDB){if(swBehind&&!o.noW)gearWeapon(hS,tS,pal,WP.kind,o.glow);if(!front)drawWings(K);sdBody(SDB,K);}
  else{
@@ -6235,23 +6234,24 @@ function sdComposite(){if(!SDQ.length||sdSkip()){SDQ.length=0;return;}const K=PX
  for(const e of SDQ)if(e.ok&&e.L)sdDraw(e,mctx,K,0,0);
  SDQ.length=0;}
 function sdDraw(e,dst,K,dx,dy){if(!SDT){SDT=document.createElement('canvas');SDM=document.createElement('canvas');}
-  const tw=e.rw*K,th=e.rh*K;if(SDT.width<tw)SDT.width=tw;if(SDT.height<th)SDT.height=th;const g=SDT.getContext('2d');
+  const tw=Math.max(1,Math.ceil(e.rw*K)),th=Math.max(1,Math.ceil(e.rh*K));if(SDT.width<tw)SDT.width=tw;if(SDT.height<th)SDT.height=th;const g=SDT.getContext('2d');
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,tw,th);g.setTransform(K,0,0,K,-e.rx*K,-e.ry*K);
   g.translate(e.X,e.Y);if(e.ang)g.rotate(e.ang);g.transform(1,0,e.sh,1,0,0);g.scale(e.mir*e.sqx,e.sqy);const k=e.k||e.Hl/e.v.h;g.imageSmoothingEnabled=k*K<.99;g.imageSmoothingQuality='high';
-  if(e.k){g.setTransform(1,0,0,1,0,0);const ox=Math.round((e.X-e.rx)*K),oy=Math.round((e.Y-e.ry)*K),kk=Math.max(1,Math.round(e.k*K));g.translate(ox,oy);g.imageSmoothingEnabled=false;
-   if(e.R){if(e.pv){g.globalAlpha=1-e.xa;gsRig(g,e.pv.img,e.pv.w,e.pv.h,e.pv.ax,e.pv.ay,kk,e.R,e.pm||e.mir);g.globalAlpha=e.xa;}gsRig(g,e.v.img,e.v.w,e.v.h,e.v.ax,e.v.ay,kk,e.R,e.mir);g.globalAlpha=1;}
+  if(e.k){g.setTransform(1,0,0,1,0,0);const ox=Math.round((e.X-e.rx)*K),oy=Math.round((e.Y-e.ry)*K),kk=e.k*K;g.translate(ox,oy);g.imageSmoothingEnabled=false;
+   if(e.R){gsRig(g,e.v.img,e.v.w,e.v.h,e.v.ax,e.v.ay,kk,e.R,e.mir);}
    else{g.scale(e.mir,1);g.drawImage(e.v.img,-Math.round(e.v.ax*kk),-Math.round(e.ay*kk),e.v.w*kk,e.v.h*kk);}}
   else g.drawImage(e.v.img,-e.v.ax*k,-e.Hl,e.v.w*k,e.Hl);
   SDM.width=e.rw;SDM.height=e.rh;const mg=SDM.getContext('2d'),md=mg.createImageData(e.rw,e.rh),d=md.data;for(let i=0;i<e.occ.length;i++)if(!e.occ[i])d[i*4+3]=255;mg.putImageData(md,0,0);
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=false;g.drawImage(SDM,0,0,tw,th);g.globalCompositeOperation='source-over';
   dst.drawImage(SDT,0,0,tw,th,e.rx*K+dx,e.ry*K+dy,tw,th);}
+let SPR_LO=false;
 function sprite(ax,ay,fn,alpha,dis,seed){
  const sdn=SDQ.length;
  const sx=CAMO[0]+ax*WS,sy=CAMO[1]+ay*WS,ix=Math.round(sx),iy=Math.round(sy),w=SC.width,h=SC.height;
  sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,w,h);
  sctx.setTransform(WS,0,0,WS,SAX-ax*WS+(sx-ix),SAY-ay*WS+(sy-iy));
- SGLOW.length=0;const prev=ctx;ctx=sctx;SPR=true;try{fn();}finally{SPR=false;ctx=prev;CO=null;}
- for(let i=sdn;i<SDQ.length;i++){const e=SDQ[i];sdDiff(e,e.s0,sctx.getImageData(e.rx,e.ry,e.rw,e.rh).data);e.s0=null;e.rx+=ix-SAX;e.ry+=iy-SAY;e.X+=ix-SAX;e.Y+=iy-SAY;if((alpha!=null&&alpha<1)||dis>0||(SPT.g&&!(SPT.k>1)))e.ok=0;}
+ SGLOW.length=0;const prev=ctx;ctx=sctx;SPR=true;SPR_LO=!!((alpha!=null&&alpha<1)||dis>0||(SPT.g&&!(SPT.k>1))||(!SPT.g&&sdSkip()));try{fn();}finally{SPR=false;SPR_LO=false;ctx=prev;CO=null;}
+ for(let i=sdn;i<SDQ.length;i++){const e=SDQ[i];if(e.s0)sdDiff(e,e.s0,sctx.getImageData(e.rx,e.ry,e.rw,e.rh).data);e.s0=null;e.rx+=ix-SAX;e.ry+=iy-SAY;e.X+=ix-SAX;e.Y+=iy-SAY;if((alpha!=null&&alpha<1)||dis>0||(SPT.g&&!(SPT.k>1)))e.ok=0;}
  const id=sctx.getImageData(0,0,w,h),d=id.data;if(!SA||SA.length!==w*h)SA=new Uint8Array(w*h);const A=SA;
  for(let i=0,n=w*h;i<n;i++)A[i]=d[i*4+3]>=96?1:0;
  if(SPAL&&sdn===SDQ.length){const sp=SPAL;for(let i=0,n=w*h;i<n;i++)if(A[i]){const p=i*4,q=sp.L[snapC(sp,d[p],d[p+1],d[p+2])];d[p]=q[0];d[p+1]=q[1];d[p+2]=q[2];}
@@ -6592,7 +6592,7 @@ function closeCsel(){if(G.state!=='csel')return;CLK=null;$('csel').hidden=true;d
 function campSwap(){if(!P||!G.map||!G.map.camp)return;const x=P.x,y=P.y,f=P.face;newRun();P.x=x;P.y=y;P.face=f;resetScarf();}
 // 선택 창 도트 모습: 게임 속 그림 그대로(sprite) 8방향으로 돌며 숨쉼
 const DOTP={x:0,y:0,z:0,vx:0,vy:0,face:0,st:'idle',t:0,runP:0,scarf:[],inv:0};
-function dotK(c,w,h){const k=sdOf(CH.id,SEL.g)?4:1,v=vxOf(CH.id,SEL.g)?1.45:1,W=Math.round(w*v)*k,H=Math.round(h*v)*k;if(c.width!==W||c.height!==H){c.width=W;c.height=H;}return k;}
+function dotK(c,w,h){const k=(gsOf(CH.id,SEL.g)||sdOf(CH.id,SEL.g))?4:1,v=vxOf(CH.id,SEL.g)?1.45:1,W=Math.round(w*v)*k,H=Math.round(h*v)*k;if(c.width!==W||c.height!==H){c.width=W;c.height=H;}return k;}
 function cDotDraw(){const c=$('cDot');if(!c||$('csel').hidden)return;const k=dotK(c,48,56),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);
  const cw=c.width/k,ch=c.height/k;g.fillStyle='rgba(20,12,26,.45)';g.fillRect(cw/2-9,ch-6,18,3);g.fillRect(cw/2-6,ch-7,12,5);
  DOTP.face=(Math.floor(T*.9)%8)*Math.PI/4+Math.PI/2;SPAL=CLEAN?chrPal():null;HBX=null;SPT.g=g;SPT.k=k;SPT.x=cw/2;SPT.y=ch-5;
