@@ -5049,7 +5049,7 @@ const OUTF={
 // ===== 12/06 프레임 시트 캐릭터(ChatGPT 그림 → tools/rl_gs.py) =====
 // 방향 5개(S·SE·E·NE·N, 왼쪽은 뒤집기) × 걷기 프레임 + 동작(A 공격·K 스킬·C 시전·H 맞음·D 쓰러짐·U 필살기).
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
-const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
+const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_garg','m_grunt','m_knight','m_larmor','m_rose','m_shroom','m_slime','m_vine','m_wolf','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
@@ -5069,7 +5069,7 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
  if(act&&d==='N'&&/^[AKC]$/.test(act)&&gsL(M,'Ni'))act=null; // 뒤를 볼 땐 뒷모습 그대로 + 자세로 동작
  if(act==='Q'){const L=gsL(M,'Q')||[M.F.C0,M.F.C1].filter(Boolean);if(d==='N'||!L.length){const Li=gsL(M,d+'i')||gsL(M,'Si');if(Li)return{v:Li[Math.floor(t0*6)%Li.length],mir,d,act:1};}
   else{const f=tt<.12?0:Math.floor((tt-.12)/Math.max(.1,.22-tt*.05))%L.length;return{v:L[f],mir,d,act:1};}} // 제자리 모으기: 그림을 번갈아(점점 빨리) + 아래 gsBody에서 웅크림·떨림
- if(act){const AL=gsL(M,act);if(AL&&AL.length>=4){const st=GSST[act]||.07;return{v:AL[clamp(Math.floor(tt/st),0,AL.length-1)],mir,d,act:1};} // 세분화 시트: 단계별로 차례로, 마지막 프레임 유지
+ if(act){const AL=gsL(M,act);if(AL&&(AL.length>=4||(act==='D'&&AL.length>=2))){const st=GSST[act]||.07;return{v:AL[clamp(Math.floor(tt/st),0,AL.length-1)],mir,d,act:1};} // 세분화 시트: 단계별로 차례로, 마지막 프레임 유지
   const sq=GSSEQ[act==='A'&&mem.n%2?'A2':act]||[[act+'0',9]];for(const[nm,e]of sq){if(tt<e||e===9){const L=M.F[nm]?[M.F[nm]]:gsL(M,nm.replace(/\d+$/,''));if(L)return{v:L[0],mir,d,act:1};break;}}
   const L=gsL(M,act);if(L)return{v:L[clamp(Math.floor(tt*10),0,L.length-1)],mir,d,act:1};}
  const mv=Math.hypot(p.vx||0,p.vy||0)>.3,rp=Number.isFinite(p.runP)?p.runP:t0*8;
@@ -5079,7 +5079,7 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
  const i=mv?(((Math.floor(rp*.9)%L.length)+L.length)%L.length):(Math.floor(t0*1.6)%2&&L.length>1?1:0);return{v:L[i]||L[0],mir,d};}
 function gsAct(p){const s=p.bst||p.st;if(!s)return null;
  if(s==='dead')return'D';if(s==='hurt'||s==='stun')return'H';if(s==='ult')return'U';if(s==='dash')return'Dh';if(s==='charge'||s==='skc')return'Q';if(/^(auto|atk|charge|kata|swing|slash|spin|lunge|counter|burst|grab|act)$/.test(s))return'A';if(s==='skill'||s==='skc')return'K';if(s==='cast'||s==='parry'||s==='gguard')return'C';
- if(p.bst&&!/idle|chase|walk|run|wait|intro|back/.test(s))return /cast|roar|summon|call|orb|rain|nova/.test(s)?'C':'A';if((p.z||0)>3)return'J';return null;}
+ if(p.bst&&!/idle|chase|walk|run|wait|intro|back/.test(s))return /cast|roar|summon|call|orb|rain|nova/.test(s)?'C':'A';if(!p.mon&&(p.z||0)>3)return'J';return null;}
 // 자세 뼈대 → 그림 변형 값(그림 좌표: 오른쪽이 앞)
 function gsPose(o,fsx,fsy,isAct){const side=Math.min(1,Math.abs(fsx)*1.3),fr=1-side,ln=clamp(o.lean||0,-14,16),up=clamp(((o.hZ||15)-15)/10,-.6,1.4);
  return{rot:ln*.011*side,bend:ln*.022*side+(isAct?0:0),sqx:1+((o.sqx||1)-1)*.8,sqy:(1+((o.sqy||1)-1)*.8)*(1-Math.abs(ln)*.004*fr),up:1+up*.05-(ln>0?ln*.004*fr:0),bob:o.bob||0};}
@@ -5442,6 +5442,7 @@ function pxEyes(cx,cy,face,sp,gap,iris,dark,dead){const[fsx,fsy]=scrDir(face);if
  ctx.restore();}
 // 쓰러지는 몸: 0.32초 동안 맞은 쪽으로 넘어짐(슬라임은 납작해짐, 보스는 기울며 주저앉음) → sprite()의 디졸브로 사라짐
 function drawCorpse(c){const e=c.e,k=eOut(clamp(c.t/.32,0,1)),[gx,gy]=iso(e.x,e.y,0);if(c.t<.07)CO='#ffffff';
+ const gm=gsMon(e.type);if(gm){if(e.sc){ctx.save();ctx.translate(gx,gy);ctx.scale(e.sc,e.sc);ctx.translate(-gx,-gy);drawMonGS(e,gm,c.t);ctx.restore();}else drawMonGS(e,gm,c.t);return;}
  const sv=[e.st,e.stun,e.flash,e.vx,e.vy];e.st='dead';e.stun=0;e.flash=0;e.vx=e.vy=0;ctx.save();
  if(e.type==='slime'){ctx.translate(gx,gy);ctx.scale(1+.4*k,1-.5*k);ctx.translate(-gx,-gy);}
  else{const ang=c.dir*k*(e.type==='boss'?.5:1.3),py=gy-e.z;ctx.translate(gx,py+(e.type==='boss'?k*10:0));ctx.rotate(ang);ctx.translate(-gx,-py);}
@@ -5538,13 +5539,32 @@ function drawArcher(e){const[gx,gy]=iso(e.x,e.y,0),dx=Math.cos(e.face),dy=Math.s
 function superA(e){if(e.poise!==2||e.dead||e.st==='drop')return false;if(e.type!=='boss')return true;return !['chase','kSwR','kSlR','kThR','kWvR','kSgR','kGdR','kRnR','kBl','kBlR','twR','tcR','tlR','toR','tsR','tuR','trR','rt','rtE','dizzy','intro','thR','slamR','chR','swR','qkR','spR','rfR','lpR','tpE','tp'].includes(e.st);}
 const DRAWE={slime:drawSlime,grunt:drawGrunt,caster:drawCaster,boss:drawBoss,dummy:drawDummy,bat:drawBat,wolf:drawWolf,shroom:drawShroom,vine:drawVine,knight:drawSoldier,archer:drawArcher,rose:drawRose,larmor:drawLarmor,garg:drawGarg,mage:drawMage,hound:drawWolf};
 const HBH={dummy:60,caster:54,grunt:46,slime:34,bat:54,wolf:34,shroom:42,vine:50,knight:52,archer:48,rose:44,larmor:56,garg:44,mage:54,hound:34};
+function gsMon(t){if(SDOFF===2)return null;return GSM['m_'+t]||null;}
+function drawMonGS(e,M,dtDead){
+ const st=e.st,dead=e.dead||st==='dead'||dtDead!=null,mv=dead?0:Math.hypot(e.vx||0,e.vy||0),t=e.t||0,sd=e.seed||0;
+ const fly=e.type==='bat'||e.type==='garg',root=e.type==='vine'||e.type==='rose',per=e.type==='garg'&&(st==='perch'||st==='wake'||st==='drop');
+ const wind=st==='wind'||st==='chW'||st==='wW'||st==='cW'||st==='dW'||st==='wake';
+ const stk=st==='swing'||st==='leap'||st==='dive'||st==='rush'||st==='atk'||st==='fire'||(st==='rec'&&t<.24);
+ const mst=dead?'dead':e.stun>0?'hurt':(wind||stk)?'atk':(mv>.3&&!per)?'run':'idle';
+ const mt=dead?(dtDead!=null?dtDead:t):wind?clamp(t/.48,0,1)*.095:stk?.115+t*.72:0;
+ let sqx=1,sqy=1,lean=0,jx=0;
+ if(wind){const k=clamp(t/.5,0,1);sqx=1+(e.type==='shroom'?.22:.08)*k;sqy=e.type==='shroom'?1+.15*k:1-.1*k;lean=-4*k;jx=Math.sin(T*60)*1.1*k;}
+ else if(stk){sqx=.92;sqy=1.08;lean=7;}
+ else if(e.land>0){const k=clamp(e.land/.3,0,1);sqx=1+.24*k;sqy=1-.2*k;}
+ if(e.stun>0&&!dead){lean=-5;jx=Math.sin(T*60)*1.3;}
+ const hz=dead?0:e.type==='bat'?(16+Math.sin(T*8+sd)*3):e.type==='garg'?((e.fh||0)+(per?0:Math.sin(T*6+sd)*3)):e.type==='caster'?(3+Math.sin(T*4+sd)*2):0;
+ const sc=M.H/88,[gx,gy]=iso(e.x,e.y,0),[fsx,fsy]=scrDir(e.face);
+ const p={x:e.x,y:e.y,z:(e.z||0)+hz,face:e.face,vx:e.vx||0,vy:e.vy||0,st:mst,t:0,runP:T*7+sd,bst:null,bt:mt,key:e,mon:1};
+ const o={lean,sqx,sqy,hZ:15,bob:(mv>.3&&!fly&&!root&&!dead&&!per)?Math.abs(Math.sin(T*7+sd))*1.8:0};
+ ctx.save();ctx.translate(gx+jx,gy);ctx.scale(sc,sc);ctx.translate(-gx,-gy);try{gsBody(M,{p,o,fsx,fsy});}finally{ctx.restore();}
+}
 function drawEnemy(e){
  if(e.flash>0)CO=CH?`rgb(${tintW(KF().b,.6)})`:'#ffffff'; // 27차: 맞은 번쩍임에 키트 색을 옅게
  if(e.st==='drop'&&e.z>0){shadow(e.x,e.y,e.r*1.3,0,.45*(1-e.z/300));}
  if(e.elite&&!e.dead&&e.st!=='drop'){gpBegin(0);const pu=.5+.5*Math.sin(T*4+e.seed);ctx.strokeStyle=`rgba(255,200,90,${.45+.3*pu})`;ctx.lineWidth=.05;ctx.beginPath();ctx.arc(e.x,e.y,e.r+.22+.04*pu,0,TAU);ctx.stroke();
   ctx.fillStyle=`rgba(255,190,80,${.1+.06*pu})`;ctx.beginPath();ctx.arc(e.x,e.y,e.r+.2,0,TAU);ctx.fill();ctx.restore();}
- if(e.sc){const[gx,gy]=iso(e.x,e.y,0);ctx.save();ctx.translate(gx,gy);ctx.scale(e.sc,e.sc);ctx.translate(-gx,-gy);(DRAWE[e.type]||drawSlime)(e);ctx.restore();}else
- (DRAWE[e.type]||drawSlime)(e);
+ const gm=gsMon(e.type),dfn=gm?(q=>drawMonGS(q,gm)):(DRAWE[e.type]||drawSlime);
+ if(e.sc){const[gx,gy]=iso(e.x,e.y,0);ctx.save();ctx.translate(gx,gy);ctx.scale(e.sc,e.sc);ctx.translate(-gx,-gy);dfn(e);ctx.restore();}else dfn(e);
  CO=null;
  if(e.king&&!e.dead){const[gx,gy]=iso(e.x,e.y,e.z);const w=40,y=gy-34*e.sc;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(gx-w/2-1,y-1,w+2,5);ctx.fillStyle='#7fd8b0';ctx.fillRect(gx-w/2,y,w*Math.max(0,e.hp/e.max),3);
   const cx=Math.round(gx),cy=Math.round(gy-26*e.sc+Math.sin(T*3)*1);ctx.fillStyle='#2a1a24';ctx.fillRect(cx-8,cy-2,17,9);ctx.fillStyle='#e8bb55';ctx.fillRect(cx-7,cy+2,15,4);ctx.fillRect(cx-7,cy-1,3,3);ctx.fillRect(cx-1,cy-2,3,4);ctx.fillRect(cx+5,cy-1,3,3);ctx.fillStyle='#e0475f';ctx.fillRect(cx,cy+3,1,2);}
