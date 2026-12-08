@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="d16a173";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="fac78b2";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -67,10 +67,10 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 #mute{display:none!important}
 #gear{right:calc(10px + env(safe-area-inset-right,0px))}
 /* 왼쪽 위 초상화: 픽셀 액자 */
-#hudP{position:fixed;top:calc(max(14px, env(safe-area-inset-top,0px) + 8px) + var(--vt,0px));left:calc(8px + var(--vl,0px) + env(safe-area-inset-left,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
-  box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--gold),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
-.pf{position:absolute;inset:calc(var(--u)*2);overflow:hidden;background:linear-gradient(180deg,#5a4670,#2e2238)}
-.pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#hudP{position:fixed;top:calc(max(14px, env(safe-area-inset-top,0px) + 8px) + var(--vt,0px));left:calc(max(12px, env(safe-area-inset-left,0px) + 8px) + var(--vl,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
+  box-shadow:var(--pxo),inset 0 0 0 2px var(--gold),inset 0 0 0 4px var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
+.pf{position:absolute;inset:4px;overflow:hidden;background:linear-gradient(180deg,#5a4670,#2e2238)}
+.pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .pf.hurt{animation:ph .35s steps(3)}
 @keyframes ph{0%{filter:brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(3)}100%{filter:none}}
 /* 스튜디오 한칸 인트로(도트) */
@@ -184,12 +184,12 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 @keyframes bpan{0%{transform:translateX(7%) scale(1.1)}100%{transform:translateX(-5%) scale(1.02)}}
 .bimg img,.bimg canvas,.bimg video{position:absolute;max-width:none;max-height:none;image-rendering:auto;filter:drop-shadow(0 0 14px rgba(var(--bc),.55))}
 .bimg canvas{image-rendering:pixelated}
-#bossIn.bv16 .bimg{animation:none!important}#bossIn.bv16 .bband{clip-path:none}#bossIn.bv16 .bimg video,#bossIn.bv16 .bimg img{filter:none}#bossIn.bv16 .bnm{bottom:auto;top:100%;margin-top:6px;left:2vw}
+#bossIn.bv16 .bimg{animation:none!important}#bossIn.bv16 .bband{clip-path:none}#bossIn.bv16 .bimg video,#bossIn.bv16 .bimg img{filter:none}#bossIn.bv16 .bnm{bottom:auto;top:100%;margin-top:4px;left:-40vw;right:-40vw;align-items:center;text-align:center;transform-origin:center top}
 .bnm{position:absolute;left:8vw;bottom:2%;display:flex;flex-direction:column;align-items:flex-start;gap:0;white-space:nowrap;opacity:0;transform-origin:left bottom}
 #bossIn.on .bnm{animation:bnmI 1.75s cubic-bezier(.2,.8,.3,1) 1.3s forwards}
 @keyframes bnmI{0%,12%{opacity:0;transform:scale(1.9) translateY(-8px)}20%{opacity:1;transform:scale(.96)}25%{transform:scale(1)}84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-.bnm b{font:700 clamp(24px,7.6vw,42px)/1.05 var(--px);letter-spacing:.06em;color:#fff;text-shadow:0 0 2px #fff,0 0 14px rgba(var(--bc),1),0 4px 0 #2a1a24,0 -2px 0 #2a1a24,3px 0 0 #2a1a24,-3px 0 0 #2a1a24}
-.bnm i{font:700 clamp(14px,4.4vw,19px) var(--px);font-style:normal;letter-spacing:.2em;color:#fff4e0;text-shadow:0 2px 0 #1d1424,0 0 8px rgba(var(--bc),.9),0 0 3px #000;padding-left:4px}
+.bnm b{font:700 clamp(18px,min(6.4vw,7.4vh),36px)/1.05 var(--px);letter-spacing:.06em;color:#fff;text-shadow:0 0 2px #fff,0 0 14px rgba(var(--bc),1),0 4px 0 #2a1a24,0 -2px 0 #2a1a24,3px 0 0 #2a1a24,-3px 0 0 #2a1a24}
+.bnm i{font:700 clamp(11px,min(3.8vw,4.2vh),17px) var(--px);font-style:normal;letter-spacing:.18em;color:#fff4e0;text-shadow:0 2px 0 #1d1424,0 0 8px rgba(var(--bc),.9),0 0 3px #000;padding-left:4px}
 /* 설정·버튼 위치 바꾸기 */
 #settings{z-index:7}
 #settings .menu{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch;width:min(360px,100%);padding:calc(var(--u)*5) calc(var(--u)*5)}
@@ -368,8 +368,9 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
 /* 가로 화면(폰 가로): 창을 2단으로, 높이에 맞춰 줄임 */
 #keyBlur{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.45) saturate(1.2);z-index:4;display:none;pointer-events:none}
 @media (orientation:landscape) and (max-height:600px){
- #hudP{top:calc(max(10px, env(safe-area-inset-top,0px) + 6px) + var(--vt,0px));width:48px;height:48px}
- #mute,#gear{top:calc(max(10px, env(safe-area-inset-top,0px) + 6px) + var(--vt,0px))}
+ #hudP{top:calc(max(12px, env(safe-area-inset-top,0px) + 8px) + var(--vt,0px));left:calc(max(16px, env(safe-area-inset-left,0px) + 10px) + var(--vl,0px));width:52px;height:52px}
+ #mute,#gear{top:calc(max(12px, env(safe-area-inset-top,0px) + 8px) + var(--vt,0px));right:calc(max(16px, env(safe-area-inset-right,0px) + 10px))}
+ #title{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
  .ov{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
  .ov h2{font-size:17px;padding:5px 18px 7px}
  .panel{gap:8px;width:min(100%,760px)}
@@ -390,27 +391,41 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  #codex h2{grid-area:h;justify-self:center}#cxTabs{grid-area:t;width:100%}#cxC{grid-area:s}#cxGrid{grid-area:g;width:min(520px,58vw);max-height:74vh;grid-template-columns:repeat(14,1fr);gap:2px;padding:6px}#codex .cxinfo{grid-area:i;width:100%}#cxClose{grid-area:x;justify-self:center}
  .skbox{display:grid;grid-template-columns:auto minmax(0,240px);grid-template-areas:"c t" "c n" "c p" "c x";gap:6px 14px;width:auto;align-items:center}
  #skC{grid-area:c;width:min(330px,48vw);height:min(203px,29.5vw)}#skT{grid-area:t}#skN{grid-area:n}.skbox p{grid-area:p;margin:0}#skClose{grid-area:x;justify-self:center}
- #csel .cpanel{width:min(100%,760px);height:100%}
- #csel .cright{max-height:100%;overflow-y:auto;gap:6px}
- #csel .csel{gap:5px}
- #cDot{width:min(96px,25vh);height:min(112px,29vh)}
- #csel .cic>button.face{width:min(36px,9vh);height:min(36px,9vh)}
- #csel .cicons{gap:3px;padding:3px}
- #csel .cright{max-height:100%;min-height:0}
- #csel .csel{display:grid;grid-template-columns:minmax(84px,24%) minmax(0,1fr);grid-template-areas:"d t" "d i" "d n" "s s" "k k" "p p";align-items:center;min-height:0;overflow-y:auto}
+ #csel{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+ #csel .cpanel{width:min(100%,760px);height:100%;min-height:0;gap:8px}
+ #csel .cright{max-height:100%;min-height:0;overflow-y:auto;gap:5px}
+ #csel .csel{display:grid;grid-template-columns:minmax(78px,22%) minmax(0,1fr);grid-template-areas:"d t" "d i" "d n" "s s" "k k" "p p";align-items:center;min-height:0;overflow-y:auto;gap:4px;padding:8px 10px!important}
+ #cDot{width:min(80px,20vh);height:min(92px,23vh)}
+ #csel .cic>button.face{width:min(32px,8vh);height:min(32px,8vh)}
+ #csel .cicons{gap:3px;padding:2px}
+ #csel .cname{font-size:15px}
  #csel .cdot{grid-area:d}#ccat{grid-area:t}#cicons{grid-area:i}#csel .cname{grid-area:n}#cStats{grid-area:s}#skRow{grid-area:k;justify-content:center}#cPas{grid-area:p}
- #csel .stats{grid-template-columns:auto 1fr auto 1fr}
- #goBtn,#trialBtn{min-height:36px;padding-top:4px;padding-bottom:4px;flex:1}
- #csel .cpas{font-size:10px;padding:3px 6px}
- #csel .skrow button{width:min(34px,8.6vh);height:min(34px,8.6vh)}
- #goBtn,#trialBtn{min-height:40px;padding-top:4px;padding-bottom:4px}
- #ultIn{top:calc(6vh + env(safe-area-inset-top,0px));height:min(76vw,360px,64vh)}
+ #csel .stats{grid-template-columns:auto 1fr auto 1fr;gap:2px 8px}
+ #csel .cpas{font-size:10px;line-height:1.35;padding:3px 6px}
+ #csel .skrow button{width:min(32px,8vh);height:min(32px,8vh)}
+ #goBtn,#trialBtn{min-height:34px;padding:4px 14px;font-size:15px;flex:1}
+ #ultIn{top:calc(6vh + env(safe-area-inset-top,0px));height:min(76vw,360px,60vh)}
  #ultIn .uw{width:min(60vw,520px)}
+ #ultIn .unm{font-size:clamp(18px,min(6vw,7.2vh),32px)}
+ #stP .panel{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;width:min(100%,760px);align-items:start}
+ #stP .sth{grid-column:1;grid-row:1}#stP .stg{grid-column:1;grid-row:2 / span 3;padding:6px 8px;gap:3px 10px}
+ #stP h3:nth-of-type(1){grid-column:2;grid-row:1;margin:0;align-self:end}#stP .stk{grid-column:2;grid-row:2;padding:6px 8px}
+ #stP h3:nth-of-type(2){grid-column:2;grid-row:3;margin:0}#stP .sti{grid-column:2;grid-row:4}#stP .sti .card.icard{min-height:48px;padding:6px 10px!important}
+ #stP #stX{grid-column:1 / -1;justify-self:center;min-height:36px;padding:6px 28px;font-size:15px}
 }
+/* 가로모드 고정 안내(세로로 들었을 때) */
+#rotLock{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#140e1d;color:var(--cream);text-align:center;padding:24px;touch-action:none}
+#rotLock .rph{width:44px;height:72px;border:4px solid var(--gold);box-shadow:var(--pxo),inset 0 0 0 3px var(--ink);background:var(--pnl2);position:relative;animation:rphR 1.8s ease-in-out infinite}
+#rotLock .rph::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:4px;transform:translateX(-50%);background:var(--goldL)}
+#rotLock b{font:700 18px var(--px);color:var(--goldL);letter-spacing:.06em;text-shadow:0 2px 0 var(--ink)}
+#rotLock span{font:700 12px var(--px);color:var(--lav)}
+@keyframes rphR{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){#rotLock{display:flex}}
 </style>
+<div id="rotLock" aria-live="polite"><div class="rph"></div><b>가로 화면으로 돌려 주세요</b><span>LANDSCAPE ONLY</span></div>
 <div id="eyeCut" hidden><img id="eyeImg" alt=""><video id="eyeVid" muted playsinline preload="auto" hidden></video><i class="eg"></i></div><div id="cut2" hidden><div class="c2w" id="c2w"></div></div>
 <div id="ultIn" hidden><div class="uw"><div class="ucut"><img id="ultImg" alt=""></div></div><div class="unm" id="ultNm"></div></div>
-<div id="safeP" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)"></div>
+<div id="safeP" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
 <div id="hudP" hidden><div class="pf" id="pf"><img id="pimg" alt=""></div></div>
 <div id="splash" aria-label="STUDIO HANKAN"><canvas id="splC"></canvas></div>
 <div id="editBar" class="box" hidden><span>버튼을 끌어서 옮기세요</span><button type="button" class="btn sub k" id="editReset">기본 위치</button><button type="button" class="btn k" id="editDone">완료</button></div>
@@ -543,6 +558,6 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
  </div>
 </div>
 
-<script src="qk.js?v=d16a173"></script>
+<script src="qk.js?v=fac78b2"></script>
 
 </body></html>
