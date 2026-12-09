@@ -5053,7 +5053,7 @@ const OUTF={
 // ===== 12/06 프레임 시트 캐릭터(ChatGPT 그림 → tools/rl_gs.py) =====
 // 방향 5개(S·SE·E·NE·N, 왼쪽은 뒤집기) × 걷기 프레임 + 동작(A 공격·K 스킬·C 시전·H 맞음·D 쓰러짐·U 필살기).
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
-const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
+const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_slime','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
@@ -5621,7 +5621,7 @@ function drawMonGS(e,M,dtDead){
  else if(e.land>0){const k=clamp(e.land/.3,0,1);sqx=1+.24*k;sqy=1-.2*k;}
  if(e.stun>0&&!dead){lean=-5;jx=Math.sin(T*60)*1.3;}
  const hz=dead?0:e.type==='bat'?(16+Math.sin(T*8+sd)*3):e.type==='garg'?((e.fh||0)+(per?0:Math.sin(T*6+sd)*3)):e.type==='caster'?(3+Math.sin(T*4+sd)*2):0;
- const sc=M.H/88,[gx,gy]=iso(e.x,e.y,0),[fsx,fsy]=scrDir(e.face);
+ const sc=M.H/56*BSC,[gx,gy]=iso(e.x,e.y,0),[fsx,fsy]=scrDir(e.face);
  const p={x:e.x,y:e.y,z:(e.z||0)+hz,face:e.face,vx:e.vx||0,vy:e.vy||0,st:mst,t:0,runP:T*7+sd,bst:null,bt:mt,key:e,mon:1};
  const o={lean,sqx,sqy,hZ:15,bob:(mv>.3&&!fly&&!root&&!dead&&!per)?Math.abs(Math.sin(T*7+sd))*1.8:0};
  ctx.save();ctx.translate(gx+jx,gy);ctx.scale(sc,sc);ctx.translate(-gx,-gy);try{gsBody(M,{p,o,fsx,fsy});}finally{ctx.restore();}
