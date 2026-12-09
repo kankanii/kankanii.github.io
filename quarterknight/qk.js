@@ -5053,7 +5053,7 @@ const OUTF={
 // ===== 12/06 프레임 시트 캐릭터(ChatGPT 그림 → tools/rl_gs.py) =====
 // 방향 5개(S·SE·E·NE·N, 왼쪽은 뒤집기) × 걷기 프레임 + 동작(A 공격·K 스킬·C 시전·H 맞음·D 쓰러짐·U 필살기).
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
-const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_garg','m_grunt','m_knight','m_larmor','m_rose','m_shroom','m_slime','m_vine','m_wolf','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
+const GSF=['spear_f','spear_m','sword_f','sword_m','xbow_f','xbow_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
@@ -5105,7 +5105,7 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  const ext=Math.max(v.ax,v.w-v.ax)*k*1.2+Math.abs(R.bend)*v.h*k*.6+5,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.16-6),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+5);
  const e={v,mir,X:Math.round(X+(R.jx||0)),Y:Math.round(Y-bob),ang:0,sh:0,sqx:1,sqy:1,Hl,k,ay:v.ay,R,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1,s0:null,occ:new Uint8Array((x1-x0)*(y1-y0))};SDQ.push(e);}
 // ===== 12/07 도트 이펙트 시트(FX/FXB): 무기·스킬·공통·보스 패턴 =====
-const FXF=['common','ancient','sword','rapier','spear','glaive','xbow','bow','gun','pistol','whip','silk','gsword','hammer','knuck','claw','soul','b_stone','b_thorn','b_king','b_belian','b_guard','b_vulca'],FXM={},FXLD=new Set();
+const FXF=[],FXM={},FXLD=new Set();
 const fxK=()=>CH&&CH.id==='ancient'?'ancient':CH.w;
 function fxLoad(k){if(!k||FXLD.has(k)||!FXF.includes(k))return;FXLD.add(k);
  Promise.all([fetch('rl_fx/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_fx/'+k+'.png';})]).then(([j,im])=>{FXM[k]={img:im,r:j.r||[]};}).catch(()=>{});}
