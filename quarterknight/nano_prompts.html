@@ -73,7 +73,8 @@
         <p class="sub">모든 40종 프롬프트 전문이 정적 HTML로 렌더링되어 있어 <b>제미나이 앱에 이 주소만 붙여 넣어도 JS 없이 100% 그대로 읽을 수 있어요.</b></p>
       </div>
       <div class="btns">
-        <a class="btn-link" href="nano_prompts.txt" target="_blank" rel="noopener">순수 텍스트 (.txt)</a>
+        <button id="btnDlAll" type="button" class="pri">제미나이 첨부용 .txt 다운로드 (전체 40종)</button>
+        <button id="btnDlCur" type="button">현재 탭만 .txt 다운로드</button>
         <button id="btnCopyVisible" type="button">현재 목록 일괄 복사</button>
         <button id="btnResetDone" type="button" class="ghost">체크 초기화</button>
       </div>
@@ -86,9 +87,9 @@
       <summary>제미나이(나노바나나) 사용 팁 &amp; 빠른 목차 40종 (클릭해서 펼치기)</summary>
       <div class="guide-grid">
         <div class="guide-box">
-          <b>제미나이 앱에 바로 시키는 법</b><br>
-          • <code>https://kankanii.github.io/quarterknight/nano_prompts.html</code> 또는 <code>.txt</code> 주소를 주고:<br>
-          • <i>"이 페이지에서 GSM-18 프롬프트 그대로 16:9 비율로 이미지 만들어줘"</i>
+          <b>제미나이 앱에 파일 첨부하는 법 (아이폰/PC)</b><br>
+          • 위의 <b>[제미나이 첨부용 .txt 다운로드]</b> 버튼을 눌러 진짜 텍스트 파일을 받으세요 (링크 저장 시 아이폰은 빈 주소파일 plist만 저장됨).<br>
+          • 받은 <code>.txt</code> 파일을 제미나이 채팅에 첨부하고 <i>"이 파일 순서대로 GSM-18부터 16:9로 만들어줘"</i>라고 보내면 바로 읽혀요!
         </div>
         <div class="guide-box">
           <b>공통 규격 요약</b><br>
@@ -1512,6 +1513,39 @@ document.getElementById("btnCopyVisible").onclick = () => {
   if (!rows.length) return showToast("복사할 항목이 없어요");
   const joined = rows.map(el => `=== ${el.dataset.id} | ${el.querySelector("h2.title-txt").textContent} ===\n${el.querySelector("pre.pr").textContent}`).join("\n\n");
   copyText(joined, `현재 목록 ${rows.length}개 일괄 복사됨`);
+};
+function buildTxt(rows, label) {
+  const head = [
+    `# Quarter Knight — Gemini Nano Banana Prompts (${label}, ${rows.length} items)`,
+    "# Instructions for Gemini: Generate each pixel-art sprite sheet in order following the exact Aspect Ratio, Chroma-Key Background (#00FF00 or #FF00FF), Grid Layout, and PROMPT verbatim.",
+    "",
+  ];
+  const body = rows.map(el => {
+    const id = el.dataset.id;
+    const title = el.querySelector("h2.title-txt").textContent.trim();
+    const chips = [...el.querySelectorAll(".chip")].map(c => c.textContent.trim()).join(" | ");
+    const ko = (el.querySelector(".ko")?.textContent || "").trim();
+    const pr = el.querySelector("pre.pr").textContent.trim();
+    return `======================================================================\n## ${id} — ${title}\n- Spec: ${chips}\n- Summary: ${ko}\n\n### PROMPT:\n${pr}\n`;
+  });
+  return head.concat(body).join("\n");
+}
+function downloadTxt(filename, text, label) {
+  const blob = new Blob(["\uFEFF" + text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  showToast(`${filename} 다운로드 시작 (${label})`);
+}
+document.getElementById("btnDlAll").onclick = () => {
+  downloadTxt("quarterknight_prompts_all40.txt", buildTxt(cards, "ALL 40"), "전체 40종");
+};
+document.getElementById("btnDlCur").onclick = () => {
+  const rows = cards.filter(el => !el.classList.contains("hidden"));
+  if (!rows.length) return showToast("다운로드할 항목이 없어요");
+  downloadTxt(`quarterknight_prompts_${curCat}_${rows.length}.txt`, buildTxt(rows, curCat), `${rows.length}종`);
 };
 document.getElementById("btnResetDone").onclick = () => { if (!doneSet.size) return; doneSet.clear(); saveDone(); applyState(); showToast("완료 체크 초기화됨"); };
 applyState();
