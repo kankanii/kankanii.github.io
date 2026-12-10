@@ -5053,7 +5053,7 @@ const OUTF={
 // ===== 12/06 프레임 시트 캐릭터(ChatGPT 그림 → tools/rl_gs.py) =====
 // 방향 5개(S·SE·E·NE·N, 왼쪽은 뒤집기) × 걷기 프레임 + 동작(A 공격·K 스킬·C 시전·H 맞음·D 쓰러짐·U 필살기).
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
-const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_mage','m_rguard','m_rose','m_rslime','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
+const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_ember','m_fhammer','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_lsword','m_mage','m_mgolem','m_rarcher','m_rguard','m_rknight','m_rmage','m_rose','m_rpriest','m_rslime','m_sentry','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
@@ -5105,7 +5105,7 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  const ext=Math.max(v.ax,v.w-v.ax)*k*1.2+Math.abs(R.bend)*v.h*k*.6+5,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.16-6),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+5);
  const e={v,mir,X:Math.round(X+(R.jx||0)),Y:Math.round(Y-bob),ang:0,sh:0,sqx:1,sqy:1,Hl,k,ay:v.ay,R,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1,s0:null,occ:new Uint8Array((x1-x0)*(y1-y0))};SDQ.push(e);}
 // ===== 12/07 도트 이펙트 시트(FX/FXB): 무기·스킬·공통·보스 패턴 =====
-const FXF=[],FXM={},FXLD=new Set();
+const FXF=['ancient','b_belian','b_king','b_stone','b_thorn','bow','claw','common','glaive','gsword','gun','hammer','hidden1','hidden2','knuck','m_armory','m_castle','m_forest','m_hall','m_prison','m_royal','pistol','rapier','silk','soul','spear','sword','whip','xbow'],FXM={},FXLD=new Set();
 const fxK=()=>CH&&CH.id==='ancient'?'ancient':CH.w;
 function fxLoad(k){if(!k||FXLD.has(k)||!FXF.includes(k))return;FXLD.add(k);
  Promise.all([fetch('rl_fx/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_fx/'+k+'.png';})]).then(([j,im])=>{FXM[k]={img:im,r:j.r||[]};}).catch(()=>{});}
@@ -5611,17 +5611,17 @@ function gsMon(t){if(SDOFF===2)return null;return GSM['m_'+t]||null;}
 function drawMonGS(e,M,dtDead){
  const st=e.st,dead=e.dead||st==='dead'||dtDead!=null,mv=dead?0:Math.hypot(e.vx||0,e.vy||0),t=e.t||0,sd=e.seed||0;
  if(!dead&&e.hide)return;
- const fly=e.type==='bat'||e.type==='garg'||e.type==='wraith',root=e.type==='vine'||e.type==='rose',per=e.type==='garg'&&(st==='perch'||st==='wake'||st==='drop');
- const wind=st==='wind'||st==='chW'||st==='wW'||st==='cW'||st==='dW'||st==='wake'||st==='rW'||st==='thW';
- const stk=st==='swing'||st==='leap'||st==='dive'||st==='rush'||st==='atk'||st==='fire'||st==='thr'||(st==='rec'&&t<.24);
- const mst=dead?'dead':e.stun>0?'hurt':(wind||stk)?'atk':(mv>.3&&!per)?'run':'idle';
+ const fly=e.type==='bat'||e.type==='garg'||e.type==='wraith'||e.type==='lsword'||e.type==='ember',root=e.type==='vine'||e.type==='rose'||e.type==='sentry',per=e.type==='garg'&&(st==='perch'||st==='wake'||st==='drop');
+ const wind=st==='wind'||st==='chW'||st==='wW'||st==='cW'||st==='dW'||st==='wake'||st==='rW'||st==='thW'||st==='spW'||st==='kLW'||st==='mgE'||st==='mgO'||st==='arR'||st==='prS'||st==='prJ'||(st==='spit'&&t<.3);
+ const stk=st==='swing'||st==='leap'||st==='dive'||st==='rush'||st==='atk'||st==='fire'||st==='thr'||st==='dash'||st==='shoot'||st==='throw'||st==='kL'||(st==='spit'&&t>=.3)||(st==='rec'&&t<.24);
+ const mst=dead?'dead':e.stun>0?'hurt':(wind||stk)?'atk':(mv>.3&&!per&&!root)?'run':'idle';
  const mt=dead?(dtDead!=null?dtDead:t):wind?clamp(t/.48,0,1)*.095:stk?.115+t*.72:0;
  let sqx=1,sqy=1,lean=0,jx=0;
  if(wind){const k=clamp(t/.5,0,1);sqx=1+(e.type==='shroom'?.22:.08)*k;sqy=e.type==='shroom'?1+.15*k:1-.1*k;lean=-4*k;jx=Math.sin(T*60)*1.1*k;}
  else if(stk){sqx=.92;sqy=1.08;lean=7;}
  else if(e.land>0){const k=clamp(e.land/.3,0,1);sqx=1+.24*k;sqy=1-.2*k;}
  if(e.stun>0&&!dead){lean=-5;jx=Math.sin(T*60)*1.3;}
- const hz=dead?0:e.type==='bat'?(16+Math.sin(T*8+sd)*3):e.type==='garg'?((e.fh||0)+(per?0:Math.sin(T*6+sd)*3)):e.type==='wraith'?(6+Math.sin(T*2.6+sd)*3):(e.type==='caster'||e.type==='mage')?(3+Math.sin(T*4+sd)*2):0;
+ const hz=dead?0:e.type==='bat'?(16+Math.sin(T*8+sd)*3):e.type==='garg'?((e.fh||0)+(per?0:Math.sin(T*6+sd)*3)):e.type==='wraith'?(6+Math.sin(T*2.6+sd)*3):e.type==='lsword'?(st==='stuck'?0:12+Math.sin(T*3+sd)*3):e.type==='ember'?(12+Math.sin(T*4+sd)*3):(e.type==='caster'||e.type==='mage'||e.type==='rmage'||e.type==='rpriest')?(3+Math.sin(T*3.5+sd)*1.8):0;
  const sc=M.H/56*BSC,[gx,gy]=iso(e.x,e.y,0),[fsx,fsy]=scrDir(e.face);
  const p={x:e.x,y:e.y,z:(e.z||0)+hz,face:e.face,vx:e.vx||0,vy:e.vy||0,st:mst,t:0,runP:T*7+sd,bst:null,bt:mt,key:e,mon:1};
  const o={lean,sqx,sqy,hZ:15,bob:(mv>.3&&!fly&&!root&&!dead&&!per)?Math.abs(Math.sin(T*7+sd))*1.8:0};
