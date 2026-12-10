@@ -1,0 +1,50 @@
+# Quarter Knight — 히든 FX 2종 (FX-18~19)
+# Full HTML Page: https://kankanii.github.io/quarterknight/nano_prompts.html
+
+======================================================================
+## FX-18 — 히든·연계 이펙트 1 (근·중거리) (hidden1)
+- Output Filename: raw/FX-hidden1.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 성검 낙하·X자 검기·용아창·회오리 창날·가시 장미 폭풍·패왕참 균열·백열권·대지 지진 고리.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/sword_m.png, https://kankanii.github.io/quarterknight/rl_gs/spear_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Legendary Hidden & Synergy Skill VFX Part 1 (Melee & Mid-Range). Color theme: vivid limited elemental palettes (gold, crimson, cerulean, cyan, dark-green thorns, magma-orange; avoid pure magenta so #FF00FF chroma-key stays clean).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: falling star-sword (hStar): radiant golden light greatsword plunging vertically into the ground with holy shockwave.
+Row 2: quadruple X-slash (xCross): blazing crimson-and-gold crossed X sword wave slicing forward right.
+Row 3: dragon-fang lance (hDragon): massive cerulean-blue dragon-head energy spear piercing right with chained explosions.
+Row 4: whirling spear cyclone (xWhirl): spinning silver-cyan vortex of crescent spear blades sweeping in a 3/4 circle.
+Row 5: crimson thorn-rose storm (hRose): swirling tempest of blood-red rose petals and dark-green thorny vines.
+Row 6: overlord earth-splitter (hKing): chained fiery magma-orange ground fissures erupting straight forward right.
+Row 7: hundred-fists barrage (hFist): rapid cluster of glowing golden spirit fist impacts exploding in a star burst.
+Row 8: twin seismic rings (xQuake): heavy cracked-earth shockwave rings expanding on the ground with flying amber pebbles.
+
+======================================================================
+## FX-19 — 히든·설치·소환 이펙트 2 (원거리·보조) (hidden2)
+- Output Filename: raw/FX-hidden2.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 천공의 화살·화살/볼트 비·하이 눈·집속 수류탄·덫/그물·해골 소환진·회전 빛검·사슬 강타/흑염 검풍.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/xbow_f.png, https://kankanii.github.io/quarterknight/rl_gs/soul_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Legendary Hidden, Trap & Summon Skill VFX Part 2 (Ranged & Utility). Color theme: vivid limited palettes (gold-emerald, crimson, orange-gold, iron, deep indigo-teal, silver-crimson; avoid pure magenta so #FF00FF chroma-key stays clean).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: sky-piercing arrow (hSky): colossal golden-emerald beam arrow falling vertically from sky into a starburst crater.
+Row 2: arrow & bolt rain impact (boltRain/arrowrain): cluster of glowing golden arrows striking ground in rapid vertical sparks.
+Row 3: high-noon quickdraw (hNoon): sharp crimson targeting crosshairs locking on, then firing blazing scarlet bullet flashes.
+Row 4: cluster grenade blast (xCluster/nade): compact fiery orange-gold multi-bomb explosions with dark pixel smoke puffs.
+Row 5: snare trap & net snap (trap): iron bear-trap jaws and glowing gold-cyan binding net snapping shut with metallic sparks.
+Row 6: skeleton summon sigil (soulSummon): eerie deep-indigo and teal necromancy floor rune opening with rising spectral mist pillar.
+Row 7: orbiting grace blades (graceBlades): shimmering silver-and-crimson spectral rapiers spinning in a clean horizontal 3/4 ring.
+Row 8: frames 1-3 spiked dark iron chain slamming vertically down (xChain); frames 4-6 black-flame obsidian-indigo sword gale flying right (xGale).

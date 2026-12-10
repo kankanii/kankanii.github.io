@@ -1,0 +1,102 @@
+# Quarter Knight — 8차 몬스터 5종 (GSM-18~22)
+# Full HTML Page: https://kankanii.github.io/quarterknight/nano_prompts.html
+
+======================================================================
+## GSM-18 — 회랑 · 석상 파수꾼 (m_sentry)
+- Output Filename: raw/GSM-sentry.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --h 48
+- Summary (KO): 스테이지 4 녹슨 회랑. 깨진 돌 받침대에 뿌리박은 석상 기사, 청록 룬 균열, 돌창 전 32프레임 유지.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_rguard.png, https://kankanii.github.io/quarterknight/rl_gs/bstone_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Stone Sentry Statue (rooted armored stone knight turret for a dark-fantasy 3/4-view action roguelike). Ancient weathered grey-stone knight statue fixed firmly onto a cracked rectangular stone pedestal (no walking legs — base is always the carved stone pedestal). Features weathered grey-slate stone armor, short stone helmet crest, glowing cyan-teal eyes (#8ff0ff) and subtle glowing teal rune cracks on the pedestal and chest, holding a chunky stone lance/spear in ALL 32 frames consistently (NEVER drop or swap the lance).
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 subtle breathing/rune-pulsing idle on pedestal holding stone lance upright; frames 5-8 alert/pivoting slightly forward ready to thrust lance.
+Row 2 (side profile facing RIGHT): frames 1-4 idle facing RIGHT on pedestal holding stone lance; frames 5-8 aiming/coiling lance forward RIGHT.
+Row 3 (back view facing away): frames 1-4 idle back view on pedestal holding stone lance cleanly on right side; frames 5-8 alert/swaying back view holding stone lance.
+Row 4 (action poses facing lower-right): frames 1-2 attack wind-up (pulling stone lance back, pedestal runes bright); frames 3-5 attack thrust/slam (thrusting stone lance forward-right strongly); frame 6 hurt flinch (recoiling cracked statue, still holding lance); frames 7-8 crumbling defeat (frame 7 heavily cracked statue leaning/breaking on pedestal; frame 8 collapsed pile of broken stone statue pieces and shattered lance on pedestal, runes dark).
+
+======================================================================
+## GSM-19 — 무기고 · 살아 있는 검 (m_lsword)
+- Output Filename: raw/GSM-lsword.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 44
+- Summary (KO): 스테이지 5 강철 무기고. 몸체 없이 공중에 떠다니는 흑철 용암룬 대검, 회전 후 직선 꿰뚫기 돌진.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_larmor.png, https://kankanii.github.io/quarterknight/rl_gs/bvulca_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Haunted Living Sword (cursed floating greatsword monster for a dark-fantasy 3/4-view action roguelike — NO knight body, NO hands, NO humanoid figure, ONLY the floating enchanted greatsword itself). Heavy dark forged iron broadsword with glowing molten-orange runes etched down the center fuller, ornate antique gold crossguard, dark crimson wrapped grip, ruby pommel gem, and a short tattered dark-red cloth tassel fluttering from the pommel. Compact crisp silhouette with clean 1px dark outline in ALL 32 frames.
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 hovering upright gently bobbing up and down (broad face of blade facing viewer, glowing runes, tassel swaying); frames 5-8 floating move/advance (tilting slightly forward/rocking side to side while hovering).
+Row 2 (side profile facing RIGHT): frames 1-4 hovering upright angled RIGHT showing blade thickness and gold crossguard; frames 5-8 gliding forward RIGHT leaning blade tip toward the right.
+Row 3 (back view facing away): frames 1-4 hovering upright back side view (tassel trailing, back runes glowing); frames 5-8 moving away floating bobbing.
+Row 4 (action poses facing lower-right): frames 1-2 attack wind-up (tilting horizontal, pulling hilt back-left with blade tip aimed RIGHT); frames 3-5 pierce-dash thrust (lunging horizontally straight RIGHT at high speed, blade pointed right); frame 6 hurt flinch (knocked diagonally backward trembling); frames 7-8 defeat (frame 7 cracked sword plunging tip-down diagonally; frame 8 dimmed cracked sword stuck slanted into the ground, runes extinguished).
+
+======================================================================
+## GSM-20 — 무기고 · 불티 정령 (m_ember)
+- Output Filename: raw/GSM-ember.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 36
+- Summary (KO): 스테이지 5 강철 무기고. 소형 부유 불꽃 정령, 그을린 흑철 코어 가면·노란 눈, 불똥 3연발·자폭.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_slime.png, https://kankanii.github.io/quarterknight/rl_gs/bvulca_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Ember Spirit (small floating fire elemental monster for a dark-fantasy 3/4-view action roguelike). Compact teardrop-shaped living flame creature made of crisp 4-tone pixel fire clusters (crimson outer #c8402a, vivid orange #ff8a3a, golden yellow #ffd060, cream-white core #fff2c0) wrapped around a small charred dark-iron mask core with two fierce glowing yellow eyes. Every flame tip and tiny orbiting pixel ember speck MUST have a crisp dark-red/dark-brown 1px pixel outline so there are ZERO soft semi-transparent edges against the green background.
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 hovering flickering flame idle (eyes facing front, flame crest dancing); frames 5-8 bouncy hovering move forward.
+Row 2 (side profile facing RIGHT): frames 1-4 hovering flickering idle facing RIGHT (eyes on right side, flame tail curling slightly left); frames 5-8 zipping/gliding forward RIGHT leaning into flight.
+Row 3 (back view facing away): frames 1-4 hovering back view (no eyes, dark iron core band on back with blazing flame crest); frames 5-8 hovering move away.
+Row 4 (action poses facing lower-right): frames 1-2 attack wind-up (puffing up wider and brighter, coiling back); frames 3-5 fire-spit attack (flaring/lunging forward-right launching a compact flame burst); frame 6 hurt flinch (squashed recoil backward with startled eyes); frames 7-8 extinguish defeat (frame 7 sputtering shrinking dark-red flame with tiny soot pixels; frame 8 collapsed tiny charred black ember-coal pile with faint orange crack).
+
+======================================================================
+## GSM-21 — 무기고 · 쇳물 골렘 (m_mgolem)
+- Output Filename: raw/GSM-mgolem.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 52
+- Summary (KO): 스테이지 5 강철 무기고. 무기 없는 순수 거대 두 주먹 검은 무쇠+용암 맥 대형 골렘(불카와 구분).
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/bstone_m.png, https://kankanii.github.io/quarterknight/rl_gs/bvulca_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Molten Iron Golem (large bulky forged-iron golem monster for a dark-fantasy 3/4-view action roguelike — NO weapons, NO hammer, NO beard, NO leather apron; purely a massive bare-fisted iron & magma construct). Broad hunch-shouldered dark forged-iron armored body with glowing liquid-orange molten lava veins (#ff8a3a, #ffd060) oozing between heavy plates, bright round furnace core in the chest, small angular iron head with two glowing orange eyes, thick stumpy iron pillar legs, and oversized heavy iron fists with glowing magma cracks.
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 heavy breathing idle (massive fists at sides, furnace chest pulsing); frames 5-8 heavy lumbering stomping walk forward.
+Row 2 (side profile facing RIGHT): frames 1-4 heavy idle facing RIGHT; frames 5-8 heavy stomping walk facing RIGHT swinging giant iron arms.
+Row 3 (back view facing away): frames 1-4 heavy idle back view (broad dark-iron back plates with glowing orange lava cracks); frames 5-8 heavy stomping walk away.
+Row 4 (action poses facing lower-right): frames 1-2 attack wind-up (raising both massive molten fists high overhead); frames 3-5 ground smash attack (slamming giant iron fists powerfully downward to lower-right); frame 6 hurt flinch (heavy stagger recoil backward); frames 7-8 collapse defeat (frame 7 dropping to knees with dimming lava cracks; frame 8 collapsed heap of cooled dark-iron golem plates on the floor).
+
+======================================================================
+## GSM-22 — 무기고 · 화염 망치병 (m_fhammer)
+- Output Filename: raw/GSM-fhammer.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 48
+- Summary (KO): 스테이지 5 강철 무기고. 닫힌 뿔 철제 투구(주황 눈 틈)·가죽 앞치마·달궈진 워해머 전 32프레임 유지.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_rguard.png, https://kankanii.github.io/quarterknight/rl_gs/bvulca_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Forge Hammerer (burly armored dark-iron smith soldier monster for a dark-fantasy 3/4-view action roguelike — distinct from a bald bearded boss: wears a FULLY CLOSED dark-iron horned visor helmet with a glowing orange horizontal eye slit, NO exposed face or beard). Features heavy dark steel pauldrons, charred dark-brown leather smith apron with brass belt buckle over dark iron armor, heavy iron boots, and carries a chunky heavy dark-iron warhammer with red-hot glowing molten-orange edges in ALL 32 frames consistently (NEVER drop or swap the warhammer).
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 sturdy breathing idle holding glowing warhammer cleanly at side; frames 5-8 heavy marching walk forward holding warhammer.
+Row 2 (side profile facing RIGHT): frames 1-4 sturdy idle facing RIGHT holding warhammer; frames 5-8 heavy marching walk facing RIGHT holding warhammer.
+Row 3 (back view facing away): frames 1-4 sturdy idle back view (back of horned iron helm, steel pauldrons, tied apron straps, holding warhammer cleanly on right side); frames 5-8 heavy marching walk away holding warhammer.
+Row 4 (action poses facing lower-right): frames 1-2 attack wind-up (lifting glowing warhammer high overhead with both hands); frames 3-5 overhead fiery hammer slam (swinging and slamming warhammer forcefully down to lower-right); frame 6 hurt flinch (recoiling back while still gripping warhammer); frames 7-8 defeat (frame 7 dropping to one knee clutching warhammer; frame 8 collapsed armored smith lying on ground beside warhammer).

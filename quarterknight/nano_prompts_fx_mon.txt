@@ -1,0 +1,146 @@
+# Quarter Knight — 몬스터 FX 6종 (FXM-01~06)
+# Full HTML Page: https://kankanii.github.io/quarterknight/nano_prompts.html
+
+======================================================================
+## FXM-01 — 스테이지 1 감옥 몬스터 이펙트 (prison)
+- Output Filename: raw/FXM-prison.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 슬라임 착지·고블린 도끼·저주술사 보라탄·박쥐 급강하·쇠사슬 낚시·독 웅덩이·자폭·정예 슈퍼아머 오라.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_slime.png, https://kankanii.github.io/quarterknight/rl_gs/m_grunt.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Stage 1 Prison Dungeon Monster VFX (NO monsters, NO bodies — VFX only). Color theme: mint-green slime, rusty iron, deep indigo-purple curse magic, toxic lime-green, warning crimson-gold (NO pure magenta).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: slime jump landing splash: mint-green pixel goo droplets bursting outward in a 3/4 ring.
+Row 2: goblin heavy axe chop: rough rusty-orange and tan dust downward slash arc right.
+Row 3: jailer mage purple orb: 3 frames of glowing deep-violet magic bolt flying right, 3 frames bursting on hit.
+Row 4: cave bat swoop dive: sharp dark-indigo wind streak and white claw-bite impact flash right.
+Row 5: iron hook chain: rusty iron chain with spiked hook shooting straight right, then pulling back.
+Row 6: toxic sludge puddle: bubbling dark-green and olive toxic slime pool spreading on 3/4 floor.
+Row 7: suicide bomber blast: pulsing crimson-orange warning flash exploding into fiery smoke burst.
+Row 8: elite super-armor aura: fierce red-and-gold pulsing energy ring flaring around a 3/4 center.
+
+======================================================================
+## FXM-02 — 스테이지 2 가시 숲 몬스터 이펙트 (forest)
+- Output Filename: raw/FXM-forest.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 독버섯 포자 폭발·늑대 발톱·덩굴 가시 3연발·덩굴 휘감기·장미 가시탄·덩굴 사슬·독 포자 장판·꽃잎 흩날림.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_vine.png, https://kankanii.github.io/quarterknight/rl_gs/m_rose.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Stage 2 Thorn Forest Monster VFX (NO monsters, NO bodies — VFX only). Color theme: toxic lime-violet spores, silver-blue wolf claws, dark-green thorns, blood-crimson rose petals (NO pure magenta).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: mushroom spore explosion: billowing deep-violet and chartreuse toxic spore cloud bursting outward with glowing dots.
+Row 2: dire wolf pounce bite: sharp silver-blue triple claw & fang slash streaks lunging right.
+Row 3: thorn dart shot: 3 frames of sharp dark-green thorn needle flying right, 3 frames shattering.
+Row 4: vine ensnare ring: thorny dark-green vines bursting in a tight circular snare on 3/4 ground.
+Row 5: rose turret crimson thorn: glowing crimson thorn needle flying right trailing red petals, then popping.
+Row 6: vine hook lash: thorny dark-green vine shooting straight right to grab, then retracting.
+Row 7: poison spore pool: flat swirling toxic yellow-green and deep-purple poison mist cloud on 3/4 floor.
+Row 8: petal thorn scatter: burst of blood-crimson rose petals and tiny dark-green leaves fluttering outward.
+
+======================================================================
+## FXM-03 — 스테이지 3 성채·심층 몬스터 이펙트 (castle)
+- Output Filename: raw/FXM-castle.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 방패 막기/치기·석궁 볼트·살아있는 갑옷 대검·가고일 급강하·월광 마법구·사냥개 할퀴기·월광 낙인·기사 돌진.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_larmor.png, https://kankanii.github.io/quarterknight/rl_gs/m_mage.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Stage 3 Moonlight Castle Monster VFX (NO monsters, NO bodies — VFX only). Color theme: cold steel sparks, pale lavender moonlight, shadowy violet, grey stone dust.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: shield block & bash: metallic silver spark flash on block, then wide shockwave push cone right.
+Row 2: crossbow iron bolt: 3 frames of steel bolt streaking right with crisp wind tail, 3 frames hitting with sparks.
+Row 3: living armor heavy cleave: wide dark-steel and pale-violet greatsword slash arc right.
+Row 4: gargoyle dive slam: stone impact crater on 3/4 floor with grey rock dust and flying pebble chunks.
+Row 5: moonlight sorcerer orb: 3 frames of spinning lavender-purple orb flying right, 3 frames exploding.
+Row 6: shadow hound slash: smoky black-and-violet triple claw-bite streak lunging right.
+Row 7: moonlight floor sigil: glowing violet rune circle lighting up on 3/4 floor and bursting upward.
+Row 8: armored charge trail: horizontal wind streaks and kicking grey stone dust puffs right.
+
+======================================================================
+## FXM-04 — 스테이지 4 녹슨 회랑 몬스터 이펙트 (hall)
+- Output Filename: raw/FXM-hall.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 근위병 미늘창·녹슨 방패·망령 은신/기습·녹 슬라임 부식 웅덩이·파수꾼 돌창·받침 충격파·부식 안개·영혼 고리.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_rguard.png, https://kankanii.github.io/quarterknight/rl_gs/m_wraith.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Stage 4 Rusted Royal Hall Monster VFX (NO monsters, NO bodies — VFX only). Color theme: corroded orange-brown rust, ghostly cyan-teal spirit light, weathered grey stone.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: rusted halberd slash & thrust: wide burnt-orange crescent sweep right followed by straight steel thrust streak.
+Row 2: rusted shield deflect: bronze-teal spark ring flashing brightly on block.
+Row 3: wraith phase ambush: ghostly teal pixel mist vanishing, then razor-sharp cyan spectral blade slash right.
+Row 4: rust corrosion puddle: bubbling orange-brown metallic acid pool spreading on 3/4 floor.
+Row 5: stone sentry lance shot: 3 frames of glowing-teal stone spear flying right, 3 frames crumbling.
+Row 6: sentry pedestal shockwave: cracked grey stone ring expanding outward on 3/4 floor with teal rune light.
+Row 7: rust fog cloud: drifting brownish-orange corroding dust cloud hovering above floor.
+Row 8: spectral soul ring: glowing cyan-teal ghostly wisps swirling in a 3/4 circle and fading.
+
+======================================================================
+## FXM-05 — 스테이지 5 강철 무기고 몬스터 이펙트 (armory)
+- Output Filename: raw/FXM-armory.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 살아있는 검 돌진·검 바닥 꽂힘·불티 불똥·불티 자폭·쇳물 웅덩이·쇳물 투척·화염 파도·망치 부메랑.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/bvulca_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Stage 5 Molten Iron Armory Monster VFX (NO monsters, NO bodies — VFX only). Color theme: black forged iron, glowing orange-gold molten metal, crimson fire, flying embers.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: living sword pierce dash: blazing red-orange horizontal lance streak slicing right with ember sparks.
+Row 2: sword ground impale: fiery impact burst with orange sparks and small cracked floor ring.
+Row 3: ember spirit fireball: 3 frames of bright orange fire-orb flying right, 3 frames popping into sparks.
+Row 4: ember death explosion: intense orange-yellow fiery shockwave blast expanding outward with charcoal smoke.
+Row 5: molten golem slam & lava pool: heavy smash leaving a glowing bubbling molten-orange lava puddle on 3/4 floor.
+Row 6: thrown molten glob: 3 frames of dripping lava blob flying right, 3 frames splashing into fiery puddle.
+Row 7: forge flame wave: roaring pillars of orange fire erupting forward in a straight line right.
+Row 8: spinning hammer boomerang: flaming dark-iron warhammer spinning in a fiery orange circle flying right.
+
+======================================================================
+## FXM-06 — 심연 왕실 친위대 · 특수행동 이펙트 (royal)
+- Output Filename: raw/FXM-royal.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 심연 기사 검기·마법사 구체·궁수 관통 화살·사제 금빛 보호막·회복 빛기둥·심연 저주 장판·자홍 사슬·심연 포털.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/bbelian_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Abyss Royal Guard & Special Behavior Monster VFX (NO monsters, NO bodies — VFX only). Color theme: obsidian black, bright magenta-pink void light, holy-corrupted gold.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: abyss knight slash: sharp black-and-magenta crescent sword wave slicing right.
+Row 2: abyss mage void orb: 3 frames of swirling magenta energy sphere flying right, 3 frames detonating.
+Row 3: abyss archer piercing arrow: long glowing violet-magenta energy arrow streaking right with hit flash.
+Row 4: royal priest barrier: golden hexagonal shield bubble forming around a 3/4 center and shimmering.
+Row 5: royal priest heal pillar: warm golden-white light beam rising from a 3/4 floor circle with pixel sparkles.
+Row 6: abyss curse pool: dark obsidian void circle with pulsing magenta cracks spreading on 3/4 floor.
+Row 7: abyss chain hook: black-and-magenta glowing spiked chain shooting straight right and snapping back.
+Row 8: abyss summon portal: dark purple-magenta swirling void rift opening on 3/4 floor and closing.

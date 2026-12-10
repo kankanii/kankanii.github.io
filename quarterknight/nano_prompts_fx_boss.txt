@@ -1,0 +1,146 @@
+# Quarter Knight — 보스 FX 6종 (FXB-01~06)
+# Full HTML Page: https://kankanii.github.io/quarterknight/nano_prompts.html
+
+======================================================================
+## FXB-01 — 보스 · 돌 간수 이펙트 (b_stone)
+- Output Filename: raw/FXB-stone.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 96
+- Summary (KO): 내려찍기·팔 휘두르기·바위 투척·지면 파동·바위 가시 줄·낙석·돌판 보호막·필살기 감옥 붕괴.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/boss_stone.webp, https://kankanii.github.io/quarterknight/rl_gs/bstone_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Boss Stone Warden attack & skill VFX (boss body NOT drawn — VFX only). Color theme: weathered grey stone, moss green, glowing orange rune cracks, deep indigo-violet crystals (NO pure magenta).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: overhead slam: stone fist impact crater with jagged cracks spreading and flying rock chunks.
+Row 2: wide arm sweep: heavy curved arc of rock dust and flying stone shards sweeping right.
+Row 3: thrown boulder: 3 frames of spinning mossy rock with dust trail flying right, 3 frames shattering on ground.
+Row 4: ground shockwave: expanding cracked stone ring with glowing orange rune light on 3/4 floor.
+Row 5: rock spike line: jagged stone spikes erupting sequentially in a straight line right, then sinking back.
+Row 6: falling rocks: dark shadow circle on ground, boulder plummeting down, heavy impact dust burst.
+Row 7: stone slab shield: hexagonal mossy stone plates with glowing orange runes forming a barrier, then cracking apart.
+Row 8: ultimate 'Prison Collapse': ceiling rubble rain and three jagged stone pillars erupting while floor splits into dark pits; start to peak to fade.
+
+======================================================================
+## FXB-02 — 보스 · 가시 간수 이펙트 (b_thorn)
+- Output Filename: raw/FXB-thorn.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 96
+- Summary (KO): 가시 채찍·덩굴 감옥·잡아끌기·뿌리 추적·씨앗 폭탄·꽃가루 구름·장미 가시탄·필살기 가시 만개.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/boss_thorn.webp, https://kankanii.github.io/quarterknight/rl_gs/bthorn_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Boss Thorn Warden attack & skill VFX (boss body NOT drawn — VFX only). Color theme: dark forest-green thorny vines, black thorns, deep blood-crimson roses (#c81e3a), golden-amber toxic pollen (NO magenta).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: thorn whip lash: long curved whip trail of dark-green thorny vine sweeping right with flying leaves.
+Row 2: vine prison: thorny dark-green vines bursting from ground in a 3/4 circle closing into a cage, then withering.
+Row 3: vine grab: thick thorny green vine shooting straight right, coiling tightly, then pulling back.
+Row 4: chasing root: erupting bulge of dark soil and creeping roots racing right along floor, then bursting up with thorns.
+Row 5: seed bomb: 3 frames of spinning spiked green seed pod flying right, 3 frames popping into crimson thorn burst.
+Row 6: pollen cloud: toxic golden-yellow and crimson spore cloud blooming in crisp pixel clusters and drifting.
+Row 7: rose turret thorn shot: crimson rose bud opening, then sharp crimson-green thorn needle flying right trailing petals.
+Row 8: ultimate 'Thorn Bloom': wall of dark-green thorn bushes sweeping right, then giant crimson roses blooming and thorns erupting everywhere; start to peak to fade.
+
+======================================================================
+## FXB-03 — 보스 · 몰락한 왕 벨리안 이펙트 (b_king)
+- Output Filename: raw/FXB-king.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 96
+- Summary (KO): 대회전 베기·월광 불길·월광 검기·돌진 찌르기·달빛 낙인·그림자 이동·육각 보호막·필살기 왕의 심판.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/boss_king.webp, https://kankanii.github.io/quarterknight/rl_gs/bking_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Boss Fallen Moon King Belian attack & skill VFX (boss body NOT drawn — VFX only). Color theme: black steel, regal gold, luminous violet moonlight, pale silver crescents.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: great spinning slash: full circular 3/4 violet-silver greatsword slash ring spinning around center.
+Row 2: overhead smash: heavy impact launching a straight line of violet moonfire flames racing forward right.
+Row 3: moonlight sword wave: 3 frames of huge crescent violet-silver energy blade flying right, 3 frames bursting.
+Row 4: lunge thrust: long straight piercing beam of silver-violet moonlight shooting right with crisp speed lines.
+Row 5: moon brand: glowing violet crescent-moon sigil on 3/4 floor, then tall violet light pillar striking down.
+Row 6: shadow teleport: dark obsidian-violet pixel smoke vanishing and reappearing with silver sparks.
+Row 7: hexagon barrier: luminous violet-gold hexagonal magic shield forming around center, then shattering.
+Row 8: ultimate 'King's Judgment': huge pale silver full moon rising and a storm of glowing moonlight swords raining down; start to peak to fade.
+
+======================================================================
+## FXB-04 — 보스 · 심연의 왕 벨리안 이펙트 (b_belian)
+- Output Filename: raw/FXB-belian.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 96
+- Summary (KO): 심연 대회전·중력 붕괴·심연 십자·촉수 연쇄·나선 구체·검은 별 낙하·차원 낙하·필살기 심연 강림.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/boss_belian.webp, https://kankanii.github.io/quarterknight/rl_gs/bbelian_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Boss Abyss King Belian attack & skill VFX (boss body NOT drawn — VFX only). Color theme: obsidian pitch-black, blazing magenta-pink void energy, deep violet, crimson sparks.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: abyss spin slash: double circular obsidian-black and blazing magenta sword ring expanding outward on 3/4 plane.
+Row 2: gravity collapse: dark void vortex pulling inward, then violently exploding into a magenta-pink sphere burst.
+Row 3: abyss cross: glowing magenta + shaped cross beam turning into an X, then 8 directional void rays.
+Row 4: tentacle chain: jagged obsidian void tentacles outlined in magenta bursting upward from floor one after another.
+Row 5: spiral orbs: 3 frames of spinning magenta-black void orbs flying right, 3 frames detonating in sparks.
+Row 6: falling black star: obsidian star trailing blazing magenta pixels plummeting down into a ground shockwave ring.
+Row 7: dimensional drop: swirling black-magenta void portal opening on 3/4 floor, dark splash bursting, portal closing.
+Row 8: ultimate 'Abyss Descent': floor cracking into void tiles, six rotating magenta-black light beams and closing ring of darkness; start to peak to fade.
+
+======================================================================
+## FXB-05 — 보스 · 녹슨 근위대장 이펙트 (b_guard)
+- Output Filename: raw/FXB-guard.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 96
+- Summary (KO): 미늘창 베기·3연 찌르기·방패 반사/치기·돌진·녹 안개·투창·유령 근위대 소환·필살기 근위대의 진군.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/boss_guard.webp, https://kankanii.github.io/quarterknight/rl_gs/bguard_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Boss Rusted Guard Captain attack & skill VFX (boss body NOT drawn — VFX only). Color theme: corroded rust-orange iron, tarnished bronze, crimson cloth, spectral cyan-teal ghost light.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: halberd sweep: wide burnt-rust-orange crescent steel trail sweeping right with bright metal sparks.
+Row 2: triple thrust: three quick straight steel-and-teal spear thrust streaks right, 2 frames each.
+Row 3: shield block and bash: tarnished bronze shield spark ring flashing, then wide forward shockwave cone right.
+Row 4: shield charge: horizontal dust trail and steel speed streaks right ending in a heavy impact burst.
+Row 5: rust fog: crisp pixel cloud of corroded brownish-orange rust mist spreading on 3/4 floor and fading.
+Row 6: thrown javelin: 3 frames of rusty iron javelin flying right with cyan-teal streak, 3 frames impaling ground with sparks.
+Row 7: rally summon: crimson war-banner flash and spectral cyan-teal ghost soldier silhouette rising from floor.
+Row 8: ultimate 'March of the Guard': formation of spectral cyan-teal ghost soldiers charging right with spears, then dissolving into rust dust; start to peak to fade.
+
+======================================================================
+## FXB-06 — 보스 · 강철 대장장이 불카 이펙트 (b_vulca)
+- Output Filename: raw/FXB-vulca.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 96
+- Summary (KO): 망치 내려찍기·휘두르기·쇳물 줄기·쇳물 투척·불꽃 돌진·불티 분수·용광로 분출·필살기 용광로 개방.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/boss_vulca.webp, https://kankanii.github.io/quarterknight/rl_gs/bvulca_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Boss Forge Blacksmith Vulca attack & skill VFX (boss body NOT drawn — VFX only). Color theme: black forged iron, blazing molten orange-yellow metal, crimson embers, dark charcoal smoke.
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: hammer slam: massive impact crater with molten-orange splash, cracked obsidian ground and flying ember chunks.
+Row 2: hammer swing: heavy wide fiery arc of molten orange heat and bright yellow sparks sweeping right.
+Row 3: molten line: pillars of liquid orange-yellow molten metal erupting sequentially in a straight line right.
+Row 4: thrown molten glob: 3 frames of dripping glowing molten blob flying right, 3 frames splashing into a bubbling lava puddle.
+Row 5: fire dash: blazing trail of orange flames and glowing molten footprints streaking right.
+Row 6: forge sparks: roaring fountain of golden-orange sparks and embers spraying forward right.
+Row 7: eruption: fiery molten rocks and flames erupting violently upward from a 3/4 center with dark pixel smoke.
+Row 8: ultimate 'Open the Furnace': colossal furnace blast wave of roaring fire and liquid molten rivers flooding outward; start to peak to fade.

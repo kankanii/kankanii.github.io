@@ -1,0 +1,82 @@
+# Quarter Knight — 9차 왕실 4종 (GSM-23~26)
+# Full HTML Page: https://kankanii.github.io/quarterknight/nano_prompts.html
+
+======================================================================
+## GSM-23 — 심연 왕실 · 왕실 기사 (m_rknight)
+- Output Filename: raw/GSM-rknight.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 48
+- Summary (KO): 튜토리얼·심연 구역. 흑요석 판금 갑옷·자홍 테두리·진홍보라 망토·뿔 투구·자홍 마검 전 32프레임 유지.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_knight.png, https://kankanii.github.io/quarterknight/rl_gs/bbelian_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Abyss Royal Knight (elite dark royal guard soldier for a dark-fantasy 3/4-view action roguelike). Sleek obsidian-black plate armor with glowing magenta-pink trim, horned closed dark knight helm with glowing magenta visor slit, crimson-violet tattered royal cape, wielding a cursed dark obsidian longsword with glowing magenta edge in ALL 32 frames consistently (NEVER drop or swap the sword).
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 proud breathing idle holding cursed magenta longsword cleanly at side; frames 5-8 armored marching walk forward holding sword.
+Row 2 (side profile facing RIGHT): frames 1-4 idle facing RIGHT holding longsword ready; frames 5-8 marching walk facing RIGHT holding sword.
+Row 3 (back view facing away): frames 1-4 idle back view (crimson-violet royal cape, horned dark helm, holding sword cleanly on right side); frames 5-8 marching walk away holding sword.
+Row 4 (action poses facing lower-right): frames 1-2 attack wind-up (raising dark-magenta sword back ready to cleave); frames 3-5 sweeping dark slash forward-right; frame 6 hurt flinch (recoiling back gripping sword); frames 7-8 defeat (frame 7 kneeling clutching sword; frame 8 collapsed black-armored knight on floor beside dimmed sword).
+
+======================================================================
+## GSM-24 — 심연 왕실 · 왕실 마법사 (m_rmage)
+- Output Filename: raw/GSM-rmage.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 46
+- Summary (KO): 튜토리얼·심연 구역. 흑자색 화려한 후드 로브·분홍자홍 보주 철지팡이 전 32프레임 유지.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_mage.png, https://kankanii.github.io/quarterknight/rl_gs/bbelian_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Abyss Royal Mage (sinister court sorcerer monster for a dark-fantasy 3/4-view action roguelike). Ornate black-and-magenta hooded royal robes with dark gold trim, shadowed face under deep hood showing two glowing pink-magenta eyes, holding an ornate dark-iron staff topped with a glowing pink-magenta void crystal orb in ALL 32 frames consistently (NEVER drop or swap the staff).
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 subtle floating/breathing idle holding void-orb staff upright; frames 5-8 gliding/stepping forward move holding staff.
+Row 2 (side profile facing RIGHT): frames 1-4 idle facing RIGHT holding void-orb staff; frames 5-8 gliding forward RIGHT holding staff.
+Row 3 (back view facing away): frames 1-4 idle back view (back of black-and-magenta hooded cloak with gold hem, holding staff cleanly on right side); frames 5-8 moving away holding staff.
+Row 4 (action poses facing lower-right): frames 1-2 cast wind-up (lifting staff high as magenta orb brightens); frames 3-5 casting release (thrusting staff forward-right unleashing dark magic); frame 6 hurt flinch (recoiling back still holding staff); frames 7-8 defeat (frame 7 collapsing to knees leaning on staff; frame 8 slumped empty dark robes on floor with extinguished staff).
+
+======================================================================
+## GSM-25 — 심연 왕실 · 왕실 궁수 (m_rarcher)
+- Output Filename: raw/GSM-rarcher.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 46
+- Summary (KO): 튜토리얼·심연 구역. 흑요석 가죽갑옷·검보라 후드·자홍 스카프·보라 빛줄기 검은 활 전 32프레임 유지.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_archer.png, https://kankanii.github.io/quarterknight/rl_gs/bbelian_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Abyss Royal Archer (agile dark-hooded royal ranger monster for a dark-fantasy 3/4-view action roguelike). Sleek obsidian leather armor with fluttering magenta scarf, deep dark-violet hood with glowing violet eyes, quiver on back, wielding a curved black recurve bow strung with glowing violet-magenta energy in ALL 32 frames consistently (NEVER drop or swap the bow).
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 alert crouched idle holding black recurve bow; frames 5-8 nimble stalking walk forward holding bow.
+Row 2 (side profile facing RIGHT): frames 1-4 alert idle facing RIGHT holding bow ready; frames 5-8 agile running walk facing RIGHT holding bow.
+Row 3 (back view facing away): frames 1-4 idle back view (quiver of dark arrows, dark hood, fluttering magenta scarf, bow held cleanly at side); frames 5-8 moving away holding bow.
+Row 4 (action poses facing lower-right): frames 1-2 bow draw wind-up (pulling glowing violet arrow back on bowstring aiming lower-right); frames 3-5 arrow release & follow-through firing right; frame 6 hurt flinch (staggering back clutching bow); frames 7-8 defeat (frame 7 dropping to one knee; frame 8 collapsed dark ranger on ground beside bow).
+
+======================================================================
+## GSM-26 — 심연 왕실 · 왕실 사제 (m_rpriest)
+- Output Filename: raw/GSM-rpriest.png
+- Aspect Ratio: 16:9
+- Grid Layout: 4×8 (32프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --h 48
+- Summary (KO): 튜토리얼·심연 구역. 흑보라·금빛 제의복·금빛 베일/주교관·금자홍 등불 지팡이 전 32프레임 유지.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/m_caster.png, https://kankanii.github.io/quarterknight/rl_gs/bbelian_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel art monster sprite sheet matching the exact pixel density, chibi-hero proportions, bold 1px dark-tinted stepped outlines, flat 3-4 tone pixel clusters, and subtle retro dithering of classic 16-bit/32-bit action RPG sprites (and attached reference sheets). Strictly NO smooth vector lines, NO anti-aliasing, NO airbrush gradients, NO soft translucent glow/aura clouds, NO HD anime smoothness, NO text, NO labels, NO grid lines, NO boxes, NO floor shadows.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Subject: Corrupted Royal Priest (tall ceremonial dark-holy priest monster for a dark-fantasy 3/4-view action roguelike). Tall flowing dark-violet and antique-gold ceremonial robes with ornate golden mitre/veil concealing upper face (faint glowing golden eyes), holding a tall golden-iron lantern staff glowing with golden-magenta holy-corrupted light in ALL 32 frames consistently (NEVER drop or swap the lantern staff).
+Layout: STRICT 4 rows × 8 columns = 32 evenly spaced frames (16:9 aspect ratio), feet/base aligned along the same horizontal baseline per row:
+Row 1 (front view facing viewer): frames 1-4 solemn swaying idle holding golden lantern staff upright; frames 5-8 measured gliding walk forward holding lantern staff.
+Row 2 (side profile facing RIGHT): frames 1-4 solemn idle facing RIGHT holding lantern staff; frames 5-8 walking forward RIGHT holding lantern staff.
+Row 3 (back view facing away): frames 1-4 solemn back view (ornate gold-embroidered dark-violet mantle and tall mitre, lantern staff held cleanly on right side); frames 5-8 walking away holding lantern staff.
+Row 4 (action poses facing lower-right): frames 1-2 prayer cast wind-up (raising golden lantern staff high overhead); frames 3-5 blessing/barrier release (extending lantern staff forward-right radiating compact crisp gold-magenta pixels); frame 6 hurt flinch (staggering back clutching staff); frames 7-8 defeat (frame 7 kneeling bowing head over staff; frame 8 collapsed dark-gold vestments on floor with extinguished lantern staff).

@@ -1,0 +1,410 @@
+# Quarter Knight — 무기·공통 FX 17종 (FX-01~17)
+# Full HTML Page: https://kankanii.github.io/quarterknight/nano_prompts.html
+
+======================================================================
+## FX-01 — 검사 무기·이펙트 (sword)
+- Output Filename: raw/FX-sword.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 연타 3연베기 · 발도 일섬 · 십자 베기 · 검의 맹세 · 반격 · 대시/타격 · 필살기 천검 난무.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_sword_m.webp, https://kankanii.github.io/quarterknight/rl_gs/sword_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Longsword of polished steel with gold trim. Color theme: golden white light, warm gold, crisp steel.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the sword alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp golden pixel aura).
+Row 2 (6 frames): basic attack combo: 3 slashes in a row (diagonal down, diagonal up, wide horizontal), 2 frames each: crescent swing trail forming, then fading.
+Row 3 (6 frames): charged hold attack: gather golden light at sheath (2 frames), straight dashing beam of light cutting right (2 frames), breaking into crisp gold sparks (2 frames).
+Row 4 (6 frames): skill 1: two crossing golden slashes forming a big glowing X, then the X shatters into pixel shards.
+Row 5 (6 frames): skill 2: golden oath aura rising from a flattened ground circle with a floating sword sigil, then small golden sword-waves flying right.
+Row 6 (6 frames): skill 3: parry flash: curved golden guard shield appears, crisp ring burst on block, then fast counter slash right.
+Row 7 (6 frames): frames 1-3 golden dash afterimage streaks right; frames 4-6 hit-spark bursts for this weapon (small, medium, critical star).
+Row 8 (6 frames): ultimate: dozens of glowing golden pixel swords appearing in the air and raining down in a storm of slashes; start to peak to fade.
+
+======================================================================
+## FX-02 — 펜서 무기·이펙트 (rapier)
+- Output Filename: raw/FX-rapier.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 3연 찌르기 · 섬광 찌르기 · 백화 찌르기 · 춤추는 검 · 플레시 · 스텝/타격 · 필살기 천지 양단.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_sword_f.webp, https://kankanii.github.io/quarterknight/rl_gs/sword_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Slender silver rapier with ornate cup guard. Color theme: silver-blue light with crimson-pink rose petals.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the rapier alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp silver-rose pixel aura).
+Row 2 (6 frames): basic attack combo: 3 quick thrusts, 2 frames each: thin piercing silver-blue light needle extending right, then fading with a small 4-point star at the tip.
+Row 3 (6 frames): charged hold attack: needle of light gathering (2 frames), long flash thrust beam right (2 frames), bright starburst at tip (2 frames).
+Row 4 (6 frames): skill 1: many rapid thrust needles blooming outward right like a white-silver flower, then rose petals scattering.
+Row 5 (6 frames): skill 2: three small floating silver rapier blades circling in a 3/4 flattened ring with crisp pixel sparkles.
+Row 6 (6 frames): skill 3: lunging flash dash right: crisp speed lines, bright lance-like thrust, crimson rose petals trailing.
+Row 7 (6 frames): frames 1-3 light sidestep streaks with rose-petal afterimages; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: one colossal vertical cut of silver-blue light splitting sky and earth, crack glowing bright then closing; start to peak to fade.
+
+======================================================================
+## FX-03 — 창술사 무기·이펙트 (spear)
+- Output Filename: raw/FX-spear.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 연타 · 창 투척 · 꿰뚫기 돌격 · 연환 찌르기 · 휘돌려 쳐내기 · 도약/타격 · 필살기 용아 승천.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_spear_m.webp, https://kankanii.github.io/quarterknight/rl_gs/spear_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Steel spear with royal blue tassel. Color theme: sky blue light, ice-white core, swirling wind.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the spear alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp blue wind aura).
+Row 2 (6 frames): basic attack combo: 3 hits (two straight thrust lines right, one wide sweeping arc), 2 frames each.
+Row 3 (6 frames): charged hold attack: spear thrown forward right with long blue streak (2 frames), spinning return trail (2 frames), impact spark (2 frames).
+Row 4 (6 frames): skill 1: charging thrust right with a sharp cone of blue wind in front, ending in an upward toss burst.
+Row 5 (6 frames): skill 2: seven rapid blue thrust needles in a forward-right fan overlapping, then snapping out.
+Row 6 (6 frames): skill 3: full circular sweep: crisp blue ring of wind expanding outward as a flattened 3/4 ellipse on the ground.
+Row 7 (6 frames): frames 1-3 pole-vault leap dust puffs & wind arc; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: huge cerulean-blue pixel dragon of light rising upward in a spiral, roaring, then dissolving; start to peak to fade.
+
+======================================================================
+## FX-04 — 글레이버 무기·이펙트 (glaive)
+- Output Filename: raw/FX-glaive.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 3연 베기 · 글레이브 회전 · 수확 · 초승달 베기 · 회전 베기 · 도약/타격 · 필살기 초승달 폭풍.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_spear_f.webp, https://kankanii.github.io/quarterknight/rl_gs/spear_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Curved crescent glaive blade on a long pole. Color theme: bright cyan moonlight, teal-blue, crisp silver-white core.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the glaive alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp cyan moonlight aura).
+Row 2 (6 frames): basic attack combo: 3 wide sweeping crescent arcs (left, right, full sweep), 2 frames each.
+Row 3 (6 frames): charged hold attack: spinning ring of cyan crescent blades around center (4 looping frames), then outward release burst (2 frames).
+Row 4 (6 frames): skill 1: wide reaping cyan arc with inward wind streaks pulling toward blade, then bright stun flash.
+Row 5 (6 frames): skill 2: flying cyan crescent-moon slash wave traveling right and piercing cleanly.
+Row 6 (6 frames): skill 3: big spin making two concentric cyan crescent arcs on a flattened 3/4 ground plane.
+Row 7 (6 frames): frames 1-3 aerial leap cyan arc trail & landing ring; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: roaring tornado storm of many sharp cyan crescent blades whirling upward; start to peak to fade.
+
+======================================================================
+## FX-05 — 석궁수 무기·이펙트 (xbow)
+- Output Filename: raw/FX-xbow.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 볼트 사격 · 조준 사격 · 산탄 볼트 · 독 덫 설치 · 볼트 비 · 구르기/타격 · 필살기 공성 발리스타.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_xbow_m.webp, https://kankanii.github.io/quarterknight/rl_gs/xbow_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Sturdy wooden crossbow with brass fittings. Color theme: warm amber gold and vivid poison lime-green.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the crossbow alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp amber-green aura).
+Row 2 (6 frames): basic attack combo: steel bolt flying right (2 frames), small bowstring release flash (2 frames), bolt impact spark (2 frames).
+Row 3 (6 frames): charged hold attack: amber glow gathering at bolt tip (2 frames), heavy piercing bolt with blazing trail right (2 frames), big impact burst (2 frames).
+Row 4 (6 frames): skill 1: five iron bolts fanning out right from one point, then five crisp impact sparks.
+Row 5 (6 frames): skill 2: iron bear trap on ground: closed, open, snapping shut with vivid green poison pixel puffs.
+Row 6 (6 frames): skill 3: volley of bolts falling diagonally from sky, then crisp impact puffs on ground.
+Row 7 (6 frames): frames 1-3 dodge-roll dust puffs & motion smear; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: giant siege ballista bolt with blazing amber-orange trail flying right, then huge fiery explosion; start to peak to fade.
+
+======================================================================
+## FX-06 — 궁수 무기·이펙트 (bow)
+- Output Filename: raw/FX-bow.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 화살 · 강궁 · 연속 사격 · 꿰뚫는 화살 · 화살비 · 구르기/타격 · 필살기 사냥꾼의 눈.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_xbow_f.webp, https://kankanii.github.io/quarterknight/rl_gs/xbow_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Elegant wooden longbow with leaf carvings. Color theme: emerald forest green, golden light, crisp flying leaves.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the longbow alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp emerald-gold aura).
+Row 2 (6 frames): basic attack combo: arrow flying right (2 frames), bowstring release flash (2 frames), arrow impact spark (2 frames).
+Row 3 (6 frames): charged hold attack: emerald glow gathering on drawn arrow (2 frames), powerful arrow with spiral wind trail right (2 frames), bright impact (2 frames).
+Row 4 (6 frames): skill 1: three arrows fired right in quick succession with thin emerald-gold light trails.
+Row 5 (6 frames): skill 2: long straight piercing arrow right wrapped in a tight spiraling emerald wind vortex.
+Row 6 (6 frames): skill 3: many glowing arrows raining down into a flattened 3/4 ground circle with crisp impacts.
+Row 7 (6 frames): frames 1-3 dodge-roll leaf-and-dust puffs; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: glowing emerald-gold hunter's-eye target sigil locking on, then homing energy arrows diving in; start to peak to fade.
+
+======================================================================
+## FX-07 — 총잡이 무기·이펙트 (gun)
+- Output Filename: raw/FX-gun.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 사격 · 난사 · 저격 · 수류탄 · 데드아이 · 연막/타격 · 필살기 유령 전함.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_gun_m.webp, https://kankanii.github.io/quarterknight/rl_gs/gun_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Long dark-steel rifle & brass revolver. Color theme: gunpowder gold-orange, crimson reticle, crisp dark-grey pixel smoke.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the rifle alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp gold-orange aura).
+Row 2 (6 frames): basic attack combo: sharp muzzle flash right (2 frames), fast bullet tracer streak right (2 frames), metallic impact spark (2 frames).
+Row 3 (6 frames): charged hold attack: rapid muzzle flashes cycling (4 frames) and tumbling brass shell casings (2 frames).
+Row 4 (6 frames): skill 1: crimson sniper scope reticle locking on, then long blazing piercing sniper beam shooting right.
+Row 5 (6 frames): skill 2: iron grenade thrown in an arc, then round fiery explosion with crisp pixel smoke and debris.
+Row 6 (6 frames): skill 3: glowing red dead-eye buff sigil with floating crimson crosshair marks.
+Row 7 (6 frames): frames 1-3 crisp grey pixel smoke-dash puff appearing & clearing; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: ghostly dark-blue & gold pirate warship bow appearing and firing a cannon broadside with fiery cannonball explosions; start to peak to fade.
+
+======================================================================
+## FX-08 — 쌍권총사 무기·이펙트 (pistol)
+- Output Filename: raw/FX-pistol.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 쌍권총 사격 · 쌍권총 난사 · 부채 사격 · 총알 회오리 · 속사 모드 · 구르기/타격 · 필살기 개틀링 카니발.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_gun_f.webp, https://kankanii.github.io/quarterknight/rl_gs/gun_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Black twin pistols with hot-pink & gold engravings. Color theme: vibrant hot pink, bright gold, sparkling star bursts.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the twin pistols pointing right: basic, upgraded, rare (glowing), legendary (strong crisp hot-pink & gold aura).
+Row 2 (6 frames): basic attack combo: twin muzzle flashes alternating (2 frames), twin pink-gold bullet tracers right (2 frames), crisp impact sparks (2 frames).
+Row 3 (6 frames): charged hold attack: alternating twin rapid muzzle flashes cycling (4 frames), flying gold shell casings (2 frames).
+Row 4 (6 frames): skill 1: three overlapping bursts of hot-pink & gold bullets fanning out right.
+Row 5 (6 frames): skill 2: 3/4 flattened whirlwind ring of pink-gold bullets spraying outward in all directions around center.
+Row 6 (6 frames): skill 3: glowing hot-pink speed-mode buff aura with spinning golden bullet shells orbiting.
+Row 7 (6 frames): frames 1-3 dodge-roll pink-gold dust puffs; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: carnival of heavy gatling fire streaming right with bright pink-gold confetti sparks and bursts; start to peak to fade.
+
+======================================================================
+## FX-09 — 채찍술사 무기·이펙트 (whip)
+- Output Filename: raw/FX-whip.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 연타 채찍 · 포박 내려치기 · 연속 채찍 · 끌어당기기 · 속박 · 도약/타격 · 필살기 가시 장미 감옥.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_whip_m.webp, https://kankanii.github.io/quarterknight/rl_gs/whip_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Long thorny iron-handled whip. Color theme: deep dark purple, obsidian thorns, crimson-rose pink (NO green leaves so green chroma-key stays clean).
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the thorny whip coiled/pointing right: basic, upgraded, rare (glowing), legendary (strong crisp purple-rose aura).
+Row 2 (6 frames): basic attack combo: 3 whip cracks right (S-curve lash trail, wide arc lash, snapping crimson tip burst), 2 frames each.
+Row 3 (6 frames): charged hold attack: whip line shooting right & wrapping (2 frames), pulling back (2 frames), heavy slam impact burst (2 frames).
+Row 4 (6 frames): skill 1: four quick overlapping purple-rose whip lash curves snapping right.
+Row 5 (6 frames): skill 2: thorny dark-purple whip tether shooting right to hook, pulling back, then bright stun burst.
+Row 6 (6 frames): skill 3: dark-violet thorny vines (NO green) erupting from ground in a flattened 3/4 ring and binding inward.
+Row 7 (6 frames): frames 1-3 swinging leap whip-arc trail; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: cage of giant black-violet thorny brambles and blooming crimson roses rising in a ring; start to peak to fade.
+
+======================================================================
+## FX-10 — 비단술사 무기·이펙트 (silk)
+- Output Filename: raw/FX-silk.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 비단 연타 · 비단 휘감기 · 비단 회오리 · 꽃잎 바람 · 비단 장막 · 날개/타격 · 필살기 비단 나비 무도.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_whip_f.webp, https://kankanii.github.io/quarterknight/rl_gs/whip_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Long flowing silk ribbon whip with gold tassel. Color theme: soft sakura pink silk, ivory-white petals, warm gold shimmer.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the silk ribbon whip pointing right: basic, upgraded, rare (glowing), legendary (strong crisp pink-gold aura).
+Row 2 (6 frames): basic attack combo: 3 flowing pink silk ribbon arcs right (S-curve, graceful loop, wide wave), 2 frames each.
+Row 3 (6 frames): charged hold attack: silk ribbon shooting right & wrapping (2 frames), pulling back (2 frames), petal burst release (2 frames).
+Row 4 (6 frames): skill 1: spinning whirlwind of pink silk ribbons swirling around a 3/4 center.
+Row 5 (6 frames): skill 2: wide fan gust of pink & white pixel petals blowing forward right.
+Row 6 (6 frames): skill 3: shimmering pink-and-gold silk veil curtain rising cleanly as a protective screen.
+Row 7 (6 frames): frames 1-3 pink silk wings unfolding briefly with petals; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: swarm of glowing pink-white pixel silk butterflies dancing in a spiral and bursting into petals; start to peak to fade.
+
+======================================================================
+## FX-11 — 대검사 무기·이펙트 (gsword)
+- Output Filename: raw/FX-gsword.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 3연 강베기 · 대회전 · 대지 가르기 · 함성 · 검풍 · 방어/타격 · 필살기 패왕 붕천.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_gsword_m.webp, https://kankanii.github.io/quarterknight/rl_gs/gsword_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Colossal heavy dark-iron greatsword. Color theme: molten blazing orange, crimson red, dark obsidian ash.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the greatsword alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp molten crimson-orange aura).
+Row 2 (6 frames): basic attack combo: 3 heavy slashes right (big diagonal, wide horizontal, overhead slam with cracked ground), 2 frames each.
+Row 3 (6 frames): charged hold attack: blazing orange energy gathering (2 frames), giant 3/4 spinning ring of fiery slashes (4 looping frames).
+Row 4 (6 frames): skill 1: leaping overhead slam: long molten fiery fissure cracking the ground forward right with flying rock chunks.
+Row 5 (6 frames): skill 2: war cry: heavy crimson-orange shockwave rings expanding outward on a flattened 3/4 plane.
+Row 6 (6 frames): skill 3: wide horizontal crimson-orange sword-wind crescent wave flying right and piercing.
+Row 7 (6 frames): frames 1-3 heavy guard brace flash & ground skid dust; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: one colossal skybreaking cleave: giant molten-orange energy blade plunging from above and splitting the ground; start to peak to fade.
+
+======================================================================
+## FX-12 — 해머전사 무기·이펙트 (hammer)
+- Output Filename: raw/FX-hammer.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 3연 강타 · 내려찍기 · 대지 강타 · 해머 회전 · 지진파 · 방어/타격 · 필살기 대지 분쇄.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_gsword_f.webp, https://kankanii.github.io/quarterknight/rl_gs/gsword_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Giant iron warhammer with reinforced head. Color theme: craggy stone brown, warm amber-orange sparks, ochre dust.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the warhammer alone pointing right: basic, upgraded, rare (glowing), legendary (strong crisp orange-gold aura).
+Row 2 (6 frames): basic attack combo: 3 heavy smashes (side swing trail, overhead swing trail, ground impact shockwave), 2 frames each.
+Row 3 (6 frames): charged hold attack: amber energy gathering (2 frames), heavy slam impact (2 frames), round shockwave with flying rock chips (2 frames).
+Row 4 (6 frames): skill 1: heavy ground quake: jagged earth cracks spreading in a flattened 3/4 circle with bouncing pixel rocks.
+Row 5 (6 frames): skill 2: spinning hammer whirlwind creating a thick 3/4 ring of wind, dust, and orange sparks.
+Row 6 (6 frames): skill 3: straight line of jagged rock spikes erupting sequentially forward right from the ground.
+Row 7 (6 frames): frames 1-3 heavy iron guard brace flash & skid dust; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: ground shattering into a massive crater with flying boulders and blazing orange fissures; start to peak to fade.
+
+======================================================================
+## FX-13 — 격투가 무기·이펙트 (knuck)
+- Output Filename: raw/FX-knuck.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 3연 펀치 · 기공파 · 승룡권 · 연타 러시 · 메치기 · 질풍 보법/타격 · 필살기 찰나천타.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_knuck_m.webp, https://kankanii.github.io/quarterknight/rl_gs/knuck_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Heavy steel knuckle gauntlets. Color theme: fiery orange-gold ki energy and crisp white-gold wind.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the knuckle gauntlet pointing right: basic, upgraded, rare (glowing), legendary (strong crisp orange ki aura).
+Row 2 (6 frames): basic attack combo: 3 punches right (jab impact ring, straight ki burst, rising uppercut flame), 2 frames each.
+Row 3 (6 frames): charged hold attack: orange ki gathering into a crisp sphere (2 frames), blazing ki blast wave flying right (2 frames), fiery explosion (2 frames).
+Row 4 (6 frames): skill 1: rising uppercut wrapped in a spiraling fiery orange dragon-flame column shooting upward.
+Row 5 (6 frames): skill 2: flurry of overlapping golden-orange fist impact shock-rings punching rapidly forward right.
+Row 6 (6 frames): skill 3: grab-and-slam: heavy 3/4 flattened ground shockwave ring bursting with crisp dust clouds.
+Row 7 (6 frames): frames 1-3 fast wind-step white speed lines right; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: thousand strikes in an instant: rapid cluster of glowing fist impacts filling the area, ending in one colossal golden burst; start to peak to fade.
+
+======================================================================
+## FX-14 — 클로전사 무기·이펙트 (claw)
+- Output Filename: raw/FX-claw.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 3연 할퀴기 · 질풍 할퀴기 · 덮치기 · 찢어발기기 · 야성 버프 · 보법/타격 · 필살기 맹수의 발톱.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_knuck_f.webp, https://kankanii.github.io/quarterknight/rl_gs/knuck_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Twin triple-blade steel combat claws. Color theme: fierce blood crimson, wild golden yellow, sharp silver slash.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the combat claw pointing right: basic, upgraded, rare (glowing), legendary (strong crisp crimson-gold aura).
+Row 2 (6 frames): basic attack combo: 3 claw rakes right (three parallel sharp slash marks: left, right, X-cross), 2 frames each.
+Row 3 (6 frames): charged hold attack: red energy charging on claws (2 frames), dashing horizontal triple-claw rake right (2 frames), fierce sparks (2 frames).
+Row 4 (6 frames): skill 1: feral pounce arc trail right ending in a landing impact with glowing triple claw marks on the ground.
+Row 5 (6 frames): skill 2: rapid frenzy of many crossing crimson-yellow claw slash marks tearing forward right.
+Row 6 (6 frames): skill 3: feral crimson-and-gold flame-like buff aura flickering intensely around a 3/4 base.
+Row 7 (6 frames): frames 1-3 low beast-dash red motion streaks right; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: giant spectral crimson-gold beast claw swiping down diagonally, leaving huge blazing claw gashes; start to peak to fade.
+
+======================================================================
+## FX-15 — 영혼술사 무기·이펙트 (soul)
+- Output Filename: raw/FX-soul.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8줄 (4+6×7=46프레임)
+- Chroma-Key Background: #00FF00
+- Build Option: --sz 84
+- Summary (KO): 무기 4단계 + 영혼탄 · 일제 사격 · 영혼 떼 · 해골 소환 · 망자의 손 · 그림자 걸음/타격 · 필살기 영혼 해방.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_soul_f.webp, https://kankanii.github.io/quarterknight/rl_gs/soul_f.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure neon green chroma-key (#00FF00) everywhere with generous clean empty spacing between frames.
+Weapon & Color Theme: Dark skull staff topped with floating violet soul orb. Color theme: spectral violet, pale lavender-white core, deep indigo shadow.
+Layout: STRICT 8 rows playing left to right (3:4 vertical aspect ratio) with smooth pixel-art in-between frames — Row 1 has 4 weapon frames, Rows 2-8 have 6 effect frames each:
+Row 1 (4 frames): the soul staff/orb pointing right: basic, upgraded, rare (glowing), legendary (strong crisp violet soul aura).
+Row 2 (6 frames): basic attack combo: violet soul orb bolt flying right (2 frames), spectral wisp trail (2 frames), ghostly impact puff (2 frames).
+Row 3 (6 frames): charged hold attack: several soul orbs gathering in a ring (2 frames), dense volley flying right (2 frames), violet impacts (2 frames).
+Row 4 (6 frames): skill 1: six small spectral violet ghost wisps with tiny glowing eyes fanning out and chasing right.
+Row 5 (6 frames): skill 2: glowing violet necromancy summoning circle on ground with crisp white bones & skull rising up.
+Row 6 (6 frames): skill 3: eerie purple-white skeletal ghostly hands bursting upward out of the ground in a row grabbing.
+Row 7 (6 frames): frames 1-3 shadow-step dark-violet smoke puff sinking & reappearing; frames 4-6 hit-spark bursts (small, medium, critical star).
+Row 8 (6 frames): ultimate: massive vortex of violet souls swirling outward across a 3/4 circle, converging to a point and detonating; start to peak to fade.
+
+======================================================================
+## FX-16 — 공통 전투 이펙트 (common)
+- Output Filename: raw/FX-common.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 기본 맞음 불꽃 · 치명타 별 · 막기 방패 · 적 처치 연기 · 초록 회복 · 황금 버프 · 착지 먼지 · 상태이상 아이콘 6종.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_gs/sword_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Common dark-fantasy combat VFX icons & bursts. Color theme: crisp white, bright gold, sky blue, healing emerald green, crimson fire, dark indigo (NO magenta tones so #FF00FF chroma-key stays 100% clean).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: crisp white-yellow hit spark (small flash to burst to fade).
+Row 2: big golden critical hit starburst expanding sharply and fading.
+Row 3: blocked hit: crisp sky-blue pixel shield flash and metallic sparks.
+Row 4: enemy death: dark charcoal-indigo smoke puff dissolving into scattered pixel embers.
+Row 5: healing: bright emerald-green rising pixel sparkles and flattened 3/4 green ring.
+Row 6: buff power-up: radiant golden rising aura column with floating pixel diamonds.
+Row 7: footstep & landing tan-grey dust puffs expanding on a flattened 3/4 floor.
+Row 8: 6 distinct overhead status icons (1 crisp pixel icon per column, bold 1px dark outline): col 1 poison (green drop), col 2 burn (orange flame), col 3 slow (blue spiral shell), col 4 stun (golden stars), col 5 fear (deep dark-indigo ghost), col 6 bleed (crimson blood drop).
+
+======================================================================
+## FX-17 — 고대 기사 아우렐 전용 이펙트 (ancient)
+- Output Filename: raw/FX-ancient.png
+- Aspect Ratio: 3:4
+- Grid Layout: 8×6 (48프레임)
+- Chroma-Key Background: #FF00FF
+- Build Option: --sz 84
+- Summary (KO): 성광 금빛+성청 시안(#6fe3ff)+백금 코어. 기본 베기·발도 일섬·검풍·꿰뚫기·성역 함성·날개 대시/타격·천검 난무.
+- Reference Images: https://kankanii.github.io/quarterknight/rl_img/full_ancient_m.webp, https://kankanii.github.io/quarterknight/rl_gs/ancient_m.png
+
+### PROMPT:
+Authentic retro 16-bit/32-bit pixel-art VFX sprite sheet matching ~48-56px chibi pixel characters. Crisp square pixel clusters, bold 4-6 tone limited vivid palette, subtle retro Bayer dithering and crisp pixel sparks; dark-tinted 1px pixel outlines ONLY on solid objects (blades, weapons, rocks, thorns, chains, traps, bolts, hammers). Strictly NO smooth vector gradients, NO anti-aliasing, NO airbrush glow haze, NO soft semi-transparent misty edges (every effect edge must end cleanly in crisp solid pixel clusters for clean chroma-key cutout). NO characters, NO monsters, NO hands, NO text, NO labels, NO panels, NO grid lines. Directional effects aimed to the RIGHT; ground effects drawn as flattened 3/4-view ellipses.
+Background: completely flat solid pure magenta chroma-key (#FF00FF) everywhere with generous clean empty spacing between frames.
+Subject: Ancient Celestial Angel-Knight (Aurel) weapon & skill VFX. Color theme: 4-tone celestial palette: deep royal indigo 1px outline on solid blades/runes, astral cyan (#6fe3ff), relic gold (#ffe07a), blazing ivory-white core (#fffbe8).
+Layout: STRICT 8 rows × 6 columns = 48 evenly spaced frames (3:4 vertical aspect ratio), playing left to right with smooth pixel-art in-between frames:
+Row 1: ancient relic sword aura & floating golden feather-runes (4 escalating tier glows + 2 wing-light bursts).
+Row 2: celestial basic sword slash: sweeping gold-and-cyan crescent pixel smear arc right with tiny 4-point stars.
+Row 3: hold-attack iaido sky-flash: razor-sharp horizontal gold-white shock-lance beam bursting right with cyan rings.
+Row 4: skill 1 celestial gale wave: wide flying gold-and-cyan crescent wind blade right trailing diamond runes.
+Row 5: skill 2 astral skewer lunge: conical cyan-gold spear thrust aura right with 3 concentric Mach wind rings.
+Row 6: skill 3 ancient sanctuary warcry: expanding 8-point golden floor rune mandala with rising cyan-gold light pillars.
+Row 7: frames 1-3 golden feather wing-dash burst right; frames 4-6 crisp 4-point celestial gold-cyan hit & crit starbursts.
+Row 8: ultimate thousand celestial swords: radiant golden halo convergence exploding into vertical raining light blades.
