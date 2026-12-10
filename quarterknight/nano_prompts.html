@@ -83,6 +83,19 @@
       <div class="prog-row"><b>생성 진행률</b><span id="progText" style="font-family:monospace;color:var(--muted)">0 / 40 (0%)</span></div>
       <div class="prog-bar-bg"><div id="progBar" class="prog-bar"></div></div>
     </div>
+
+    <div style="background:var(--content);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:12px;font-weight:700;color:var(--fg)">제미나이 채팅창 바로 복붙용 (클릭하면 지시문 복사 · 4~6종씩 분할)</div>
+      <div class="btns" id="quickCmds">
+        <button type="button" class="pri qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_w9.txt 내용 읽고 GSM-23부터 GSM-26까지(왕실 4종) 각 항목의 비율(16:9)·크로마키 배경(#00FF00)·프롬프트 그대로 순차적으로 만들어줘">9차 왕실 4종 복붙</button>
+        <button type="button" class="qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_w10.txt 내용 읽고 FX-01부터 FX-06까지(무기 FX 6종) 각 항목의 비율(3:4)·크로마키 배경(#00FF00/#FF00FF)·프롬프트 그대로 순차적으로 만들어줘">10차 무기 FX 6종 복붙</button>
+        <button type="button" class="qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_w11.txt 내용 읽고 FX-07부터 FX-12까지(무기 FX 6종) 각 항목의 비율(3:4)·크로마키 배경(#00FF00)·프롬프트 그대로 순차적으로 만들어줘">11차 무기 FX 6종 복붙</button>
+        <button type="button" class="qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_w12.txt 내용 읽고 FX-13부터 FX-17까지(무기·공통·아우렐 FX 5종) 각 항목의 비율(3:4)·크로마키 배경(#00FF00/#FF00FF)·프롬프트 그대로 순차적으로 만들어줘">12차 무기·공통 5종 복붙</button>
+        <button type="button" class="qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_fx_hidden.txt 내용 읽고 FX-18, FX-19(히든 FX 2종) 각 항목의 비율(3:4)·크로마키 배경(#FF00FF)·프롬프트 그대로 순차적으로 만들어줘">13차 히든 FX 2종 복붙</button>
+        <button type="button" class="qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_fx_boss.txt 내용 읽고 FXB-01부터 FXB-06까지(보스 FX 6종) 각 항목의 비율(3:4)·크로마키 배경(#FF00FF/#00FF00)·프롬프트 그대로 순차적으로 만들어줘">14차 보스 FX 6종 복붙</button>
+        <button type="button" class="qcmd" data-cmd="https://kankanii.github.io/quarterknight/nano_prompts_fx_mon.txt 내용 읽고 FXM-01부터 FXM-06까지(몬스터 FX 6종) 각 항목의 비율(3:4)·크로마키 배경(#FF00FF/#00FF00)·프롬프트 그대로 순차적으로 만들어줘">15차 몬스터 FX 6종 복붙</button>
+      </div>
+    </div>
     <details>
       <summary>제미나이(나노바나나) 사용 팁 &amp; 빠른 목차 40종 (클릭해서 펼치기)</summary>
       <div class="guide-grid">
@@ -1548,6 +1561,12 @@ document.getElementById("btnDlCur").onclick = () => {
   downloadTxt(`quarterknight_prompts_${curCat}_${rows.length}.txt`, buildTxt(rows, curCat), `${rows.length}종`);
 };
 document.getElementById("btnResetDone").onclick = () => { if (!doneSet.size) return; doneSet.clear(); saveDone(); applyState(); showToast("완료 체크 초기화됨"); };
+for (const q of document.querySelectorAll(".qcmd")) {
+  q.onclick = () => {
+    copyText(q.dataset.cmd, `${q.textContent} 복사됨`);
+    const prev = q.textContent; q.textContent = "복사됨 ✓"; setTimeout(() => q.textContent = prev, 1200);
+  };
+}
 applyState();
 </script>
 </body>
