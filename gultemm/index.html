@@ -25,7 +25,7 @@
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
-    padding:0 16px calc(28px + env(safe-area-inset-bottom,0px));
+    padding:0 12px calc(24px + env(safe-area-inset-bottom,0px));
     padding-top:env(safe-area-inset-top,0px);
     background:var(--bg);
     color:var(--ink);
@@ -34,22 +34,28 @@
     line-height:1.55;
     letter-spacing:-0.01em;
   }
-  .wrap{max-width:560px;margin:0 auto}
+  .wrap{max-width:920px;margin:0 auto}
 
   /* header */
-  header{padding:26px 2px 20px}
-  .brand{margin:0;font-size:26px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
-  .handle{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:0}
-  h1{margin:14px 0 0;font-size:17px;font-weight:700;line-height:1.4}
-  .lede{margin:8px 0 0;font-size:14px;color:var(--ink-soft)}
-  .rule{height:1px;background:var(--line);margin:20px 0 0}
+  header{padding:16px 2px 0}
+  .brand{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+  .handle{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:0}
+  .headline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  h1{margin:0;font-size:15px;font-weight:700;line-height:1.4}
+  .count{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    background:#f4ede7;color:var(--accent);
+    font-size:11px;font-weight:800;letter-spacing:0;line-height:1.5;white-space:nowrap;
+  }
+  .lede{margin:6px 0 0;font-size:13px;color:var(--ink-soft)}
+  .rule{height:1px;background:var(--line);margin:12px 0 0}
 
   /* search */
-  .search{position:relative;margin:16px 0 0}
+  .search{position:relative;margin:10px 0 0}
   .search input{
-    width:100%;margin:0;padding:14px 46px 14px 16px;
-    font:inherit;font-size:16px;line-height:1.3;color:var(--ink);
-    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    width:100%;margin:0;padding:11px 42px 11px 14px;
+    font:inherit;font-size:15px;line-height:1.3;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
     -webkit-appearance:none;appearance:none;
   }
   .search input::placeholder{color:#a8a29b}
@@ -57,78 +63,98 @@
   .search input::-webkit-search-cancel-button,
   .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
   .q-clear{
-    position:absolute;right:6px;top:50%;transform:translateY(-50%);
-    width:36px;height:36px;padding:0;border:0;border-radius:50%;
+    position:absolute;right:5px;top:50%;transform:translateY(-50%);
+    width:32px;height:32px;padding:0;border:0;border-radius:50%;
     background:#f1ece7;color:#6b6660;
-    font-family:inherit;font-size:15px;line-height:1;font-weight:600;
+    font-family:inherit;font-size:14px;line-height:1;font-weight:600;
     display:flex;align-items:center;justify-content:center;
     cursor:pointer;-webkit-appearance:none;appearance:none;
   }
   .q-clear:active{background:#e7e1da}
-  .search-note{margin:8px 2px 0;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .search-note{margin:6px 2px 0;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .search-note:empty{margin:0}
   .empty{
-    margin:34px 0 0;padding:26px 18px;text-align:center;
-    background:var(--paper);border:1px dashed var(--line);border-radius:16px;
+    margin:22px 0 0;padding:22px 16px;text-align:center;
+    background:var(--paper);border:1px dashed var(--line);border-radius:14px;
   }
-  .empty strong{display:block;font-size:16px;font-weight:700;color:var(--ink)}
-  .empty span{display:block;margin:8px 0 0;font-size:13px;color:var(--ink-soft);word-break:keep-all}
+  .empty strong{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+  .empty span{display:block;margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:keep-all}
   .empty button{
-    margin:16px auto 0;padding:10px 18px;border:1px solid var(--line);border-radius:999px;
-    background:var(--bg);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;
+    margin:14px auto 0;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+    background:var(--bg);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;
     cursor:pointer;-webkit-appearance:none;appearance:none;
   }
   [hidden]{display:none !important}
 
-  /* list */
-  ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px}
+  /* dense card grid */
+  ol{
+    list-style:none;margin:14px 0 0;padding:0;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;align-items:stretch;
+  }
   .item{
+    display:flex;flex-direction:column;min-width:0;
     background:var(--paper);
     border:1px solid var(--line);
-    border-radius:18px;
-    padding:16px;
+    border-radius:14px;
+    padding:8px;
   }
-  .meta{display:flex;align-items:center;gap:8px;margin:0 0 12px}
-  .num{
-    display:inline-block;padding:3px 9px;border-radius:999px;
-    background:#f4ede7;color:var(--accent);
-    font-size:12px;font-weight:800;letter-spacing:0.02em;
-  }
-  .meta .kind{font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .thumb{position:relative;display:block;flex:0 0 auto}
   .shot{
     display:block;width:100%;height:auto;
     aspect-ratio:1/1;object-fit:cover;
-    border-radius:12px;background:#f1ece7;
+    border-radius:9px;background:#f1ece7;
+  }
+  .num{
+    position:absolute;left:5px;top:5px;
+    display:inline-block;padding:2px 6px;border-radius:999px;
+    background:rgba(27,26,24,.78);color:#fff;
+    font-size:10px;font-weight:800;letter-spacing:.01em;line-height:1.4;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    pointer-events:none;
   }
   .item h2{
-    margin:14px 0 0;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;
+    margin:7px 0 0;font-size:12.5px;line-height:1.35;font-weight:700;letter-spacing:-0.01em;
     word-break:keep-all;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
-  .spec{margin:6px 0 0;font-size:13px;color:var(--ink-soft)}
-  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
-  .tags li{
-    padding:4px 9px;border-radius:999px;
-    background:#f4ede7;color:#8a4127;
-    font-size:12px;font-weight:700;letter-spacing:0;
-  }
+  /* details stay in the markup for search indexing, but not on the card */
+  .spec,.tags,.tip{display:none !important}
   .btn{
-    display:block;margin:16px 0 0;padding:15px 12px;
+    display:block;margin:8px 0 0;margin-top:auto;padding:7px 6px;
     background:var(--ink);color:#fff;text-align:center;
-    font-size:16px;font-weight:700;text-decoration:none;
-    border-radius:12px;
+    font-size:11.5px;font-weight:700;line-height:1.3;letter-spacing:0;
+    text-decoration:none;white-space:nowrap;
+    border-radius:8px;
   }
+  .item h2 + .btn{margin-top:auto}
   .btn:active{opacity:.82}
-  .tip{margin:8px 0 0;font-size:12px;color:var(--ink-soft);text-align:center}
 
   /* disclosure */
   .disclosure{
-    margin:22px 0 0;padding:14px 16px;
-    background:#fff6f1;border:1px solid #f2ded2;border-radius:14px;
-    font-size:13px;font-weight:600;line-height:1.5;color:#8a4127;
+    margin:18px 0 0;padding:12px 14px;
+    background:#fff6f1;border:1px solid #f2ded2;border-radius:12px;
+    font-size:12px;font-weight:600;line-height:1.5;color:#8a4127;
     word-break:keep-all;
   }
-  footer{margin:14px 0 0}
-  .fine{margin:0 2px;font-size:12px;color:var(--ink-soft);word-break:keep-all}
+  footer{margin:12px 0 0}
+  .fine{margin:0 2px;font-size:11.5px;color:var(--ink-soft);word-break:keep-all}
   .fine + .fine{margin-top:6px}
+
+  /* tablet 4 columns */
+  @media (min-width:601px){
+    body{padding-left:16px;padding-right:16px}
+    ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .item{padding:9px}
+    .item h2{font-size:13px}
+    .btn{font-size:12px}
+  }
+  /* desktop 5 columns */
+  @media (min-width:840px){
+    body{padding-left:20px;padding-right:20px}
+    ol{grid-template-columns:repeat(5,minmax(0,1fr))}
+    header{padding-top:24px}
+  }
 </style>
 </head>
 <body>
@@ -137,7 +163,10 @@
   <header>
     <p class="brand">어디서 봤는데</p>
     <p class="handle">@gultemm</p>
-    <h1>영상 속 꿀템 번호별 모음</h1>
+    <div class="headline">
+      <h1>영상 속 꿀템 번호별 모음</h1>
+      <span class="count">총 20개 등록</span>
+    </div>
     <p class="lede">쇼츠에서 안내한 번호 그대로 정리해 둡니다.</p>
     <div class="rule"></div>
   </header>
@@ -157,13 +186,11 @@
           data-num="01"
           data-name="한경희 물멍 무드등 초음파 가습기 4L 대용량 25dB 초저소음 HAAN-HD700M"
           data-keywords="물멍 가습기 무드등 4L대용량 초저소음 한경희 초음파 아이보리 그레이 다이얼 40시간 hd700m 25db 25데시벨 4리터">
-        <div class="meta">
-          <span class="num">01</span>
-          <span class="kind">가습기 · 무드등</span>
+        <div class="thumb">
+          <span class="num">1번</span>
+          <img class="shot" src="assets/item-01.jpg" width="1000" height="1000" alt="한경희 물멍 무드등 초음파 가습기 — 아이보리 상단과 그레이 하단, 다이얼 조작부">
         </div>
-        <img class="shot" src="assets/item-01.jpg" width="1000" height="1000"
-             alt="한경희 물멍 무드등 초음파 가습기 — 아이보리 상단과 그레이 하단, 다이얼 조작부">
-        <h2>[1번] 한경희 물멍 무드등 초음파 가습기 (4L 대용량 · 25dB 초저소음)</h2>
+        <h2>한경희 물멍 무드등 초음파 가습기 (4L 대용량 · 25dB 초저소음)</h2>
         <p class="spec">HAAN-HD700M · 4L · 최대 40시간 · 25W</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#물멍</li>
@@ -174,7 +201,7 @@
           <li>#한경희</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/i55rvwpkOG"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -182,13 +209,11 @@
           data-num="02"
           data-name="듀플렉스 전기 미니 온풍기 1500W 소형 히터 DP-AK15FH 아이보리 아미그린"
           data-keywords="미니온풍기 온풍기 히터 책상 온풍기 소형히터 발난로 사무실 겨울 책상히터 듀플렉스 1500w 천오백와트 아이보리 아미그린 dp-ak15fh">
-        <div class="meta">
-          <span class="num">02</span>
-          <span class="kind">미니 온풍기 · 히터</span>
+        <div class="thumb">
+          <span class="num">2번</span>
+          <img class="shot" src="assets/item-02.jpg" width="1000" height="1000" alt="듀플렉스 전기 미니 온풍기 — 아이보리 바디에 가죽 손잡이, 앞면 히터 그릴과 다이얼 2개">
         </div>
-        <img class="shot" src="assets/item-02.jpg" width="1000" height="1000"
-             alt="듀플렉스 전기 미니 온풍기 — 아이보리 바디에 가죽 손잡이, 앞면 히터 그릴과 다이얼 2개">
-        <h2>[2번] 듀플렉스 전기 미니 온풍기 (1,500W · 손바닥만 한 크기)</h2>
+        <h2>듀플렉스 전기 미니 온풍기 (1,500W · 손바닥만 한 크기)</h2>
         <p class="spec">DP-AK15FH · 195×230mm · 1,500W · 사용면적 약 6㎡</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#미니온풍기</li>
@@ -199,7 +224,7 @@
           <li>#겨울필수템</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/i9e0TeU0qG"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -207,32 +232,28 @@
           data-num="03"
           data-name="데이로 삐약이 듀얼 충전식 손난로 2개입 마그네틱 휴대용 전자핫팩 3단 온도조절 DY-HW-A1 옐로우"
           data-keywords="손난로 전기손난로 충전식손난로 핫팩 삐약이 병아리 2개입 마그네틱 분리형 양손 겨울 주머니 3단온도조절 usb충전 dayro 데이로 dy-hw-a1 옐로우">
-        <div class="meta">
-          <span class="num">03</span>
-          <span class="kind">손난로 · 핫팩</span>
+        <div class="thumb">
+          <span class="num">3번</span>
+          <img class="shot" src="assets/item-03.jpg" width="1000" height="1000" alt="데이로 삐약이 손난로 — 노란 병아리 모양 두 개를 마그네틱으로 붙여 둔 모습">
         </div>
-        <img class="shot" src="assets/item-03.jpg" width="1000" height="1000"
-             alt="데이로 삐약이 손난로 — 노란 병아리 모양 두 개를 마그네틱으로 붙여 둔 모습">
-        <h2>[3번] 데이로 삐약이 듀얼 충전식 손난로 (2개입 · 자석으로 쪼개지는)</h2>
+        <h2>데이로 삐약이 듀얼 충전식 손난로 (2개입 · 자석으로 쪼개지는)</h2>
         <p class="spec">DY-HW-A1 · 2개입 · 3단 온도조절 · 5W · Y형 충전케이블</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#손난로</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jaeV3rRGO4"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
       <li class="item" id="item-04"
           data-num="04"
           data-name="틴도우 다용도 패브릭 청소기 C3 물흡입 습식청소기 침구 소파 카펫 매트리스 차량 시트"
           data-keywords="패브릭청소기 습식청소기 물흡입 침구청소기 소파청소 카펫청소 매트리스청소 차량시트 오수통 흡입 청소기 틴도우 teendow c3 450w 그레이">
-        <div class="meta">
-          <span class="num">04</span>
-          <span class="kind">패브릭 · 습식청소기</span>
+        <div class="thumb">
+          <span class="num">4번</span>
+          <img class="shot" src="assets/item-04.jpg" width="1000" height="1000" alt="틴도우 다용도 패브릭 청소기 C3 — 카펫 위에서 손으로 노즐을 잡고 물흡입 청소하는 모습">
         </div>
-        <img class="shot" src="assets/item-04.jpg" width="1000" height="1000"
-             alt="틴도우 다용도 패브릭 청소기 C3 — 카펫 위에서 손으로 노즐을 잡고 물흡입 청소하는 모습">
-        <h2>[4번] 틴도우 다용도 패브릭 청소기 C3 (물 뿌리고 그대로 빨아들이는 습식)</h2>
+        <h2>틴도우 다용도 패브릭 청소기 C3 (물 뿌리고 그대로 빨아들이는 습식)</h2>
         <p class="spec">C3 · 450W · 220V · 275×240×165mm · 브러시 5종</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#패브릭청소기</li>
@@ -243,7 +264,7 @@
           <li>#틴도우</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jaO6yeiobk"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -251,13 +272,11 @@
           data-num="05"
           data-name="아이리버 충전식 휴대용 2in1 전동 손톱깎이 IYA-100 자동 손톱정리 네일 그라인더"
           data-keywords="전동손톱깎이 자동손톱깎이 손톱깎이 손톱정리 네일케어 손톱그라인더 무선 충전식 휴대용 아이리버 iriver iya-100 iya100 127g led">
-        <div class="meta">
-          <span class="num">05</span>
-          <span class="kind">손톱 · 네일케어</span>
+        <div class="thumb">
+          <span class="num">5번</span>
+          <img class="shot" src="assets/item-05.jpg" width="1000" height="1000" alt="아이리버 충전식 휴대용 2in1 전동 손톱깎이 IYA-100 — 화이트 바디에 크롬 커팅부와 나노글라스 갈이판">
         </div>
-        <img class="shot" src="assets/item-05.jpg" width="1000" height="1000"
-             alt="아이리버 충전식 휴대용 2in1 전동 손톱깎이 IYA-100 — 화이트 바디에 크롬 커팅부와 나노글라스 갈이판">
-        <h2>[5번] 아이리버 2in1 전동 손톱깎이 IYA-100 (깎고 갈기까지 한 대로)</h2>
+        <h2>아이리버 2in1 전동 손톱깎이 IYA-100 (깎고 갈기까지 한 대로)</h2>
         <p class="spec">IYA-100 · 2in1(커팅+샌딩) · 127g · C타입 충전 · KC 인증</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#전동손톱깎이</li>
@@ -268,7 +287,7 @@
           <li>#IYA100</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jctT5x6aWG"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -276,13 +295,11 @@
           data-num="06"
           data-name="비버드 이어사이트 플러스 귀내시경 귀이개 1천만화소 한국정발 KC인증 블루 bebird Earsight Plus"
           data-keywords="귀이개 카메라귀이개 귀내시경 귀청소 스마트귀이개 귀지 귀파개 내시경 비버드 bebird 이어사이트 이어사이트플러스 earsight plus 이어스푼 12종팁 IP67 KC인증 블루">
-        <div class="meta">
-          <span class="num">06</span>
-          <span class="kind">귀 관리 · 내시경</span>
+        <div class="thumb">
+          <span class="num">6번</span>
+          <img class="shot" src="assets/item-06.jpg" width="1000" height="1000" alt="비버드 이어사이트 플러스 — 네이비 케이스와 카메라가 달린 귀이개, 12종 팁 트레이">
         </div>
-        <img class="shot" src="assets/item-06.jpg" width="1000" height="1000"
-             alt="비버드 이어사이트 플러스 — 네이비 케이스와 카메라가 달린 귀이개, 12종 팁 트레이">
-        <h2>[6번] 비버드 이어사이트 플러스 (귀 안을 보면서 파는 카메라 귀이개)</h2>
+        <h2>비버드 이어사이트 플러스 (귀 안을 보면서 파는 카메라 귀이개)</h2>
         <p class="spec">Earsight Plus · 1천만 화소 · 12종 전용 팁 · IP67 방수 · C타입 충전</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#귀이개</li>
@@ -293,7 +310,7 @@
           <li>#이어사이트플러스</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jd8YRZGHaS"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -301,13 +318,11 @@
           data-num="07"
           data-name="본앤메이드 브리즈케어 휴대용 무선 UV-C 신발 건조기 P300Pro 2세대 풀패키지 크림화이트 운동화 건조 살균"
           data-keywords="신발건조기 무선신발건조기 운동화건조기 UV살균 신발냄새 발냄새 건조 살균 휴대용 신발관리 브리즈케어 breezecare breeze care 본앤메이드 bornmade p300pro 크림화이트 골프화 등산화 부츠">
-        <div class="meta">
-          <span class="num">07</span>
-          <span class="kind">신발 관리 · 건조</span>
+        <div class="thumb">
+          <span class="num">7번</span>
+          <img class="shot" src="assets/item-07.jpg" width="1000" height="1000" alt="본앤메이드 브리즈케어 무선 UV-C 신발 건조기 — 크림화이트 U자형 본체와 우드 손잡이">
         </div>
-        <img class="shot" src="assets/item-07.jpg" width="1000" height="1000"
-             alt="본앤메이드 브리즈케어 무선 UV-C 신발 건조기 — 크림화이트 U자형 본체와 우드 손잡이">
-        <h2>[7번] 본앤메이드 브리즈케어 무선 UV-C 신발 건조기 (신발마다 쏙 넣는)</h2>
+        <h2>본앤메이드 브리즈케어 무선 UV-C 신발 건조기 (신발마다 쏙 넣는)</h2>
         <p class="spec">BreezeCare P300Pro · 1켤레 · 3.7V 5,000mAh · 타이머 1·2·3시간 · UV-C 살균 · KC 인증</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#신발건조기</li>
@@ -318,7 +333,7 @@
           <li>#브리즈케어</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jfNfTUZErc"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -326,13 +341,11 @@
           data-num="08"
           data-name="한경희생활과학 가정용 UV C 귀금속 안경 세척 살균 2in1 대용량 초음파세척기 SHF-GC900 안경세척기"
           data-keywords="초음파세척기 안경세척기 안경세정기 귀금속세척 주얼리세척 액세서리세척 틀니세척 교정기 UV살균 자외선살균 한경희 한경희생활과학 SHF-GC900 600ml 대용량 45kHz 가정용">
-        <div class="meta">
-          <span class="num">08</span>
-          <span class="kind">안경 · 귀금속 세척</span>
+        <div class="thumb">
+          <span class="num">8번</span>
+          <img class="shot" src="assets/item-08.jpg" width="1000" height="1000" alt="한경희생활과학 2in1 초음파세척기 — 흰 본체 뚜껑 안에 안경을 넣고 UV-C 보라색 불빛이 켜진 모습">
         </div>
-        <img class="shot" src="assets/item-08.jpg" width="1000" height="1000"
-             alt="한경희생활과학 2in1 초음파세척기 — 흰 본체 뚜껑 안에 안경을 넣고 UV-C 보라색 불빛이 켜진 모습">
-        <h2>[8번] 한경희생활과학 2in1 초음파세척기 (물에 넣고 버튼만 누르면 때가 풀리는)</h2>
+        <h2>한경희생활과학 2in1 초음파세척기 (물에 넣고 버튼만 누르면 때가 풀리는)</h2>
         <p class="spec">SHF-GC900 · 600ml · 초당 45,000회 초음파 · UV-C 살균 · 타이머 3단 · KC 인증</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#초음파세척기</li>
@@ -343,7 +356,7 @@
           <li>#한경희생활과학</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jhslJBr2k0"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -351,13 +364,11 @@
           data-num="09"
           data-name="윈코 에어몬스터 프로 무선 에어건 GEPRO-101-NEW 101,000RPM 터보 송풍 흡입 2in1 6종 노즐 301g 카키"
           data-keywords="에어건 무선에어건 에어블로워 터보블로워 제트건 송풍기 먼지제거 컴퓨터청소 키보드청소 캠핑 불씨 차량세차 압축팩 흡입 윈코 winco 에어몬스터 에어몬스터프로 gepro-101-new 101000rpm 301g 6종노즐">
-        <div class="meta">
-          <span class="num">09</span>
-          <span class="kind">먼지 · 바람</span>
+        <div class="thumb">
+          <span class="num">9번</span>
+          <img class="shot" src="assets/item-09.jpg" width="1000" height="1000" alt="윈코 에어몬스터 프로 무선 에어건 — 카키색 본체와 6종 탈부착 노즐, 흡입 먼지통이 함께 놓인 모습">
         </div>
-        <img class="shot" src="assets/item-09.jpg" width="1000" height="1000"
-             alt="윈코 에어몬스터 프로 무선 에어건 — 카키색 본체와 6종 탈부착 노즐, 흡입 먼지통이 함께 놓인 모습">
-        <h2>[9번] 윈코 에어몬스터 프로 무선 에어건 (키보드 먼지도, 캠핑 불씨도 이 작은 걸로)</h2>
+        <h2>윈코 에어몬스터 프로 무선 에어건 (키보드 먼지도, 캠핑 불씨도 이 작은 걸로)</h2>
         <p class="spec">GEPRO-101-NEW · 101,000RPM · 최대 20m/s · 6종 노즐 · 흡입 겸용 · 301g · 1,100mAh(최대 4시간) · USB-C · KC 인증</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#무선에어건</li>
@@ -368,7 +379,7 @@
           <li>#윈코</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jhDye90kFM"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -376,13 +387,11 @@
           data-num="10"
           data-name="제이데이즈 자동 제면기 무선 충전식 핸디형 면뽑는기계 은은한 아이보리 면틀 5종 스테인리스"
           data-keywords="제면기 자동제면기 무선제면기 핸디형제면기 국수기계 면뽑는기계 칼국수 생면 우동 소면 파스타 반죽 홈쿡 제이데이즈 j_days">
-        <div class="meta">
-          <span class="num">10</span>
-          <span class="kind">주방 · 면</span>
+        <div class="thumb">
+          <span class="num">10번</span>
+          <img class="shot" src="assets/item-10.jpg" width="1000" height="1000" alt="제이데이즈 무선 자동 제면기 — 한 손에 들고 나무 도마 위로 칼국수 면을 뽑아내는 모습">
         </div>
-        <img class="shot" src="assets/item-10.jpg" width="1000" height="1000"
-             alt="제이데이즈 무선 자동 제면기 — 한 손에 들고 나무 도마 위로 칼국수 면을 뽑아내는 모습">
-        <h2>[10번] 제이데이즈 무선 자동 제면기 (손에 들고 버튼만 누르면 생면 완성)</h2>
+        <h2>제이데이즈 무선 자동 제면기 (손에 들고 버튼만 누르면 생면 완성)</h2>
         <p class="spec">무선 충전식 · 50W · 면틀 5종 · 스테인리스 면통·칼날 · 분리 세척 · 20×23×5cm · KC 인증</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#제면기</li>
@@ -393,7 +402,7 @@
           <li>#주방템</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/ji7mVHljZQ"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -401,13 +410,11 @@
           data-num="11"
           data-name="에브리봇 엣지 윈도우2 창문 로봇청소기 WS400 화이트 6.3cm 초슬림 2800Pa 흡착 양방향 물분사 리모컨"
           data-keywords="창문로봇청소기 창문청소기 유리창청소 유리창청소기 창문닦이 로봇청소기 베란다창 청소 이중창 외창 통창 고층 아파트 초슬림 물분사 흡착 에브리봇 엣지윈도우2 everybot ws400">
-        <div class="meta">
-          <span class="num">11</span>
-          <span class="kind">청소 · 창문</span>
+        <div class="thumb">
+          <span class="num">11번</span>
+          <img class="shot" src="assets/item-11.jpg" width="1000" height="1000" alt="에브리봇 엣지 윈도우2 창문 로봇청소기 — 흰색 타원형 본체 아래 두 개의 회전 극세사 패드가 달린 모습">
         </div>
-        <img class="shot" src="assets/item-11.jpg" width="1000" height="1000"
-             alt="에브리봇 엣지 윈도우2 창문 로봇청소기 — 흰색 타원형 본체 아래 두 개의 회전 극세사 패드가 달린 모습">
-        <h2>[11번] 에브리봇 엣지 윈도우2 창문 로봇청소기 (창문에 착 붙어 혼자 닦는)</h2>
+        <h2>에브리봇 엣지 윈도우2 창문 로봇청소기 (창문에 착 붙어 혼자 닦는)</h2>
         <p class="spec">WS400 · 6.3cm 초슬림 · 2,800Pa 흡착 · 양방향 물분사 · 리모컨 · 정전에도 30분 유지 · 980g · KC 인증</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#창문로봇청소기</li>
@@ -418,7 +425,7 @@
           <li>#에브리봇</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jkMcR9U4Bw"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -426,13 +433,11 @@
           data-num="12"
           data-name="스위치봇 전동커튼 3 봉형 무타공 자동 커튼 개폐 모터 화이트"
           data-keywords="전동커튼 스마트커튼 자동커튼 커튼자동개폐 커튼모터 커튼로봇 스위치봇 switchbot 커튼3 무타공 원룸 전세 아침커튼 알람대신">
-        <div class="meta">
-          <span class="num">12</span>
-          <span class="kind">스마트홈 · 커튼</span>
+        <div class="thumb">
+          <span class="num">12번</span>
+          <img class="shot" src="assets/item-12.jpg" width="1000" height="1000" alt="스위치봇 전동커튼 3 — 흰색 커튼봉에 얹힌 본체를 두 손으로 끼우는 모습">
         </div>
-        <img class="shot" src="assets/item-12.jpg" width="1000" height="1000"
-             alt="스위치봇 전동커튼 3 — 흰색 커튼봉에 얹힌 본체를 두 손으로 끼우는 모습">
-        <h2>[12번] 스위치봇 전동커튼 3 (아침에 커튼이 혼자 스르륵)</h2>
+        <h2>스위치봇 전동커튼 3 (아침에 커튼이 혼자 스르륵)</h2>
         <p class="spec">봉형(무타공) · 기존 커튼봉에 장착 · 최대 15kg · QuietDrift 25dB · 3,350mAh 충전식(최대 8개월) · 앱 예약 최대 5개 · Bluetooth 5.0 · KC 인증 R-R-Woa-W2400000</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#전동커튼</li>
@@ -443,7 +448,7 @@
           <li>#원룸가전</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jmqHgfopVc"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -451,13 +456,11 @@
           data-num="13"
           data-name="미닉스 미니 식기세척기 PRO 3인용 오트밀베이지 MNDW-110OB 무설치 무타공 소형 식기세척기"
           data-keywords="식기세척기 미니식기세척기 소형식기세척기 무설치식기세척기 무타공 3인용 1인가구 원룸 전세 자취 주방가전 설거지 자동문열림 열풍건조 미닉스 minix MNDW-110G MNDW-110OB">
-        <div class="meta">
-          <span class="num">13</span>
-          <span class="kind">주방 · 식기세척기</span>
+        <div class="thumb">
+          <span class="num">13번</span>
+          <img class="shot" src="assets/item-13.jpg" width="1000" height="1000" alt="미닉스 미니 식기세척기 PRO — 크림색 본체 문 안에 그릇과 컵이 담긴 모습">
         </div>
-        <img class="shot" src="assets/item-13.jpg" width="1000" height="1000"
-             alt="미닉스 미니 식기세척기 PRO — 크림색 본체 문 안에 그릇과 컵이 담긴 모습">
-        <h2>[13번] 미닉스 미니 식기세척기 PRO (설거지를 대신 해주는)</h2>
+        <h2>미닉스 미니 식기세척기 PRO (설거지를 대신 해주는)</h2>
         <p class="spec">3인용 · 무설치·무타공(물통 급수) · 435×420×430mm · 10.5kg · 최대 850W · 1회 5.5L · 55℃ 열풍건조 + 자동 문열림 · KC 인증 XU070405-22007F / R-R-RaD-WQP4-6207-KR</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#식기세척기</li>
@@ -468,7 +471,7 @@
           <li>#미닉스</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jmGDektvS8"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -476,13 +479,11 @@
           data-num="14"
           data-name="베러댄 무선 미니세탁기 lahome-003 손바닥만 한 무선 세탁기 속옷 양말 행주 소량 세탁"
           data-keywords="미니세탁기 무선세탁기 소형세탁기 초소형세탁기 속옷세탁 양말세탁 행주세탁 손빨래 손빨래대신 분리세탁 충전식세탁기 원룸 원룸가전 자취 1인가구 캠핑세탁기 여행세탁기 베러댄 betterdan lahome-003 lahoma-003">
-        <div class="meta">
-          <span class="num">14</span>
-          <span class="kind">세탁 · 미니세탁기</span>
+        <div class="thumb">
+          <span class="num">14번</span>
+          <img class="shot" src="assets/item-14.jpg" width="1000" height="1000" alt="베러댄 무선 미니세탁기 — 흰색 본체 앞에 배수호스와 USB 충전기가 함께 놓인 모습">
         </div>
-        <img class="shot" src="assets/item-14.jpg" width="1000" height="1000"
-             alt="베러댄 무선 미니세탁기 — 흰색 본체 앞에 배수호스와 USB 충전기가 함께 놓인 모습">
-        <h2>[14번] 베러댄 무선 미니세탁기 (손바닥만 한 무선 세탁기)</h2>
+        <h2>베러댄 무선 미니세탁기 (손바닥만 한 무선 세탁기)</h2>
         <p class="spec">충전식 무선(5V 2A) · 20×20×25cm · 수도·설치 없이 물통에 물만 · 세탁 전용(탈수 기능 없음) · 속옷 2~3개·양말 6개·행주 2~3개 소량 세탁 · 약 20분 · KC 인증 R-R-LAH-lahome-003</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#미니세탁기</li>
@@ -493,7 +494,7 @@
           <li>#베러댄</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jn6rhBL5no"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -501,13 +502,11 @@
           data-num="15"
           data-name="리바인 무선 만능 전동 다용도 화장실 욕실 청소기 9in1 분리형 방수 전동 청소솔"
           data-keywords="욕실청소기 전동청소솔 전동청소브러쉬 욕실청소솔 화장실청소 전동브러시 타일줄눈 물때 곰팡이 제거 무선청소기 9in1 구인원 리바인 livine 연장봉 길이조절 분리형 원룸 자취 1인가구 욕실청소">
-        <div class="meta">
-          <span class="num">15</span>
-          <span class="kind">욕실 · 전동 청소솔</span>
+        <div class="thumb">
+          <span class="num">15번</span>
+          <img class="shot" src="assets/item-15.jpg" width="1000" height="1000" alt="리바인 9in1 전동 청소솔 — 거품 낀 욕실 바닥에서 회전하는 브러시와 9종 헤드 구성">
         </div>
-        <img class="shot" src="assets/item-15.jpg" width="1000" height="1000"
-             alt="리바인 9in1 전동 청소솔 — 거품 낀 욕실 바닥에서 회전하는 브러시와 9종 헤드 구성">
-        <h2>[15번] 리바인 9in1 무선 전동 욕실 청소솔 (버튼 하나로 욕실 청소 끝)</h2>
+        <h2>리바인 9in1 무선 전동 욕실 청소솔 (버튼 하나로 욕실 청소 끝)</h2>
         <p class="spec">헤드 9종(원형·틈새·패드) · 분리형(핸디 + 길이조절 연장봉) · 버튼 작동 · LED 표시창 · DC 5V 1A 충전 · 판매처 고시 품명 '리바인 만능 전동 청소솔'(KC R-R-dHk-KS-QJ6)</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#욕실청소기</li>
@@ -518,20 +517,18 @@
           <li>#리바인</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/joCFRMbdfg"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
       <li class="item" id="item-16"
           data-num="16"
           data-name="FONOW 무선 진공포장기 가정용 건습 겸용 신선도 유지 원터치 스마트 진공 포장기 RR-605"
           data-keywords="진공포장기 무선진공포장기 가정용진공포장기 원터치진공포장기 건습겸용 진공밀봉 소분 소분보관 냉동실정리 고기소분 채소보관 자취템 원룸가전 1인가구 주방가전 주방템 캠핑용품 FONOW 포노우">
-        <div class="meta">
-          <span class="num">16</span>
-          <span class="kind">주방 · 진공포장기</span>
+        <div class="thumb">
+          <span class="num">16번</span>
+          <img class="shot" src="assets/item-16.jpg" width="1000" height="1000" alt="FONOW 무선 진공포장기 — 뚜껑을 여는 손과 마블 위에 차려진 고기·빵, 진공팩 30개 증정 표시">
         </div>
-        <img class="shot" src="assets/item-16.jpg" width="1000" height="1000"
-             alt="FONOW 무선 진공포장기 — 뚜껑을 여는 손과 마블 위에 차려진 고기·빵, 진공팩 30개 증정 표시">
-        <h2>[16번] FONOW 무선 진공포장기 RR-605 (선 없이 버튼 하나로 진공 밀봉)</h2>
+        <h2>FONOW 무선 진공포장기 RR-605 (선 없이 버튼 하나로 진공 밀봉)</h2>
         <p class="spec">USB 충전식(입력 5V·10W) · 370×80×59mm · 터치 패널 원터치 진공+밀봉 · 건식·습식 겸용 · 진공팩 30장 동봉 · 커터 없음 · 제조자 FONOW</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#진공포장기</li>
@@ -542,20 +539,18 @@
           <li>#FONOW</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jpPyAvwcq4"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
       <li class="item" id="item-17"
           data-num="17"
           data-name="아이랩 한뼘 드라이기 iLAB-MHD 전세계 프리볼트 20억 플라즈마 미니 헤어드라이어"
           data-keywords="한뼘드라이기 미니다라이기 소형드라이기 프리볼트드라이기 여행용드라이기 해외여행필수템 헬스장필수템 수영장 출장 BLDC드라이기 고속드라이기 아이랩 iLAB iLAB-MHD 크림 라벤더 버터옐로우">
-        <div class="meta">
-          <span class="num">17</span>
-          <span class="kind">여행 · 미니 드라이기</span>
+        <div class="thumb">
+          <span class="num">17번</span>
+          <img class="shot" src="assets/item-17.jpg" width="1000" height="1000" alt="아이랩 한뼘 드라이기 — 크림색 본체와 스타일링 노즐, 스웨이드 파우치 구성">
         </div>
-        <img class="shot" src="assets/item-17.jpg" width="1000" height="1000"
-             alt="아이랩 한뼘 드라이기 — 크림색 본체와 스타일링 노즐, 스웨이드 파우치 구성">
-        <h2>[17번] 아이랩 한뼘 드라이기 iLAB-MHD (196g · 프리볼트 미니 드라이기)</h2>
+        <h2>아이랩 한뼘 드라이기 iLAB-MHD (196g · 프리볼트 미니 드라이기)</h2>
         <p class="spec">최대 110,000RPM BLDC · 약 21m/s · 풍속 2단·온도 4단 · 본체 196g(코드 포함 235g) · 145×92×42mm · 100~240V 프리볼트 · 650~850W · 필터 자동 청소 · KC R-R-iLc-iLAB-MHD</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#한뼘드라이기</li>
@@ -566,20 +561,18 @@
           <li>#아이랩</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jpP3lBADtY"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
       <li class="item" id="item-18"
           data-num="18"
           data-name="블루필 무선 가열텀블러 힛백 500ml BHT210 텀블러인데 콘센트 없이 100℃까지 끓이는 무선 전기포트"
           data-keywords="무선가열텀블러 무선전기포트 휴대용전기포트 가열텀블러 캠핑전기포트 차박 분유포트 블루필 bluefeel 힛백 BHT210 100도 끓는텀블러 보온텀블러 컵라면 캠핑템 차박템 차량 자취 원룸 1인가구">
-        <div class="meta">
-          <span class="num">18</span>
-          <span class="kind">주방 · 무선 가열 텀블러</span>
+        <div class="thumb">
+          <span class="num">18번</span>
+          <img class="shot" src="assets/item-18.jpg" width="1000" height="1000" alt="블루필 무선 가열텀블러 힛백 — 민트색 본체를 손에 들고 있는 모습">
         </div>
-        <img class="shot" src="assets/item-18.jpg" width="1000" height="1000"
-             alt="블루필 무선 가열텀블러 힛백 — 민트색 본체를 손에 들고 있는 모습">
-        <h2>[18번] 블루필 무선 가열텀블러 힛백 500ml (BHT210 · 콘센트 없이 100℃)</h2>
+        <h2>블루필 무선 가열텀블러 힛백 500ml (BHT210 · 콘센트 없이 100℃)</h2>
         <p class="spec">무선 가열 100℃ · 500ml · SUS316 스테인리스 · 18,000mAh · USB-C PD 30W 충전 · 35~55℃ 1℃ 단위 + 80/100℃ · 최대 48시간 보온(35℃·300ml 기준) · 91×91×232mm · 823g · KC R-R-Bfl-BHT210</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#무선전기포트</li>
@@ -590,7 +583,7 @@
           <li>#블루필</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jqlMWX3j76"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -598,13 +591,11 @@
           data-num="19"
           data-name="오스너 껍질싹싹 매직필 YM-D2 전동 마늘 과일 껍질 제거기 무선 자동 필러"
           data-keywords="마늘까는기계 마늘탈피기 탈피기 껍질제거기 껍질까는기계 자동필러 오스너 매직필 매직필 ym-d2 포도껍질 방울토마토 샤인머스켓 감자 생강 복숭아 김장 마늘손질 무선 usb-c 주방가전 주방템 자취 원룸 1인가구">
-        <div class="meta">
-          <span class="num">19</span>
-          <span class="kind">주방 · 전동 껍질 필러</span>
+        <div class="thumb">
+          <span class="num">19번</span>
+          <img class="shot" src="assets/item-19.jpg" width="1000" height="1000" alt="오스너 껍질싹싹 매직필 — 흰 주방 조리대 위 네이비 본체, 옆에 마늘과 배">
         </div>
-        <img class="shot" src="assets/item-19.jpg" width="1000" height="1000"
-             alt="오스너 껍질싹싹 매직필 — 흰 주방 조리대 위 네이비 본체, 옆에 마늘과 배">
-        <h2>[19번] 오스너 껍질싹싹 매직필 (전동 마늘·과일 껍질 제거기 YM-D2)</h2>
+        <h2>오스너 껍질싹싹 매직필 (전동 마늘·과일 껍질 제거기 YM-D2)</h2>
         <p class="spec">마늘·양파·포도·방울토마토·감자·생강·복숭아 껍질 제거 · 가이드판으로 껍질 두께 조절 · 완충 시 12초 작동 기준 약 70회 · 250×200×200mm · 0.79kg · 50W · USB-C 5V/1A · 2,000mAh · 크림·네이비 · KC R-R-Yme-YM-D2</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#마늘까는기계</li>
@@ -615,7 +606,7 @@
           <li>#김장</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jrg9gzECAK"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
 
@@ -623,13 +614,11 @@
           data-num="20"
           data-name="졸리덕 자동 손세정기 2세대 오리 모양 거품 비누 디스펜서 졸리하우스 무선 충전식 핸드워시"
           data-keywords="오리손세정기 자동손세정기 거품비누디스펜서 핸드워시 자동디스펜서 비누디스펜서 졸리덕 jollyduck 졸리하우스 욕실인테리어 욕실템 주방템 세면대 자취 원룸 1인가구 육아템 밀키핑크 밀키그린 옐로우 블루">
-        <div class="meta">
-          <span class="num">20</span>
-          <span class="kind">욕실 · 오리 자동 손세정기</span>
+        <div class="thumb">
+          <span class="num">20번</span>
+          <img class="shot" src="assets/item-20.jpg" width="1000" height="1000" alt="졸리덕 자동 손세정기 2세대 — 밀키핑크 오리 모양 본체와 노란 부리, 옆에 스트로베리 밀크 패키지">
         </div>
-        <img class="shot" src="assets/item-20.jpg" width="1000" height="1000"
-             alt="졸리덕 자동 손세정기 2세대 — 밀키핑크 오리 모양 본체와 노란 부리, 옆에 스트로베리 밀크 패키지">
-        <h2>[20번] 졸리덕 자동 손세정기 2세대 (밀키핑크 · 손만 대면 거품이 나오는 오리 디스펜서)</h2>
+        <h2>졸리덕 자동 손세정기 2세대 (밀키핑크 · 손만 대면 거품이 나오는 오리 디스펜서)</h2>
         <p class="spec">400ml 대용량 · 부리 아래 적외선 센서 자동 거품 · IPX5 생활방수 · 1,800mAh 충전식(USB-C) · 밀키핑크·밀키그린·옐로우·블루 4색 · 졸리하우스</p>
         <ul class="tags" aria-label="검색 키워드">
           <li>#오리손세정기</li>
@@ -640,7 +629,7 @@
           <li>#졸리덕</li>
         </ul>
         <a class="btn" href="https://link.coupang.com/a/jru31HcF7A"
-           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 가격 확인 →</a>
+           target="_blank" rel="noopener noreferrer sponsored">가격 확인 →</a>
         <p class="tip">쿠팡 앱이 있다면 앱에서 바로 열립니다.</p>
       </li>
     </ol>
