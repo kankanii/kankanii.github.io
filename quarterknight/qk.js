@@ -5131,7 +5131,7 @@ const GSSEQ={A:[['A1',.07],['A0',.2],['A2',9]],A2:[['A1',.07],['A2',.2],['A0',9]
  H:[['H0',.1],['H1',9]],D:[['H0',.12],['D0',9]],U:[['U0',.35],['U2',.7],['U1',9]],Dh:[['Dh0',9]],J:[['J1',9]]};
 const GSST={A:.055,K:.08,C:.09,H:.08,D:.12,U:.15};
 function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy),boss=p.bst!=null,tt=Math.max(0,Number.isFinite(t)?t:0),t0=Math.max(0,Number.isFinite(T)?T:0);
- const pf=nm=>M.F[nm]||M.F[nm.replace(/\d+$/,'')+'0']||M.F.Si0||Object.values(M.F)[0],ret=v=>({v,mir,d,act:1});
+ const bk=d==='N'&&!!M.L.NA,pf=nm=>(bk&&(M.F['N'+nm]||M.F['N'+nm.replace(/\d+$/,'')+'0']))||M.F[nm]||M.F[nm.replace(/\d+$/,'')+'0']||M.F.Si0||Object.values(M.F)[0],ret=v=>({v,mir,d,act:1});
  if(act==='U'){
   if(!boss&&CH&&CH.w==='pistol'&&M.F.G0){
    if(d==='N'&&M.F.Gn0)return ret(M.F.Gn0);
@@ -5148,7 +5148,6 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
   if(up===UPOSE.pray)return ret(pf('C0'));
   return ret(pf('U0'));}
  if(act==='Q'){
-  if(d==='N'&&gsL(M,'Ni'))return ret(gsL(M,'Ni')[0]);
   const w=!boss&&CH&&CH.w,skId=p.st==='skc'&&p.scS&&p.scS.id;
   if(w==='bow')return ret(pf(tt<.08?'A0':'C0'));
   if(w==='xbow')return ret(pf(tt<.08?'A0':'C1'));
@@ -5158,7 +5157,6 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
   if(w==='gsword'&&p.st==='charge')return ret(pf('C1'));
   return ret(pf(tt<.14?'C0':'C1'));}
  if(act==='BOSS'){const bs=p.bst;
-  if(d==='N'&&gsL(M,'Ni')&&!/^ult/.test(bs))return ret(gsL(M,'Ni')[0]);
   if(bs==='slamW'||bs==='lpW'||bs==='qkW')return ret(pf(tt<.28?'K0':'K1'));
   if(bs==='slamD'||bs==='ultF')return ret(pf('K2'));
   if(bs==='slamR'||bs==='lpR'||bs==='qkR')return ret(pf('K3'));
@@ -5177,7 +5175,6 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
   if(bs==='ult0'||bs==='ultW')return ret(pf(tt<.2?'C0':'C1'));
   if(bs==='ult')return ret(pf('U0'));
   return ret(pf('A1'));}
- if(act&&d==='N'&&!/^[HDU]$/.test(act)&&act!=='Dh'&&gsL(M,'Ni'))return ret(gsL(M,'Ni')[0]);
  if(act==='Au'){const n=p.aN||0,rk=T-(p._shotT||-9)<.1;
   if(CH&&CH.w==='pistol'){const ev=P.qkOn>T?4:8;if(n>0&&n%ev===0&&rk)return ret(pf('K2'));return ret(pf(n%2?'A1':'A2'));}
   if(n>0&&n%5===0&&rk)return ret(pf('K2'));return ret(pf(n%2?'A1':'A2'));}
@@ -5206,8 +5203,8 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
    if(CH&&CH.w==='knuck'&&p.combo===3)return ret(pf('K1'));
    return ret(pf(tt<w+a*.45?'A1':'A2'));}
   return ret(pf(tt<w+a+r*.5?'A2':'A3'));}
- if(act){const AL=gsL(M,act);if(AL&&(AL.length>=4||(act==='D'&&AL.length>=2))){const st=GSST[act]||.07;return ret(AL[clamp(Math.floor(tt/st),0,AL.length-1)]);}
-  const sq=GSSEQ[act==='A'&&mem.n%2?'A2':act]||[[act+'0',9]];for(const[nm,e]of sq){if(tt<e||e===9){const L=M.F[nm]?[M.F[nm]]:gsL(M,nm.replace(/\d+$/,''));if(L)return ret(L[0]);break;}}
+ if(act){const AL=(bk&&gsL(M,'N'+act))||gsL(M,act);if(AL&&(AL.length>=4||(act==='D'&&AL.length>=2))){const st=GSST[act]||.07;return ret(AL[clamp(Math.floor(tt/st),0,AL.length-1)]);}
+  const sq=GSSEQ[act==='A'&&mem.n%2?'A2':act]||[[act+'0',9]];for(const[nm,e]of sq){if(tt<e||e===9){const fv=(bk&&M.F['N'+nm])||M.F[nm],L=fv?[fv]:gsL(M,nm.replace(/\d+$/,''));if(L)return ret(L[0]);break;}}
   const L=gsL(M,act);if(L)return ret(L[clamp(Math.floor(tt*10),0,L.length-1)]);}
  const mv=Math.hypot(p.vx||0,p.vy||0)>.3,rp=Number.isFinite(p.runP)?p.runP:t0*8;
  if(gsL(M,d+'i')){const L=mv?(gsL(M,d+(boss?'w':'r'))||gsL(M,d+'w')||gsL(M,d+'i')):gsL(M,d+'i');
