@@ -1,3 +1,5 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>.sv{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 14px var(--f-body);color:var(--onAmber);background:var(--amber);text-decoration:none;padding:10px 14px;min-height:44px;box-sizing:border-box;align-self:flex-start}.ref a.im{display:block}</style>
+</head><body>
 <title>로그라이크 에셋 주문서</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -76,10 +78,729 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <div class="wrap">
   <header>
-    <p class="eyebrow">QUARTER KNIGHT · ASSET ORDER · 12/10 (79/79 COMPLETE)</p>
-    <h1>대기 중인 에셋 주문 없음 (정통 도트 시트 79/79종 전원 완료!)</h1>
-    <p class="lede">캐릭터 16종 · 보스 6종 · 일반 몬스터 26종 · 이펙트 31종(무기/아우렐/공통 17 + 히든 2 + 보스 6 + 몬스터 6) <b>총 79/79종</b> 정통 16/32비트 도트 시트 전면 교체 및 런타임 연결을 모두 완료했습니다.</p>
+    <p class="eyebrow">QUARTER KNIGHT · ASSET ORDER · 12/14</p>
+    <h1>뒷모습 공격 시트 44장 (제미나이)</h1>
+    <p class="lede">위쪽을 보고 공격할 때 쓸 <b>뒷모습 시작·끝 자세</b> 시트예요. 참고 그림을 길게 눌러 저장해 제미나이에 첨부하고(1번 = 도트 시트, 2번 = 일러스트), 프롬프트를 붙여 넣어 주세요. 받은 그림은 번호 순서대로 올려 주면 돼요. 검사는 이미 끝났어요.</p>
   </header>
+  <section class="ch">
+  <div class="list">
+    <article class="item" id="GSN-01"><div class="id">GSN-01</div><div class="t">궁수<span>raw/GSN-xbow_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-xbow_f.webp" download><img src="ref/GS-xbow_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-xbow_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_xbow_f.webp" download><img src="ref/full_xbow_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_xbow_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: wooden longbow (bow hand = LEFT hand) and quiver on the back.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: full draw seen from behind: the LEFT arm is extended straight forward holding the bow upright (arm and bow grip HIDDEN in front of the body); only the upper bow limb shows above and left of the head and the lower limb below the left side of the waist; the RIGHT hand is pulled back to the right cheek with the RIGHT elbow raised out to the right at shoulder height, the string running from the right hand forward.
+ (3) attack END: release: same bow arm, the RIGHT hand has snapped back past the right ear with fingers open, right elbow lower, string back in place.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: the attack START aim pose, crouched low on bent knees.
+ (4) charge 2: the same aim pose, crouched even lower.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-02"><div class="id">GSN-02</div><div class="t">아우렐<span>raw/GSN-ancient_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-ancient_m.webp" download><img src="ref/GS-ancient_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-ancient_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_ancient_m.webp" download><img src="ref/full_ancient_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_ancient_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: holy longsword in the right hand, golden wings on the back.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: sword raised high over the RIGHT shoulder, blade pointing up and back behind the head, wings half spread.
+ (3) attack END: diagonal downward cut finished: right arm swung forward and down to the lower LEFT in front of the body so the sword is HIDDEN by the body; at most the blade tip shows past the left hip; wings spread.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-03"><div class="id">GSN-03</div><div class="t">펜서<span>raw/GSN-sword_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-sword_f.webp" download><img src="ref/GS-sword_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-sword_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_sword_f.webp" download><img src="ref/full_sword_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_sword_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: thin rapier in the right hand.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: guard stance: right hand pulled back beside the right hip, elbow bent, rapier pointing forward (hidden in front of the body); right foot back.
+ (3) attack END: lunge: right leg stepped far forward, right arm fully extended straight forward at shoulder height, so arm and rapier are HIDDEN in front of the head and body; left arm stretched back for balance.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-04"><div class="id">GSN-04</div><div class="t">창술사<span>raw/GSN-spear_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-spear_m.webp" download><img src="ref/GS-spear_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-spear_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_spear_m.webp" download><img src="ref/full_spear_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_spear_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: long spear held with both hands.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: spear held low at the right hip with both hands, point forward (hidden in front of the body), the butt end of the shaft sticking out behind the right hip toward the camera; knees bent.
+ (3) attack END: thrust: both arms pushed straight forward, body leaning forward, the spear is HIDDEN in front of the body except the short butt end visible beside the right side of the waist.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-05"><div class="id">GSN-05</div><div class="t">글레이버<span>raw/GSN-spear_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-spear_f.webp" download><img src="ref/GS-spear_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-spear_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_spear_f.webp" download><img src="ref/full_spear_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_spear_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: long glaive (curved blade on a pole) held with both hands.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: glaive raised over the RIGHT shoulder with both hands, the blade high above and behind the head pointing up.
+ (3) attack END: sweeping slash finished: both arms swung down to the lower LEFT, the blade low at the left side, partially visible past the left hip; the pole crosses behind the body (hidden).
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-06"><div class="id">GSN-06</div><div class="t">석궁수<span>raw/GSN-xbow_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-xbow_m.webp" download><img src="ref/GS-xbow_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-xbow_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_xbow_m.webp" download><img src="ref/full_xbow_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_xbow_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: crossbow held with both hands.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: crossbow shouldered and aimed forward, held in front of the face with both hands, both elbows out to the sides at shoulder height; the crossbow is HIDDEN by the head except the two bow limb tips peeking out left and right at shoulder height.
+ (3) attack END: shot recoil: same hold, shoulders pushed back a little and head tilted slightly up.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: the attack START aim pose, crouched low on bent knees.
+ (4) charge 2: the same aim pose, crouched even lower.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-07"><div class="id">GSN-07</div><div class="t">총잡이<span>raw/GSN-gun_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-gun_m.webp" download><img src="ref/GS-gun_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-gun_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_gun_m.webp" download><img src="ref/full_gun_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_gun_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: long flintlock musket.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: musket shouldered and aimed forward with both hands, the stock butt at the RIGHT shoulder, the barrel HIDDEN in front of the head; both elbows out to the sides.
+ (3) attack END: recoil: shoulders jerked back, head tilted back a little, only the barrel tip peeks above the head.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: the attack START aim pose, crouched low on bent knees.
+ (4) charge 2: the same aim pose, crouched even lower.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-08"><div class="id">GSN-08</div><div class="t">쌍권총사<span>raw/GSN-gun_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-gun_f.webp" download><img src="ref/GS-gun_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-gun_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_gun_f.webp" download><img src="ref/full_gun_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_gun_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: two flintlock pistols, one in each hand.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: both arms raised forward at shoulder height pointing ahead; the pistols are HIDDEN in front of the body, only the bent elbows show at the sides.
+ (3) attack END: recoil: both forearms kicked upward, the pistol barrels peeking just above the shoulders.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: the attack START aim pose, crouched low on bent knees.
+ (4) charge 2: the same aim pose, crouched even lower.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-09"><div class="id">GSN-09</div><div class="t">채찍술사<span>raw/GSN-whip_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-whip_m.webp" download><img src="ref/GS-whip_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-whip_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_whip_m.webp" download><img src="ref/full_whip_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_whip_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: leather whip in the right hand.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: right arm raised high over the RIGHT shoulder, the whip lash trailing back and down behind the character toward the camera in a loose curve.
+ (3) attack END: crack: right arm swung forward and down in front of the body (HIDDEN), the lash flies forward away from the camera; at most a thin line of the whip shows above the head.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-10"><div class="id">GSN-10</div><div class="t">비단술사<span>raw/GSN-whip_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-whip_f.webp" download><img src="ref/GS-whip_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-whip_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_whip_f.webp" download><img src="ref/full_whip_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_whip_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: silk ribbon chain weapon in the right hand.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: right arm raised high over the RIGHT shoulder, the ribbon trailing back behind the character toward the camera in a loose curve.
+ (3) attack END: lash: right arm swung forward and down in front of the body (HIDDEN), the ribbon flies forward away from the camera; at most a thin end of ribbon shows above the head.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-11"><div class="id">GSN-11</div><div class="t">대검사<span>raw/GSN-gsword_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-gsword_m.webp" download><img src="ref/GS-gsword_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-gsword_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_gsword_m.webp" download><img src="ref/full_gsword_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_gsword_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: huge two-handed greatsword.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: greatsword gripped with both hands raised above the head, blade hanging back over the upper back toward the camera (overhead chop wind-up); elbows high.
+ (3) attack END: overhead chop finished: both arms brought down in front, body bent forward, knees bent; the greatsword is HIDDEN in front of the body, only the pommel/hands visible at the front of the waist.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-12"><div class="id">GSN-12</div><div class="t">해머전사<span>raw/GSN-gsword_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-gsword_f.webp" download><img src="ref/GS-gsword_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-gsword_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_gsword_f.webp" download><img src="ref/full_gsword_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_gsword_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: huge two-handed war hammer.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: hammer gripped with both hands raised over the RIGHT shoulder, the hammer head high behind the head.
+ (3) attack END: ground slam finished: both arms brought down in front, body bent forward, knees bent; the hammer is HIDDEN in front of the body except the end of the handle at the hands.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-13"><div class="id">GSN-13</div><div class="t">격투가<span>raw/GSN-knuck_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-knuck_m.webp" download><img src="ref/GS-knuck_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-knuck_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_knuck_m.webp" download><img src="ref/full_knuck_m.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_knuck_m.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: bare fists with gauntlets.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: boxing stance: right fist pulled back beside the right ribs with the elbow behind the body, left fist raised forward as a guard, wide stance.
+ (3) attack END: right straight punch: right arm fully extended forward (HIDDEN in front of the head), right shoulder rotated forward, torso twisted to the left, left fist pulled back to the left ribs.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-14"><div class="id">GSN-14</div><div class="t">클로전사<span>raw/GSN-knuck_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-knuck_f.webp" download><img src="ref/GS-knuck_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-knuck_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_knuck_f.webp" download><img src="ref/full_knuck_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_knuck_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: steel claws on both hands.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: right claw hand raised high back over the RIGHT shoulder, claws visible above the shoulder.
+ (3) attack END: downward claw slash finished: right arm swung forward and down to the lower LEFT in front of the body (HIDDEN), body twisted left; at most the claw tips show past the left hip.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-15"><div class="id">GSN-15</div><div class="t">영혼술사<span>raw/GSN-soul_f.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-soul_f.webp" download><img src="ref/GS-soul_f.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-soul_f.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/full_soul_f.webp" download><img src="ref/full_soul_f.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/full_soul_f.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: skull-topped staff in the right hand.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: staff raised high with the right hand, the skull top visible above the head; left hand at the side.
+ (3) attack END: staff pointed forward away from the camera (HIDDEN in front of the body), left hand raised forward casting.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-16"><div class="id">GSN-16</div><div class="t">돌 간수<span>raw/GSN-bstone_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-bstone_m.webp" download><img src="ref/GS-bstone_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-bstone_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/boss_stone.webp" download><img src="ref/boss_stone.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/boss_stone.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: huge stone fists (a stone golem boss).
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: right stone fist raised high over the RIGHT shoulder, left fist low, wide stance.
+ (3) attack END: ground punch finished: right fist slammed down in front of the body (HIDDEN), body bent forward, knees bent.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-17"><div class="id">GSN-17</div><div class="t">가시 간수<span>raw/GSN-bthorn_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-bthorn_m.webp" download><img src="ref/GS-bthorn_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-bthorn_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/boss_thorn.webp" download><img src="ref/boss_thorn.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/boss_thorn.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: long thorny vine whip in the right hand.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: right arm raised high over the RIGHT shoulder, the thorn vine trailing back behind the character toward the camera in a loose curve.
+ (3) attack END: lash: right arm swung forward and down in front of the body (HIDDEN), the vine flies forward away from the camera; at most a thin end shows above the head.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-18"><div class="id">GSN-18</div><div class="t">몰락한 왕 벨리안<span>raw/GSN-bking_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-bking_m.webp" download><img src="ref/GS-bking_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-bking_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/boss_king.webp" download><img src="ref/boss_king.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/boss_king.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: huge two-handed greatsword.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: greatsword gripped with both hands raised above the head, blade hanging back over the upper back toward the camera (overhead chop wind-up); elbows high.
+ (3) attack END: overhead chop finished: both arms brought down in front, body bent forward, knees bent; the greatsword is HIDDEN in front of the body, only the pommel/hands visible at the front of the waist.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-19"><div class="id">GSN-19</div><div class="t">심연의 왕 벨리안<span>raw/GSN-bbelian_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-bbelian_m.webp" download><img src="ref/GS-bbelian_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-bbelian_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/boss_belian.webp" download><img src="ref/boss_belian.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/boss_belian.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: huge two-handed greatsword.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: greatsword gripped with both hands raised above the head, blade hanging back over the upper back toward the camera (overhead chop wind-up); elbows high.
+ (3) attack END: overhead chop finished: both arms brought down in front, body bent forward, knees bent; the greatsword is HIDDEN in front of the body, only the pommel/hands visible at the front of the waist.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-20"><div class="id">GSN-20</div><div class="t">녹슨 근위대장<span>raw/GSN-bguard_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-bguard_m.webp" download><img src="ref/GS-bguard_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-bguard_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/boss_guard.webp" download><img src="ref/boss_guard.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/boss_guard.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: halberd in the right hand and a crescent shield on the left arm.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: halberd pulled back low at the right hip, point forward (hidden in front of the body), the butt end sticking out behind the right hip; shield raised in front on the left arm, only its left edge visible beside the left shoulder.
+ (3) attack END: thrust: right arm pushed straight forward, body leaning forward, the halberd HIDDEN in front of the body except the short butt end at the right side of the waist; shield still in front.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-21"><div class="id">GSN-21</div><div class="t">강철 대장장이 불카<span>raw/GSN-bvulca_m.png</span></div><p class="ko">뒷모습 8칸(4×2): 대기 · 공격 시작 · 공격 끝 · 필살기 / 스킬 시작 · 스킬 끝 · 모으기 2장. <b>공격 끝 자세에선 무기가 몸에 가려져도 됨</b>.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GS-bvulca_m.webp" download><img src="ref/GS-bvulca_m.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GS-bvulca_m.webp" download>⬇ 그림 저장</a></figure>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/boss_vulca.webp" download><img src="ref/boss_vulca.webp" alt="참고 그림 2" loading="lazy"></a><figcaption>참고 그림 2 (일러스트)</figcaption><a class="sv" href="ref/boss_vulca.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the 2 attached reference images. Make ONE pixel-art sprite sheet image.
+Attached reference image 1 = the existing sprite sheet of THIS character (copy the exact pixel style, size, proportions, palette, outfit and weapon; its 3rd row is the back view idle); attached reference image 2 = full-color illustration of the same character.
+Weapon: huge two-handed war hammer.
+
+CAMERA RULE (most important): the camera is directly BEHIND the character and slightly above. In EVERY frame we see the back of the head and the back of the body. Never show the face, never turn to a side profile. The character attacks FORWARD = AWAY from the camera (toward the top of the image). Because the body stands between the camera and the weapon, during a strike the weapon is mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible. A real person attacking straight ahead, seen from behind.
+
+Make 8 frames in a 4 columns x 2 rows grid, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet on the same baseline in each row, the character the same size in every frame (same as the back view idle in reference image 1).
+Row 1:
+ (1) idle back view, weapon in its resting hold (same as reference image 1 row 3).
+ (2) attack START: hammer gripped with both hands raised over the RIGHT shoulder, the hammer head high behind the head.
+ (3) attack END: ground slam finished: both arms brought down in front, body bent forward, knees bent; the hammer is HIDDEN in front of the body except the end of the handle at the hands.
+ (4) ultimate: weapon raised high above the head with both arms, seen from behind (here the weapon is visible above the head).
+Row 2:
+ (1) skill wind-up: exactly the attack START pose (same weapon hold) but stronger: deeper knee bend, wider stance.
+ (2) skill finish: exactly the attack END pose (same weapon hold) but stronger: big step forward with the front foot, leaning forward.
+ (3) charge 1: crouched low on bent knees, weapon held close to the body in the attack START hold, gathering power.
+ (4) charge 2: the same, crouched even lower, ready to spring.
+The weapon is in the hands in EVERY frame, held the same way as in the attack frames; never empty hands, never arms flung out to the sides. Back items (quiver, cape, wings) keep the same position as in the idle frame.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as reference image 1. Hair, outfit colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-22"><div class="id">GSN-22</div><div class="t">졸개<span>raw/GSN-m_grunt.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-grunt.webp" download><img src="ref/GSM-grunt.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-grunt.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-23"><div class="id">GSN-23</div><div class="t">주술사<span>raw/GSN-m_caster.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-caster.webp" download><img src="ref/GSM-caster.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-caster.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-24"><div class="id">GSN-24</div><div class="t">박쥐<span>raw/GSN-m_bat.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-bat.webp" download><img src="ref/GSM-bat.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-bat.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-25"><div class="id">GSN-25</div><div class="t">버섯<span>raw/GSN-m_shroom.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-shroom.webp" download><img src="ref/GSM-shroom.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-shroom.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-26"><div class="id">GSN-26</div><div class="t">늑대<span>raw/GSN-m_wolf.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-wolf.webp" download><img src="ref/GSM-wolf.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-wolf.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-27"><div class="id">GSN-27</div><div class="t">덩굴<span>raw/GSN-m_vine.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-vine.webp" download><img src="ref/GSM-vine.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-vine.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-28"><div class="id">GSN-28</div><div class="t">장미<span>raw/GSN-m_rose.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-rose.webp" download><img src="ref/GSM-rose.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-rose.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-29"><div class="id">GSN-29</div><div class="t">기사<span>raw/GSN-m_knight.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-knight.webp" download><img src="ref/GSM-knight.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-knight.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-30"><div class="id">GSN-30</div><div class="t">궁수<span>raw/GSN-m_archer.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-archer.webp" download><img src="ref/GSM-archer.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-archer.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-31"><div class="id">GSN-31</div><div class="t">거대 갑옷<span>raw/GSN-m_larmor.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-larmor.webp" download><img src="ref/GSM-larmor.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-larmor.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-32"><div class="id">GSN-32</div><div class="t">가고일<span>raw/GSN-m_garg.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-garg.webp" download><img src="ref/GSM-garg.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-garg.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-33"><div class="id">GSN-33</div><div class="t">월광 마법사<span>raw/GSN-m_mage.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-mage.webp" download><img src="ref/GSM-mage.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-mage.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-34"><div class="id">GSN-34</div><div class="t">사냥개<span>raw/GSN-m_hound.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-hound.webp" download><img src="ref/GSM-hound.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-hound.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-35"><div class="id">GSN-35</div><div class="t">녹슨 근위병<span>raw/GSN-m_rguard.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-rguard.webp" download><img src="ref/GSM-rguard.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-rguard.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-36"><div class="id">GSN-36</div><div class="t">망령<span>raw/GSN-m_wraith.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-wraith.webp" download><img src="ref/GSM-wraith.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-wraith.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-37"><div class="id">GSN-37</div><div class="t">파수꾼<span>raw/GSN-m_sentry.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-sentry.webp" download><img src="ref/GSM-sentry.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-sentry.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure magenta #FF00FF background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-38"><div class="id">GSN-38</div><div class="t">떠도는 검<span>raw/GSN-m_lsword.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-lsword.webp" download><img src="ref/GSM-lsword.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-lsword.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-39"><div class="id">GSN-39</div><div class="t">마그마 골렘<span>raw/GSN-m_mgolem.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-mgolem.webp" download><img src="ref/GSM-mgolem.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-mgolem.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-40"><div class="id">GSN-40</div><div class="t">대장간 망치병<span>raw/GSN-m_fhammer.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-fhammer.webp" download><img src="ref/GSM-fhammer.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-fhammer.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-41"><div class="id">GSN-41</div><div class="t">왕실 기사<span>raw/GSN-m_rknight.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-rknight.webp" download><img src="ref/GSM-rknight.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-rknight.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-42"><div class="id">GSN-42</div><div class="t">왕실 마법사<span>raw/GSN-m_rmage.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-rmage.webp" download><img src="ref/GSM-rmage.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-rmage.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-43"><div class="id">GSN-43</div><div class="t">왕실 궁수<span>raw/GSN-m_rarcher.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-rarcher.webp" download><img src="ref/GSM-rarcher.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-rarcher.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+    <article class="item" id="GSN-44"><div class="id">GSN-44</div><div class="t">왕실 사제<span>raw/GSN-m_rpriest.png</span></div><p class="ko">뒷모습 3칸(한 줄): 대기 · 공격 시작 · 공격 끝. 공격 끝에선 무기·발톱이 몸에 가려져도 됨.</p>
+      <figure class="ref" style="grid-column:1/-1"><a class="im" href="ref/GSM-rpriest.webp" download><img src="ref/GSM-rpriest.webp" alt="참고 그림 1" loading="lazy"></a><figcaption>참고 그림 1 (도트 시트)</figcaption><a class="sv" href="ref/GSM-rpriest.webp" download>⬇ 그림 저장</a></figure>
+      <div class="prompt"><button class="copy">복사</button><p>Use the attached reference image (the existing pixel-art sprite sheet of THIS monster: copy the exact pixel style, size, proportions, palette and weapon; its 3rd row is the back view idle, its 4th row is its attack seen from the front). Make ONE pixel-art sprite sheet image.
+
+CAMERA RULE (most important): the camera is directly BEHIND the monster and slightly above. In EVERY frame we see its back. Never show the face, never a side profile. The monster attacks FORWARD = AWAY from the camera. Because the body stands between the camera and the weapon/claws/mouth, during the strike they are mostly HIDDEN behind the body. Do NOT rotate or slide the weapon sideways just to make it visible.
+
+Make 3 frames in ONE row, 16:9 image, flat pure green #00FF00 background, no text, no shadows, no grid lines, no effects, no motion lines, equal cells, feet (or bottom) on the same baseline, the monster the same size in every frame (same as the back view idle in the reference).
+ (1) idle back view (same as reference row 3).
+ (2) attack START: the wind-up of its own attack from reference row 4, seen from behind (weapon/arm pulled back or raised, body coiled).
+ (3) attack END: the strike finished, seen from behind: body lunged or swung forward, the weapon/claws/bite HIDDEN in front of the body.
+Bold 1px dark outlines, 3-4 tone shading, no anti-aliasing, same detail as the reference. Colors and weapon must match exactly. Nothing may be cut off at the cell edges.</p></div></article>
+  </div>
+  </section>
 </div>
 <script>
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const p=b.parentElement.querySelector('p');const t=p.innerText;
@@ -89,5 +810,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)re
 document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(!el)return;
  el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}));
 </script>
-<!-- 지난 기록(화면에 안 보임): 12/10 (제미나이) 마지막 보스 이펙트 2장 FXB-05(b_guard, raw/FXB-guard.png) · FXB-06(b_vulca, raw/FXB-vulca.png) 빌드·검수·FXF 31종 등록 완료(정통 도트 시트 79/79종 전면 교체 100% 완료) + hidden1·hidden2·몬스터 FX 6종(m_prison~m_royal) 런타임 호출 전수 연결 → 남은 주문 없음. 12/10 (제미나이) 사용자 나노바나나 업로드 38장 전량 빌드·검수·반영 완료(누적 77/79: 일반 몬스터 9종 GSM-18~26 전원 완료 + 이펙트 29종 FX-01~19·FXB-01~04·FXM-01~06 완료) → 화면에서 전부 빼고 누락 보스 FX 2종(FXB-05 b_guard · FXB-06 b_vulca)만 남김. 12/09 (제미나이) 제미나이 정통 도트 시트 7차 웨이브 5종 GSM-13~17(mage·hound·rguard·wraith·rslime → raw/GSM-*.png → rl_gs/m_*.png/json) + 6차 잔여 garg 생성·빌드·검수 완료 → GSM-13~17 화면에서 뺌(남은 주문 17개: FX-18~19 2장 + GSM-18~26 9종 + FXM-01~06 6장). 12/08 (제미나이) FX-17 아우렐 전용 이펙트(raw/FX-ancient.png → rl_fx/ancient.png/json) 반영 완료 + 전체 FX 23종 흰 배경 언매트 일괄 검수 → FX-17 화면에서 뺌(남은 주문 22개: FX-18~19 2장 + GSM-13~26 14종 + FXM-01~06 6장). 12/08 (제미나이) 일반 몬스터 12종 GSM-01~12(slime·grunt·caster·bat·shroom·wolf·vine·rose·knight·archer·larmor·garg → raw/GSM-*.png → rl_gs/m_*.png/json) 불투명 체커보드(GSM-rose 내부 줄기 틈 포함) 투명화·빌드·게임 연결 완료 → 화면에서 뺌(남은 주문 20개: GSM-13~26 14종 + FXM-01~06 6종). 클로드 복귀 시 이 파일 그대로 주문서 아티팩트(f0cae6ff-79c0-4fa9-b850-04a75a1d21e9) 덮어써서 반영 완료 항목 제거할 것. 12/07 (제미나이) GS-01~22(rl_gs/*.png/json 22종)·FX-01~16(rl_fx/*.png/json 16종)·FXB-01~06(rl_fx/b_*.png/json 6종) 총 44장 내부 체커보드·흰 구멍 투명화(tools/rl_clean.py) 후 아틀라스 빌드·게임 연결 완료 → 남은 주문 없음. 12/06 GS 캐릭터 도트 시트 주문 GS-01~19(벨리안 시트는 사용자가 먼저 보내 반영: raw/GS-bbelian.png → rl_gs/bbelian_m). 12/05 R-M34·35 엔딩 곡 받아 완료(rl_audio/end_dawn·end_curse.mp3). END-01·02 엔딩 그림은 취소(도트 장면+크레딧으로 대체). 12/05 CX-28V 아우렐 컷씬 영상 받아 완료(rl_vid/cut2_ancient.mp4, CX-28 그림은 필요 없어짐). 12/05 보스 6명 상반신 BU-01~06(rl_img/bust_*.webp)·컷씬 영상 CX-16~27(rl_vid/bcut_*.mp4) 받아 완료 → 남은 주문 없음. 12/05 CX-15 영혼술사 컷씬 영상 받아 완료(rl_vid/cut2_soul.mp4) → 남은 주문 없음. 12/05 R-M27~R-M33 곡 7개(boss_belian·hall·hallb·boss_guard·forge·forgeb·boss_vulca)·B-06 벨리안·B-07 녹슨 근위대장·B-08 불카·S-01 영혼술사·CX-15 영혼술사 컷씬 그림(rl_img/cut2_soul.webp) 받아 완료 → CX-15 영상만 남김. 12/03 N-01 상인·N-02 요정·T-03/T-04 타이틀 받아 완료(rl_img/npc_merchant·npc_fairy(+_p 얼굴)·title_bg·title_bg_l.webp). 12/03 N-03·N-04 아우렐은 사용자가 직접 그림을 보내 완료(rl_img/full_·bust_·portrait_ancient_m.webp) → 화면에서 빼고 새 타이틀 T-03(세로)·T-04(가로) 주문. 12/03 32차: R-M25·R-M26 보스 곡 받아 완료(화면에서 뺌) → 일러스트 N-01 상인·N-02 요정·N-03/04 고대 기사 주문. 12/03 31차: CX-01~14 필살기 컷씬 영상 13개 받아 완료(화면에서 뺌) → 보스 곡 R-M25(돌 간수)·R-M26(가시 간수) 다시 주문. R-M24 몰락한 왕은 50초부터·끝 2초 지워 적용(tools/rl_audio.py CUT). 12/02 R-M21·T-02까지 완료라 '보내는 방법' 칸 삭제. 11/29 T-02 가로 타이틀 → rl_img/title_bg_l.webp, R-M21 클리어 곡(the_gilded_gateways) → rl_audio/clear.mp3 완료. 11/28 T-01 타이틀(14명 단체) → rl_img/title_bg.webp, B-05 몰락한 왕 → rl_img/boss_king.webp, R-M22~24 → rl_audio/keep·keepb·boss_king.mp3 완료. 24차에 20차 K-01~14(완료)·R-M10~21(R-M21 클리어 곡만 아직) 화면에서 뺌 → 스테이지 3 R-M22~24·B-05로 교체. 20차에 일러스트 N-01~14 → K-01~14(ref6~8 각성 일러스트 느낌·필살기 컨셉·해부학 문장)로 교체. 19차에 일러스트 A-01~14 → N-01~14(애니 화풍·상반신·새 여자 무기)로 교체. 배경음 R-M01~07 → rl_audio/title·st1·boss1·st2·castle·boss2·over. 일러스트 R-I03~06(검사), R-I09~31 홀수(6명 전투) → rl_img/full_·portrait_{id}_{m|f}. 타이틀 키 아트 R-I07(B안, 일행 뒷모습) → rl_img/title_bg.webp. GPT 테스트 G-01~15·인사 그림 R-I08~30 짝수는 11/26에 삭제. 효과음 R-E01~14는 안 씀. 11/26 17차: 일러스트 A-01~14(18차, 사용자 참고 그림 ref/style 화풍으로 재창조, 제미나이만, C-01~14·GPT는 폐기), 배경음 전면 개편 R-M10~21(tools/rl_audio.py에 번호 연결됨), 도트 참고 ref/dot17.webp. 11/26 보스 일러스트 B-01(돌 간수)·B-02(가시 간수) → rl_img/boss_stone·boss_thorn.webp, 보스 곡 R-M08·R-M09 → rl_audio/boss_stone·boss_thorn.mp3. -->
+<!-- 지난 기록(화면에 안 보임): 12/14 T3-01~06(3D 3면도) 주문 내림(3D 방식 폐기) → 뒷모습 공격 시트 GSN-01~44(제미나이 앱, 시작·끝 두 자세, tools/rl_gsn_order.py) 주문. 검사(sword_m)는 안티그래비티로 완료. 12/13 GSN-01~03 주문은 내리고 3D 3면도 T3-01~06(ChatGPT용, tools/rl_turn.py)으로 바꿈. 12/13 튜토리얼 뒷모습 공격 시트 GSN-01(bbelian_m)·GSN-02(rknight·rmage)·GSN-03(rarcher·rpriest) 주문(블렌더 3D 시트는 폴리곤 느낌이라 사용자가 거절 → 앱 생성으로). 아우렐 GSN은 안티그래비티로 완료. 12/10 (제미나이) 마지막 보스 이펙트 2장 FXB-05(b_guard, raw/FXB-guard.png) · FXB-06(b_vulca, raw/FXB-vulca.png) 빌드·검수·FXF 31종 등록 완료(정통 도트 시트 79/79종 전면 교체 100% 완료) + hidden1·hidden2·몬스터 FX 6종(m_prison~m_royal) 런타임 호출 전수 연결 → 남은 주문 없음. 12/10 (제미나이) 사용자 나노바나나 업로드 38장 전량 빌드·검수·반영 완료(누적 77/79: 일반 몬스터 9종 GSM-18~26 전원 완료 + 이펙트 29종 FX-01~19·FXB-01~04·FXM-01~06 완료) → 화면에서 전부 빼고 누락 보스 FX 2종(FXB-05 b_guard · FXB-06 b_vulca)만 남김. 12/09 (제미나이) 제미나이 정통 도트 시트 7차 웨이브 5종 GSM-13~17(mage·hound·rguard·wraith·rslime → raw/GSM-*.png → rl_gs/m_*.png/json) + 6차 잔여 garg 생성·빌드·검수 완료 → GSM-13~17 화면에서 뺌(남은 주문 17개: FX-18~19 2장 + GSM-18~26 9종 + FXM-01~06 6장). 12/08 (제미나이) FX-17 아우렐 전용 이펙트(raw/FX-ancient.png → rl_fx/ancient.png/json) 반영 완료 + 전체 FX 23종 흰 배경 언매트 일괄 검수 → FX-17 화면에서 뺌(남은 주문 22개: FX-18~19 2장 + GSM-13~26 14종 + FXM-01~06 6장). 12/08 (제미나이) 일반 몬스터 12종 GSM-01~12(slime·grunt·caster·bat·shroom·wolf·vine·rose·knight·archer·larmor·garg → raw/GSM-*.png → rl_gs/m_*.png/json) 불투명 체커보드(GSM-rose 내부 줄기 틈 포함) 투명화·빌드·게임 연결 완료 → 화면에서 뺌(남은 주문 20개: GSM-13~26 14종 + FXM-01~06 6종). 클로드 복귀 시 이 파일 그대로 주문서 아티팩트(f0cae6ff-79c0-4fa9-b850-04a75a1d21e9) 덮어써서 반영 완료 항목 제거할 것. 12/07 (제미나이) GS-01~22(rl_gs/*.png/json 22종)·FX-01~16(rl_fx/*.png/json 16종)·FXB-01~06(rl_fx/b_*.png/json 6종) 총 44장 내부 체커보드·흰 구멍 투명화(tools/rl_clean.py) 후 아틀라스 빌드·게임 연결 완료 → 남은 주문 없음. 12/06 GS 캐릭터 도트 시트 주문 GS-01~19(벨리안 시트는 사용자가 먼저 보내 반영: raw/GS-bbelian.png → rl_gs/bbelian_m). 12/05 R-M34·35 엔딩 곡 받아 완료(rl_audio/end_dawn·end_curse.mp3). END-01·02 엔딩 그림은 취소(도트 장면+크레딧으로 대체). 12/05 CX-28V 아우렐 컷씬 영상 받아 완료(rl_vid/cut2_ancient.mp4, CX-28 그림은 필요 없어짐). 12/05 보스 6명 상반신 BU-01~06(rl_img/bust_*.webp)·컷씬 영상 CX-16~27(rl_vid/bcut_*.mp4) 받아 완료 → 남은 주문 없음. 12/05 CX-15 영혼술사 컷씬 영상 받아 완료(rl_vid/cut2_soul.mp4) → 남은 주문 없음. 12/05 R-M27~R-M33 곡 7개(boss_belian·hall·hallb·boss_guard·forge·forgeb·boss_vulca)·B-06 벨리안·B-07 녹슨 근위대장·B-08 불카·S-01 영혼술사·CX-15 영혼술사 컷씬 그림(rl_img/cut2_soul.webp) 받아 완료 → CX-15 영상만 남김. 12/03 N-01 상인·N-02 요정·T-03/T-04 타이틀 받아 완료(rl_img/npc_merchant·npc_fairy(+_p 얼굴)·title_bg·title_bg_l.webp). 12/03 N-03·N-04 아우렐은 사용자가 직접 그림을 보내 완료(rl_img/full_·bust_·portrait_ancient_m.webp) → 화면에서 빼고 새 타이틀 T-03(세로)·T-04(가로) 주문. 12/03 32차: R-M25·R-M26 보스 곡 받아 완료(화면에서 뺌) → 일러스트 N-01 상인·N-02 요정·N-03/04 고대 기사 주문. 12/03 31차: CX-01~14 필살기 컷씬 영상 13개 받아 완료(화면에서 뺌) → 보스 곡 R-M25(돌 간수)·R-M26(가시 간수) 다시 주문. R-M24 몰락한 왕은 50초부터·끝 2초 지워 적용(tools/rl_audio.py CUT). 12/02 R-M21·T-02까지 완료라 '보내는 방법' 칸 삭제. 11/29 T-02 가로 타이틀 → rl_img/title_bg_l.webp, R-M21 클리어 곡(the_gilded_gateways) → rl_audio/clear.mp3 완료. 11/28 T-01 타이틀(14명 단체) → rl_img/title_bg.webp, B-05 몰락한 왕 → rl_img/boss_king.webp, R-M22~24 → rl_audio/keep·keepb·boss_king.mp3 완료. 24차에 20차 K-01~14(완료)·R-M10~21(R-M21 클리어 곡만 아직) 화면에서 뺌 → 스테이지 3 R-M22~24·B-05로 교체. 20차에 일러스트 N-01~14 → K-01~14(ref6~8 각성 일러스트 느낌·필살기 컨셉·해부학 문장)로 교체. 19차에 일러스트 A-01~14 → N-01~14(애니 화풍·상반신·새 여자 무기)로 교체. 배경음 R-M01~07 → rl_audio/title·st1·boss1·st2·castle·boss2·over. 일러스트 R-I03~06(검사), R-I09~31 홀수(6명 전투) → rl_img/full_·portrait_{id}_{m|f}. 타이틀 키 아트 R-I07(B안, 일행 뒷모습) → rl_img/title_bg.webp. GPT 테스트 G-01~15·인사 그림 R-I08~30 짝수는 11/26에 삭제. 효과음 R-E01~14는 안 씀. 11/26 17차: 일러스트 A-01~14(18차, 사용자 참고 그림 ref/style 화풍으로 재창조, 제미나이만, C-01~14·GPT는 폐기), 배경음 전면 개편 R-M10~21(tools/rl_audio.py에 번호 연결됨), 도트 참고 ref/dot17.webp. 11/26 보스 일러스트 B-01(돌 간수)·B-02(가시 간수) → rl_img/boss_stone·boss_thorn.webp, 보스 곡 R-M08·R-M09 → rl_audio/boss_stone·boss_thorn.mp3. -->
 
+
+</body></html>
