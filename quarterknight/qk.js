@@ -5117,21 +5117,21 @@ const OUTF={
 const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_ember','m_fhammer','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_lsword','m_mage','m_mgolem','m_rarcher','m_rguard','m_rknight','m_rmage','m_rose','m_rpriest','m_rslime','m_sentry','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
- const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};}).catch(()=>{});
+ const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
 function gsOf(id,g){if(SDOFF===2)return null;return GSM[id+'_'+g]||(id==='ancient'?GSM.ancient_m:id==='soul'?GSM.soul_f:null)||null;}
 const GSDIR=['S','SE','E','NE','N'],GSFB={S:['SE'],SE:['S','E'],E:['SE','NE','S'],NE:['N','E'],N:['NE']},GSMEM=new WeakMap();
 // 12/07 프레임 이음: 동작은 경과 시간(p.t)으로 준비→타격→마무리 프레임을 차례로, 프레임이 바뀔 땐 짧게 겹쳐 바꿈(GSX),
 // 그 위에 코드 캐릭터와 같은 자세 뼈대(knightPose: 숙임 lean·늘이기 sqx/sqy·손 높이 hZ·출렁 bob)로 그림을 허리에서 굽히고 늘임(gsRig).
 const GSX=.09;
 function gsL(M,n){return M.L[n]&&M.L[n].length?M.L[n]:null;}
-function gsDir(M,fsx,fsy){const a=Math.abs(Math.atan2(fsx,fsy));if(gsL(M,'Si')||gsL(M,'Sw')){return a<Math.PI*.3?'S':a>Math.PI*.72?'N':'E';}
+function gsDir(M,fsx,fsy){const a=Math.abs(Math.atan2(fsx,fsy));if(M.d8)return GSDIR[clamp(Math.round(a/(Math.PI/4)),0,4)];if(gsL(M,'Si')||gsL(M,'Sw')){return a<Math.PI*.3?'S':a>Math.PI*.72?'N':'E';}
  return GSDIR[clamp(Math.round(a/(Math.PI/4)),0,4)];}
 // 동작별 프레임 순서: [프레임 이름, 끝나는 시각(초)] … 마지막은 계속
 const GSSEQ={A:[['A1',.07],['A0',.2],['A2',9]],A2:[['A1',.07],['A2',.2],['A0',9]],K:[['C0',.14],['K0',.32],['C2',9]],C:[['C0',.16],['C1',.5],['C2',9]],
  H:[['H0',.1],['H1',9]],D:[['H0',.12],['D0',9]],U:[['U0',.35],['U2',.7],['U1',9]],Dh:[['Dh0',9]],J:[['J1',9]]};
 const GSST={A:.055,K:.08,C:.09,H:.08,D:.12,U:.15};
 function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy),boss=p.bst!=null,tt=Math.max(0,Number.isFinite(t)?t:0),t0=Math.max(0,Number.isFinite(T)?T:0);
- const bk=d==='N'&&!!M.L.NA,ek=d==='E'&&!!M.L.EA,px=bk?'N':ek?'E':'',pf=nm=>(px&&(M.F[px+nm]||M.F[px+nm.replace(/\d+$/,'')+'0']))||M.F[nm]||M.F[nm.replace(/\d+$/,'')+'0']||M.F.Si0||Object.values(M.F)[0],ret=v=>({v,mir,d,act:1});
+ const bk=d==='N'&&!!M.L.NA,ek=d==='E'&&!!M.L.EA,px=bk?'N':ek?'E':(M.d8&&d!=='S'&&M.L[d+'A'])?d:'',pf=nm=>(px&&(M.F[px+nm]||M.F[px+nm.replace(/\d+$/,'')+'0']))||M.F[nm]||M.F[nm.replace(/\d+$/,'')+'0']||M.F.Si0||Object.values(M.F)[0],ret=v=>({v,mir,d,act:1});
  if(act==='U'){
   if(!boss&&CH&&CH.w==='pistol'&&M.F.G0){
    if(d==='N'&&M.F.Gn0)return ret(M.F.Gn0);
@@ -6793,13 +6793,13 @@ function sdBody(S,K){const{p,o,fsx,fsy}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0)
  if(!SPR||CO||(SPT.g&&!(SPT.k>1)))return;
  // 덧그릴 자리(저해상도 칸 사각형)
  const hw=v.w*lk*sqx*.5+Math.abs(sh)*Hl+3,top=Hl*sqy+bob+3,x0=Math.floor(X-hw-v.w*lk*.1),x1=Math.ceil(X+hw+v.w*lk*.1),y0=Math.floor(Y-top),y1=Math.ceil(Y+3);
- const e={v,mir,X,Y:Y-bob,ang,sh,sqx,sqy,Hl,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=LITE?null:ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
+ const e={v,mir,X,Y:Y-bob,ang,sh,sqx,sqy,Hl,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=(LITE||(SNPX+=e.rw*e.rh)>SNMAX)?null:ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
 // 반투명 빛(요정·조명)처럼 살짝 바뀐 칸은 가림으로 안 침(큰 변화만)
 // 12/10: v=1 완전히 가림(앞 물체·글자), v=2 반투명(효과가 몸 위로 터질 때 캐릭터가 비쳐 보이게)
 function sdDiff(e,a,b,v){v=v||1;const n=e.rw*e.rh,o=e.occ;for(let i=0,p=0;i<n;i++,p+=4){const d=Math.abs(a[p]-b[p])+Math.abs(a[p+1]-b[p+1])+Math.abs(a[p+2]-b[p+2])+Math.abs(a[p+3]-b[p+3])*2;if(d>150&&o[i]!==1)o[i]=v;}}
 // 12/14 렉 완화: 프레임이 느리면(LITE) 몸을 가리는 물체 검사용 화면 읽기(getImageData)를 건너뜀
-let LITE=false;
-function sdSnap(e){return LITE?null:lctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;}
+let LITE=false,SNPX=0;const SNMAX=60000; // 12/14(9) 한 프레임에 읽는 화면 픽셀 수 상한(넘으면 가림 검사 생략)
+function sdSnap(e){return(LITE||(SNPX+=e.rw*e.rh)>SNMAX)?null:lctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;}
 function sdMark(k,v){for(const e of SDQ)if(e.ok&&e.L){if(k==='a')e.a=sdSnap(e);else if(k==='b'&&e.a){sdDiff(e,e.a,sdSnap(e),v);e.a=null;}}}
 // 화면 전체 색이 바뀌는 순간(반전·붉은 번쩍·멈춘 세계 등)은 원본 덧그리기 쉼 → 저해상도 몸이 그대로 보임
 function sdSkip(){return !!(U.imp>0||G.red>.05||G.flash>.05||(G.bu&&G.bu.des>0)||U.ca>0||(U.on&&U.post)||G.photo>.5);}
@@ -7806,7 +7806,7 @@ function startTut(){au();for(const id of['title','csel','smap','dead','clear','c
 const M3D={on:false,ok:false};
 function m3dLoad(ks){ks=ks||['ancient_m3d','bbelian_m3d'];return Promise.all(ks.map(k=>Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
- const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};})));}
+ const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};})));}
 function m3dStart(){au();const b=$('m3dBtn');b.disabled=true;b.textContent='불러오는 중';
  m3dLoad().then(()=>{GSM.ancient_m=GSM.ancient_m3d;GSM.bbelian_m=GSM.bbelian_m3d;M3D.on=true;M3D.ok=true;
   for(const id of['title','csel','smap','dead','clear','choose','shop','settings'])$(id).hidden=true;document.body.classList.remove('ovcsel');
@@ -9070,7 +9070,7 @@ function blChkFx(R,h){blSpkM();sfx('bSlam');
 function blRingFx(cx,cy,R,ga,c1,c2){gpBegin(0);ctx.globalCompositeOperation='lighter';const w=gapW(R),n=Math.max(12,Math.round(R*6));for(let i=0;i<n;i++){const a=i/n*TAU;if(ga!=null&&Math.abs(angD(ga,a))<w)continue;const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,s=.08+.06*Math.sin(T*20+i);
   ctx.fillStyle=`rgba(${i%2?c1:c2},.8)`;ctx.fillRect(x-s,y-s,s*2,s*2);}ctx.restore();}
 // 매 프레임: 프레임 시간 감시(느리면 LITE 켜고, 3초 쾌적하면 끔)
-{let em=16,ok=0,lt=performance.now();const fm=q32Frame;q32Frame=function(dt){const n=performance.now(),d=Math.min(100,n-lt);lt=n;em+=(d-em)*.08;if(!LITE&&em>24){LITE=true;ok=0;}else if(LITE){if(em<18){ok+=d;if(ok>3000)LITE=false;}else ok=0;}fm(dt);};}
+{let em=16,ok=0,lt=performance.now();const fm=q32Frame;q32Frame=function(dt){SNPX=0;const n=performance.now(),d=Math.min(100,n-lt);lt=n;em+=(d-em)*.08;if(!LITE&&em>20.5){LITE=true;ok=0;}else if(LITE){if(em<15.5){ok+=d;if(ok>4000)LITE=false;}else ok=0;}fm(dt);};}
 {const f0=q32Frame;q32Frame=function(dt){f0(dt);try{q35Tick(dt);}catch(e){}};}
 
 // 35차: 선택 창 ? 버튼(잠긴 클래스 획득 방법) · 화면 돌릴 때 스크롤 처음으로
