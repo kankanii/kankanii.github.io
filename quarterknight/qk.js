@@ -23,7 +23,7 @@ const ROT={on:0};
 const cv=document.getElementById('c'),mctx=cv.getContext('2d');
 const LC=document.createElement('canvas'),lctx=LC.getContext('2d',{willReadFrequently:true});
 const SC=document.createElement('canvas');SC.width=150;SC.height=160;const sctx=SC.getContext('2d',{willReadFrequently:true});
-const WS=.625,SAX=75,SAY=126;let ctx=lctx,SPR=false;
+let WS=.625;const SAX=75,SAY=126;let ctx=lctx,SPR=false;
 let W=0,H=0,DPR=1,ZOOM=1,PX=2,LW=200,LH=400;
 const TAU=Math.PI*2, ZU=34, GRAV=900;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1));
@@ -46,7 +46,7 @@ function vvSize(){if(ROT.chk())return[ROT.rh(),ROT.rw(),0,0];const vv=window.vis
 function unScroll(){try{if(scrollX||scrollY)scrollTo(0,0);const d=document.scrollingElement||document.documentElement;if(d.scrollTop)d.scrollTop=0;if(document.body.scrollTop)document.body.scrollTop=0;}catch(e){}}
 function resize(){unScroll();DPR=Math.min(3,window.devicePixelRatio||1);const[vw_,vh_,vl_,vt_]=vvSize();W=Math.max(1,Math.round(vw_));H=Math.max(1,Math.round(vh_));VVO.l=vl_;VVO.t=vt_;
  {const de=document.documentElement,rs=de.style;rs.setProperty('--vw',(W/100)+'px');rs.setProperty('--vh',(H/100)+'px');de.classList.toggle('lsm',W>H&&H<=600);de.classList.toggle('nar',W<=520);de.classList.toggle('wide',W/H>=.8);try{if(ROT.kc)ROT.kc();}catch(e){}}
- try{const rs=document.documentElement.style;rs.setProperty('--vt',Math.min(vt_,30)+'px');rs.setProperty('--vl',vl_+'px');cv.style.left=vl_+'px';cv.style.top=vt_+'px';cv.style.width=W+'px';cv.style.height=H+'px';}catch(e){}cv.width=Math.max(1,Math.round(W*DPR));cv.height=Math.max(1,Math.round(H*DPR));PX=Math.max(1,Math.round(Math.min(W,H*1.4)/230));LW=Math.max(1,Math.ceil(W/PX));LH=Math.max(1,Math.ceil(H/PX));LC.width=LW;LC.height=LH;ZOOM=PX*WS;G.floorDirty=true;SAFE=null;layoutBtns();}
+ try{const rs=document.documentElement.style;rs.setProperty('--vt',Math.min(vt_,30)+'px');rs.setProperty('--vl',vl_+'px');cv.style.left=vl_+'px';cv.style.top=vt_+'px';cv.style.width=W+'px';cv.style.height=H+'px';}catch(e){}cv.width=Math.max(1,Math.round(W*DPR));cv.height=Math.max(1,Math.round(H*DPR));{const PX0=Math.max(1,Math.round(Math.min(W,H*1.4)/230));let PXo=0;try{PXo=+(new URLSearchParams(location.search).get('px')||localStorage.getItem('qk.px')||0);}catch(e){}PX=PXo>=1&&PXo<PX0?Math.round(PXo):PX0;const ws=.625*PX0/PX;if(Math.abs(ws-WS)>1e-6){WS=ws;try{for(const k in SS.M)SS.M[k].cache.clear();}catch(e){}}}LW=Math.max(1,Math.ceil(W/PX));LH=Math.max(1,Math.ceil(H/PX));LC.width=LW;LC.height=LH;ZOOM=PX*WS;G.floorDirty=true;SAFE=null;layoutBtns();}
 
 // ================= 소리 (작게) =================
 let AC=null,MG=null,NB=null,muted=false,bgmOff=false;try{const v=JSON.parse(localStorage.getItem('qk.snd.v1')||'{}');muted=!!v.s;bgmOff=!!v.b;}catch(e){}
@@ -5240,7 +5240,7 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  if(act==='Au'){const rk=clamp(1-(T-(p._shotT||-9))/.09,0,1);R.jx=-mir*Math.round(rk*2);R.bend-=rk*.07;R.sqx*=1-rk*.05;R.sqy*=1+rk*.04;}
  if(act==='U'&&!p.bst&&CH&&CH.w==='pistol'&&U.gt&&U.gt.on){const gk=clamp(U.gt.kick||0,0,1.4);R.jx=-mir*Math.round(gk*2.2);R.bend-=gk*.06;R.sqx*=1-gk*.04;R.sqy*=1+gk*.03;R.bob=0;}
  if(act==='BOSS'&&(p.bst==='ult0'||p.bst==='ultW')){R.jx=Math.floor(T*26)%2?1:-1;}
- const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,sc=Math.hypot(m.a,m.b),k=44/M.H*sc/(WS*BSC),bob=R.bob*sc*.4;
+ const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,sc=Math.hypot(m.a,m.b),k=44*(WS/.625)/M.H*sc/(WS*BSC),bob=R.bob*sc*.4;
  const Hl=v.h*k,hi=SPR&&!CO&&!SPR_LO;
  if(!hi){const lc=sdLow(v,Math.round(Hl)),lk=lc.height/v.h;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(Math.round(X+(R.jx||0)),Math.round(Y-bob));ctx.imageSmoothingEnabled=false;gsRig(ctx,CO?sdTint(lc,CO,v.tint):lc,lc.width,lc.height,v.ax*lk,v.ay*lk,1,R,mir);ctx.restore();return;}
  const ext=Math.max(v.ax,v.w-v.ax)*k*1.2+Math.abs(R.bend)*v.h*k*.6+5,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.16-6),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+5);
