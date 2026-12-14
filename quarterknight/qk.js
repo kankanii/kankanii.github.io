@@ -2429,7 +2429,7 @@ function buAct(dt){const b=G.bu,e=b.e;b.t+=dt;const t=b.t;
     if(Math.random()<.7){const i=ri(0,h.n-1),a=h.a+i*TAU/h.n,r=rnd(1,10),x=e.x+Math.cos(a)*r,y=e.y+Math.sin(a)*r;if(!solid(x,y))addP({kind:'tw',x,y,z:rnd(2,20),vx:0,vy:0,vz:rnd(20,50),g:0,dur:.4,s:2,c:Math.random()<.5?'176,140,255':'230,230,255'});}}
    if(h.t>=h.dur)h.dead=true;}
   else if(h.k==='chk'){if(!h.hit&&h.t>=h.warn){h.hit=true;G.shake=Math.max(G.shake,8);sfx('bSlam');
-    if(P.z<24&&h.cells.some(c=>P.x>=c[0]&&P.x<c[0]+c[2]&&P.y>=c[1]&&P.y<c[1]+c[3]))hurtPlayer(h.dmg,P.x,P.y-1,5);
+    if(P.z<24&&h.cells.some(c=>blIn(c,P.x,P.y)))hurtPlayer(h.dmg,P.x,P.y-1,5);
     blChkFx(R,h);G.shake=Math.max(G.shake,7);}
    if(h.t>=h.warn+.45)h.dead=true;}
   else if(h.k==='kring'){h.R+=h.spd*dt;if(h.R>=h.max+.01||h.R<.5)h.dead=true;const d=Math.hypot(P.x-e.x,P.y-e.y);if(!h.hit&&Math.abs(d-h.R)<h.w*.5+P.r*.6&&P.z<9&&!inGap(h.gA,h.R,e.x,e.y)){h.hit=true;hurtPlayer(h.dmg,e.x,e.y,7);}
@@ -2760,8 +2760,8 @@ function updPlayer(dt){
  U.inA=inpA;if(p.st==='ult'){p.pose=knightPose(p);updScarf(dt);return;}
  {const fs=p.qU>0&&U.ph!=='act'&&USUM.find(q=>q.fin&&!q.fz&&q.t>.9);if(fs){p.qU=0;fs.fz=1;fs.fin(fs);}} // 31차: 소환형 필살기는 다시 누르면 마지막 폭격 후 사라짐
  if(p.qU>0&&p.cdU<=0&&(free||inRec||inWind||gC||p.st==='charge'||p.st==='auto'||p.st==='hrec'||p.st==='skc'||p.st==='kata')){if(p.st==='kata'||p.st==='skc')hsEnd();p.qU=0;startUlt();p.pose=knightPose(p);return;}
- if(p.qD>0&&p.cdD<=0&&(free||inRec||inWind||p.st==='charge'||p.st==='auto'||p.st==='hrec'||p.st==='skc'||p.st==='kata'||(p.st==='skill'&&p.t>SK.c+SK.a+.08))){startDash(inpA!=null?inpA:p.face);}
- else if((free||inRec||gC||p.st==='hrec')&&(si=p.qk.findIndex((q,i)=>i<SKL.length&&q>0&&p.cdk[i]<=0))>=0){p.qk[si]=0;p.cdk[si]=SKL[si].cd();useSkill(si,aS);}
+ if(p.qD>0&&p.cdD<=0&&!tutLkDash()&&(free||inRec||inWind||p.st==='charge'||p.st==='auto'||p.st==='hrec'||p.st==='skc'||p.st==='kata'||(p.st==='skill'&&p.t>SK.c+SK.a+.08))){startDash(inpA!=null?inpA:p.face);}
+ else if((free||inRec||gC||p.st==='hrec')&&(si=p.qk.findIndex((q,i)=>i<SKL.length&&q>0&&p.cdk[i]<=0&&!tutLk(i)))>=0){p.qk[si]=0;p.cdk[si]=SKL[si].cd();useSkill(si,aS);}
  else if(canHold){startHold(HW,aA);}
  else if(p.buf>0&&(free||gC)){startAttack(aA);}
  else if(p.buf>0&&p.st==='atk'&&inRec&&p.combo<WEP[CH.w].combo.length-1&&p.t>=c.wind+c.act+c.rec*.2){startAttack(aA);}
@@ -6793,11 +6793,13 @@ function sdBody(S,K){const{p,o,fsx,fsy}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0)
  if(!SPR||CO||(SPT.g&&!(SPT.k>1)))return;
  // 덧그릴 자리(저해상도 칸 사각형)
  const hw=v.w*lk*sqx*.5+Math.abs(sh)*Hl+3,top=Hl*sqy+bob+3,x0=Math.floor(X-hw-v.w*lk*.1),x1=Math.ceil(X+hw+v.w*lk*.1),y0=Math.floor(Y-top),y1=Math.ceil(Y+3);
- const e={v,mir,X,Y:Y-bob,ang,sh,sqx,sqy,Hl,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
+ const e={v,mir,X,Y:Y-bob,ang,sh,sqx,sqy,Hl,rx:x0,ry:y0,rw:x1-x0,rh:y1-y0,ok:1};e.s0=LITE?null:ctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;e.occ=new Uint8Array(e.rw*e.rh);SDQ.push(e);}
 // 반투명 빛(요정·조명)처럼 살짝 바뀐 칸은 가림으로 안 침(큰 변화만)
 // 12/10: v=1 완전히 가림(앞 물체·글자), v=2 반투명(효과가 몸 위로 터질 때 캐릭터가 비쳐 보이게)
 function sdDiff(e,a,b,v){v=v||1;const n=e.rw*e.rh,o=e.occ;for(let i=0,p=0;i<n;i++,p+=4){const d=Math.abs(a[p]-b[p])+Math.abs(a[p+1]-b[p+1])+Math.abs(a[p+2]-b[p+2])+Math.abs(a[p+3]-b[p+3])*2;if(d>150&&o[i]!==1)o[i]=v;}}
-function sdSnap(e){return lctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;}
+// 12/14 렉 완화: 프레임이 느리면(LITE) 몸을 가리는 물체 검사용 화면 읽기(getImageData)를 건너뜀
+let LITE=false;
+function sdSnap(e){return LITE?null:lctx.getImageData(e.rx,e.ry,e.rw,e.rh).data;}
 function sdMark(k,v){for(const e of SDQ)if(e.ok&&e.L){if(k==='a')e.a=sdSnap(e);else if(k==='b'&&e.a){sdDiff(e,e.a,sdSnap(e),v);e.a=null;}}}
 // 화면 전체 색이 바뀌는 순간(반전·붉은 번쩍·멈춘 세계 등)은 원본 덧그리기 쉼 → 저해상도 몸이 그대로 보임
 function sdSkip(){return !!(U.imp>0||G.red>.05||G.flash>.05||(G.bu&&G.bu.des>0)||U.ca>0||(U.on&&U.post)||G.photo>.5);}
@@ -7087,9 +7089,9 @@ function drawHUD(){
   if(P.st==='charge'){const b=BTN.atk,cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX)+2,g=clamp(P.t/holdCh(WEP[CH.w].hold),0,1);lctx.fillStyle=g>=1?'#ffffff':'#ffc85a';for(let a=0;a<g*TAU;a+=.7/r)lctx.fillRect(Math.round(cx+Math.sin(a)*r),Math.round(cy-Math.cos(a)*r),1,1);}
   for(const d of BDR.values()){const dx=d.x-d.x0,dy=d.y-d.y0,l=Math.hypot(dx,dy),man=d.k==='atk'?AIM.a==='man':AIM.s==='man';if(!man||l<16)continue;const b=BTN[d.k];if(!b)continue; // 27차: 직접 조준 끌기 표시
    const cx=b.x/PX,cy=b.y/PX,r=b.r/PX,ux=dx/l,uy=dy/l;lctx.fillStyle='#ffe08a';for(let j=0;j<7;j++){const q=r+3+j*2;lctx.fillRect(Math.round(cx+ux*q)-(j>4?0:1),Math.round(cy+uy*q)-(j>4?0:1),j>4?1:2,j>4?1:2);}}
-  SKL.forEach((s,i)=>{dB(BTN['s'+i],s.icon,Math.max(0,P.cdk[i]),s.cd(),false);skType(BTN['s'+i],skKind(s),i);});
+  SKL.forEach((s,i)=>{dB(BTN['s'+i],s.icon,Math.max(0,P.cdk[i]),s.cd(),false);skType(BTN['s'+i],skKind(s),i);if(tutLk(i))tutLockDraw(BTN['s'+i]);});
   skType(BTN.atk,WEP[CH.w].hold.kind==='auto'?'rep':'chg',-1);
-  dB(BTN.dash,DASH[CH.w].icon||'dash',Math.max(0,P.cdD),S.dashCd,false);
+  dB(BTN.dash,DASH[CH.w].icon||'dash',Math.max(0,P.cdD),S.dashCd,false);if(tutLkDash())tutLockDraw(BTN.dash);
   {const ur=Math.max(0,P.cdU||0),fin=USUM.some(q=>q.fin&&!q.fz&&q.t>.9);dB(BTN.ult,'ult_'+CH.w,fin?0:ur,ultCd(),U.on);if((ur<=0||fin)&&!ed){const b=BTN.ult,cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX)+1+(Math.floor(T*6)%2);pring(cx,cy,r,Math.floor(T*6)%2?'#fff0b0':'#e8bb55');}}
   if(joy&&!ed){const bx=joy.bx/PX,by=joy.by/PX,R=Math.round(50/PX);pring(bx,by,R,'#a3b1cd');const dx=joy.x-joy.bx,dy=joy.y-joy.by,l=Math.hypot(dx,dy),mm=Math.min(l,50)/(l||1);pdisc(bx+dx*mm/PX,by+dy*mm/PX,Math.round(20/PX),'#c4475f');}
  }else{
@@ -7158,6 +7160,11 @@ const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
    else b=await r.blob();VBLOB[p]=URL.createObjectURL(b);const m=p.match(/bcut_(\w+)\.mp4/);if(m)BVOK[m[1]]=1;}catch(_){}
   pr[i]=1;fin++;ui();if(fin>=L.length)end();};
  let q=0;const run=async()=>{while(q<L.length){const i=q++;await one(L[i],i);}};for(let k=0;k<4;k++)run();})();
+// 12/14 튜토리얼 비교: V1 = 제미나이 시트(기본) · V2 = 직접 도트로 그린 아우렐(rl_gs/ancient_m_v2, tools/rl_aurel_dot.py)
+let ANC0=null;
+function tutVer(v){au();if(!ANC0)ANC0=GSM.ancient_m;const go=()=>{GSM.ancient_m=v===2?GSM.ancient_m_v2:ANC0;startTut();};
+ if(v===2&&!GSM.ancient_m_v2){const b=$('tv2Btn');b.disabled=true;m3dLoad(['ancient_m_v2']).then(()=>{b.disabled=false;go();}).catch(()=>{b.disabled=false;});}else go();}
+$('tv1Btn').addEventListener('click',()=>tutVer(1));$('tv2Btn').addEventListener('click',()=>tutVer(2));
 $('m3dBtn').addEventListener('click',m3dStart);$('m3dX').addEventListener('click',()=>{location.reload();});$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
 function openCsel(){if(G.state!=='play')return;CLK=null;if(!isOpen(clsKey())){SEL.c='sword';SEL.g='m';applySel();campSwap();}G.state='csel';touchAtk=mouseAtk=false;joy=null;roles.clear();P.buf=0;P.vx=P.vy=0;sfx('uiOpen');CCAT=-1;renderChars();$('csel').hidden=false;document.body.classList.add('ovcsel');}
@@ -7695,14 +7702,15 @@ function drawFai(L){if(!FAI.on)return;const x=FAI.x,y=FAI.y;shadow(x,y,.1,FAI.z,
   R(dir>0?0:-1,-6,1,1,'#2f7fa8');R(dir>0?2:1,-6,1,1,'#2f7fa8');R(dir>0?-1:1,-5,1,1,'#ffb0c8');R(0,-12,1,2,'#fff0b0');
   if(FAI.st==='back'){R(-1,5,3,3,'#9a6f22');R(-1,5,2,2,'#e8bb55');R(-1,5,1,1,'#fff0b0');}}});}
 // --- 대사 모음 ---
+/* ===== 대사 표(LN): 키마다 [화자,대사] 목록. 빈 [] = 대사 없음. 고치려면 이 표를 수정하거나 localStorage 'qk.ln.v1' 에 {키:[[화자,대사],…]} JSON을 넣으면 덮어씀 ===== */
 const LN={
  tutIntro:[['fairy','아우렐, 정신 차려요! 저주가 성 전체로 번져요.'],['anc','…알고 있다. 오늘 밤, 벨리안을 막는다.'],['fairy','왕을… 정말 베실 거예요?'],['anc','친구였기에 내가 가야 한다.'],['fairy','그럼 몸부터 풀어요. 화면 왼쪽을 끌면 걸어요.']],
  tutAtk:[['fairy','저기! 저주에 물든 것들이에요!'],['fairy','가장 큰 버튼으로 베어요. 연달아 누르면 이어져요.']],
  tutHold:[['anc','…한때는 아르덴의 백성이었겠지.'],['fairy','이번엔 공격 버튼을 꾹 눌렀다 떼 봐요.'],['fairy','힘을 모은 일격이 나가요. 저 허수아비에!']],
- tutSkill:[['fairy','바로 그거예요!'],['fairy','둘레의 작은 버튼 셋은 기술이에요. 테두리가 저마다 달라요.'],['fairy','주황 고리 기술은 꾹 눌러 힘을 모았다가 떼면 나가요.'],['fairy','고리가 금색으로 차오를수록 세져요. 검풍을 모았다가 떼 봐요!']],
-tutRep:[['fairy','훌륭해요!'],['fairy','파란 점선 고리 기술은 누르고 있는 동안 계속 이어져요.'],['fairy','오래 누를수록 다시 쓰기까지 오래 걸려요. 성검 난무를 꾹 누르고 있어 봐요!']],
-tutTap:[['anc','…손이 기억하는군.'],['fairy','고리가 없는 기술은 누르면 바로 나가요. 함성도 질러 봐요!']],
- tutDash:[['fairy','기술은 쓰고 나면 잠깐 쉬어야 해요.'],['fairy','공격 버튼 바로 위 회피 버튼을 눌러 봐요!'],['fairy','피하는 동안엔 공격을 안 맞아요.']],
+ tutSkill:[['fairy','바로 그거예요!'],['fairy','둘레의 작은 버튼 셋은 기술이에요. 지금은 잠겨 있고, 하나씩 열어 줄게요.'],['fairy','첫 번째, 주황 고리 기술이 열렸어요. 꾹 눌러 힘을 모았다가 떼면 나가요.'],['fairy','고리가 금색으로 차오를수록 세져요. 검풍을 모았다가 떼 봐요!']],
+ tutRep:[['fairy','훌륭해요! 두 번째 기술이 열렸어요.'],['fairy','파란 점선 고리 기술은 누르고 있는 동안 계속 이어져요.'],['fairy','오래 누를수록 다시 쓰기까지 오래 걸려요. 성검 난무를 꾹 누르고 있어 봐요!']],
+ tutTap:[['anc','…손이 기억하는군.'],['fairy','마지막 세 번째 기술이 열렸어요. 고리가 없는 기술은 누르면 바로 나가요. 함성도 질러 봐요!']],
+ tutDash:[['fairy','기술은 쓰고 나면 잠깐 쉬어야 해요.'],['fairy','회피 버튼도 이제 열렸어요. 공격 버튼 바로 위예요. 눌러 봐요!'],['fairy','피하는 동안엔 공격을 안 맞아요.']],
  tutWave:[['anc','…온다. 성문을 지키던 것들이.'],['fairy','배운 대로만 하면 돼요. 조심해요!']],
  tutUlt:[['fairy','아우렐, 왕이 흔들려요! 지금이에요!'],['fairy','맨 위에 빛나는 버튼, 필살기예요! 힘을 전부 담아요!'],['anc','…벨리안. 이 일격으로 끝낸다.']],
  tutGo:[['fairy','왕좌의 방이에요. 이 아래가… 심연이에요.'],['anc','가자. 벨리안이 기다린다.']],
@@ -7710,21 +7718,21 @@ tutTap:[['anc','…손이 기억하는군.'],['fairy','고리가 없는 기술�
  tutExe:[['belian','…이 정도인가, 아우렐.'],['belian','허나 심연은 끝이 없다.'],['belian','심연이여. 일격에 삼켜라.']],
  tutDie:[['anc','큭… 역시 심연까지는… 닿지 못하는군.'],['fairy','아우렐! 안 돼요, 일어나요!'],['anc','벨리안은… 남은 빛으로 봉인한다.'],['anc','뿌리는… 다음 사람이 끊어 줄 거다.'],['anc','내 빛을… 이 땅에 묻어 다오.'],['anc','루미. 그 사람을… 부탁한다.'],['fairy','죽지 마요… 이런 데서 죽으면 안 돼요!'],['fairy','…약속할게요. 몇 년이 걸려도 기다릴게요.']],
  tutEnd:[['anc','심연까지는… 닿지 못하겠군.'],['fairy','뿌리를 못 끊으면… 봉인밖에 없어요.'],['anc','벨리안은 봉인한다. 뿌리는 다음 사람이.'],['fairy','그럼 아우렐은요…?'],['anc','내 빛은 다음 사람에게 남겨 두면 된다.'],['anc','루미. 그 사람을… 부탁한다.']],
- camp:[['fairy','…일어났어요? 다행이다.'],['p','여긴… 어디지.'],['fairy','감옥 밑 야영지예요. 저는 루미.'],['fairy','천 년 동안 잠들어 있었어요.'],['fairy','당신한테서 아우렐의 빛이 느껴져요.'],['p','아우렐? 처음 듣는 이름인데.'],['fairy','아르덴 제일의 기사요. 왕을 봉인한 사람.'],['fairy','그 봉인이 깨지고 있어요. 저주가 다시 번져요.'],['fairy','모닥불 곁에서 싸울 모습을 고를 수 있어요.'],['p','…일단 여기서 나가자.']],
- c1:[['fairy','감옥을 빠져나왔어요!'],['fairy','돌 간수가 아우렐을 기억하고 있었어요.'],['p','천 년이나 지났는데.'],['fairy','저주는 시간을 멈춰 버리거든요.']],
+ camp:[['fairy','…일어났어요? 다행이다.'],['p','여긴… 어디지.'],['fairy','감옥 밑 야영지예요. 저는 루미.'],['p','나는… 왜 여기 있지?'],['fairy','쓰러져 있는 걸 제가 데려왔어요. 천 년 만에 처음 깨어난 사람이에요.'],['fairy','아르덴이라는 나라가 있었어요. 지금은 저주가 다시 번지고 있고요.'],['fairy','모닥불 곁에서 싸울 모습을 고를 수 있어요.'],['p','…일단 여기서 나가자.']],
+ c1:[['fairy','감옥을 빠져나왔어요!'],['p','천 년이나 갇혀 있던 곳이라니.'],['fairy','저주는 시간을 멈춰 버리거든요.']],
  c2:[['fairy','성문이 열렸어요. 이제 알현실이에요.'],['p','벨리안은 어떤 왕이었지?'],['fairy','백성을 정말 아끼던 분이었어요.'],['fairy','그래서 더… 슬퍼요.']],
  c3:[['fairy','돌아왔어요! 이제 저주도 걷히겠…'],['fairy','…어? 잠깐만요. 저기, 성을 봐요.']],
  c3b:[['p','…왜 그대로지.'],['fairy','왕님은 분명 잠드셨는데… 저주가 하나도 안 걷혔어요.'],['p','왕은 그릇이었을 뿐이야. 뿌리는 따로 있어.'],['fairy','잠깐만요… 이 기운, 성에만 있는 게 아니에요.'],['fairy','회랑, 무기고… 그 너머 대륙 끝까지 퍼져 있어요.'],['p','왕 하나 쓰러뜨린다고 끝날 일이 아니었군.'],['p','좋아. 전부 끊어 낸다. 하나도 남김없이.'],['fairy','지도에 새 길이 열렸을 거예요. 가 봐요!']],
  in1:[['p','축축하고 차갑다.'],['fairy','아르덴의 지하 감옥이에요.'],['fairy','갇힌 사람들… 다 돌이 됐어요.']],
  in2:[['fairy','여긴 옛 왕실 정원이었어요.'],['p','정원치곤 가시가 많네.'],['fairy','왕비님이 아끼던 장미였는데…']],
  in3:[['fairy','알현실이에요. 벨리안 왕이 저 안에.'],['p','저주의 주인인가.'],['fairy','아니에요. 그분도 저주에 먹힌 거예요.']],
- b1:[['stone','탈옥수인가.'],['stone','이 감옥은 천 년 동안 아무도 나가지 못했다.'],['p','그럼 내가 처음이겠네.'],['stone','…그 빛. 낯이 익군. 부숴 주마.'],['fairy','저주로 움직이는 돌이에요. 조심해요!']],
- b2:[['thorn','성으로 가는 자. 장미의 거름이 되어라.'],['p','길 비켜. 위에 볼일이 있어.'],['thorn','왕께서 허락하지 않으셨다!'],['fairy','가시에 오래 붙어 있으면 안 돼요!']],
- b3:[['king','그 빛… 아우렐인가.'],['king','아니, 그 녀석이 남긴 찌꺼기로군.'],['p','당신이 벨리안.'],['king','나는 아르덴을 지키려 했을 뿐이다.'],['king','저주가 나를 영원하게 했지.'],['fairy','속지 마요! 저주가 왕을 삼킨 거예요!']],
- b1e:[['stone','…빛이… 그 빛은… 고대의…'],['p','고대의…? 아우렐 말인가.'],['fairy','다들… 아직 기억하고 있어요.']],
- b2e:[['thorn','왕께서… 기다리신다… 천 년을…'],['p','기다리게 둬. 곧 간다.'],['fairy','성문이 열려요…']],
- b3e:[['king','…드디어… 잠들 수 있겠군.'],['king','고맙다… 빛을 이은 자여.'],['fairy','…끝났어요. 정말로 끝났어요!'],['p','하아… 길었다.'],['fairy','아우렐, 보고 있어요? 왕님이 편히 잠드셨어요.'],['p','왕좌 뒤에 문이 열렸네. 저리로 나가자.'],['fairy','네! 이제 성에도 아침이 오겠죠?']],
- bR:{stone:[['stone','또 왔나. 돌무덤에 묻어 주마.'],['p','몇 번이든 부숴 줄게.']],thorn:[['thorn','장미가 네 피를 기억한다.'],['p','이번엔 다 잘라 버린다.']],king:[['king','몇 번이고 오는군. 아우렐도 그랬다.'],['p','그럼 결말도 같겠지.']]},
+ b1:[],
+ b2:[],
+ b3:[['king','또 침입자인가.'],['p','당신이 벨리안.'],['king','나는 아르덴을 지키려 했을 뿐이다.'],['king','저주가 나를 영원하게 했지.'],['fairy','속지 마요! 저주가 왕을 삼킨 거예요!']],
+ b1e:[],
+ b2e:[],
+ b3e:[['king','…드디어… 잠들 수 있겠군.'],['king','고맙다… 낯선 이여.'],['fairy','…끝났어요. 정말로 끝났어요!'],['p','하아… 길었다.'],['fairy','왕님이 편히 잠드셨어요.'],['p','왕좌 뒤에 문이 열렸네. 저리로 나가자.'],['fairy','네! 이제 성에도 아침이 오겠죠?']],
+ bR:{stone:[],thorn:[],king:[['king','몇 번이고 오는군.'],['p','결말은 같을 거야.']]},
  st:{1:['축축하고 차갑다…','쇠사슬 소리… 누가 있나?','벽 너머에서 뭔가 긁는다.','돌이 된 사람들… 표정이 그대로네.','여기서 얼마나 갇혀 있던 거지.'],2:['꽃향기… 피 냄새도 섞였어.','가시가 살아 움직인다.','새소리가 하나도 안 들려.','정원이었다고? 믿기 어렵네.','성이 저 너머에 보여.'],3:['달빛이 이상하게 차갑다.','갑옷이 혼자 움직인다고?','왕좌가 가까워진다.','이 성… 꿈에서 본 것 같아.','벽에 아르덴 문장이 남아 있네.']},
  clr:['후… 정리됐다.','다음 방으로.','숨 좀 돌리자.','아직 끝이 아니야.','조용해졌군.'],
  low:['위험해…','조금만 더 버티자.','…아직이다.'],
@@ -7781,6 +7789,10 @@ const ANC={id:'ancient',n:'고대 기사',w:'sword',rt:'근~중거리',hp:220,de
  hair:{m:Object.assign({},HC.sv,EYE.cy),f:Object.assign({},HC.sv,EYE.cy)}};
 OUTF.ancient=Object.assign({},OUTF.sword,{pal:{cape:'#2f7fa8',capeD:'#1d4a6e',lin:'#f2e7d6',trim:'#ffe08a',gem:'#8fe3ff',acc:'#8fe3ff',accD:'#4fb3d9',accL:'#e6fbff'}});
 const TUT={on:false,st:0,t:0,mv:0,sk:0,ch:0,u:0,ph:0,cg:0,rp:0,mine:[],sv:null};
+// 12/14: 튜토리얼에서 기술을 하나씩 풀어 줌 — 설명 단계(TUT.ph)의 기술만 쓸 수 있고, 회피는 설명한 뒤부터
+function tutLk(i){return TUT.on&&TUT.st<5&&(TUT.st<4||i!==(TUT.ph||0));}
+function tutLkDash(){return TUT.on&&TUT.st<5;}
+function tutLockDraw(b){const cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX);pdisc(cx,cy,r,'rgba(10,6,16,.74)');lctx.fillStyle='#c9bfe0';lctx.fillRect(cx-3,cy-1,7,5);lctx.fillStyle='#2a1e33';lctx.fillRect(cx,cy+1,1,2);lctx.fillStyle='#c9bfe0';lctx.fillRect(cx-2,cy-4,1,3);lctx.fillRect(cx+2,cy-4,1,3);lctx.fillRect(cx-1,cy-5,3,1);}
 function tutSpawn(type,n){const r=G.room;G.room=1;for(let i=0;i<n;i++){let x=P.x,y=P.y-2;for(let k=0;k<30;k++){const a=rnd(0,TAU),d=rnd(2.2,3.6),tx=P.x+Math.cos(a)*d,ty=P.y+Math.sin(a)*d;if(walkable(tx,ty,.4)){x=tx;y=ty;break;}}const e=mkEnemy(type,x,y);if(type==='dummy'){e.z=0;e.st='idle';e.face=Math.atan2(P.y-y,P.x-x);}else fxSpr('m_royal',7,x,y,2,0,1.25,.5,{gnd:1,add:1,rot:0});E.push(e);TUT.mine.push(e);}G.room=r;}
 function tutAlive(){return TUT.mine.filter(e=>!e.dead&&E.includes(e)&&e.type!=='dummy').length;}
 function startTut(){au();for(const id of['title','csel','smap','dead','clear','choose','shop','settings'])$(id).hidden=true;document.body.classList.remove('ovcsel');
@@ -7792,7 +7804,7 @@ function startTut(){au();for(const id of['title','csel','smap','dead','clear','c
 // 12/14 모델링 테스트: 블렌더 3D 모델(TripoSR 모델 → tools/rl_m3d.py 스키닝·포즈 렌더)로 만든 아우렐·벨리안 시트만 바꿔 끼움.
 // 스킬·모션·행동은 원래 게임 그대로(gsOf가 GSM.ancient_m·bbelian_m을 찾는 자리를 3D 시트로 바꿈). 체력은 줄어도 다시 차서 계속 시험 가능.
 const M3D={on:false,ok:false};
-function m3dLoad(){const ks=['ancient_m3d','bbelian_m3d'];return Promise.all(ks.map(k=>Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
+function m3dLoad(ks){ks=ks||['ancient_m3d','bbelian_m3d'];return Promise.all(ks.map(k=>Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L};})));}
 function m3dStart(){au();const b=$('m3dBtn');b.disabled=true;b.textContent='불러오는 중';
@@ -8543,10 +8555,10 @@ Object.assign(LN,{
  in5:[['fairy','쇠 냄새… 왕실 무기고예요.'],['p','불이 아직 꺼지지 않았어.'],['fairy','누군가 아직 무기를 벼리고 있어요.']],
  b4:[['guard','멈춰라. 이 너머는 폐하의 처소다.'],['p','그 폐하는 이미 잠들었어.'],['guard','거짓말… 나는 명을 받지 못했다.'],['guard','천 년째 이 문을 지키고 있다.'],['fairy','저주가 갑옷째 삼켜 버렸어요…'],['guard','물러나지 않겠다면… 베어 넘긴다.']],
  b4e:[['guard','…폐하… 문을… 지켰습니다…'],['p','이제 쉬어도 돼.'],['fairy','끝까지 충성스러운 분이었어요.']],
- b5:[['vulca','허! 그 무기… 그 빛…'],['vulca','아우렐 녀석이 쥐던 검과 닮았군.'],['p','아우렐을 알아?'],['vulca','그 녀석 검은 내가 벼렸지.'],['vulca','네 무기도 시험해 주마. 망치로!'],['fairy','불카 아저씨… 저주에 먹혔어요!']],
- b5e:[['vulca','큭… 좋은 쇠다… 아우렐…'],['vulca','다음엔… 더 좋은 걸 벼려 주마…'],['fairy','아저씨…'],['p','…무기, 잘 쓸게.']],
+ b5:[['vulca','허! 처음 보는 무기군.'],['vulca','쇠 상태를 좀 봐야겠어.'],['vulca','네 무기도 시험해 주마. 망치로!'],['fairy','불카 아저씨… 저주에 먹혔어요!']],
+ b5e:[['vulca','큭… 좋은 쇠다…'],['vulca','다음엔… 더 좋은 걸 벼려 주마…'],['fairy','아저씨…'],['p','…무기, 잘 쓸게.']],
  c4:[['fairy','근위대장님도 쉬게 됐어요.'],['p','충성도 저주가 되는구나.'],['fairy','다음은 무기고예요. 불이 꺼지지 않는 곳.']],
- c5:[['fairy','불카 아저씨가 아우렐을 기억했어요.'],['p','그 사람, 대장장이였어?'],['fairy','성 최고의 대장장이였어요.'],['fairy','다음은 별의 시계탑… 시간이 이상해요.'],['p','…가 보면 알겠지.']]});
+ c5:[['fairy','불카 아저씨는 성 최고의 대장장이였어요.'],['p','그런 사람이 저주에 먹히다니.'],['fairy','다음은 별의 시계탑… 시간이 이상해요.'],['p','…가 보면 알겠지.']]});
 Object.assign(LN.bR,{guard:[['guard','또 왔는가. 명은 바뀌지 않았다.'],['p','그럼 또 쓰러뜨릴게.']],vulca:[['vulca','왔군! 쇠는 두들길수록 단단해지지!'],['p','이번엔 내가 두들긴다.']]});
 Object.assign(LN.st,{4:['천장이 반쯤 내려앉았어.','녹슨 갑옷이 여기저기…','근위대 문장이 찢겨 있다.','먼지 사이로 빛이 새어 든다.','발소리가 울린다.'],5:['쇠 냄새가 진하다.','바닥에 쇳물이 흐른다.','망치 소리가 들린다… 어디서?','무기들이 혼자 떨린다.','덥다. 숨이 막혀.']});
 LN.tip.push('쇳물 도랑은 밟지 마요. 뜨거워요!','녹 구름 속에선 발이 무거워져요.');
@@ -9033,12 +9045,20 @@ function gapMark(x,y,R,ga,c){if(ga==null)return;const w=gapW(R);ctx.fillStyle=`r
 // 판정 순간 강하게(벨리안 필살기 체크무늬): 칸 전부 빛 + 디더로 사라짐 + 빛기둥·디더 고리·색수차
 // 12/10: 벨리안 필살기 바닥 다시 그림 — 심연 장판(바이어 디더로 차오름·1칸 행진 테두리·가시 문양) · 솟는 심연 수정 가시(복셀 스프라이트 스태킹) · 갈라진 자국(픽셀 균열+디더 잔광)
 // 12/13: 장판은 단색 반투명 + 얇은 테두리 + 끝 무렵 가시 끝만 살짝(디더 채움·행진 점·문양 뺌 — 눈 피로)
-function blCells(R){const ox=ri(0,1),oy=ri(0,1),out=[];let pin=null;for(let y0=R.y0-oy;y0<R.y1;y0+=2)for(let x0=R.x0-ox;x0<R.x1;x0+=2){const x=Math.max(x0,R.x0),y=Math.max(y0,R.y0),w=Math.min(x0+2,R.x1)-x,h=Math.min(y0+2,R.y1)-y;if(w<=.3||h<=.3)continue;const c=[x,y,w,h,ri(0,999)];if(P.x>=x&&P.x<x+w&&P.y>=y&&P.y<y+h)pin=c;if(Math.random()<.4)out.push(c);}
- if(pin&&!out.includes(pin)&&Math.random()<.6)out.push(pin);return out;}
-function blPlate(x,y,w,h,k,sd){ctx.fillStyle=`rgba(30,8,44,${.22+.3*k})`;ctx.fillRect(x,y,w,h);ctx.strokeStyle=`rgba(${BLC},${.35+.35*k})`;ctx.lineWidth=.05;ctx.strokeRect(x+.03,y+.03,w-.06,h-.06);
- if(k>.55){const a=(k-.55)/.45;ctx.fillStyle=`rgba(${BLC},${.55*a})`;for(let i=0;i<3;i++){const px=x+w*(.25+.25*i)+((sd>>i)%3-1)*.12,py=y+h*(.3+((sd>>(i+2))%3)*.18),hh=.12+.18*a;ctx.beginPath();ctx.moveTo(px-.09,py);ctx.lineTo(px,py-hh);ctx.lineTo(px+.09,py);ctx.fill();}}}
-function blScar(x,y,w,h,k,sd){const a=1-clamp(k,0,1);ctx.fillStyle=`rgba(16,4,22,${.45*a})`;ctx.fillRect(x,y,w,h);
- ctx.fillStyle=`rgba(${BLC},${.45*a})`;const cs=.2;let px=x+w/2,py=y+h/2;for(let i=0;i<3;i++){let ax=px,ay=py;const an=(sd+i*2.1)%TAU;for(let j=0;j<4;j++){ax+=Math.cos(an)*cs;ay+=Math.sin(an)*cs;if(ax<x||ay<y||ax>x+w-cs||ay>y+h-cs)break;ctx.fillRect(Math.round(ax/cs)*cs,Math.round(ay/cs)*cs,cs,cs);}}}
+// 12/14: 장판을 원형으로 — 판정도 원(반지름 BLR) · 빨간 바이어 4×4 디더로 차오르며 표시(예고는 빠르게)
+const BLR=1.7,BL4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function blCells(R){const out=[],n=Math.max(4,Math.round((R.x1-R.x0)*(R.y1-R.y0)*.4/(Math.PI*BLR*BLR)));
+ for(let i=0,tr=0;i<n&&tr<80;tr++){const cx=rnd(R.x0+BLR*.6,R.x1-BLR*.6),cy=rnd(R.y0+BLR*.6,R.y1-BLR*.6);if(out.some(c=>Math.hypot(c[0]+BLR-cx,c[1]+BLR-cy)<BLR*1.5))continue;out.push([cx-BLR,cy-BLR,BLR*2,BLR*2,ri(0,999)]);i++;}
+ if(Math.random()<.6){const cx=clamp(P.x+rnd(-.8,.8),R.x0+.5,R.x1-.5),cy=clamp(P.y+rnd(-.8,.8),R.y0+.5,R.y1-.5);out.push([cx-BLR,cy-BLR,BLR*2,BLR*2,ri(0,999)]);}
+ return out;}
+const blIn=(c,x,y)=>Math.hypot(x-(c[0]+c[2]/2),y-(c[1]+c[3]/2))<c[2]/2;
+function blPlate(x,y,w,h,k,sd){const cx=x+w/2,cy=y+h/2,r=w/2,u=.22;
+ ctx.fillStyle=`rgba(120,10,20,${.14+.2*k})`;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fill();
+ const th=k*15.5+1;ctx.fillStyle=`rgba(255,${50+60*k|0},${60+30*k|0},${.55+.3*k})`;
+ const n=Math.ceil(r/u);for(let j=-n;j<n;j++)for(let i=-n;i<n;i++){const px=cx+i*u,py=cy+j*u;if(Math.hypot(px+u/2-cx,py+u/2-cy)>r-.02)continue;if(BL4[((j&3)<<2)|(i&3)]<th)ctx.fillRect(px,py,u,u);}
+ ctx.strokeStyle=`rgba(255,${90+90*k|0},${90+60*k|0},${.7+.3*k})`;ctx.lineWidth=.1;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();}
+function blScar(x,y,w,h,k,sd){const a=1-clamp(k,0,1),cx=x+w/2,cy=y+h/2;ctx.fillStyle=`rgba(40,6,14,${.5*a})`;ctx.beginPath();ctx.arc(cx,cy,w/2,0,TAU);ctx.fill();
+ ctx.fillStyle=`rgba(255,70,80,${.5*a})`;const cs=.2;for(let i=0;i<3;i++){let ax=cx,ay=cy;const an=(sd+i*2.1)%TAU;for(let j=0;j<6;j++){ax+=Math.cos(an)*cs;ay+=Math.sin(an)*cs;if(Math.hypot(ax-cx,ay-cy)>w/2-cs)break;ctx.fillRect(Math.round(ax/cs)*cs,Math.round(ay/cs)*cs,cs,cs);}}}
 function blSpkM(){if(SS.M.blSpk)return;const mk=(id,H,R0)=>SS.make(id,9,9,H,(x,y,z,w,d,h)=>{const dx=x-4,dy=y-4,t=z/(h-1),R=R0*Math.pow(1-t,1.2)+.3,r=Math.hypot(dx,dy);if(r>R)return null;
   if(t>.84)return '#ffe2f8';const ed=r>R-1.1,lit=dx+dy<0;if(ed)return lit?((z+x)%4===0?'#ffb8ee':'#c070e8'):'#3a1a58';return lit?'#8a46c8':'#24103a';},{vs:1/12,ao:.5});
  mk('blSpk',22,3.8);mk('blSpk2',14,2.9);}
@@ -9049,7 +9069,8 @@ function blChkFx(R,h){blSpkM();sfx('bSlam');
 // 고리가 지나갈 때 빛나는 가시(벨리안 조여 드는 고리)
 function blRingFx(cx,cy,R,ga,c1,c2){gpBegin(0);ctx.globalCompositeOperation='lighter';const w=gapW(R),n=Math.max(12,Math.round(R*6));for(let i=0;i<n;i++){const a=i/n*TAU;if(ga!=null&&Math.abs(angD(ga,a))<w)continue;const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,s=.08+.06*Math.sin(T*20+i);
   ctx.fillStyle=`rgba(${i%2?c1:c2},.8)`;ctx.fillRect(x-s,y-s,s*2,s*2);}ctx.restore();}
-// 매 프레임
+// 매 프레임: 프레임 시간 감시(느리면 LITE 켜고, 3초 쾌적하면 끔)
+{let em=16,ok=0,lt=performance.now();const fm=q32Frame;q32Frame=function(dt){const n=performance.now(),d=Math.min(100,n-lt);lt=n;em+=(d-em)*.08;if(!LITE&&em>24){LITE=true;ok=0;}else if(LITE){if(em<18){ok+=d;if(ok>3000)LITE=false;}else ok=0;}fm(dt);};}
 {const f0=q32Frame;q32Frame=function(dt){f0(dt);try{q35Tick(dt);}catch(e){}};}
 
 // 35차: 선택 창 ? 버튼(잠긴 클래스 획득 방법) · 화면 돌릴 때 스크롤 처음으로
@@ -9058,7 +9079,8 @@ $('cHow').addEventListener('click',e=>{e.stopPropagation();au();const p=$('cHowP
 $('csel').addEventListener('click',e=>{if(e.target.id!=='cHow'&&!$('cHowP').contains(e.target)&&!$('cHowP').hidden){$('cHowP').hidden=true;$('cHow').setAttribute('aria-expanded','false');}});
 addEventListener('orientationchange',()=>{setTimeout(()=>{const c=document.querySelector('#csel .cright');if(c)c.scrollTop=0;const d=document.querySelector('#csel .csel');if(d)d.scrollTop=0;},300);});
 
-window.__qk={m3d:()=>m3dStart(),get M3D(){return M3D;},fxt:(...a)=>fxSpr(...a),cue:(fk,q,o)=>cueFx(fk,q,o),uBeam:(...a)=>uBeam(...a),cine3:()=>castleCine(),omap:()=>openMap(),mrev:v=>{STORY.mrev=v;},clr:v=>{STCLR=v;},BTN,hurtE:(e,d)=>hurtEnemy(e,d,1,0,0,0,0,false),talkL:l=>talk(l),gbu:()=>G.bu,texe:()=>{const e=G.boss||E.find(q=>q.type==='boss');if(e)tutExe(e);},gboss:()=>G.boss,c2t:()=>C2T,useSkill:i=>useSkill(i),startUlt:()=>startUlt(),skel:()=>SKEL,wmap:()=>MAP,skl:()=>SKL,uu:()=>U,tatk:()=>TATK,en:()=>E,pl:()=>P,ach:()=>ACH,achBump:(k,n)=>achBump(k,n),unl:()=>UNL2,belian:hp=>belianFight(hp),bu:()=>{const e=G.boss;if(e)bossUltStart(e);},tutBoss:()=>tutBoss(),pro:()=>PRO,proStart:()=>proStart(),story:()=>STORY,tut:()=>TUT,startTut:()=>startTut(),talkOn:()=>TK.on,tkNext:()=>tkNext(),fai:()=>FAI,bark:(w,t)=>bark(w,t,3,1),shopBuy:()=>shopBuy(),shSel:i=>{SHS=i;shopRender();},EE:()=>E,eb:k=>ebGain(k),ebv:k=>ebv(k),mast:()=>MST,mg:x=>mGain(x),hitE:(e,d)=>hurtEnemy(e,d,0,1,0,0,0,false),St:()=>S,GOD:()=>GOD(),TG:()=>TG,c2:()=>{C2.kit='';c2Show();},escr:()=>{const e=G.boss;if(!e)return null;const[sx,sy]=iso(e.x,e.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM,ZOOM];},openMap:()=>openMap(),wdbg:()=>{try{const c=document.createElement('canvas');c.width=c.height=100;const K={bx:50,by:50,sxp:[1,0],fsx:0,fsy:1,o:{sqy:1,bob:0},spd:0};const old=ctx;ctx=c.getContext('2d');try{drawWings(K);}finally{ctx=old;}const d=c.getContext('2d').getImageData(0,0,100,100).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return 'px '+n+' GWG '+JSON.stringify(GWG)+' GPV '+JSON.stringify(GPV&&GPV[2]);}catch(e){return 'ERR '+e.message;}},forge:()=>{openForge();},gear:(w,g)=>{GEARS.w[CH.w]=w;GEARS.g[CH.w]=g;applyGear();},get GE(){return GE;},shop:()=>{merSpawnRun();},get mer(){return G.mer;},get CG(){return CG;},setCG:v=>{CG=v;cgSave();},stageEnd:()=>stageEnd(),csel:()=>{openCsel();},bossP:p=>{const e=G.boss;if(e){killTG(e);e.hide=0;e.rtS=0;e.z=0;e.forceP=p;e.st='chase';e.cd=0;e.t=0;}},prev:(k,i)=>openSkP(k,i||0),prevClose:()=>closeSkP(),bgm:{area:(k,i)=>bgmArea(k,i),chain:()=>bgmChain(BGM.n),play:n=>playBgm(n)},vxAlias:(k,v)=>{VXA[k]=v;},gsAlias:(k,v)=>{GSM[k]=GSM[v];},gsm:()=>GSM,vxm:()=>VXM,headPv:(id,g)=>{SEL.c=id;SEL.g=g;applySel();const n=Math.ceil(HR*2.9)|1,c2=document.createElement('canvas');c2.width=n*9;c2.height=n;const x2=c2.getContext('2d'),pv=ctx;ctx=x2;try{for(let i=0;i<9;i++){const a=i*Math.PI/8;ctx.setTransform(1,0,0,1,0,0);drawHead(n/2+i*n,n/2-6.4+HR*.95,Math.sin(a),Math.cos(a),PK,g);}}finally{ctx=pv;}return c2.toDataURL();},clean:v=>{CLEAN=v;},setHR:(r,b,e)=>{HR=r;if(b)BSC=b;if(e)EYA=e;for(const k in HMAP)delete HMAP[k];},stage:n=>{STCLR=n;try{localStorage.setItem('qk.stage.v1',String(n));}catch(e){}},PRV,MAP,get bi(){return G.bi;},bossPat:p=>{const e=G.boss;if(e){e.lastP='';e.st=p;e.t=0;}},ss:SS,SB,BGM,SEL,BTN,applySel,CHAR,SKD,get CH(){return CH;},pick:(id,g)=>{SEL.c=id;if(g)SEL.g=g;applySel();},hurt:(d,x,y)=>hurtPlayer(d,x,y),get map(){return G.map;},get U(){return U;},scr:()=>{const[sx,sy]=iso(P.x,P.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM];},G,get P(){return P;},get E(){return E;},get FX(){return FX;},get B(){return B;},kdb:(e,k,v)=>dbf(e,k,v),get S(){return S;},start:()=>$('startBtn').click(),room:n=>{G.room=n;newRoom();},lay:(l,sec,cache)=>{G.forceLay=l||null;G.forceSec=sec||null;G.forceCache=!!cache;},crack:()=>{const m=G.map;if(m.sec&&!m.sec.open){m.sec.crack.hp=1;m.sec.crack.cool=0;crackHit();}},get LOOT(){return LOOT;},ITEM,get IA(){return IA;},give:id=>gainItem(id||itemRoll()),scroll:()=>gainScroll(),drop:()=>dropItem(P.x+1,P.y),codex:openCodex,get IU(){return IU;},get ISN(){return ISN;},get IBAN(){return IBAN;},ban:id=>itemBanToggle(id),itemRoll:()=>itemRoll(),spawn:(t)=>{const e=mkEnemy(t,P.x+2,P.y-2);e.z=0;e.st='chase';E.push(e);return e;},setItems:ids=>{for(const id of [...S.items])itemDrop(id);ids.forEach(id=>itemAdd(id));},XFX,get TXT(){return TXT;},itemOk:id=>itemOk(ITEMI[id])};
+try{Object.assign(LN,JSON.parse(localStorage.getItem('qk.ln.v1')||'{}'));}catch(e){}
+window.__qk={tutVer:v=>tutVer(v),itemIds:()=>ITEM.filter(i=>!i.ch).map(i=>i.id),m3d:()=>m3dStart(),get M3D(){return M3D;},fxt:(...a)=>fxSpr(...a),cue:(fk,q,o)=>cueFx(fk,q,o),uBeam:(...a)=>uBeam(...a),cine3:()=>castleCine(),omap:()=>openMap(),mrev:v=>{STORY.mrev=v;},clr:v=>{STCLR=v;},BTN,hurtE:(e,d)=>hurtEnemy(e,d,1,0,0,0,0,false),talkL:l=>talk(l),gbu:()=>G.bu,texe:()=>{const e=G.boss||E.find(q=>q.type==='boss');if(e)tutExe(e);},gboss:()=>G.boss,c2t:()=>C2T,useSkill:i=>useSkill(i),startUlt:()=>startUlt(),skel:()=>SKEL,wmap:()=>MAP,skl:()=>SKL,uu:()=>U,tatk:()=>TATK,en:()=>E,pl:()=>P,ach:()=>ACH,achBump:(k,n)=>achBump(k,n),unl:()=>UNL2,belian:hp=>belianFight(hp),bu:()=>{const e=G.boss;if(e)bossUltStart(e);},tutBoss:()=>tutBoss(),pro:()=>PRO,proStart:()=>proStart(),story:()=>STORY,tut:()=>TUT,startTut:()=>startTut(),talkOn:()=>TK.on,tkNext:()=>tkNext(),fai:()=>FAI,bark:(w,t)=>bark(w,t,3,1),shopBuy:()=>shopBuy(),shSel:i=>{SHS=i;shopRender();},EE:()=>E,eb:k=>ebGain(k),ebv:k=>ebv(k),mast:()=>MST,mg:x=>mGain(x),hitE:(e,d)=>hurtEnemy(e,d,0,1,0,0,0,false),St:()=>S,GOD:()=>GOD(),TG:()=>TG,c2:()=>{C2.kit='';c2Show();},escr:()=>{const e=G.boss;if(!e)return null;const[sx,sy]=iso(e.x,e.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM,ZOOM];},openMap:()=>openMap(),wdbg:()=>{try{const c=document.createElement('canvas');c.width=c.height=100;const K={bx:50,by:50,sxp:[1,0],fsx:0,fsy:1,o:{sqy:1,bob:0},spd:0};const old=ctx;ctx=c.getContext('2d');try{drawWings(K);}finally{ctx=old;}const d=c.getContext('2d').getImageData(0,0,100,100).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return 'px '+n+' GWG '+JSON.stringify(GWG)+' GPV '+JSON.stringify(GPV&&GPV[2]);}catch(e){return 'ERR '+e.message;}},forge:()=>{openForge();},gear:(w,g)=>{GEARS.w[CH.w]=w;GEARS.g[CH.w]=g;applyGear();},get GE(){return GE;},shop:()=>{merSpawnRun();},get mer(){return G.mer;},get CG(){return CG;},setCG:v=>{CG=v;cgSave();},stageEnd:()=>stageEnd(),csel:()=>{openCsel();},bossP:p=>{const e=G.boss;if(e){killTG(e);e.hide=0;e.rtS=0;e.z=0;e.forceP=p;e.st='chase';e.cd=0;e.t=0;}},prev:(k,i)=>openSkP(k,i||0),prevClose:()=>closeSkP(),bgm:{area:(k,i)=>bgmArea(k,i),chain:()=>bgmChain(BGM.n),play:n=>playBgm(n)},vxAlias:(k,v)=>{VXA[k]=v;},gsAlias:(k,v)=>{GSM[k]=GSM[v];},gsm:()=>GSM,vxm:()=>VXM,headPv:(id,g)=>{SEL.c=id;SEL.g=g;applySel();const n=Math.ceil(HR*2.9)|1,c2=document.createElement('canvas');c2.width=n*9;c2.height=n;const x2=c2.getContext('2d'),pv=ctx;ctx=x2;try{for(let i=0;i<9;i++){const a=i*Math.PI/8;ctx.setTransform(1,0,0,1,0,0);drawHead(n/2+i*n,n/2-6.4+HR*.95,Math.sin(a),Math.cos(a),PK,g);}}finally{ctx=pv;}return c2.toDataURL();},clean:v=>{CLEAN=v;},setHR:(r,b,e)=>{HR=r;if(b)BSC=b;if(e)EYA=e;for(const k in HMAP)delete HMAP[k];},stage:n=>{STCLR=n;try{localStorage.setItem('qk.stage.v1',String(n));}catch(e){}},PRV,MAP,get bi(){return G.bi;},bossPat:p=>{const e=G.boss;if(e){e.lastP='';e.st=p;e.t=0;}},ss:SS,SB,BGM,SEL,BTN,applySel,CHAR,SKD,get CH(){return CH;},pick:(id,g)=>{SEL.c=id;if(g)SEL.g=g;applySel();},hurt:(d,x,y)=>hurtPlayer(d,x,y),get map(){return G.map;},get U(){return U;},scr:()=>{const[sx,sy]=iso(P.x,P.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM];},G,get P(){return P;},get E(){return E;},get FX(){return FX;},get B(){return B;},kdb:(e,k,v)=>dbf(e,k,v),get S(){return S;},start:()=>$('startBtn').click(),room:n=>{G.room=n;newRoom();},lay:(l,sec,cache)=>{G.forceLay=l||null;G.forceSec=sec||null;G.forceCache=!!cache;},crack:()=>{const m=G.map;if(m.sec&&!m.sec.open){m.sec.crack.hp=1;m.sec.crack.cool=0;crackHit();}},get LOOT(){return LOOT;},ITEM,get IA(){return IA;},give:id=>gainItem(id||itemRoll()),scroll:()=>gainScroll(),drop:()=>dropItem(P.x+1,P.y),codex:openCodex,get IU(){return IU;},get ISN(){return ISN;},get IBAN(){return IBAN;},ban:id=>itemBanToggle(id),itemRoll:()=>itemRoll(),spawn:(t)=>{const e=mkEnemy(t,P.x+2,P.y-2);e.z=0;e.st='chase';E.push(e);return e;},setItems:ids=>{for(const id of [...S.items])itemDrop(id);ids.forEach(id=>itemAdd(id));},XFX,get TXT(){return TXT;},itemOk:id=>itemOk(ITEMI[id])};
 Object.assign(window.__qk,{beh:(e,k,pk)=>{e.bh=k;e.pk=pk||'poison';e.bcd=0;return e;},trapAt:(k,x,y)=>{const q={x,y,k,ri:0,st:0,t:0,cd:0,seed:1};G.map.trap.push(q);return q;},wamb:()=>G.map.wamb,traps:()=>G.map.trap,q35Room:()=>q35Room(),wallBurst:a=>wallBurst(a),mkE:(t,x,y)=>{const e=mkEnemy(t,x,y);e.z=0;e.st='chase';E.push(e);return e;},pull:()=>P.pull,BU:()=>G.bu});
 // ===================== 36차: 긴 스테이지 · 트랩 방 · 성소 · 저주의 방 · 저주/신성 수치 · 엔딩 분기 =====================
 // 스테이지 = RPS방(1 전투 … 마지막 보스). 스테이지 첫 방에서 방 계획(G.plan)을 짬: 트랩 방 1 · 성소/저주의 방 1~2 · 나머지 전투, 상인 최대 2번
@@ -9077,15 +9099,15 @@ function krsAdd(v,x,y){const o=KRS;KRS=clamp(KRS+v,-100,100);try{localStorage.se
  if(o>-K_END&&KRS<=-K_END&&!f36('holy'))sq(1.2,()=>talk(LN36.holy,()=>f36Set('holy')));}
 const LN36={
  trap:[['fairy','몬스터는 없는데… 바닥이 수상해요.'],['fairy','함정이에요! 잘 보고 지나가요.'],['p','끝에 상자가 보이는군.']],
- sanct:[['fairy','여긴 성소예요. 저주가 안 닿았어요.'],['fairy','아우렐이 남긴 빛이 아직 있어요.'],['fairy','아무 대가 없이 줄 거예요. 받아요!']],
+ sanct:[['fairy','여긴 성소예요. 저주가 안 닿았어요.'],['fairy','오래된 기도가 아직 남아 있어요.'],['fairy','아무 대가 없이 줄 거예요. 받아요!']],
  curseIn:[['fairy','잠깐! 저 제단… 저주가 고여 있어요.'],['fairy','손을 대면 저주를 받는 대신 물건을 줘요.'],['fairy','저주가 깃든 물건이라 힘이 훨씬 세요.'],['fairy','근데 저주가 쌓이면… 당신도 물들어요.'],['p','…어떻게 할지는 내가 정하지.']],
  curseGot:[['fairy','…저주가 스며들었어요. 괜찮아요?'],['p','괜찮아. 대신 이건 꽤 쓸 만하겠어.']],
  fcHi:[['fairy','저기요, 잠깐만요!']],
  fcIntro:[['fairy','당신이 고르는 대로 빛이나 저주가 쌓여요.'],['fairy','어느 쪽이 옳은지는… 저도 몰라요.']],
  bossIntro:[['fairy','잠깐만요! 아직 저주가 남아 있어요.'],['fairy','소멸시키면 남은 힘을 거둘 수 있어요.'],['fairy','대신 그 저주는 당신에게 스며들어요.'],['fairy','정화하면… 저주 없이 잠들 수 있고요.'],['p','…어느 쪽이든, 내가 정한다.']],
  high:[['fairy','요즘 당신 빛이… 조금 탁해졌어요.'],['fairy','이대로 저주가 더 쌓이면…'],['p','걱정 마. 아직은 나야.']],
- holy:[['fairy','당신 곁에 있으면 따뜻해요.'],['fairy','꼭 아우렐이랑 있을 때 같아요.']],
- end_dawn:[['fairy','저주가… 옅어지고 있어요!'],['p','…빛이 돌아온다.'],['fairy','아우렐, 보고 있어요? 해냈어요!']],
+ holy:[['fairy','당신 곁에 있으면 따뜻해요.'],['fairy','오래 알던 사람이랑 있는 것 같아요.']],
+ end_dawn:[['fairy','저주가… 옅어지고 있어요!'],['p','…빛이 돌아온다.'],['fairy','보고 있어요? 해냈어요!']],
  end_curse:[['fairy','…저기요, 괜찮아요? 눈빛이 달라요.'],['p','괜찮아. 힘이 넘칠 뿐이야.'],['fairy','그 힘… 저주예요. 돌아와요, 제발.'],['p','…루미. 이제 이 성은 내 거야.']]};
 // 요정 선택지(스테이지마다 전투 방 하나를 정리한 뒤): l 상황 · h 신성 쪽 · c 저주 쪽 · hr/cr 고른 뒤 한마디
 const FCS=[
@@ -9399,6 +9421,11 @@ Object.assign(window.__qk,{k36:()=>({KRS,plan:G.plan,fcR:G.fcR,kind:G.map&&G.map
 #swap .panel{gap:10px}#swap .swl{font:700 12px var(--px);color:var(--lav);letter-spacing:.06em;align-self:center}
 #swap .card.icard.nw{box-shadow:var(--pxo),inset 0 0 0 2px #7dffa8}#swap .card.icard .k.rp{background:#e0475f;color:#fff;box-shadow:inset 0 -2px 0 #8a1f33}
 #swap .swx{min-height:44px}
+#swap .cards{display:block;width:100%}#swap .swrow{display:flex;gap:12px;width:100%;align-items:flex-start;justify-content:center}
+#swap .swg{display:flex;flex-direction:column;gap:6px;min-width:0}#swap .swg.n{flex:0 0 30%}#swap .swg.w{flex:1 1 0}
+#swap .swc{display:flex;gap:8px;align-items:stretch}#swap .swc .card{flex:1 1 0;min-width:0;width:auto}#swap .swg.n .card{width:100%;flex:none;min-height:104px}#swap .swc .card{min-height:104px}#swap .swc .card .t{padding-right:46px}
+#swap .card.icard{min-height:0;height:auto}#swap .card.icard .d{overflow-wrap:anywhere;word-break:keep-all}
+@media (max-width:640px) and (orientation:portrait){#swap .swrow{flex-direction:column}#swap .swg.n{flex:none;width:100%}#swap .swc{flex-direction:column}}
 #hudP.tap{pointer-events:auto;cursor:pointer}
 #stP{z-index:8;background:rgba(14,8,20,.94)}#stP .panel{gap:10px;width:min(100%,400px)}
 #stP .sth{display:flex;align-items:center;gap:10px;align-self:stretch}#stP .sth img{width:52px;height:52px;box-shadow:inset 0 0 0 2px var(--gold);background:#2a1a24}
@@ -9421,11 +9448,12 @@ function itCard(x,am,tag,cls){const it=ITEMI[x],b=document.createElement('button
 openSwap=function(id){G.state='swap';touchAtk=mouseAtk=false;joy=null;roles.clear();if(P){P.vx=P.vy=0;}sfx('uiOpen');const box=$('swCards');box.innerHTML='';
  const pnl=$('swap').querySelector('.panel');pnl.querySelector('.kh').textContent='아이템 교체';pnl.querySelector('.stat').textContent='칸이 가득 찼어요';
  let done=false;const fin=()=>{done=true;sfx('uiDrop');$('swap').hidden=true;G.state='play';};
- const lab=s=>{const d=document.createElement('div');d.className='swl';d.textContent=s;box.appendChild(d);};
- const amN=S.ampP&&S.ampP.id===id?S.ampP.m:0;lab('새 아이템');const nb=itCard(id,amN,'NEW','nw');nb.style.cursor='default';box.appendChild(nb);
- lab('착용 중 · 바꿀 아이템을 고르세요');
+ const row=document.createElement('div');row.className='swrow';box.appendChild(row);
+ const grp=(c,t)=>{const g=document.createElement('div');g.className='swg '+c;const d=document.createElement('div');d.className='swl';d.textContent=t;g.appendChild(d);row.appendChild(g);return g;};
+ const amN=S.ampP&&S.ampP.id===id?S.ampP.m:0;const gn=grp('n','새 아이템');const nb=itCard(id,amN,'NEW','nw');nb.style.cursor='default';gn.appendChild(nb);
+ const gw=grp('w','착용 중 · 바꿀 아이템을 고르세요');const gc=document.createElement('div');gc.className='swc';gw.appendChild(gc);
  for(const x of S.items.slice()){const b=itCard(x,S.amp&&S.amp[x],'교체');const go=e=>{if(e)e.preventDefault();if(done)return;au();itemDrop(x);itemAdd(id);itemToast(ITEMI[id],'ITEM');fin();};
-  b.addEventListener('click',go);box.appendChild(b);}
+  b.addEventListener('click',go);gc.appendChild(b);}
  const k=document.createElement('button');k.type='button';k.className='btn k sub swx';k.textContent='새 아이템 버리기';k.addEventListener('click',()=>{if(done)return;au();S.ampP=null;fin();});box.appendChild(k);
  $('swap').hidden=false;};
 // 상태 창: 왼쪽 위 초상화를 누르면(게임 멈춤)
