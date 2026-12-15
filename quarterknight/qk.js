@@ -9438,7 +9438,19 @@ Object.assign(window.__qk,{k36:()=>({KRS,plan:G.plan,fcR:G.fcR,kind:G.map&&G.map
 #stP .stk .kl{display:flex;justify-content:space-between;font:700 11px var(--px);color:var(--lav)}#stP .stk b{font:700 13px var(--px)}
 #stP .sti{align-self:stretch;display:flex;flex-direction:column;gap:6px}#stP .sti .card.icard{width:100%;min-height:62px;cursor:default}
 #stP .sti .emp{font:700 12px var(--px);color:#6a6488;text-align:center;padding:10px;box-shadow:inset 0 0 0 1px #4a4462}
-#stP h3{font:700 12px var(--px);color:var(--gold);letter-spacing:.1em;margin:4px 0 0;align-self:flex-start}`;document.head.appendChild(st);
+#stP h3{font:700 12px var(--px);color:var(--gold);letter-spacing:.1em;margin:4px 0 0;align-self:flex-start}
+#stP .sth>div{text-align:left;min-width:0;flex:1}#stP .sth b{display:block;font-size:16px;white-space:nowrap}#stP .sth span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stP .stg{column-gap:22px;box-sizing:border-box;min-width:0}#stP .stg div{gap:8px;min-width:0;white-space:nowrap;font-size:11px;letter-spacing:0}#stP .stg div i{flex:none}
+#stP .stk,#stP .sti,#stP .stg{box-sizing:border-box}#stP .stk .kl{gap:6px;white-space:nowrap;font-size:10.5px}#stP .stk .kl b{font-size:12px}
+#stP .sti .card.icard{box-sizing:border-box;flex:none}#stP .sti .card.icard *{min-width:0;overflow-wrap:anywhere}
+#stP h3{padding:0 2px;white-space:nowrap}
+#stP .panel{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding-bottom:6px}
+#stP .stg{align-content:start;align-self:start!important}#stP .panel{grid-auto-rows:min-content}
+#stP .sti .card.icard{min-height:0!important;height:auto;padding:5px 8px!important;gap:8px;align-items:center}
+#stP .sti .card.icard canvas,#stP .sti .card.icard img{flex:none;width:32px;height:32px}
+#stP .sti .card.icard>div{gap:1px;flex:1;min-width:0;text-align:left}
+#stP .sti .card.icard>div>*{font-size:11px!important;line-height:1.25!important;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#stP .sti .card.icard>div>*:first-child{font-size:12px!important}`;document.head.appendChild(st);
  const ov=document.createElement('div');ov.className='ov';ov.id='stP';ov.hidden=true;ov.innerHTML='<div class="panel"><div class="sth"><img id="stImg" alt=""><div><b id="stNm"></b><span id="stSub"></span></div></div><div class="stg" id="stG"></div><h3>신성 · 저주</h3><div class="stk" id="stK"></div><h3>착용 아이템</h3><div class="sti" id="stI"></div><button class="btn k" type="button" id="stX">닫기</button></div>';
  document.body.appendChild(ov);})();
 function itCard(x,am,tag,cls){const it=ITEMI[x],b=document.createElement('button');b.type='button';b.className='card icard'+(am?' cu':'')+(cls?' '+cls:'');b.appendChild(icEl(am?{ic:icC(x)}:it,1));
