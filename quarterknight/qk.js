@@ -3222,6 +3222,12 @@ function updProj(dt){
  }
  B=B.filter(b=>b.life>0);
 }
+// 12/15(27) 대화 중에도 세상은 움직임(일시정지 아님): 시간·횃불·맵 분위기 효과·입자는 흐르고, 전투 판정·예약 동작·적 행동은 멈춤
+let TALKA=0;function talkAmb(dt){const m=G.map;if(!m)return;T+=dt;for(const t of m.torches)t.f+=dt;try{decorTick(dt);mapAmbTick(dt);}catch(e){}
+ if(m.camp&&m.photo&&Math.random()<dt*9)addP({kind:'mote',x:15.5+rnd(-.25,.25),y:5.7+rnd(-.15,.15),z:rnd(14,24),vx:rnd(-.3,.3),vy:0,vz:rnd(30,70),g:-10,dur:rnd(.8,1.4),s:rnd(1.5,2.6),c:Math.random()<.5?'255,200,110':'255,150,80'});
+ if(P&&P.st==='run')P.st='idle';TALKA=1;try{updFX(dt);}finally{TALKA=0;}}
+// 맵 분위기 효과 자리(예정): 가만히 있을 때 벽 금·부서진 파편이 바닥으로 흘러내림, 물 흐름, 바람, 불타는 맵 — m.ambK 종류별로 여기서 입자를 냄(대화 중에도 돎)
+function mapAmbTick(dt){const m=G.map;if(!m||!m.ambK)return;}
 function updFX(dt){
  if(G.map)for(const q of G.map.props)if(q.hitT>0)q.hitT-=dt;
  for(const f of FX){f.t+=dt;
@@ -3234,10 +3240,10 @@ function updFX(dt){
     if(f.over){const e=lerp(f.e0,f.e1,h),hr=Math.cos(e)*f.R*rnd(.75,1);x=f.x+Math.cos(f.face)*hr;y=f.y+Math.sin(f.face)*hr;z=f.z+Math.sin(e)*f.R*ZU;}
     else{const a=f.face+lerp(f.h0,f.h1,h),r=f.R*rnd(.7,1);x=f.x+Math.cos(a)*r;y=f.y+Math.sin(a)*r;z=f.z+lerp(f.e0||0,f.e1||0,h)*10;}
     if(CH&&Math.random()<.35)kParts(x,y,z,1,null,null,.4);else addP({kind:'tw',x,y,z,vx:0,vy:0,vz:rnd(10,30),g:0,dur:rnd(.25,.4),s:rnd(2.5,4),c:CH?(Math.random()<.5?KF().a:KF().b):f.col});}}
-  else if(f.k==='delay'&&!f.fired&&f.t>=f.dur){f.fired=true;f.f();}
+  else if(f.k==='delay'&&!f.fired&&f.t>=f.dur){if(TALKA){f.t=f.dur;continue;}f.fired=true;f.f();}
  }
  FX=FX.filter(f=>f.live?f.live():f.t<f.dur+(f.k==='slash'?.2:0));
- for(const g of TG){g.t+=dt;if(g.own){g.x=g.own.x;g.y=g.own.y;}if(g.done&&g.t>=g.dur&&!g.fired){g.fired=true;g.done();}}
+ if(!TALKA)for(const g of TG){g.t+=dt;if(g.own){g.x=g.own.x;g.y=g.own.y;}if(g.done&&g.t>=g.dur&&!g.fired){g.fired=true;g.done();}}
  TG=TG.filter(g=>!g.dead&&g.t<g.dur+(g.type==='spawn'?0:.06)&&!(g.own&&g.own.dead));
  for(const t of TXT)t.t+=dt;TXT=TXT.filter(t=>t.t<t.dur);
  for(const g of GH)g.t+=dt;GH=GH.filter(g=>g.t<g.dur);
@@ -7596,6 +7602,7 @@ function frame1(now){{const[a_,b_,c_,d_]=vvSize();if(Math.abs(a_-W)>1||Math.abs(
  const hv=!(G.photo>.5)&&!['title','prev','csel','smap','forge','codex','shop','choose','clear','dead','stat','swap'].includes(G.state)&&!(G.state==='edit'&&prevState==='title')&&!(G.state==='settings'&&prevState==='title');if(hudShown!==hv){hudShown=hv;$('hudP').hidden=!hv;}
  bgfxOn();titleFx(dt);q32Frame(dt);proFrame(dt);
  if(G.banner&&G.state==='play')G.banner.t+=dt;
+ if(G.map&&G.state==='talk'&&!G.frz)talkAmb(dt);
  if(G.map&&(G.state==='play'||G.state==='dead'||G.state==='prev')){
   G.shake=Math.max(0,G.shake-dt*40);G.red=Math.max(0,G.red-dt*1.6);G.flash=Math.max(0,G.flash-dt*2.4);
   if(G.tsT>0){G.tsT-=dt;if(G.tsT<=0)G.ts=1;}
@@ -7708,9 +7715,15 @@ function tkFlDraw(){const c=$('tkFl'),a=tkAnchor(TK.w),k=Math.max(2,PX),w=Math.c
  const R=Math.hypot(w,h),r0=Math.min(w,h)*(TK.tone==='S'?.2:.26);g.fillStyle='rgba(255,250,240,.9)';
  for(let i=0;i<70;i++){const t=Math.random()*Math.PI*2,dw=.006+Math.random()*.016,r1=r0*(1+Math.random()*.7);g.beginPath();g.moveTo(cx+Math.cos(t)*r1,cy+Math.sin(t)*r1);g.lineTo(cx+Math.cos(t-dw)*R,cy+Math.sin(t-dw)*R);g.lineTo(cx+Math.cos(t+dw)*R,cy+Math.sin(t+dw)*R);g.closePath();g.fill();}
  g.fillStyle='rgba(20,10,30,.55)';for(let i=0;i<26;i++){const t=Math.random()*Math.PI*2,dw=.004+Math.random()*.008,r1=r0*(1.3+Math.random()*.8);g.beginPath();g.moveTo(cx+Math.cos(t)*r1,cy+Math.sin(t)*r1);g.lineTo(cx+Math.cos(t-dw)*R,cy+Math.sin(t-dw)*R);g.lineTo(cx+Math.cos(t+dw)*R,cy+Math.sin(t+dw)*R);g.closePath();g.fill();}}
+// 12/15(27) 대사 타이핑 소리: 레트로 '뚜뚜' (네모파 짧은 음, 두 글자마다, 공백·문장부호에선 쉼). 화자마다 높이 다르게, 작게
+const TKV={fairy:[980,.9],p:[560,1],anc:[470,1],king:[300,1.1],belian:[240,1.15],mer:[640,1]};
+function tkBlip(c,i){if(!AC||muted||!c||/[\s.,…!?~·\-]/.test(c))return;const t=AC.currentTime;if(TK.blT&&t-TK.blT<.045)return;if(TK.tone!=='.'&&TK.tone!=='w'&&(i%2))return;TK.blT=t;
+ const v=TKV[TK.w]||(TK.w&&TK.w!=='p'?[330,1.05]:TKV.p),tn=TK.tone;let f=v[0]*(1+((c.charCodeAt(0)*7)%5-2)*.025);
+ if(tn==='f')f*=.8+Math.random()*.45;else if(tn==='w')f*=1.25;else if(tn==='s'||tn==='S')f*=1.08;else if(tn==='?')f*=1+(i%3)*.06;
+ const g=(tn==='w'?.018:tn==='s'||tn==='S'?.042:.03),d=tn==='.'?.07:.042;ton(t,d,'square',f,f*(tn==='f'?.86:.98),g);}
 function tkTick(dt){if(!TK.on){if(TK.zm!==1)tkZoomOff();return;}
  if(G.state==='talk'){G.shake=Math.max(0,G.shake-dt*40);G.flash=Math.max(0,G.flash-dt*2.4);}
- if(TK.ch<TK.full.length){const n0=Math.floor(TK.ch);TK.ch=Math.min(TK.full.length,TK.ch+dt*(TK.tone==='.'?7:TK.tone==='w'?24:TK.tone==='f'?16:TK.tone==='s'||TK.tone==='S'?52:34));const n1=Math.floor(TK.ch);if(n1!==n0)$('tkT').textContent=TK.full.slice(0,n1);if(TK.ch>=TK.full.length)$('tkM').hidden=false;}
+ if(TK.ch<TK.full.length){const n0=Math.floor(TK.ch);TK.ch=Math.min(TK.full.length,TK.ch+dt*(TK.tone==='.'?7:TK.tone==='w'?24:TK.tone==='f'?16:TK.tone==='s'||TK.tone==='S'?52:34));const n1=Math.floor(TK.ch);if(n1!==n0){$('tkT').textContent=TK.full.slice(0,n1);for(let i=n0;i<n1;i++)tkBlip(TK.full[i],i);}if(TK.ch>=TK.full.length)$('tkM').hidden=false;}
  // 카메라 확대(대상 중심) + 확대하는 순간만 흐림(모션 블러 느낌)
  const a=tkAnchor(TK.w);if(a&&TK.zt>1){const[lx,ly]=w2l(a.x,a.y,(a.z+a.b)/2);TK.ox=lx*PX+VVO.l;TK.oy=ly*PX+VVO.t;}
  if(TK.zh>0){TK.zh-=dt;if(TK.zh<=0)TK.zt=1;}if(TK.sj>0)TK.sj=Math.max(0,TK.sj-dt*14);
@@ -7732,7 +7745,7 @@ function bubTick(dt){if(bubCd>0)bubCd-=dt;for(const k in BUB){const b=BUB[k];b.t
 const FAI={on:false,x:0,y:0,z:40,st:'idle',l:null,v:0,cd:2,t:0};
 function faiOk(){return !!(G.map&&!G.map.prev&&P&&(STORY.tut||TUT.on)&&G.state!=='title'&&G.state!=='prev'&&!(G.photo>.5)&&!G.frz);}
 function faiTick(dt){const ok=faiOk();if(ok&&!FAI.on){FAI.on=true;FAI.x=P.x-.5;FAI.y=P.y+.2;FAI.z=46;FAI.st='idle';FAI.l=null;FAI.v=0;}if(!ok){FAI.on=false;return;}
- const run=G.state==='play';if(!run)return;FAI.t+=dt;if(FAI.cd>0)FAI.cd-=dt;const fc=P.face||0;
+ const run=G.state==='play';if(!run){if(G.state==='talk'){FAI.t+=dt;FAI.z+=((54+Math.sin(FAI.t*3.2)*5)-FAI.z)*(1-Math.exp(-dt*4.5));}return;}FAI.t+=dt;if(FAI.cd>0)FAI.cd-=dt;const fc=P.face||0;
  if(FAI.st==='idle'){const tx=P.x-Math.cos(fc)*.4+Math.sin(fc)*.62,ty=P.y-Math.sin(fc)*.4-Math.cos(fc)*.62,k=1-Math.exp(-dt*4.5);FAI.x+=(tx-FAI.x)*k;FAI.y+=(ty-FAI.y)*k;FAI.z+=((54+Math.sin(FAI.t*3.2)*5)-FAI.z)*k;
   if(Math.hypot(P.x-FAI.x,P.y-FAI.y)>4){FAI.x=P.x;FAI.y=P.y;}
   if(!G.map.camp&&FAI.cd<=0&&P.st!=='dead'){FAI.cd=1.1;const c=LOOT.filter(l=>l.k==='gold'&&!l.got&&!l.fai&&l.z<=0&&l.t>.9&&Math.hypot(l.x-P.x,l.y-P.y)>1.7);if(c.length&&Math.random()<.6){const l=c[ri(0,c.length-1)];l.fai=1;FAI.l=l;FAI.st='go';}}}
