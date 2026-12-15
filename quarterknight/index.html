@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="34c0763";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="afe67a4";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <meta charset="utf-8">
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -211,19 +211,41 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 #ask .ab.cu{color:#f6e6ff;text-shadow:0 2px 0 #2a0e40;background:#7a3aa8;box-shadow:var(--pxo),inset 0 var(--u) 0 0 #b070e0,inset 0 calc(var(--u)*-1) 0 0 #3a1458,0 calc(var(--u)*2) 0 0 var(--ink)}
 #ask .ab.ho{color:var(--ink);text-shadow:0 1px 0 var(--goldL);background:var(--gold);box-shadow:var(--pxo),inset 0 var(--u) 0 0 var(--goldL),inset 0 calc(var(--u)*-1) 0 0 var(--goldD),0 calc(var(--u)*2) 0 0 var(--ink)}
 #itT.cu i{color:#d49aff!important}.card.cu{box-shadow:var(--pxo),inset 0 0 0 var(--u) #b070e0,inset 0 calc(var(--u)*7) 0 0 rgba(122,58,168,.7),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.55)}
-#talk{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,rgba(14,8,20,0) 50%,rgba(14,8,20,.62));cursor:pointer;--sc:#ffe08a}
-.tkw{display:flex;gap:10px;align-items:flex-end;width:min(calc(100% - 20px),620px);margin:0 0 calc(14px + var(--sab,0px));animation:tkIn .18s steps(3)}
-#talk.tr .tkw{flex-direction:row-reverse}
+/* 12/15 대사 = 말하는 대상 위 말풍선(게임 멈춤 · 화면 터치로 넘김). 아래 초상화 대화창 없음 */
+#talk{position:fixed;inset:0;z-index:9;cursor:pointer;overflow:hidden}
 @keyframes tkIn{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
-.tkp{position:relative;flex:none;width:92px;height:92px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5a4670,#2a1e33);box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--sc),inset 0 0 0 calc(var(--u)*2) var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
-.tkp img{position:absolute;inset:calc(var(--u)*2);width:calc(100% - var(--u)*4);height:calc(100% - var(--u)*4);object-fit:cover;object-position:50% 22%}
-.tkp img.px{image-rendering:pixelated;object-position:50% 50%}
-.tkb{position:relative;flex:1;min-width:0;min-height:84px;box-sizing:border-box;text-align:left;padding:10px 14px 14px;background:var(--dith) 0 0/12px 12px,linear-gradient(180deg,var(--pnlL),var(--pnl) 25%,var(--pnl2));
- box-shadow:var(--pxo),inset 0 0 0 var(--u) var(--goldD),inset 0 0 0 calc(var(--u)*2) var(--gold),inset 0 0 0 calc(var(--u)*3) var(--ink),0 calc(var(--u)*3) 0 0 rgba(8,4,12,.55)}
-#tkN{display:inline-block;font:700 13px var(--px);color:var(--sc);text-shadow:0 2px 0 var(--ink);letter-spacing:.04em}
-#tkT{margin:5px 0 0;font:14px/1.65 var(--px);color:var(--cream);text-shadow:0 1px 0 var(--ink);word-break:keep-all;max-width:none;min-height:2.4em}
-#tkM{position:absolute;right:12px;bottom:8px;width:9px;height:6px;background:var(--goldL);clip-path:polygon(0 0,100% 0,50% 100%);animation:tkM .7s steps(2) infinite}
-@keyframes tkM{50%{transform:translateY(3px)}}
+#tkFl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;opacity:0;transition:opacity .12s}
+#tkFl.on{opacity:1}
+#tkB{position:absolute;left:0;top:0;--bc:#fbf0dc;--tc:var(--ink);--tx:0px;max-width:min(calc(var(--vw,1vw)*70),300px);width:max-content;box-sizing:border-box;padding:7px 11px 9px;font:13px/1.5 var(--px);color:var(--tc);background:var(--bc);text-align:center;word-break:keep-all;
+ box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink),0 5px 0 0 rgba(8,4,12,.4)}
+#tkB .tki{position:relative;z-index:2;display:block}
+#tkB::after{content:'';position:absolute;left:calc(50% + var(--tx));bottom:-8px;width:10px;height:8px;margin-left:-5px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+#tkB.dn::after{bottom:auto;top:-8px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#tkB.top::after,#tkB.s::after,#tkB.S::after{display:none}
+#tkB.pop{animation:tbPop .24s steps(4)}
+@keyframes tbPop{0%{transform:var(--tr) scale(.55,1.25)}40%{transform:var(--tr) scale(1.14,.86)}70%{transform:var(--tr) scale(.96,1.05)}100%{transform:var(--tr) scale(1)}}
+#tkN{display:none;margin:0 0 2px;font:700 11px var(--px);color:var(--sc,#ffe08a);text-shadow:0 1px 0 var(--ink);letter-spacing:.04em}
+#tkB.top #tkN{display:block}
+#tkB.top{--bc:#2a1e33;--tc:var(--cream)}
+#tkT{display:inline;margin:0;font:inherit;color:inherit;max-width:none}
+#tkM{display:inline-block;width:9px;height:7px;margin:0 0 0 5px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%);animation:tkM .5s steps(1) infinite}
+#tkM[hidden]{display:none}
+@keyframes tkM{50%{opacity:0}}
+/* 요정 루미 · 보스 · 소리침(만화 폭발 말풍선) · 속삭임 · 저주에 끊긴 말 */
+#tkB.fy{--bc:#ffe6f6;--tc:#4a1f3a}
+#tkB.bs{--bc:#e8e0f0;--tc:#1d1424}
+#tkB.e{font-size:14px}
+#tkB.s,#tkB.S{background:none;box-shadow:none;padding:16px 22px 18px;font:700 16px/1.35 var(--px);letter-spacing:.02em}
+#tkB.S{font-size:19px;padding:20px 26px 22px}
+#tkB.s::before,#tkB.S::before{content:'';position:absolute;inset:-3px;z-index:1;background:var(--bc);clip-path:var(--jp);filter:drop-shadow(0 0 0 var(--ink))}
+#tkB .tkj{position:absolute;inset:-7px;z-index:0;background:var(--ink);clip-path:var(--jp)}
+#tkB .tkj{display:none}#tkB.s .tkj,#tkB.S .tkj{display:block}
+#tkB.s .tki,#tkB.S .tki{animation:tkShk .14s steps(2) infinite}
+@keyframes tkShk{0%{transform:translate(1px,0)}50%{transform:translate(-1px,1px)}}
+#tkB.w{font-size:11px;padding:5px 9px 6px;box-shadow:none;outline:2px dashed var(--ink);outline-offset:-1px;opacity:.92}
+#tkB.f{--bc:#2a1430;--tc:#d9b8f0;letter-spacing:.06em}
+#tkB.f .tki{animation:tkShk .3s steps(2) infinite}
+@media (orientation:landscape) and (max-height:600px){#tkB{font-size:12px;padding:6px 10px 8px}#tkB.s{font-size:15px}#tkB.S{font-size:17px}}
 #bubs{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .bub{position:absolute;left:0;top:0;max-width:min(calc(var(--vw,1vw)*62),230px);width:max-content;box-sizing:border-box;padding:5px 9px 6px;font:12px/1.45 var(--px);color:var(--ink);background:#fbf0dc;text-align:center;word-break:keep-all;
  box-shadow:0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink),-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink),0 4px 0 0 rgba(8,4,12,.35);margin-top:-8px}
@@ -267,7 +289,6 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 .shtk p{margin:4px 0 0;font:13px/1.6 var(--px);color:var(--cream);max-width:none;min-height:2.6em;word-break:keep-all}
 .shbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (orientation:landscape) and (max-height:600px){
- .tkp{width:66px;height:66px}.tkb{min-height:66px;padding:7px 12px 10px}#tkT{font-size:13px;margin-top:2px}.tkw{margin-bottom:calc(8px + var(--sab,0px))}
  .shpan{width:min(100%,800px);display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,34%);grid-template-areas:"s s" "m t" "b b";gap:8px 12px;align-items:stretch}
  .shsign{grid-area:s;justify-self:center;padding:3px 24px 5px;font-size:15px}.shmid{grid-area:m;grid-template-columns:96px 1fr}.shmer{min-height:0}.shmer img{max-width:96px}
  .shtk{grid-area:t;min-height:0}.shbtns{grid-area:b;width:min(100%,520px);justify-self:center}.shbtns .btn{min-height:38px;padding-top:5px;padding-bottom:5px}
@@ -443,7 +464,7 @@ html.rot90 body{position:fixed;left:0;top:0;width:var(--rh,100vh);height:var(--r
  <div class="tpanel">
   <canvas id="logoC" role="img" aria-label="QUARTER KNIGHT"></canvas>
   <div class="trow"><button class="btn" id="startBtn">시작</button><button class="btn sub" id="m3dBtn">모델링 테스트</button></div>
-  <div class="trow"><button class="btn sub" id="tv1Btn">튜토리얼 V1 (제미나이)</button><button class="btn sub" id="tv2Btn">튜토리얼 V2 (직접 도트)</button></div>
+  <div class="trow"><button class="btn sub" id="tv2Btn">튜토리얼</button></div>
   <div id="ldW" hidden><div class="ldb"><i id="ldBar"></i></div><span id="ldTx">불러오는 중</span></div>
  </div>
 </div>
@@ -511,7 +532,7 @@ html.rot90 body{position:fixed;left:0;top:0;width:var(--rh,100vh);height:var(--r
  </div>
 </div>
 <div id="ask" hidden><div class="akw"><p id="askQ"></p><div id="askO" class="ako"></div></div></div>
-<div id="talk" hidden><div class="tkw"><div class="tkp"><img id="tkI" alt=""></div><div class="tkb"><b id="tkN"></b><p id="tkT"></p><i id="tkM" hidden></i></div></div></div>
+<div id="talk" hidden><canvas id="tkFl" aria-hidden="true"></canvas><div id="tkB"><i class="tkj"></i><span class="tki"><b id="tkN"></b><span id="tkT"></span><i id="tkM" hidden></i></span></div></div>
 <div id="bubs" aria-live="polite"></div>
 <div id="chap" hidden></div>
 <div id="pro" hidden><canvas id="proC" aria-hidden="true"></canvas><div id="proCap" aria-live="polite"></div><div id="proCr" hidden></div><button class="btn sub" type="button" id="proSkip">건너뛰기</button></div>
@@ -566,6 +587,6 @@ html.rot90 body{position:fixed;left:0;top:0;width:var(--rh,100vh);height:var(--r
  </div>
 </div>
 
-<script src="qk.js?v=34c0763"></script>
+<script src="qk.js?v=afe67a4"></script>
 
 </body></html>
