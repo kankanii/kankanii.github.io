@@ -7161,9 +7161,10 @@ const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
   pr[i]=1;fin++;ui();if(fin>=L.length)end();};
  let q=0;const run=async()=>{while(q<L.length){const i=q++;await one(L[i],i);}};for(let k=0;k<4;k++)run();})();
 // 12/14 튜토리얼 비교: V1 = 제미나이 시트(기본) · V2 = 직접 도트로 그린 아우렐(rl_gs/ancient_m_v2, tools/rl_aurel_dot.py)
-let ANC0=null;
-function tutVer(v){au();if(!ANC0)ANC0=GSM.ancient_m;const go=()=>{GSM.ancient_m=v===2?GSM.ancient_m_v2:ANC0;startTut();};
- if(v===2&&!GSM.ancient_m_v2){const b=$('tv2Btn');b.disabled=true;m3dLoad(['ancient_m_v2']).then(()=>{b.disabled=false;go();}).catch(()=>{b.disabled=false;});}else go();}
+let ANC0=null,BEL0=null;
+// 12/15 V2 = 제미나이 8방향 기준 그림(raw/GA-01·GB-01 → rl_gs/ancient_m_v2·bbelian_m_v2, tools/rl_ref8.py)
+function tutVer(v){au();if(!ANC0){ANC0=GSM.ancient_m;BEL0=GSM.bbelian_m;}const go=()=>{GSM.ancient_m=v===2?GSM.ancient_m_v2:ANC0;GSM.bbelian_m=v===2&&GSM.bbelian_m_v2?GSM.bbelian_m_v2:BEL0;startTut();};
+ if(v===2&&!(GSM.ancient_m_v2&&GSM.bbelian_m_v2)){const b=$('tv2Btn');b.disabled=true;m3dLoad(['ancient_m_v2','bbelian_m_v2']).then(()=>{b.disabled=false;go();}).catch(()=>{b.disabled=false;});}else go();}
 $('tv1Btn').addEventListener('click',()=>tutVer(1));$('tv2Btn').addEventListener('click',()=>tutVer(2));
 $('m3dBtn').addEventListener('click',m3dStart);$('m3dX').addEventListener('click',()=>{location.reload();});$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
