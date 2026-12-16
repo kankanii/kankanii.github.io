@@ -1931,7 +1931,7 @@ function blOrb(x,y,a,spd,dm){const R=.3;const b=bfn({x,y,a,life:2.6,hit:0,u:(b,d
 // 퍼지는(또는 조여 드는) 심연 고리: 대시·점프로 넘기
 function blRing(x,y,spd,max,dm,inward){bfn({x,y,gA:rgapNext(),R:inward?max:.6,life:9,hit:0,u:(b,dt)=>{b.R+=(inward?-spd:spd)*dt;if(b.R>max||b.R<.4){b.life=0;return;}const d=Math.hypot(P.x-x,P.y-y);if(!b.hit&&Math.abs(d-b.R)<.3+P.r*.5&&P.z<9&&!inGap(b.gA,b.R,x,y)&&hurtPlayer(11*dm,x,y,6))b.hit=1;
   if(Math.random()<.7){const a=rnd(0,TAU),px=x+Math.cos(a)*b.R,py=y+Math.sin(a)*b.R;if(!solid(px,py))addP({kind:'tw',x:px,y:py,z:rnd(2,12),vx:0,vy:0,vz:rnd(20,50),g:0,dur:.35,s:2,c:Math.random()<.5?BLC:BLC2});}},
- g:b=>{gpBegin(0);const a=inward?clamp((max-b.R)/1.5,0,1):clamp(1-b.R/max*.5,0,1);ctx.strokeStyle=`rgba(${BLC2},${.55*a})`;ctx.lineWidth=.42;arcG(x,y,b.R,b.gA);ctx.stroke();ctx.strokeStyle=`rgba(255,200,245,${.9*a})`;ctx.lineWidth=.12;ctx.stroke();gapMark(x,y,b.R,b.gA);ctx.restore();}});}
+ g:b=>{const a=inward?clamp((max-b.R)/1.5,0,1):clamp(1-b.R/max*.5,0,1);try{ringPx({x,y,R:b.R,S:inward?max:.6,E:inward?.4:max,ga:b.gA,w:.42,c:BLC2,a});}catch(_){ctx.restore();}gpBegin(0);ctx.strokeStyle=`rgba(${BLC2},${.55*a})`;ctx.lineWidth=.42;arcG(x,y,b.R,b.gA);ctx.stroke();ctx.strokeStyle=`rgba(255,200,245,${.9*a})`;ctx.lineWidth=.12;ctx.stroke();gapMark(x,y,b.R,b.gA);ctx.restore();}});}
 // 심연 빛줄기(즉시 판정)
 function blBeam(x,y,a,len,w,dm,snd){const ux=Math.cos(a),uy=Math.sin(a);let L=len;for(let r=.5;r<len;r+=.25)if(solid(x+ux*r,y+uy*r)){L=r;break;}
  const dx=P.x-x,dy=P.y-y,al=dx*ux+dy*uy,pp=Math.abs(-dx*uy+dy*ux);if(al>-.3&&al<L&&pp<w/2+P.r*.6&&P.z<30)hurtPlayer(14*dm,P.x-ux,P.y-uy,7);
@@ -2485,7 +2485,7 @@ function buGround(){const b=G.bu;if(!b)return;const R=buRoom(),e_=b.e;
     if(wn){ctx.strokeStyle=`rgba(255,70,60,${.35+.4*k})`;ctx.lineWidth=h.w*k;ctx.beginPath();ctx.moveTo(e_.x,e_.y);ctx.lineTo(ex,ey);ctx.stroke();}
     else if(uFxK(b)){ctx.restore();uBeam(uFxK(b),e_.x,e_.y,ex,ey,h.w,i);gpBegin(0);}
     else{ctx.save();ctx.globalCompositeOperation='lighter';for(const[w,c]of[[h.w*1.4,`rgba(${h.c?h.c[0]:'120,80,230'},.35)`],[h.w,`rgba(${h.c?h.c[1]:'176,140,255'},.7)`],[h.w*.35,'rgba(255,255,255,.9)']]){ctx.strokeStyle=c;ctx.lineWidth=w*(.9+.1*Math.sin(T*30+i));ctx.beginPath();ctx.moveTo(e_.x,e_.y);ctx.lineTo(ex,ey);ctx.stroke();}ctx.restore();}}ctx.restore();}
-  else if(h.k==='kring'){gpBegin(0);const a=h.spd<0?clamp((h.max-h.R)/2,0,1):1-h.R/h.max*.6;const bl_=b.k==='belian';if(bl_){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${BLC2},${.45*a})`;ctx.lineWidth=h.w*1.6;arcG(e_.x,e_.y,h.R,h.gA);ctx.stroke();ctx.restore();}ctx.strokeStyle=`rgba(${h.c?h.c[0]:'176,140,255'},${.8*a})`;ctx.lineWidth=h.w*(bl_?.9:.6);arcG(e_.x,e_.y,h.R,h.gA);ctx.stroke();ctx.strokeStyle=`rgba(${h.c?h.c[1]:'240,236,255'},${.9*a})`;ctx.lineWidth=h.w*.2;ctx.stroke();gapMark(e_.x,e_.y,h.R,h.gA);ctx.restore();if(bl_)blRingFx(e_.x,e_.y,h.R,h.gA,BLC,'255,230,250');}
+  else if(h.k==='kring'){const a=h.spd<0?clamp((h.max-h.R)/2,0,1):1-h.R/h.max*.6;if(h.S0==null)h.S0=h.R;try{ringPx({x:e_.x,y:e_.y,R:h.R,S:h.S0,E:h.spd<0?.5:h.max,ga:h.gA,w:h.w,c:h.c?h.c[0]:b.k==='belian'?BLC:'176,140,255',a});}catch(_){ctx.restore();}gpBegin(0);const bl_=b.k==='belian';if(bl_){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${BLC2},${.45*a})`;ctx.lineWidth=h.w*1.6;arcG(e_.x,e_.y,h.R,h.gA);ctx.stroke();ctx.restore();}ctx.strokeStyle=`rgba(${h.c?h.c[0]:'176,140,255'},${.8*a})`;ctx.lineWidth=h.w*(bl_?.9:.6);arcG(e_.x,e_.y,h.R,h.gA);ctx.stroke();ctx.strokeStyle=`rgba(${h.c?h.c[1]:'240,236,255'},${.9*a})`;ctx.lineWidth=h.w*.2;ctx.stroke();gapMark(e_.x,e_.y,h.R,h.gA);ctx.restore();if(bl_)blRingFx(e_.x,e_.y,h.R,h.gA,BLC,'255,230,250');}
   else if(h.k==='wall'&&h.t<h.grow){gpBegin(0);const k=h.t/h.grow;ctx.fillStyle=`rgba(255,70,60,${.25*k})`;if(h.vx)ctx.fillRect(h.pos-.3,h.a0,.6,h.a1-h.a0);else ctx.fillRect(h.a0,h.pos-.3,h.a1-h.a0,.6);ctx.restore();}
   else if(G34[h.k])G34[h.k](h,b,e_,R);}
  const fin=b.hz.find(h=>h.k==='fin');
@@ -8919,11 +8919,25 @@ function drawTGpx(g){const k=clamp(g.t/g.dur,0,1),A=tgAlpha(g);if(A<=0)return;co
  else if(g.type==='rect'){const w=g.x1-g.x0,h=g.y1-g.y0;ctx.beginPath();ctx.rect(g.x0,g.y0,w,h);tgFill(.12+.3*k,c,.5*A);ctx.beginPath();ctx.rect(g.x0+w*(1-k)/2,g.y0+h*(1-k)/2,w*k,h*k);tgFill(.3,c,.45*A);}
  ctx.restore();}
 {const d1=drawTG;drawTG=function(g){if(g.wk)return;if(g.ally||g.type==='spawn'){if(g.fo)return;d1(g);return;}try{drawTGpx(g);}catch(_){ctx.restore();}};}
-// ④ 지면 파동: 고리가 지나갈 자리만 판정 시간 순서대로 미리(앞 0.5초 구간, 가까울수록 촘촘)
-function qringLead(b){const L=b.spd*.5,R0=b.R+b.w*.5,R1=Math.min(b.max,R0+L);if(R1<=R0)return;const c=b.th?'120,200,110':TGC;gpBegin(0);
- for(let i=0;i<4;i++){const a=R0+(R1-R0)*i/4,z=R0+(R1-R0)*(i+1)/4;ctx.beginPath();ctx.arc(b.x,b.y,z,0,TAU);ctx.arc(b.x,b.y,a,0,TAU,true);tgFill(.45-i*.1,c,.5*(1-i*.18));}
- tgDots(b.x,b.y,R1,.45,c,.2,0);ctx.restore();}
-{const q0=drawQring;drawQring=function(b){try{qringLead(b);}catch(_){ctx.restore();}q0(b);};}
+// ④ 퍼지는 고리 공격(지면 파동 qring·심연 고리 blRing·보스 필살기 kring) 12/17(6):
+//  예고 = 실제 고리와 같은 모양(굵기·틈)의 디더 고리가 판정보다 빠르게 '삭' 먼저 지나가고, 그 뒤를 실제 고리가 따라감.
+//  고리 뒤엔 지나온 자리에 디더 잔상 띠(가까울수록 촘촘 → 멀수록 성김)가 남아 함께 퍼짐.
+const RGLEAD=2.6,RGTR=[.5,.34,.2,.09];
+function ringBand(x,y,r0,r1,ga){r0=Math.max(.05,r0);if(r1<=r0+.01)return false;ctx.beginPath();
+ if(ga==null){ctx.arc(x,y,r1,0,TAU);ctx.arc(x,y,r0,0,TAU,true);}else{const w1=gapW(r1),w0=gapW(r0);ctx.arc(x,y,r1,ga+w1,ga-w1+TAU);ctx.arc(x,y,r0,ga-w0+TAU,ga+w0,true);ctx.closePath();}return true;}
+// o:{x,y,R(지금),S(시작 반지름),E(끝 반지름),ga(틈 각),w(판정 굵기),c(고리 색),tc(예고 색),a(고리 밝기)}
+function ringPx(o){const s=o.E>=o.S?1:-1,span=Math.abs(o.E-o.S),d=Math.abs(o.R-o.S),w=o.w,a=o.a==null?1:o.a;gpBegin(0);
+ // 예고 고리: 판정보다 RGLEAD배 빨리 끝까지 지나간 뒤 흐려짐
+ const dt_=d*RGLEAD+w*1.2,ov=dt_-span,ta=(ov>0?clamp(1-ov/(span*.35+.8),0,1):1)*clamp(dt_/.6,0,1);
+ if(ta>.02){const Rt=o.S+s*Math.min(dt_,span),tc=o.tc||TGC;
+  if(ringBand(o.x,o.y,Rt-w/2,Rt+w/2,o.ga))tgFill(.5,tc,.6*ta);
+  const sw=Math.min(dt_,span)>w?Math.min(1.2,Math.abs(Rt-o.R)*.5):0; // 예고가 쓸고 간 꼬리(옅게)
+  if(sw>.05&&ringBand(o.x,o.y,s>0?Rt-w/2-sw:Rt+w/2,s>0?Rt-w/2:Rt+w/2+sw,o.ga))tgFill(.1,tc,.32*ta);}
+ // 잔상: 고리 뒤(지나온 쪽)로 디더 띠 4단
+ const L=Math.min(d,Math.max(1,w*3.2)),n=RGTR.length;
+ for(let i=0;i<n;i++){const u0=w*.5+L*i/n,u1=w*.5+L*(i+1)/n,r0=s>0?o.R-u1:o.R+u0,r1=s>0?o.R-u0:o.R+u1;if(ringBand(o.x,o.y,r0,r1,o.ga))tgFill(RGTR[i],o.c,.75*a);}
+ ctx.restore();}
+{const q0=drawQring;drawQring=function(b){try{ringPx({x:b.x,y:b.y,R:b.R,S:.6,E:b.max,ga:b.gA,w:b.w,c:b.th?'70,150,80':'255,150,90',tc:b.th?'120,200,110':TGC,a:1-b.R/b.max*.6});}catch(_){ctx.restore();}q0(b);};}
 // ② 자잘한 원거리(돌·씨앗·쇳물): 범위 표시 없이 천천히 포물선. 첫 발은 주인공 쪽, 나머지는 짧게/멀리 섞어 힘 조절하는 느낌
 const LOBF=[1,.58,1.38,.74,1.22,.64,1.5];
 function lobPick(e,i){const d=Math.hypot(P.x-e.x,P.y-e.y),a=Math.atan2(P.y+P.vy*.3-e.y,P.x+P.vx*.3-e.x)+(i?rnd(-.42,.42):rnd(-.08,.08)),r=clamp(d*LOBF[i%LOBF.length]*rnd(.92,1.08),1.2,12);
