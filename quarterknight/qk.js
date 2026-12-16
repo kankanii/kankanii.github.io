@@ -7176,10 +7176,11 @@ const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
 let ANC0=null,BEL0=null;
 // 12/15 V2 = 제미나이 8방향 기준 그림(raw/GA-01·GB-01 → rl_gs/ancient_m_v2·bbelian_m_v2, tools/rl_ref8.py)
 // 12/15 튜토리얼은 V2(제미나이 8방향 기준 그림 rl_gs/ancient_m_v2·bbelian_m_v2)만: startTut이 시트를 불러와 튜토리얼 동안만 바꿔 끼우고 tutRestore에서 되돌림
-function tutSwap(on){if(on){if(!ANC0){ANC0=GSM.ancient_m;BEL0=GSM.bbelian_m;}if(GSM.ancient_m_v2)GSM.ancient_m=GSM.ancient_m_v2;if(GSM.bbelian_m_v2)GSM.bbelian_m=GSM.bbelian_m_v2;}
+function tutSwap(on){if(on){if(!ANC0){ANC0=GSM.ancient_m;BEL0=GSM.bbelian_m;}const ak=TUTV===2?'ancient_m_pl':'ancient_m_v2';if(GSM[ak])GSM.ancient_m=GSM[ak];if(GSM.bbelian_m_v2)GSM.bbelian_m=GSM.bbelian_m_v2;}
  else if(ANC0){GSM.ancient_m=ANC0;GSM.bbelian_m=BEL0;}}
-function tutVer(){startTut();}
-$('tv2Btn').addEventListener('click',()=>tutVer(2));
+// 12/17 튜토리얼 두 판: V1 = 제미나이 모션 시트 아우렐(ancient_m_v2) · V2 = PixelLab 아우렐(ancient_m_pl). 벨리안은 둘 다 bbelian_m_v2
+let TUTV=1;function tutVer(v){TUTV=v===2?2:1;startTut();}
+$('tv1Btn').addEventListener('click',()=>tutVer(1));$('tv2Btn').addEventListener('click',()=>tutVer(2));
 $('m3dBtn').addEventListener('click',m3dStart);$('m3dX').addEventListener('click',()=>{location.reload();});$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
 function openCsel(){if(G.state!=='play')return;CLK=null;if(!isOpen(clsKey())){SEL.c='sword';SEL.g='m';applySel();campSwap();}G.state='csel';touchAtk=mouseAtk=false;joy=null;roles.clear();P.buf=0;P.vx=P.vy=0;sfx('uiOpen');CCAT=-1;renderChars();$('csel').hidden=false;document.body.classList.add('ovcsel');}
@@ -7867,7 +7868,7 @@ function tutLkDash(){return TUT.on&&TUT.st<5;}
 function tutLockDraw(b){const cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX);pdisc(cx,cy,r,'rgba(10,6,16,.74)');lctx.fillStyle='#c9bfe0';lctx.fillRect(cx-3,cy-1,7,5);lctx.fillStyle='#2a1e33';lctx.fillRect(cx,cy+1,1,2);lctx.fillStyle='#c9bfe0';lctx.fillRect(cx-2,cy-4,1,3);lctx.fillRect(cx+2,cy-4,1,3);lctx.fillRect(cx-1,cy-5,3,1);}
 function tutSpawn(type,n){const r=G.room;G.room=1;for(let i=0;i<n;i++){let x=P.x,y=P.y-2;for(let k=0;k<30;k++){const a=rnd(0,TAU),d=rnd(2.2,3.6),tx=P.x+Math.cos(a)*d,ty=P.y+Math.sin(a)*d;if(walkable(tx,ty,.4)){x=tx;y=ty;break;}}const e=mkEnemy(type,x,y);if(type==='dummy'){e.z=0;e.st='idle';e.face=Math.atan2(P.y-y,P.x-x);}else fxSpr('m_royal',7,x,y,2,0,1.25,.5,{gnd:1,add:1,rot:0});E.push(e);TUT.mine.push(e);}G.room=r;}
 function tutAlive(){return TUT.mine.filter(e=>!e.dead&&E.includes(e)&&e.type!=='dummy').length;}
-function startTut(){au();if(!(GSM.ancient_m_v2&&GSM.bbelian_m_v2)&&!startTut.ld){startTut.ld=1;const b=$('tv2Btn');if(b)b.disabled=true;const f=()=>{startTut.ld=0;if(b)b.disabled=false;startTut();};m3dLoad(['ancient_m_v2','bbelian_m_v2']).then(f,f);return;}
+function startTut(){au();const tak=TUTV===2?'ancient_m_pl':'ancient_m_v2';if(!(GSM[tak]&&GSM.bbelian_m_v2)&&!startTut.ld){startTut.ld=1;const bs=[$('tv1Btn'),$('tv2Btn')];bs.forEach(b=>{if(b)b.disabled=true;});const f=()=>{startTut.ld=0;bs.forEach(b=>{if(b)b.disabled=false;});startTut();};m3dLoad([tak,'bbelian_m_v2']).then(f,f);return;}
  if(startTut.ld)return;tutSwap(1);for(const id of['title','csel','smap','dead','clear','choose','shop','settings'])$(id).hidden=true;document.body.classList.remove('ovcsel');
  TUT.on=true;TUT.st=0;TUT.t=0;TUT.mv=0;TUT.sk=0;TUT.ch=0;TUT.u=0;TUT.ul=0;TUT.mine=[];TUT.sv={c:SEL.c,g:SEL.g};SEL.g='m';
  CH=Object.assign({},ANC);fxLoad('ancient');fxLoad('u_belian');PK=Object.assign({},PKB,HAIR.m,CH.pal,OUTF.ancient.pal,CH.hair.m,{helm:false});[GE,GEW,GWG]=gearMake('sword',3,3);buildSkl();$('pimg').src=NPCF.anc||pxPort('anc');
