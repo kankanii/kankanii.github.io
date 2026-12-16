@@ -1253,7 +1253,7 @@ function inSector(px,py,ox,oy,face,rng,arc,r){const dx=px-ox,dy=py-oy,d=Math.hyp
 function updEnemy(e,dt){
  if(e.dead)return;
  if(e.type==='dummy'){e.t+=dt;e.flash-=dt;e.vx=e.vy=0;e.z=0;if(T-e.lastHit>2.5)e.hp=e.max;return;}
- e.t+=dt;e.flash-=dt;e.land-=dt;e.cd-=dt;
+ if(e.wS&&(e.wS.st!==e.st||e.t>=e.wS.end))e.wS=null;e.t+=e.wS?dt*e.wS.r:dt;e.flash-=dt;e.land-=dt;e.cd-=dt; // 12/17: 초반 보스 준비 동작 최소 0.8초
  e.vz-=GRAV*dt;e.z+=e.vz*dt;
  if(e.z<=0){
   if(e.st==='drop'){e.z=0;e.vz=0;e.st='chase';e.t=0;e.land=.28;dustRing(e.x,e.y,e.type==='boss'?18:8,e.type==='boss'?2.5:1.3);G.shake=Math.max(G.shake,e.type==='boss'?12:2.5);sfx('land');if(e.type==='boss')FX.push({k:'ring',x:e.x,y:e.y,R:3,t:0,dur:.45,c:'255,200,150'});}
@@ -1423,6 +1423,7 @@ function updBoss(e,dt,d,toP,ux,uy,TF,pAlive){
    if(mv)p=e.enr&&Math.random()<.5?'tp':'leap';
    else if(d<2.7)p=e.lastP==='slam'?'sweep':e.lastP==='sweep'?'slam':(Math.random()<.5?'slam':'sweep');
    else{const o=['charge','throw','quake','spikes'].concat(e.enr?['rockfall','spikes']:[]).filter(x=>x!==e.lastP);p=o[ri(0,o.length-1)];}
+   if(e.forceP){p=e.forceP;e.forceP=null;}
    e.lastP=p;e.t=0;e.chN=0;e.farT=0;
    if(p==='slam'){e.st='slamW';e.tg=addTG({type:'circle',x:e.x,y:e.y,r:2.4,dur:WT.slam*TF,own:e});sfx('bHuff');}
    else if(p==='sweep'){e.st='swW';e.face=toP;e.tg=addTG({type:'sector',x:e.x,y:e.y,face:toP,r:2.9,arc:2.2,dur:WT.sweep*TF,own:e});sfx('bHuff');}
@@ -1451,9 +1452,7 @@ function updBoss(e,dt,d,toP,ux,uy,TF,pAlive){
  case 'chR':enemyFric(e,dt,8);if(e.t>=.5*TF){e.st='chase';e.cd=rnd(.6,1.1)*TF;}break;
  case 'dizzy':enemyFric(e,dt,6);if(e.t>=1.15){e.st='chase';e.cd=rnd(.3,.7);}break;
  case 'thW':enemyFric(e,dt,10);e.face=e.face+angD(e.face,toP)*Math.min(1,dt*6);if(e.t>=WT.throw*TF){sp('thR');
-   const n=e.enr?5:3;for(let i=0;i<n;i++){let tx=P.x+P.vx*.35,ty=P.y+P.vy*.35;if(i>0){const a=rnd(0,TAU),r=rnd(1,2.2);tx+=Math.cos(a)*r;ty+=Math.sin(a)*r;}
-    tx=clamp(tx,1.3,G.map.w-1.3);ty=clamp(ty,1.3,G.map.h-1.3);const TT=.98+i*.07,z0=72;const tg=addTG({type:'circle',x:tx,y:ty,r:.8,dur:TT});
-    B.push({type:'rock',x:e.x,y:e.y,z:z0,vx:(tx-e.x)/TT,vy:(ty-e.y)/TT,vz:(0-z0+.5*GRAV*TT*TT)/TT,r:.3,dmg:12*e.dm,life:TT+.2,t:0,tg,seed:e.bk==='thorn',dm:e.dm});}
+   const n=e.enr?5:3;for(let i=0;i<n;i++){const[tx,ty]=lobPick(e,i);lobRock(e,tx,ty,lobT(e,tx,ty,i),12*e.dm,{z0:72,seed:e.bk==='thorn'});} // 12/17: 범위 표시 없이 천천히 포물선
    sfx('bThrow');}break;
  case 'thR':enemyFric(e,dt,10);if(e.t>=.6*TF){e.st='chase';e.cd=rnd(.7,1.3)*TF;}break;
  // 지면 파동: 발 구르기 → 바닥을 따라 퍼지는 충격 고리(대시·점프로 넘기). 고리 사이 간격·속도도 조금 여유 있게
@@ -1546,9 +1545,7 @@ function bossX(e,dt,d,toP,ux,uy,TF,pAlive){const bk=e.bk||'stone';
   if(k>=1){e.z=0;dustRing(e.x,e.y,12,1.6);debris(e.x,e.y,8);G.shake=Math.max(G.shake,7);sfx('bLand');sp('sbW');sfx('bCharge');}break;}
  case 'sbW':enemyFric(e,dt,12);e.face=toP;if(Math.random()<.4)debris(e.x+rnd(-.5,.5),e.y+rnd(-.3,.3),1);
   if(e.t>=.5*TF){sp('sbR');const n=e.ph>=2?5:3,a0=rnd(0,TAU);sfx('bThrow');G.shake=Math.max(G.shake,5);
-   for(let i=0;i<n;i++){let tx=P.x+P.vx*.3,ty=P.y+P.vy*.3;if(i>0){const a=a0+i*TAU/(n-1),r=rnd(1.3,2.1);tx+=Math.cos(a)*r;ty+=Math.sin(a)*r;}
-    tx=clamp(tx,1.3,G.map.w-1.3);ty=clamp(ty,1.3,G.map.h-1.3);const TT=.82+i*.13,z0=84,tg=addTG({type:'circle',x:tx,y:ty,r:1,dur:TT});
-    B.push({type:'rock',x:e.x,y:e.y,z:z0,vx:(tx-e.x)/TT,vy:(ty-e.y)/TT,vz:(0-z0+.5*GRAV*TT*TT)/TT,r:.3,dmg:13*e.dm,life:TT+.2,t:0,tg,dm:e.dm});}}break;
+   for(let i=0;i<n;i++){const[tx,ty]=lobPick(e,i);lobRock(e,tx,ty,lobT(e,tx,ty,i),13*e.dm,{z0:84});}}break; // 12/17: 범위 없이 포물선
  case 'sbR':enemyFric(e,dt,12);if(e.t>=.65){sp('xRec');e.cd=.9;}break;
  // ── 가시 간수: 흙을 가르며 미끄러져 물러남 → 나선 가시
  case 'tBk':{const k=Math.min(1,e.t/.5);let tx=e.bx0+Math.cos(e.bkA)*3.4*eOut(k),ty=e.by0+Math.sin(e.bkA)*3.4*eOut(k);if(walkable(tx,ty,e.r*.8)){e.x=tx;e.y=ty;}e.vx=e.vy=0;e.z=0;e.face=toP;
@@ -1562,7 +1559,7 @@ function bossX(e,dt,d,toP,ux,uy,TF,pAlive){const bk=e.bk||'stone';
  case 'kBk':e.vx=e.vy=0;if(e.t>=.35){let q=null;for(const o of[0,.5,-.5,1,-1,1.6,-1.6]){const a=e.bkA+o,x=e.bx0+Math.cos(a)*3.4,y=e.by0+Math.sin(a)*3.4;if(walkable(x,y,e.r*.8)){q=[x,y];break;}}
    if(q){e.x=q[0];e.y=q[1];}e.hide=0;kSmoke(e.x,e.y);sfx('bLand');sp('xAim');const a0=Math.atan2(P.y-e.y,P.x-e.x);e.face=a0;const n=e.ph>=2?5:3;for(let i=0;i<n;i++)addTG({type:'line',x:e.x,y:e.y,face:a0+(i-(n-1)/2)*.3,len:10,w:.6,dur:.55*TF});sfx('bCharge');}break;
  case 'xAim':enemyFric(e,dt,12);if(e.t>=.55*TF){e.aimA=e.face;sp('xFire');e.vN=0;}break;
- case 'xFire':enemyFric(e,dt,12);if(e.t>=e.vN*.2&&e.vN<2){const n=e.ph>=2?5:3;for(let i=0;i<n;i++){const a=e.aimA+(i-(n-1)/2)*.3+(e.vN?.15:0);B.push({type:'bshot',look:'king',x:e.x+Math.cos(a)*.7,y:e.y+Math.sin(a)*.7,z:30,vx:Math.cos(a)*11,vy:Math.sin(a)*11,r:.3,dmg:10*e.dm,life:1.2,t:0,face:a});}
+ case 'xFire':enemyFric(e,dt,12);if(e.t>=e.vN*.2&&e.vN<2){const n=e.ph>=2?5:3;for(let i=0;i<n;i++){const a=e.aimA+(i-(n-1)/2)*.3+(e.vN?.15:0);B.push({type:'bshot',look:'king',x:e.x+Math.cos(a)*.7,y:e.y+Math.sin(a)*.7,z:30,vx:Math.cos(a)*7.5,vy:Math.sin(a)*7.5,r:.3,dmg:10*e.dm,life:1.5,t:0,face:a});}
    e.vN++;sfx('uMoon');uLight(e.x,e.y,col,1.6,.3);}
   if(e.t>=.55){sp('xRec');e.cd=.9;}break;
  // ── 수하 소환(보스마다 방식·수하 다름)
@@ -3244,7 +3241,7 @@ function updFX(dt){
  }
  FX=FX.filter(f=>f.live?f.live():f.t<f.dur+(f.k==='slash'?.2:0));
  if(!TALKA)for(const g of TG){g.t+=dt;if(g.own){g.x=g.own.x;g.y=g.own.y;}if(g.done&&g.t>=g.dur&&!g.fired){g.fired=true;g.done();}}
- TG=TG.filter(g=>!g.dead&&g.t<g.dur+(g.type==='spawn'?0:.06)&&!(g.own&&g.own.dead));
+ TG=TG.filter(g=>!g.dead&&g.t<g.dur+(g.type==='spawn'?0:g.ally||g.wk?.06:TGFO)&&!(g.own&&g.own.dead));
  for(const t of TXT)t.t+=dt;TXT=TXT.filter(t=>t.t<t.dur);
  for(const g of GH)g.t+=dt;GH=GH.filter(g=>g.t<g.dur);
 }
@@ -8514,7 +8511,7 @@ function gChStart(e,a,w){e.st='gChW';e.t=0;e.face=a;e.chW=w;e.tg=addTG({type:'li
 function gJvStart(e,a,TF,w,n){e.st='gJvW';e.t=w?.55*TF-w:0;e.jA=a;if(n)e.jN=n;else if(!e.jN||e.jN<1)e.jN=1;const k=e.enr?5:3;for(let i=0;i<k;i++)addTG({type:'line',x:e.x,y:e.y,face:a+(i-(k-1)/2)*.26,len:10,w:.5,dur:(w||.55*TF)});sfx('bCharge');}
 // ----- 불카 -----
 function vFin(e,cd,TF){e.st='vR';e.t=0;e.rT=cd*TF;}
-function vGlob(e,x,y,TT,dm){const x0=e.x,y0=e.y;addTG({type:'circle',x,y,r:1.05,dur:TT});const b=bfn({x:x0,y:y0,z:70,life:TT+.05,u:(b,dt)=>{const k=Math.min(1,b.t/TT);b.x=lerp(x0,x,k);b.y=lerp(y0,y,k);b.z=60*(1-k)+90*Math.sin(k*PI_);
+function vGlob(e,x,y,TT,dm){const x0=e.x,y0=e.y,hz=60+Math.hypot(x-x0,y-y0)*22;const b=bfn({x:x0,y:y0,z:70,life:TT+.05,u:(b,dt)=>{const k=Math.min(1,b.t/TT);b.x=lerp(x0,x,k);b.y=lerp(y0,y,k);b.z=60*(1-k)+hz*Math.sin(k*PI_); // 12/17: 범위 표시 없이 포물선
   if(Math.random()<.7)addP({kind:'mote',x:b.x,y:b.y,z:b.z,vx:0,vy:0,vz:rnd(0,20),g:0,dur:.3,s:2.2,c:'255,140,50'});
   if(k>=1&&!b.done){b.done=1;b.life=0;sfx('bRock');G.shake=Math.max(G.shake,5);uLight(x,y,VCOL,1.4,.4);eZone(x,y,1,4,'molt',5*dm);fxSpr('b_vulca',3,x,y,4,0,1.4,.45,{f0:3,f1:6,gnd:1,rot:0});sparks(x,y,8,14,'255,170,80');if(Math.hypot(P.x-x,P.y-y)<1.05+P.r&&P.z<20)hurtPlayer(12*dm,x,y,5);}}});
  b.L=L=>L.push({d:b.y,f:()=>{shadow(b.x,b.y,.2,b.z,.3);const[sx,sy]=iso(b.x,b.y,b.z);ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(sx,sy,0,sx,sy,9);g.addColorStop(0,'rgba(255,240,170,1)');g.addColorStop(.4,'rgba(255,130,40,.8)');g.addColorStop(1,'rgba(255,60,20,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,9,0,TAU);ctx.fill();ctx.restore();}});}
@@ -8565,8 +8562,7 @@ function updVulca(e,dt,d,toP,ux,uy,TF,pAlive){
  // 뒤로 빠지기: 망치로 땅을 차고 뛰어 물러남 → 쇳물 덩이 투척
  case 'vBk':{const k=Math.min(1,e.t/.5);const tx=e.bx0+Math.cos(e.bkA)*3.2*eOut(k),ty=e.by0+Math.sin(e.bkA)*3.2*eOut(k);if(walkable(tx,ty,e.r*.8)){e.x=tx;e.y=ty;}e.vx=e.vy=0;e.z=Math.sin(k*PI_)*34;e.face=toP;
   if(k>=1){e.z=0;G.shake=Math.max(G.shake,9);sfx('bLand');dustRing(e.x,e.y,12,1.6);sp('vThW');sfx('bCharge');}return true;}
- case 'vThW':enemyFric(e,dt,12);e.face=toP;if(e.t>=.45*TF){sfx('bThrow');const n=e.ph>=2?5:3,a0=rnd(0,TAU);for(let i=0;i<n;i++){let x=P.x+P.vx*.3,y=P.y+P.vy*.3;if(i>0){const a=a0+i*TAU/(n-1),r=rnd(1.3,2.2);x+=Math.cos(a)*r;y+=Math.sin(a)*r;}
-    x=clamp(x,1.3,G.map.w-1.3);y=clamp(y,1.3,G.map.h-1.3);vGlob(e,x,y,.8+i*.12,dm);}vFin(e,.8,TF);}return true;
+ case 'vThW':enemyFric(e,dt,12);e.face=toP;if(e.t>=.45*TF){sfx('bThrow');const n=e.ph>=2?5:3;for(let i=0;i<n;i++){const[x,y]=lobPick(e,i);vGlob(e,x,y,lobT(e,x,y,i),dm);}vFin(e,.8,TF);}return true;
  // 광폭: 용광로 분출(불덩이 고리 + 발밑 분출)
  case 'vBrW':enemyFric(e,dt,14);e.face=toP;if(e.t>=.55*TF){sp('vEr',{vN:0,spA:rnd(0,TAU)});sfx('bRoar');}return true;
  case 'vEr':enemyFric(e,dt,14);if(Math.random()<.8)addP({kind:'mote',x:e.x+rnd(-.7,.7),y:e.y+rnd(-.5,.5),z:rnd(40,110),vz:rnd(40,90),g:0,dur:.5,s:2.6,c:Math.random()<.5?'255,120,40':'255,220,140'});
@@ -8881,6 +8877,56 @@ const TGSH={bat:{line:'arrow'},caster:{line:'aim'},archer:{line:'aim'},shroom:{c
 const DEFSH={circle:'dither',line:'arrow',sector:'saw'};
 {const a0=addTG;addTG=function(o){if(!o.sh&&o.own&&o.own.type&&o.own.type!=='boss'&&!o.wk)o.sh=(TGSH[o.own.type]||{})[o.type]||DEFSH[o.type];return a0(o);};}
 {const d0=drawTG;drawTG=function(g){if(g.wk)return;if(g.sh&&g.type!=='spawn'){try{drawTG35(g);}catch(_){ctx.restore();}return;}d0(g);};}
+// ===== 12/17: 공격 예고 개선 — ① 초반 보스 최소 0.8초 ③ 도트 원+십자 조준선·바이어 디더 서서히 ④ 웨이브는 판정 시간 따라 순차 ⑤ 강한 전방위 광역만 표시 =====
+const EARLYB={stone:1,thorn:1,king:1},TGMIN=.8,TGX={T:-1,x:0},TGC='255,128,92',TGFO=.24;
+const earlyB=e=>!!(e&&e.type==='boss'&&EARLYB[e.bk]);
+// ⑤ 보일 예고만 고름: 부채꼴(근거리 휘두르기)·주인(몸)을 따라가는 선(돌진·조준)·가는 조준선 = 숨김(판정·시간은 그대로) / 원(전방위 광역)·굵은 광선 = 표시
+function tgShow(o){if(o.ally||o.type==='spawn')return true;const own=o.own;
+ if(o.type==='sector')return false;
+ if(o.type==='line')return !own&&o.w>=.9;
+ if(o.type==='circle'){if(own&&own.type!=='boss')return o.r>=1.2;return true;}
+ return true;}
+{const a1=addTG;addTG=function(o){
+ if(!tgShow(o))o.wk=1;
+ const own=o.own,eb=earlyB(own)||(!own&&!o.ally&&o.type!=='spawn'&&earlyB(G.boss)&&!G.bu);
+ if(eb&&(!o.wk||o.done||own)){ // ① 초반 보스: 범위가 나온 뒤 최소 0.8초. 같은 순간 여러 개(순차 가시 등)는 같은 만큼 미뤄 순서 유지, 보스 준비 동작도 같은 비율로 느리게(wS)
+  if(TGX.T!==T){TGX.T=T;TGX.x=Math.max(0,TGMIN-o.dur);}const x=TGX.x;
+  if(x>0){const q=own||G.boss;if(q&&!q.wS)q.wS={st:q.st,r:o.dur/(o.dur+x),end:q.t+o.dur};o.dur+=x;}}
+ return a1(o);};}
+{const k0=killTG;killTG=function(e){const g=e.tg;if(g&&!g.dead&&!g.ally&&g.type!=='spawn'){g.own=null;g.fo=1;g.dur=Math.min(g.dur,g.t);e.tg=null;return;}k0(e);};}
+// 바이어 4×4 디더 무늬(색별 캐시, 화면 1칸 = 무늬 1칸)
+const TGPC={};function tgPatC(lv,c){lv=clamp(Math.round(lv*16),0,16);const key=c+'|'+lv;if(key in TGPC)return TGPC[key];if(!lv)return TGPC[key]=null;const cv_=document.createElement('canvas');cv_.width=cv_.height=4;const g=cv_.getContext('2d');g.fillStyle=`rgb(${c})`;
+ for(let i=0;i<16;i++)if(BAYER[i]<lv)g.fillRect(i&3,i>>2,1,1);const p=ctx.createPattern(cv_,'repeat');if(p&&p.setTransform)p.setTransform(new DOMMatrix().scale(1/TX,1/TY));return TGPC[key]=p;}
+function tgFill(lv,c,a){const p=tgPatC(lv,c);if(!p||a<=.01)return;ctx.globalAlpha=a;ctx.fillStyle=p;ctx.fill();ctx.globalAlpha=1;}
+// 원 둘레를 1칸 점으로(끊긴 점선 고리)
+function tgDots(x,y,r,a,c,step,ph){const n=Math.max(8,Math.round(TAU*r/(step||.17))),px=1.6/TX,py=1.6/TY;ctx.fillStyle=`rgba(${c},${a})`;for(let i=0;i<n;i++){if((i+(ph|0))%3===2)continue;const t=i/n*TAU;ctx.fillRect(x+Math.cos(t)*r-px/2,y+Math.sin(t)*r-py/2,px,py);}}
+function tgCross(x,y,r,a,c){const px=1.4/TX,py=1.4/TY,L=Math.min(.42,r*.32);ctx.fillStyle=`rgba(${c},${a})`;
+ for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const x0=x+dx*(r-L),y0=y+dy*(r-L);if(dx)ctx.fillRect(Math.min(x0,x+dx*r),y-py/2,L,py);else ctx.fillRect(x-px/2,Math.min(y0,y+dy*r),px,L);} // 둘레에서 안쪽으로 눈금 4개
+ const s=Math.min(.22,r*.2);ctx.fillRect(x-s,y-py/2,s*2,py);ctx.fillRect(x-px/2,y-s,px,s*2);ctx.fillStyle=`rgba(255,240,220,${a})`;ctx.fillRect(x-px/2,y-py/2,px,py);} // 가운데 십자
+function tgAlpha(g){const fi=clamp(g.t/.2,0,1),fo=g.t>g.dur?clamp(1-(g.t-g.dur)/TGFO,0,1):1;return eOut(fi)*fo;}
+function drawTGpx(g){const k=clamp(g.t/g.dur,0,1),A=tgAlpha(g);if(A<=0)return;const c=g.c||TGC,hot=k>.82?.5+.5*Math.sin(T*40):0;gpBegin(0);
+ if(g.type==='circle'){const x=g.x,y=g.y,r=g.r*(1+.1*(1-eOut(clamp(g.t/.2,0,1))));
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);tgFill(.12+.3*k,c,.55*A);                           // 바탕 디더(점점 촘촘)
+  ctx.beginPath();ctx.arc(x,y,Math.max(.01,r*eOut(k)),0,TAU);tgFill(.25+.25*k,c,.45*A);       // 가운데부터 차오름
+  tgDots(x,y,r,(.7+.3*hot)*A,c,.17,Math.floor(T*6));tgCross(x,y,r,(.75+.25*hot)*A,c);}
+ else if(g.type==='line'){ctx.translate(g.x,g.y);ctx.rotate(g.face);const L_=g.len,w=g.w;
+  ctx.beginPath();ctx.rect(0,-w/2,L_,w);tgFill(.12+.25*k,c,.5*A);ctx.beginPath();ctx.rect(0,-w/2,L_*eOut(k),w);tgFill(.25+.25*k,c,.45*A);
+  ctx.fillStyle=`rgba(${c},${.8*A})`;const st=.2,px=1.6/TX;for(let u=(T*1.2)%st;u<L_;u+=st){ctx.fillRect(u,-w/2,px,px);ctx.fillRect(u,w/2-px,px,px);}}
+ else if(g.type==='sector'){ctx.beginPath();ctx.moveTo(g.x,g.y);ctx.arc(g.x,g.y,g.r,g.face-g.arc,g.face+g.arc);ctx.closePath();tgFill(.12+.3*k,c,.5*A);}
+ else if(g.type==='rect'){const w=g.x1-g.x0,h=g.y1-g.y0;ctx.beginPath();ctx.rect(g.x0,g.y0,w,h);tgFill(.12+.3*k,c,.5*A);ctx.beginPath();ctx.rect(g.x0+w*(1-k)/2,g.y0+h*(1-k)/2,w*k,h*k);tgFill(.3,c,.45*A);}
+ ctx.restore();}
+{const d1=drawTG;drawTG=function(g){if(g.wk)return;if(g.ally||g.type==='spawn'){if(g.fo)return;d1(g);return;}try{drawTGpx(g);}catch(_){ctx.restore();}};}
+// ④ 지면 파동: 고리가 지나갈 자리만 판정 시간 순서대로 미리(앞 0.5초 구간, 가까울수록 촘촘)
+function qringLead(b){const L=b.spd*.5,R0=b.R+b.w*.5,R1=Math.min(b.max,R0+L);if(R1<=R0)return;const c=b.th?'120,200,110':TGC;gpBegin(0);
+ for(let i=0;i<4;i++){const a=R0+(R1-R0)*i/4,z=R0+(R1-R0)*(i+1)/4;ctx.beginPath();ctx.arc(b.x,b.y,z,0,TAU);ctx.arc(b.x,b.y,a,0,TAU,true);tgFill(.45-i*.1,c,.5*(1-i*.18));}
+ tgDots(b.x,b.y,R1,.45,c,.2,0);ctx.restore();}
+{const q0=drawQring;drawQring=function(b){try{qringLead(b);}catch(_){ctx.restore();}q0(b);};}
+// ② 자잘한 원거리(돌·씨앗·쇳물): 범위 표시 없이 천천히 포물선. 첫 발은 주인공 쪽, 나머지는 짧게/멀리 섞어 힘 조절하는 느낌
+const LOBF=[1,.58,1.38,.74,1.22,.64,1.5];
+function lobPick(e,i){const d=Math.hypot(P.x-e.x,P.y-e.y),a=Math.atan2(P.y+P.vy*.3-e.y,P.x+P.vx*.3-e.x)+(i?rnd(-.42,.42):rnd(-.08,.08)),r=clamp(d*LOBF[i%LOBF.length]*rnd(.92,1.08),1.2,12);
+ return[clamp(e.x+Math.cos(a)*r,1.3,G.map.w-1.3),clamp(e.y+Math.sin(a)*r,1.3,G.map.h-1.3)];}
+function lobT(e,tx,ty,i){return clamp(.95+Math.hypot(tx-e.x,ty-e.y)*.09,1.05,1.75)+i*.09;}
+function lobRock(e,tx,ty,TT,dmg,o){const z0=(o&&o.z0)||64;B.push({type:'rock',x:e.x,y:e.y,z:z0,vx:(tx-e.x)/TT,vy:(ty-e.y)/TT,vz:(0-z0+.5*GRAV*TT*TT)/TT,r:.3,dmg,life:TT+.2,t:0,seed:o&&o.seed,dm:e.dm,lob:1});}
 function dith35(x,y,r,k,c,ry){const cs=.14,ry_=ry||1;for(let gy=-r;gy<r;gy+=cs)for(let gx=-r;gx<r;gx+=cs){if(Math.hypot(gx+cs/2,(gy+cs/2)/ry_)>r)continue;const ix=((gx/cs+40)|0)&3,iy=((gy/cs+40)|0)&3;if(BAYER[iy*4+ix]/16>=k)continue;ctx.fillRect(x+gx,y+gy,cs,cs);}}
 function drawTG35(g){if(g.t<0)return;const k=clamp(g.t/g.dur,0,1),c=g.c||'255,70,60',fl=k>=1?1:0,sh=g.sh;gpBegin(0);ctx.lineWidth=.045;ctx.strokeStyle=`rgba(${c},${.78+fl*.22})`;
  if(g.type==='circle'){const x=g.x,y=g.y,r=g.r;
