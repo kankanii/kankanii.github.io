@@ -5117,8 +5117,10 @@ const OUTF={
 // ===== 12/06 프레임 시트 캐릭터(ChatGPT 그림 → tools/rl_gs.py) =====
 // 방향 5개(S·SE·E·NE·N, 왼쪽은 뒤집기) × 걷기 프레임 + 동작(A 공격·K 스킬·C 시전·H 맞음·D 쓰러짐·U 필살기).
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
+// 12/17: 시트 파일에 버전을 붙여 폰 캐시가 옛 json·새 png를 섞지 않게(섞이면 칸이 어긋나 엉뚱한 부분·위치 흔들림)
+const GSV=window.QKV?'?v='+window.QKV:'?v='+Date.now();
 const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_ember','m_fhammer','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_lsword','m_mage','m_mgolem','m_rarcher','m_rguard','m_rknight','m_rmage','m_rose','m_rpriest','m_rslime','m_sentry','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
-for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
+for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
 function gsOf(id,g){if(SDOFF===2)return null;return GSM[id+'_'+g]||(id==='ancient'?GSM.ancient_m:id==='soul'?GSM.soul_f:null)||null;}
@@ -7875,7 +7877,7 @@ function startTut(){au();if(!(GSM.ancient_m_v2&&GSM.bbelian_m_v2)&&!startTut.ld)
 // 12/14 모델링 테스트: 블렌더 3D 모델(TripoSR 모델 → tools/rl_m3d.py 스키닝·포즈 렌더)로 만든 아우렐·벨리안 시트만 바꿔 끼움.
 // 스킬·모션·행동은 원래 게임 그대로(gsOf가 GSM.ancient_m·bbelian_m을 찾는 자리를 3D 시트로 바꿈). 체력은 줄어도 다시 차서 계속 시험 가능.
 const M3D={on:false,ok:false};
-function m3dLoad(ks){ks=ks||['ancient_m3d','bbelian_m3d'];return Promise.all(ks.map(k=>Promise.all([fetch('rl_gs/'+k+'.json').then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png';})]).then(([j,im])=>{
+function m3dLoad(ks){ks=ks||['ancient_m3d','bbelian_m3d'];return Promise.all(ks.map(k=>Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};})));}
 function m3dStart(){au();const b=$('m3dBtn');b.disabled=true;b.textContent='불러오는 중';
