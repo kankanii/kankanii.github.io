@@ -1946,15 +1946,17 @@ function cresLead(x,y,a,len,dur,R,col){const c=col||TGC;FX.push({k:'u',t:0,dur:d
  ctx.fillStyle=`rgba(${c},${.3*A})`;ctx.beginPath();ctx.arc(cx,cy,R,a-1.05,a+1.05);ctx.arc(cx-ux*.18,cy-uy*.18,R*.9,a+1.05,a-1.05,true);ctx.closePath();ctx.fill();ctx.restore();}});}
 // 12/17(14) 아우렐 성검 난무: 타마다 몸 가까이에 모양·방향이 다른 청백 검격 2개(곧은 베기·초승달·반대 초승달·X자·두 줄·V자)
 const AFLK=['cut','arc','x','arcR','two','v','cut','arcR'];
-function ancFlurry(i){const n0=(P.aN=(P.aN||0)+1);for(let j=0;j<3;j++){const kd=AFLK[(n0*3+j)%AFLK.length],a=P.face+rnd(-.9,.9),d=rnd(.5,1.05),rot=rnd(-PI_,PI_),sz=rnd(1.4,1.9),dl=j*.07;
- FX.push({k:'uL',t:-dl,dur:.26,dy:()=>P.y+Math.sin(a)*d+.05,draw:f=>{if(f.t<0)return;ancFl(f.t/f.dur,kd,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,rot,sz);}});}}
+// 12/17(20) 성검 난무 다시: 한 번에 여러 개 뭉치던 것 → 검격이 하나씩 '촤라라락' 0.055초 간격으로 앞쪽 부채꼴을 훑으며 차례로 나타났다 사라짐(첫 타 때 전체 예약, 방향은 매번 번갈아 좌→우/우→좌), 투명도·색은 연한 청백으로 낮춤
+function ancFlurry(i){if(i)return;const n0=(P.aN=(P.aN||0)+1),N=11,dir=n0%2?1:-1;
+ for(let j=0;j<N;j++){const kd=AFLK[(n0*N+j)%AFLK.length],a=P.face+dir*((j/(N-1)-.5)*1.9)+rnd(-.12,.12),d=rnd(.55,1.15),rot=rnd(-PI_,PI_),sz=rnd(1.15,1.6),dl=j*.055;
+  FX.push({k:'uL',t:-dl,dur:.22,dy:()=>P.y+Math.sin(a)*d+.05,draw:f=>{if(f.t<0)return;ancFl(f.t/f.dur,kd,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,rot,sz);}});}}
 function ancFlPath(kd){const L=[];const ln=(x0,y0,x1,y1)=>{const p=[];for(let i=0;i<=44;i++){const u=i/44;p.push([x0+(x1-x0)*u,y0+(y1-y0)*u]);}return p;},arc=(s)=>{const p=[];for(let i=0;i<=48;i++){const t=-1.1+2.2*i/48;p.push([Math.cos(t)*s-.4*s,Math.sin(t)*s*1.1]);}return p;};
  if(kd==='cut')L.push(ln(-1,-.55,1,.55));else if(kd==='arc')L.push(arc(1));else if(kd==='arcR')L.push(arc(1).map(([x,y])=>[-x,y]));
  else if(kd==='x'){L.push(ln(-.9,-.8,.9,.8));L.push(ln(-.9,.8,.9,-.8));}else if(kd==='two'){L.push(ln(-1,-.75,.9,.25));L.push(ln(-.9,-.15,1,.85));}else L.push(ln(-.9,-.8,.3,0).concat(ln(.3,0,-.9,.8)));return L;}
 function ancFl(k,kd,x,y,rot,sz){const[sx,sy]=iso(x,y,20),S=15*sz,cr=Math.cos(rot),sr=Math.sin(rot),paths=ancFlPath(kd),A=k<.7?1:1-(k-.7)/.3;ctx.save();
  paths.forEach((p,pi)=>{const k2=clamp(k*3.2-pi*.45,0,1),hd=Math.floor(k2*(p.length-1)),tl=Math.floor(clamp((k-.5)/.45,0,1)*(p.length-1));
   for(let i=tl;i<=hd;i++){const u=(i-tl)/Math.max(1,hd-tl)*.6+.4,q=p[i],px=sx+(q[0]*cr-q[1]*sr)*S,py=sy+(q[0]*sr+q[1]*cr)*S*.8,mid=1-Math.abs(i/(p.length-1)-.5)*2,w=Math.max(1,Math.round(1+mid*3*u))/WS,X=gwSn(px),Y=gwSn(py);
-   ctx.fillStyle=`rgba(44,154,232,${.85*A})`;ctx.fillRect(X-w/2-.5/WS,Y-w/2-.5/WS,w+1/WS,w+1/WS);ctx.fillStyle=u>.7?`rgba(255,251,232,${A})`:`rgba(111,227,255,${A})`;ctx.fillRect(X-w/2,Y-w/2,w,w);}});
+   ctx.fillStyle=`rgba(96,176,232,${.32*A})`;ctx.fillRect(X-w/2-.5/WS,Y-w/2-.5/WS,w+1/WS,w+1/WS);ctx.fillStyle=u>.7?`rgba(244,250,255,${.62*A})`:`rgba(150,220,250,${.5*A})`;ctx.fillRect(X-w/2,Y-w/2,w,w);}});
  ctx.restore();}
 // 12/17(14) 땅 파동: 고리 빛 대신 발로 내리친 땅이 솟았다 가라앉으며 퍼지는 돌판 줄(앞줄이 가장 높고 뒤로 가라앉음, 깊이 정렬)
 const GWP={abyss:['#170b22','#33204a','#5c3f7e','#b48ad8','240,120,220'],stone:['#1f1a22','#463d4a','#76687a','#cdbba6','255,170,90'],thorn:['#1a2416','#3b4a2a','#6a7a44','#c0cf8e','150,220,110']};
@@ -2407,6 +2409,8 @@ function buKill(b){if(P.st==='dead'||U.on)return;if(inSafe(b)||GOD())return;
  if(TUT.on){P.hp=Math.max(1,P.hp-S.maxhp*.3);P.flash=.3;G.red=1;G.shake=Math.max(G.shake,18);sfx('hurt');hudHurt();return;}
  P.hp=0;P.flash=.3;G.red=1;G.shake=Math.max(G.shake,18);sfx('hurt');hudHurt();addTxt(P.x,P.y,52,'-'+Math.round(S.maxhp),'#ff6b6b',1.4);
  if(itemRevive())return;P.st='dead';P.t=0;P.vx=P.vy=0;G.ts=.3;G.tsT=1.1;}
+// 12/17(20) 빛줄기 + 고리 동시 패턴 피할 수 있게: 고리의 틈을 '빛줄기 사이 빈 자리 중 플레이어에게 가장 가까운 곳'에 맞춰 줌(고리가 도착할 때의 빛줄기 각도를 미리 계산)
+function ringAim(b,bm,x,y,spd,out,R0,Rm){const dP=Math.hypot(P.x-x,P.y-y),aP=Math.atan2(P.y-y,P.x-x);if(!bm)return rgapNext();const tA=Math.max(0,out?(dP-R0)/spd:(R0-dP)/spd),a0=bm.a+bm.spd*Math.max(0,tA-Math.max(0,bm.warn-bm.t)-.15*0),st=TAU/bm.n;let best=a0+st/2,bd=9;for(let q=0;q<bm.n;q++){const c=a0+st/2+q*st,dd=Math.abs(angD(c,aP));if(dd<bd){bd=dd;best=c;}}return best;}
 function buGo(b){const e=b.e,R=buRoom(),dm=e.dm;G.shake=Math.max(G.shake,14);sfx('bSlam');uDRing(e.x,e.y,4.2,b.col,.55,3);uLight(e.x,e.y,b.col,3,.6);
  if(GO34[b.k]){GO34[b.k](b,e,R,dm);return;}
  if(b.k==='stone'){
@@ -2423,17 +2427,15 @@ function buGo(b){const e=b.e,R=buRoom(),dm=e.dm;G.shake=Math.max(G.shake,14);sfx
   // 심연 강림: 바닥이 2×2칸 체크무늬로 번갈아 꺼짐(4번) → 심연 빛줄기 6개 회전(중간에 반대로) + 바깥에서 조여 드는 고리 → 심연 원 셋 밖은 즉사
   // 12/13: 체크무늬 → 무작위 가시 장판(2×2칸 중 무작위 약 40%, 한 번은 플레이어 자리 포함)
   for(let i=0;i<4;i++)buAt(b,.35+i*.85,()=>{b.hz.push({k:'chk',cells:blCells(buRoom()),t:0,warn:.6,dmg:15*dm});sfx('bCharge');G.shake=Math.max(G.shake,3);});
-  buAt(b,3.9,()=>{b.hz.push({k:'beam',n:6,a:Math.atan2(P.y-e.y,P.x-e.x)+PI_/6,spd:.7,t:0,warn:.75,dur:6,w:.75,dmg:13*dm,hT:0,c:[BLC2,BLC]});sfx('uShine');});
-  for(let i=0;i<4;i++)buAt(b,4.9+i*1.2,()=>{uRingFx(b);b.hz.push({k:'kring',gA:rgapNext(),R:13,spd:-5,max:13,t:0,w:.55,dmg:11*dm,hit:false,c:[BLC,'255,220,250']});sfx('bQuake');G.shake=Math.max(G.shake,6);});
-  buAt(b,6.9,()=>{for(const h of b.hz)if(h.k==='beam')h.spd=-.95;sfx('uShine');G.shake=Math.max(G.shake,6);});
+  buAt(b,3.9,()=>{b.hz.push({k:'beam',n:4,a:Math.atan2(P.y-e.y,P.x-e.x)+PI_/4,spd:.42,t:0,warn:.95,dur:6.1,w:.62,dmg:13*dm,hT:0,c:[BLC2,BLC]});sfx('uShine');});
+  for(let i=0;i<3;i++)buAt(b,5.0+i*1.75,()=>{uRingFx(b);const bm=b.hz.find(h=>h.k==='beam');b.hz.push({k:'kring',gA:ringAim(b,bm,e.x,e.y,4.2,false,13),R:13,spd:-4.2,max:13,t:0,w:.55,dmg:11*dm,hit:false,c:[BLC,'255,220,250']});sfx('bQuake');G.shake=Math.max(G.shake,6);});
   buAt(b,10,()=>{for(const h of b.hz)if(h.k==='beam')h.dead=true;e.st='ultW';e.t=.3;sfx('uGhost');sfx('bRoar');G.shake=Math.max(G.shake,10);b.safe=buSafe(b,1.15);for(const s of b.safe){b.hz.push({k:'moon',x:s.x,y:s.y,t:0,c:'255,200,245'});uPix(s.x,s.y,10,10,BLC);}
    b.hz.push({k:'fin',t:0,dur:2.05});});
   b.end=10+2.05+1.5;}
  else if(b.k==='king'){
   // 왕의 심판: 보스에서 뻗는 월광 빛줄기 4개(예고 .8초 → 천천히 돌다 방향 바꿈) + 1.35초마다 퍼지는 초승달 고리(대시·점프로 넘기) → 달빛 원 셋 밖은 즉사
-  const a0=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/4;b.hz.push({k:'beam',n:4,a:a0,spd:.6,t:0,warn:.8,dur:7.2,w:.8,dmg:12*dm,hT:0});sfx('uMoon');
-  for(let i=0;i<4;i++)buAt(b,1.5+i*1.35,()=>{uRingFx(b);b.hz.push({k:'kring',gA:rgapNext(),R:.8,spd:5.2,max:15,t:0,w:.55,dmg:11*dm,hit:false});sfx('bQuake');G.shake=Math.max(G.shake,6);uDRing(e.x,e.y,2,b.col,.4,2);});
-  buAt(b,4.1,()=>{for(const h of b.hz)if(h.k==='beam')h.spd=-.78;sfx('uMoon');G.shake=Math.max(G.shake,5);});
+  const a0=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/4;b.hz.push({k:'beam',n:4,a:a0,spd:.4,t:0,warn:.9,dur:7.2,w:.65,dmg:12*dm,hT:0});sfx('uMoon');
+  for(let i=0;i<4;i++)buAt(b,1.6+i*1.5,()=>{uRingFx(b);const bm=b.hz.find(h=>h.k==='beam');b.hz.push({k:'kring',gA:ringAim(b,bm,e.x,e.y,5.2,true,.8),R:.8,spd:5.2,max:15,t:0,w:.55,dmg:11*dm,hit:false});sfx('bQuake');G.shake=Math.max(G.shake,6);uDRing(e.x,e.y,2,b.col,.4,2);});
   buAt(b,8,()=>{for(const h of b.hz)if(h.k==='beam')h.dead=true;e.st='ultW';e.t=.3;sfx('uShine');G.shake=Math.max(G.shake,10);b.safe=buSafe(b,1.15);for(const s of b.safe){b.hz.push({k:'moon',x:s.x,y:s.y,t:0});uPix(s.x,s.y,10,10,'200,220,255');}
    b.hz.push({k:'fin',t:0,dur:2.05});});
   b.end=8+2.05+1.5;}
@@ -2505,8 +2507,9 @@ function uSpr(fk,row,fi,x,y,z,wT,ang,add,al,gnd){const pal=pfxPal(fk,row),f={fk,
  if(row===2)PFXD.rune(f,c,{big:Math.max(.3,wT/2/1.04)});else PFXD.bst(f,c,{big:wT/2});pqFlush(pal);}
 // 레이저 띠: 흰 심·밝은 톤·가장자리 디더, 띠를 따라 흐르는 빛 마디와 출렁이는 가장자리
 function uBeam(fk,x0,y0,x1,y1,wT,i,z0,z1,al){const pal=pfxPal(fk,0),[ax,ay]=xwp(x0,y0,z0!=null?z0:16),[bx,by]=xwp(x1,y1,z1!=null?z1:16),L=Math.hypot(bx-ax,by-ay);if(L<1)return;const dx=(bx-ax)/L,dy=(by-ay)/L,nx=-dy,ny=dx,A=al==null?1:clamp(al,0,1),hw=Math.max(2,wT*TY*WS*.75);
- for(let s=0;s<=L;s++){const nd=(s-T*160-i*37)%22,node=nd<0?nd+22:nd,bump=node<5?1.35-node*.07:1,w=hw*bump*(.9+.1*Math.sin(s*.35+T*30+i)),cx=ax+dx*s,cy=ay+dy*s;
-  for(let o=-Math.ceil(w);o<=Math.ceil(w);o++){const e=Math.abs(o)/w;if(e>1)continue;xpd(cx+nx*o,cy+ny*o,e<.28?4:e<.62?3:2,A>.97?1:A);}}
+ // 12/17(20) 검은 점 제거: 비스듬한 빛줄기는 1칸 간격으로 찍으면 반올림 때문에 구멍(배경이 비침)이 생김 → 반 칸 간격으로 촘촘히
+ for(let s=0;s<=L;s+=.5){const nd=(s-T*160-i*37)%22,node=nd<0?nd+22:nd,bump=node<5?1.35-node*.07:1,w=hw*bump*(.9+.1*Math.sin(s*.35+T*30+i)),cx=ax+dx*s,cy=ay+dy*s;
+  for(let o=-Math.ceil(w);o<=Math.ceil(w);o+=.5){const e=Math.abs(o)/w;if(e>1)continue;xpd(cx+nx*o,cy+ny*o,e<.28?4:e<.62?3:2,A>.97?1:A);}}
  const g=Math.ceil(hw*1.8);xEll(ax,ay,g,g*.8,3,A);xEll(ax,ay,g*.55,g*.45,4,A);pqFlush(pal);}
 function uRingFx(b){const fk=uFxK(b);if(fk)fxSpr(fk,3,b.e.x,b.e.y,2,0,2.6,.5,{gnd:1,add:1,rot:0});}
 function uFin(b,R){const fk=uFxK(b);if(!fk)return;let n=0;for(let y=R.y0+.8;y<R.y1;y+=2.1)for(let x=R.x0+.8;x<R.x1;x+=2.3){const jx=x+rnd(-.5,.5),jy=y+rnd(-.5,.5);if(b.safe.some(s=>Math.hypot(jx-s.x,jy-s.y)<s.r+.6))continue;const d=n++*.012+rnd(0,.08);FX.push({k:'delay',t:0,dur:d,f:()=>fxSpr(fk,1,jx,jy,18,0,1.9,.62,{add:1,rot:0})});}
@@ -6898,8 +6901,12 @@ function sdDraw(e,dst,K,dx,dy){if(!SDT){SDT=document.createElement('canvas');SDM
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,tw,th);g.setTransform(K,0,0,K,-e.rx*K,-e.ry*K);
   g.translate(e.X,e.Y);if(e.ang)g.rotate(e.ang);g.transform(1,0,e.sh,1,0,0);g.scale(e.mir*e.sqx,e.sqy);const k=e.k||e.Hl/e.v.h;g.imageSmoothingEnabled=k*K<.99;g.imageSmoothingQuality='high';
   if(e.k){g.setTransform(1,0,0,1,0,0);const ox=Math.round((e.X-e.rx)*K),oy=Math.round((e.Y-e.ry)*K),kk=e.k*K;g.translate(ox,oy);g.imageSmoothingEnabled=false;
-   if(e.R){gsRig(g,e.v.img,e.v.w,e.v.h,e.v.ax,e.v.ay,kk,e.R,e.mir);}
-   else{g.scale(e.mir,1);g.drawImage(e.v.img,-Math.round(e.v.ax*kk),-Math.round(e.ay*kk),e.v.w*kk,e.v.h*kk);}}
+   // 12/17(20) 샤프 바이리니어: 칸 크기가 정수 배가 아니면 정수 배(N)로 최근접 확대해 둔 그림을 나머지 비율(kk/N)만 부드럽게 줄여 그려, 도트 폭이 들쭉날쭉(1칸·2칸 섞임)해 깨져 보이는 것을 막음
+   const nI=Math.abs(kk-Math.round(kk))<.05,N=nI?1:Math.max(1,Math.min(6,Math.ceil(kk))),vv=e.v;let im=vv.img,K2=kk,Wv=vv.w,Hv=vv.h,Av=vv.ax,Yv=e.ay;
+   if(N>1){const u=vv.up||(vv.up={});im=u[N];if(!im){im=document.createElement('canvas');im.width=vv.w*N;im.height=vv.h*N;const ug=im.getContext('2d');ug.imageSmoothingEnabled=false;ug.drawImage(vv.img,0,0,im.width,im.height);u[N]=im;}K2=kk/N;Wv=vv.w*N;Hv=vv.h*N;Av=vv.ax*N;Yv=e.ay*N;}
+   if(!nI){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';}
+   if(e.R){gsRig(g,im,Wv,Hv,N>1?vv.ax*N:vv.ax,N>1?vv.ay*N:vv.ay,K2,e.R,e.mir);}
+   else{g.scale(e.mir,1);g.drawImage(im,-Math.round(Av*K2),-Math.round(Yv*K2),Wv*K2,Hv*K2);}}
   else g.drawImage(e.v.img,-e.v.ax*k,-e.Hl,e.v.w*k,e.Hl);
   SDM.width=e.rw;SDM.height=e.rh;const mg=SDM.getContext('2d'),md=mg.createImageData(e.rw,e.rh),d=md.data;for(let i=0;i<e.occ.length;i++){const q=e.occ[i];if(!q)d[i*4+3]=255;else if(q===2)d[i*4+3]=170;}mg.putImageData(md,0,0);
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=false;g.drawImage(SDM,0,0,tw,th);g.globalCompositeOperation='source-over';
@@ -9291,7 +9298,7 @@ $('csel').addEventListener('click',e=>{if(e.target.id!=='cHow'&&!$('cHowP').cont
 addEventListener('orientationchange',()=>{setTimeout(()=>{const c=document.querySelector('#csel .cright');if(c)c.scrollTop=0;const d=document.querySelector('#csel .csel');if(d)d.scrollTop=0;},300);});
 
 try{Object.assign(LN,JSON.parse(localStorage.getItem('qk.ln.v1')||'{}'));}catch(e){}
-window.__qk={tutVer:v=>tutVer(v),itemIds:()=>ITEM.filter(i=>!i.ch).map(i=>i.id),m3d:()=>m3dStart(),get M3D(){return M3D;},fxt:(...a)=>fxSpr(...a),cue:(fk,q,o)=>cueFx(fk,q,o),uBeam:(...a)=>uBeam(...a),cine3:()=>castleCine(),omap:()=>openMap(),mrev:v=>{STORY.mrev=v;},clr:v=>{STCLR=v;},BTN,hurtE:(e,d)=>hurtEnemy(e,d,1,0,0,0,0,false),talkL:l=>talk(l),gbu:()=>G.bu,texe:()=>{const e=G.boss||E.find(q=>q.type==='boss');if(e)tutExe(e);},gboss:()=>G.boss,c2t:()=>C2T,useSkill:i=>useSkill(i),startUlt:()=>startUlt(),skel:()=>SKEL,wmap:()=>MAP,skl:()=>SKL,uu:()=>U,tatk:()=>TATK,en:()=>E,pl:()=>P,ach:()=>ACH,achBump:(k,n)=>achBump(k,n),unl:()=>UNL2,belian:hp=>belianFight(hp),bu:()=>{const e=G.boss;if(e)bossUltStart(e);},tutBoss:()=>tutBoss(),pro:()=>PRO,proStart:()=>proStart(),story:()=>STORY,tut:()=>TUT,startTut:()=>startTut(),talkOn:()=>TK.on,tkNext:()=>tkNext(),fai:()=>FAI,bark:(w,t)=>bark(w,t,3,1),shopBuy:()=>shopBuy(),shSel:i=>{SHS=i;shopRender();},EE:()=>E,eb:k=>ebGain(k),ebv:k=>ebv(k),mast:()=>MST,mg:x=>mGain(x),hitE:(e,d)=>hurtEnemy(e,d,0,1,0,0,0,false),St:()=>S,GOD:()=>GOD(),TG:()=>TG,c2:()=>{C2.kit='';c2Show();},escr:()=>{const e=G.boss;if(!e)return null;const[sx,sy]=iso(e.x,e.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM,ZOOM];},openMap:()=>openMap(),wdbg:()=>{try{const c=document.createElement('canvas');c.width=c.height=100;const K={bx:50,by:50,sxp:[1,0],fsx:0,fsy:1,o:{sqy:1,bob:0},spd:0};const old=ctx;ctx=c.getContext('2d');try{drawWings(K);}finally{ctx=old;}const d=c.getContext('2d').getImageData(0,0,100,100).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return 'px '+n+' GWG '+JSON.stringify(GWG)+' GPV '+JSON.stringify(GPV&&GPV[2]);}catch(e){return 'ERR '+e.message;}},forge:()=>{openForge();},gear:(w,g)=>{GEARS.w[CH.w]=w;GEARS.g[CH.w]=g;applyGear();},get GE(){return GE;},shop:()=>{merSpawnRun();},get mer(){return G.mer;},get CG(){return CG;},setCG:v=>{CG=v;cgSave();},stageEnd:()=>stageEnd(),csel:()=>{openCsel();},bossP:p=>{const e=G.boss;if(e){killTG(e);e.hide=0;e.rtS=0;e.z=0;e.forceP=p;e.st='chase';e.cd=0;e.t=0;}},prev:(k,i)=>openSkP(k,i||0),prevClose:()=>closeSkP(),bgm:{area:(k,i)=>bgmArea(k,i),chain:()=>bgmChain(BGM.n),play:n=>playBgm(n)},vxAlias:(k,v)=>{VXA[k]=v;},gsAlias:(k,v)=>{GSM[k]=GSM[v];},gsm:()=>GSM,vxm:()=>VXM,headPv:(id,g)=>{SEL.c=id;SEL.g=g;applySel();const n=Math.ceil(HR*2.9)|1,c2=document.createElement('canvas');c2.width=n*9;c2.height=n;const x2=c2.getContext('2d'),pv=ctx;ctx=x2;try{for(let i=0;i<9;i++){const a=i*Math.PI/8;ctx.setTransform(1,0,0,1,0,0);drawHead(n/2+i*n,n/2-6.4+HR*.95,Math.sin(a),Math.cos(a),PK,g);}}finally{ctx=pv;}return c2.toDataURL();},clean:v=>{CLEAN=v;},setHR:(r,b,e)=>{HR=r;if(b)BSC=b;if(e)EYA=e;for(const k in HMAP)delete HMAP[k];},stage:n=>{STCLR=n;try{localStorage.setItem('qk.stage.v1',String(n));}catch(e){}},PRV,MAP,get bi(){return G.bi;},bossPat:p=>{const e=G.boss;if(e){e.lastP='';e.st=p;e.t=0;}},ss:SS,SB,BGM,SEL,BTN,applySel,CHAR,SKD,get CH(){return CH;},pick:(id,g)=>{SEL.c=id;if(g)SEL.g=g;applySel();},hurt:(d,x,y)=>hurtPlayer(d,x,y),get map(){return G.map;},get U(){return U;},scr:()=>{const[sx,sy]=iso(P.x,P.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM];},G,get P(){return P;},get E(){return E;},get FX(){return FX;},get B(){return B;},kdb:(e,k,v)=>dbf(e,k,v),get S(){return S;},start:()=>$('startBtn').click(),room:n=>{G.room=n;newRoom();},lay:(l,sec,cache)=>{G.forceLay=l||null;G.forceSec=sec||null;G.forceCache=!!cache;},crack:()=>{const m=G.map;if(m.sec&&!m.sec.open){m.sec.crack.hp=1;m.sec.crack.cool=0;crackHit();}},get LOOT(){return LOOT;},ITEM,get IA(){return IA;},give:id=>gainItem(id||itemRoll()),scroll:()=>gainScroll(),drop:()=>dropItem(P.x+1,P.y),codex:openCodex,get IU(){return IU;},get ISN(){return ISN;},get IBAN(){return IBAN;},ban:id=>itemBanToggle(id),itemRoll:()=>itemRoll(),spawn:(t)=>{const e=mkEnemy(t,P.x+2,P.y-2);e.z=0;e.st='chase';E.push(e);return e;},setItems:ids=>{for(const id of [...S.items])itemDrop(id);ids.forEach(id=>itemAdd(id));},XFX,get TXT(){return TXT;},itemOk:id=>itemOk(ITEMI[id])};
+window.__qk={tutVer:v=>tutVer(v),itemIds:()=>ITEM.filter(i=>!i.ch).map(i=>i.id),m3d:()=>m3dStart(),get M3D(){return M3D;},fxt:(...a)=>fxSpr(...a),cue:(fk,q,o)=>cueFx(fk,q,o),uBeam:(...a)=>uBeam(...a),cine3:()=>castleCine(),omap:()=>openMap(),mrev:v=>{STORY.mrev=v;},clr:v=>{STCLR=v;},BTN,hurtE:(e,d)=>hurtEnemy(e,d,1,0,0,0,0,false),talkL:l=>talk(l),gbu:()=>G.bu,texe:()=>{const e=G.boss||E.find(q=>q.type==='boss');if(e)tutExe(e);},gboss:()=>G.boss,c2t:()=>C2T,useSkill:i=>useSkill(i),startUlt:()=>startUlt(),skel:()=>SKEL,wmap:()=>MAP,skl:()=>SKL,uu:()=>U,tatk:()=>TATK,en:()=>E,pl:()=>P,ach:()=>ACH,achBump:(k,n)=>achBump(k,n),unl:()=>UNL2,belian:hp=>belianFight(hp),bu:()=>{const e=G.boss;if(e)bossUltStart(e);},anf:i=>ancFlurry(i||0),tutBoss:()=>tutBoss(),pro:()=>PRO,proStart:()=>proStart(),story:()=>STORY,tut:()=>TUT,startTut:()=>startTut(),talkOn:()=>TK.on,tkNext:()=>tkNext(),fai:()=>FAI,bark:(w,t)=>bark(w,t,3,1),shopBuy:()=>shopBuy(),shSel:i=>{SHS=i;shopRender();},EE:()=>E,eb:k=>ebGain(k),ebv:k=>ebv(k),mast:()=>MST,mg:x=>mGain(x),hitE:(e,d)=>hurtEnemy(e,d,0,1,0,0,0,false),St:()=>S,GOD:()=>GOD(),TG:()=>TG,c2:()=>{C2.kit='';c2Show();},escr:()=>{const e=G.boss;if(!e)return null;const[sx,sy]=iso(e.x,e.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM,ZOOM];},openMap:()=>openMap(),wdbg:()=>{try{const c=document.createElement('canvas');c.width=c.height=100;const K={bx:50,by:50,sxp:[1,0],fsx:0,fsy:1,o:{sqy:1,bob:0},spd:0};const old=ctx;ctx=c.getContext('2d');try{drawWings(K);}finally{ctx=old;}const d=c.getContext('2d').getImageData(0,0,100,100).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return 'px '+n+' GWG '+JSON.stringify(GWG)+' GPV '+JSON.stringify(GPV&&GPV[2]);}catch(e){return 'ERR '+e.message;}},forge:()=>{openForge();},gear:(w,g)=>{GEARS.w[CH.w]=w;GEARS.g[CH.w]=g;applyGear();},get GE(){return GE;},shop:()=>{merSpawnRun();},get mer(){return G.mer;},get CG(){return CG;},setCG:v=>{CG=v;cgSave();},stageEnd:()=>stageEnd(),csel:()=>{openCsel();},bossP:p=>{const e=G.boss;if(e){killTG(e);e.hide=0;e.rtS=0;e.z=0;e.forceP=p;e.st='chase';e.cd=0;e.t=0;}},prev:(k,i)=>openSkP(k,i||0),prevClose:()=>closeSkP(),bgm:{area:(k,i)=>bgmArea(k,i),chain:()=>bgmChain(BGM.n),play:n=>playBgm(n)},vxAlias:(k,v)=>{VXA[k]=v;},gsAlias:(k,v)=>{GSM[k]=GSM[v];},gsm:()=>GSM,vxm:()=>VXM,headPv:(id,g)=>{SEL.c=id;SEL.g=g;applySel();const n=Math.ceil(HR*2.9)|1,c2=document.createElement('canvas');c2.width=n*9;c2.height=n;const x2=c2.getContext('2d'),pv=ctx;ctx=x2;try{for(let i=0;i<9;i++){const a=i*Math.PI/8;ctx.setTransform(1,0,0,1,0,0);drawHead(n/2+i*n,n/2-6.4+HR*.95,Math.sin(a),Math.cos(a),PK,g);}}finally{ctx=pv;}return c2.toDataURL();},clean:v=>{CLEAN=v;},setHR:(r,b,e)=>{HR=r;if(b)BSC=b;if(e)EYA=e;for(const k in HMAP)delete HMAP[k];},stage:n=>{STCLR=n;try{localStorage.setItem('qk.stage.v1',String(n));}catch(e){}},PRV,MAP,get bi(){return G.bi;},bossPat:p=>{const e=G.boss;if(e){e.lastP='';e.st=p;e.t=0;}},ss:SS,SB,BGM,SEL,BTN,applySel,CHAR,SKD,get CH(){return CH;},pick:(id,g)=>{SEL.c=id;if(g)SEL.g=g;applySel();},hurt:(d,x,y)=>hurtPlayer(d,x,y),get map(){return G.map;},get U(){return U;},scr:()=>{const[sx,sy]=iso(P.x,P.y,0);return[W/2+(sx-G.camX)*ZOOM,H/2+(sy-G.camY)*ZOOM];},G,get P(){return P;},get E(){return E;},get FX(){return FX;},get B(){return B;},kdb:(e,k,v)=>dbf(e,k,v),get S(){return S;},start:()=>$('startBtn').click(),room:n=>{G.room=n;newRoom();},lay:(l,sec,cache)=>{G.forceLay=l||null;G.forceSec=sec||null;G.forceCache=!!cache;},crack:()=>{const m=G.map;if(m.sec&&!m.sec.open){m.sec.crack.hp=1;m.sec.crack.cool=0;crackHit();}},get LOOT(){return LOOT;},ITEM,get IA(){return IA;},give:id=>gainItem(id||itemRoll()),scroll:()=>gainScroll(),drop:()=>dropItem(P.x+1,P.y),codex:openCodex,get IU(){return IU;},get ISN(){return ISN;},get IBAN(){return IBAN;},ban:id=>itemBanToggle(id),itemRoll:()=>itemRoll(),spawn:(t)=>{const e=mkEnemy(t,P.x+2,P.y-2);e.z=0;e.st='chase';E.push(e);return e;},setItems:ids=>{for(const id of [...S.items])itemDrop(id);ids.forEach(id=>itemAdd(id));},XFX,get TXT(){return TXT;},itemOk:id=>itemOk(ITEMI[id])};
 Object.assign(window.__qk,{beh:(e,k,pk)=>{e.bh=k;e.pk=pk||'poison';e.bcd=0;return e;},trapAt:(k,x,y)=>{const q={x,y,k,ri:0,st:0,t:0,cd:0,seed:1};G.map.trap.push(q);return q;},wamb:()=>G.map.wamb,traps:()=>G.map.trap,q35Room:()=>q35Room(),wallBurst:a=>wallBurst(a),mkE:(t,x,y)=>{const e=mkEnemy(t,x,y);e.z=0;e.st='chase';E.push(e);return e;},pull:()=>P.pull,BU:()=>G.bu});
 // ===================== 36차: 긴 스테이지 · 트랩 방 · 성소 · 저주의 방 · 저주/신성 수치 · 엔딩 분기 =====================
 // 스테이지 = RPS방(1 전투 … 마지막 보스). 스테이지 첫 방에서 방 계획(G.plan)을 짬: 트랩 방 1 · 성소/저주의 방 1~2 · 나머지 전투, 상인 최대 2번
@@ -10068,5 +10075,38 @@ FINU.vulca=function(b,e,R){for(let v=0;v<3;v++)buAt(b,.3+v*1.15,()=>{sfx('bCharg
 {const _buAct=buAct;buAct=function(dt){const b=G.bu;_buAct(dt);
  if(b&&b.noFin&&G.bu===b&&b.hz.some(h=>h.k==='fin')){b.hz=b.hz.filter(h=>h.k!=='fin'&&!FSAFE[h.k]);b.safe=[];b.end=Math.min(b.end,b.t+.8);}};}
 {const _bus=bossUltStart;bossUltStart=function(e){const k=e.bk||'stone';if(FINN[k]){if(!FINN['_'+k])FINN['_'+k]=BU_N[k];BU_N[k]=((e.uN||0)+1>=buTh(e).length)?FINN[k]:FINN['_'+k];}_bus(e);};}
+
+// ===== 12/17(20) 즉사기 연출 강화 (쓴 기법: 집중선·디더 암전(디더 투명)·가산 빛 기둥·디더 충격 고리·파티클·잔상·히트 스톱/슬로모·색수차(uCA)·카메라 흔들림) =====
+const FNC={stone:'255,190,110',thorn:'150,230,110',king:'176,140,255',belian:'240,100,190',guard:'120,220,235',vulca:'255,140,50'};
+const fcol=()=>{const b=G.bu;return b&&FNC[b.k]||'255,200,200';};
+// 집중선: 터진 곳에서 사방으로 뻗는 빛줄기(inw=true면 바깥에서 안쪽으로 모이는 선) — 1칸 도트·바이어 무늬로 사라짐
+function fRays(x,y,col,len,n,dur,inw){const[sx,sy]=iso(x,y,10),ang=[],ln=[];for(let i=0;i<n;i++){ang.push(i/n*TAU+rnd(-.18,.18));ln.push(len*rnd(.6,1.1));}
+ FX.push({k:'u',t:0,dur,draw:f=>{const k=f.t/f.dur,cx=CAMO[0]+sx*WS,cy=CAMO[1]+sy*WS;lctx.save();lctx.setTransform(1,0,0,1,0,0);
+  for(let i=0;i<n;i++){const ca=Math.cos(ang[i]),sa=Math.sin(ang[i])*.7,L=ln[i],r1=inw?L*(1-k*.3):L*eOut(k),r0=inw?r1*.7:r1*.22;
+   for(let d=r0;d<=r1;d+=.8){const px=Math.round(cx+ca*d),py=Math.round(cy+sa*d),q=(d-r0)/Math.max(1,r1-r0),a=(1-k)*(inw?.35+q*.65:1-q*.55);
+    if(BAYER4[(px&3)+((py&3)<<2)]/16<a){lctx.fillStyle=(inw?q>.55:q<.4)?'#ffffff':`rgb(${col})`;lctx.fillRect(px,py,1,1);}}}
+  lctx.restore();}});}
+// 방 가장자리 디더 암전(화면 가운데는 그대로 보임)
+let FVG=null;
+function fWindup(b){const col=FNC[b.k]||'200,160,255';
+ FX.push({k:'u',t:0,dur:90,draw:f=>{if(G.bu!==b||!b.fin){f.t=f.dur;return;}const lv=Math.min(1,f.t/.7);
+  if(!FVG||FVG.w!==LW||FVG.h!==LH){const a=new Float32Array(LW*LH),cx=LW/2,cy=LH/2;for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){const dx=(x-cx)/cx,dy=(y-cy)/cy;a[y*LW+x]=clamp((Math.sqrt(dx*dx+dy*dy)-.58)*1.5,0,1)*.62;}FVG={w:LW,h:LH,a};}
+  lctx.save();lctx.setTransform(1,0,0,1,0,0);const A=FVG.a;lctx.fillStyle='rgb(10,4,18)';
+  for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){const d=A[y*LW+x]*lv;if(d>0&&BAYER4[(x&3)+((y&3)<<2)]/16<d)lctx.fillRect(x,y,1,1);}
+  lctx.fillStyle=`rgba(${col},.55)`;for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){const d=A[y*LW+x]*lv;if(d>.5&&((x+y)&1)===0&&BAYER4[(x&3)+((y&3)<<2)]/16<(d-.5)*1.4)lctx.fillRect(x,y,1,1);}
+  lctx.restore();}});}
+// 터지는 자리: 빛 기둥 + 디더 고리 2겹(뒤늦게 흰 고리) + 번짐 + 집중선 + 보스별 조각
+function fImpact(x,y,r,big){const b=G.bu,c=fcol(),k=b&&b.k;uCol(x,y,c,Math.max(10,r*TX*.8),.5);uDRing(x,y,r*1.15,c,.42,3);FX.push({k:'delay',t:0,dur:.07,f:()=>uDRing(x,y,r*1.9,'255,255,255',.4,2)});uLight(x,y,c,r*2.2,.55,1.1);
+ fRays(x,y,c,Math.round(r*TX*WS*2.4),14,.34);sparks(x,y,8,10,c);
+ if(k==='stone'){debris(x,y,8);dustRing(x,y,10,r*1.3);}else if(k==='thorn'){sparks(x,y,14,8,'190,255,140');}else if(k==='belian'){try{blCol(x,y);}catch(_){}}else if(k==='vulca'){sparks(x,y,10,12,'255,200,90');}
+ G.shake=Math.max(G.shake,big?14:9);U.ca=Math.max(U.ca||0,.1);}
+// 예고 원·선이 터질 때 공통 연출 + 칼 베기 잔상
+{const _fC=fCirc;fCirc=function(x,y,r,warn,fx){return _fC(x,y,r,warn,(a,b,c)=>{if(fx)fx(a,b,c);fImpact(a,b,c,r>1.8);});};}
+{const _fL=fLine;fLine=function(x,y,a,len,w,warn,fx){return _fL(x,y,a,len,w,warn,(x0,y0,a0,L)=>{if(fx)fx(x0,y0,a0,L);const c=fcol(),n=Math.max(2,Math.round(L/2.6));for(let i=0;i<=n;i++){const px=x0+Math.cos(a0)*L*i/n,py=y0+Math.sin(a0)*L*i/n;FX.push({k:'delay',t:0,dur:i*.025,f:()=>{uDRing(px,py,w*.9,c,.3,2);sparks(px,py,6,3,c);if(i%2===0)fRays(px,py,c,Math.round(w*TX*WS*1.1),6,.22);}});}
+  G.shake=Math.max(G.shake,12);U.ca=Math.max(U.ca||0,.08);});};}
+{const _fS=fSlash;fSlash=function(...a){_fS(...a);FX.push({k:'delay',t:0,dur:.07,f:()=>_fS(...a)});};}
+// 맞는 순간: 집중선(안쪽으로 모임 + 바깥으로 터짐)·색수차·히트 스톱·짧은 슬로모션
+{const _fH=fHit;fHit=function(fx,fy,kb){const hp0=P.hp,r=_fH(fx,fy,kb);if(r&&P.hp<hp0){fRays(P.x,P.y,'255,70,70',Math.round(LW*.55),26,.3,true);fRays(P.x,P.y,'255,255,255',70,16,.34);uDRing(P.x,P.y,2.6,'255,90,90',.42,3);U.ca=Math.max(U.ca||0,.35);G.hs=Math.max(G.hs,.16);G.shake=Math.max(G.shake,24);if(P.hp>0){G.ts=.38;G.tsT=.3;}}return r;};}
+{const _bg=buGo;buGo=function(b){_bg(b);if(b.fin&&!b._fw){b._fw=1;fWindup(b);const e=b.e;fRays(e.x,e.y,FNC[b.k]||'255,200,200',Math.round(LW*.5),22,.6,true);}};}
 
 })();
