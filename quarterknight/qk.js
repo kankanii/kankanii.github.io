@@ -2385,7 +2385,7 @@ function buCut(b){if(bvCut(b)){b.cutT=C2T/1000;return;}const el=$('ultIn'),im=$(
  b.cutT=UCUT*1.5;el.hidden=false;const r=el.getBoundingClientRect();b.band=[r.top/PX,r.height/PX,side];if(im.complete&&im.naturalWidth)buImgFit(im,b.k,bu);void el.offsetWidth;el.classList.add('on');
  setTimeout(()=>{if(G.bu===b&&(b.ph==='cut'||b.ph==='act'))el.hidden=true;},UCUT*1500+150);}
 // 12/05: 모든 보스 영상 컷씬 + 상반신 그림(rl_img/bust_키.webp, 있으면 등장 바스트 컷·필살기 그림 띠에 우선). 보스는 플레이어 클래스처럼 영상 컷씬(rl_vid/bcut_키.mp4) — 파일이 있으면 자동으로 영상, 없으면 일러스트 띠
-const BHUM={stone:{st:'knuck',v:[.52,.4]},thorn:{st:'whip',v:[.5,.36]},king:{st:'sword',v:[.48,.3]},belian:{st:'rapier',v:[.5,.4]},guard:{st:'hammer',v:[.45,.36]},vulca:{st:'gsword',v:[.47,.32]}},BVOK={},BVTRY={};
+const BHUM={stone:{st:'knuck',v:[.52,.4]},thorn:{st:'whip',v:[.5,.36]},king:{st:'sword',v:[.48,.3]},belian:{st:'rapier',v:[.5,.4]},guard:{st:'hammer',v:[.45,.36]},vulca:{st:'gsword',v:[.47,.32]}},BVOK={},BVTRY={},BVOK2={};
 function bvPrep(k){if(!BHUM[k]||BVTRY[k])return;BVTRY[k]=1;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
  v.addEventListener('loadeddata',()=>{BVOK[k]=1;},{once:true});v.addEventListener('error',()=>{BVOK[k]=0;},{once:true});v.src=vsrc('rl_vid/bcut_'+k+'.mp4');try{v.load();}catch(_){}}
 function bvCut(b){if(!BVOK[b.k])return false;C2O={st:BHUM[b.k].st,v:BHUM[b.k].v,col:b.col,src:['v',vsrc('rl_vid/bcut_'+b.k+'.mp4')]};C2.kit='';c2Show();
@@ -7243,14 +7243,14 @@ function openChoose(bonus){
 function gameOver(){G.state='dead';achBump('death',1);const c=stageEnd();$('deadStat').textContent=`STAGE ${stageOf(G.room).id}-${rIn(G.room)} · 처치 ${G.kills} · 번 금화 ${G.goldE||0} · 반출 +${c} G`;$('dead').hidden=false;playBgm('over');}
 // 12/06: 컷씬 영상 전부 미리 받기(처음 필살기에서 늦게 뜨던 것) — 받은 건 blob 주소로 바로 재생. 받는 동안 타이틀에 로딩바, 다 받으면(또는 25초 지나면) 시작 버튼 켜짐
 const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
-(function vPreload(){const L=[...Object.keys(BHUM).map(k=>'rl_vid/bcut_'+k+'.mp4'),...Object.keys(C2F).filter(w=>C2F[w]==='v').map(w=>'rl_vid/cut2_'+w+'.mp4')];
+(function vPreload(){const L=[...Object.keys(BHUM).map(k=>'rl_vid/bcut_'+k+'.mp4'),...Object.keys(BHUM).map(k=>'rl_vid/bcut2_'+k+'.mp4'),...Object.keys(C2F).filter(w=>C2F[w]==='v').map(w=>'rl_vid/cut2_'+w+'.mp4')];
  const sb=$('startBtn'),W=$('ldW'),bar=$('ldBar'),tx=$('ldTx');if(!window.fetch||!window.URL||location.protocol==='file:'){VLD.done=true;return;}
  const pr=L.map(()=>0);let fin=0;sb.disabled=true;W.hidden=false;
  const ui=()=>{const f=pr.reduce((a,b)=>a+b,0)/L.length;bar.style.width=Math.round(f*100)+'%';tx.textContent='불러오는 중 '+Math.round(f*100)+'%';};
  const end=()=>{if(VLD.done)return;VLD.done=true;sb.disabled=false;W.hidden=true;};setTimeout(end,25000);
  const one=async(p,i)=>{try{const r=await fetch(p);if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0;let b;
    if(n&&r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;pr[i]=Math.min(.99,got/n);ui();}b=new Blob(ch,{type:'video/mp4'});}
-   else b=await r.blob();VBLOB[p]=URL.createObjectURL(b);const m=p.match(/bcut_(\w+)\.mp4/);if(m)BVOK[m[1]]=1;}catch(_){}
+   else b=await r.blob();VBLOB[p]=URL.createObjectURL(b);const m=p.match(/bcut(2?)_(\w+)\.mp4/);if(m)(m[1]?BVOK2:BVOK)[m[2]]=1;}catch(_){}
   pr[i]=1;fin++;ui();if(fin>=L.length)end();};
  let q=0;const run=async()=>{while(q<L.length){const i=q++;await one(L[i],i);}};for(let k=0;k<4;k++)run();})();
 // 12/14 튜토리얼 비교: V1 = 제미나이 시트(기본) · V2 = 직접 도트로 그린 아우렐(rl_gs/ancient_m_v2, tools/rl_aurel_dot.py)
@@ -9976,5 +9976,20 @@ Object.assign(LN,{
 LN.bR.eon=[['eon','다시 시험받으러 왔나. 좋다, 바늘을 돌려 주지.']];
 LN.st[6]=['종소리가 맑다.','저주 냄새가 없어.','사람들이 웃던 흔적이 남아 있네.','시계탑 그림자가 길게 늘어진다.','별빛이 바닥에 고여 있어.'];
 Object.assign(window.__qk||{},{eonJoin:()=>{STORY.eon=1;storySave();},eonLeave:()=>{STORY.eon=0;storySave();ALLY.e=null;},ally:()=>ALLY.e,eonHp:(r)=>{const e=G.boss;if(e&&e.bk==='eon')e.hp=e.max*r;}});
+
+// 12/17(18): 보스 컷씬 두 개 — 1·2번째 필살기 = bcut_키.mp4, 마지막 필살기 = bcut2_키.mp4(분노·냉정으로 바뀐 모습, 없으면 1번 컷씬).
+// 마지막 필살기에 맞으면 즉사 대신 최대 체력의 80% 피해(BUFIN).
+const BUFIN=.8;const buFin=e=>!!e&&(e.uN||0)>=buTh(e).length;
+{const _bvPrep=bvPrep;bvPrep=function(k){_bvPrep(k);if(!BHUM[k]||BVOK2[k]!==undefined)return;BVOK2[k]=0;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ v.addEventListener('loadeddata',()=>{BVOK2[k]=1;},{once:true});v.src=vsrc('rl_vid/bcut2_'+k+'.mp4');try{v.load();}catch(_){}};}
+{const _bvCut=bvCut;bvCut=function(b){if(b&&buFin(b.e)&&BVOK2[b.k]&&BHUM[b.k]){const H=BHUM[b.k],v2=H.v2||H.v;
+  C2O={st:H.st,v:v2,col:b.col,src:['v',vsrc('rl_vid/bcut2_'+b.k+'.mp4')]};C2.kit='';c2Show();
+  const el=$('ultIn');el.className='ul';el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
+  setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');el.style.top='';},C2T+150);return true;}
+ return _bvCut(b);};}
+{const _buKill=buKill;buKill=function(b){if(!b||!buFin(b.e)||TUT.on)return _buKill(b);
+ if(P.st==='dead'||U.on||inSafe(b)||GOD())return;if(b.fhT&&T-b.fhT<.6)return;b.fhT=T; // 한 번의 판정에서 여러 번 깎이지 않게
+ const d=Math.round(S.maxhp*BUFIN);P.hp-=d;P.flash=.3;G.red=1;G.shake=Math.max(G.shake,18);sfx('hurt');hudHurt();addTxt(P.x,P.y,52,'-'+d,'#ff6b6b',1.4);
+ if(P.hp<=0){P.hp=0;if(itemRevive())return;P.st='dead';P.t=0;P.vx=P.vy=0;G.ts=.3;G.tsT=1.1;}};}
 
 })();
