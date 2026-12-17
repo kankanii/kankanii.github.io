@@ -5340,9 +5340,10 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  if(v!==mem.v){mem.pv=mem.v;mem.pm=mem.mir;mem.v=v;mem.mir=mir;mem.ft=T;}const xa=mem.pv?clamp((T-mem.ft)/GSX,0,1):1;
  const R=gsPose(o,K.fsx,K.fsy,pk.act);if(pk.idle){const br=Math.sin(T*2.2);R.rot=0;R.bend=0;R.up=1;R.bob=0;R.jx=0;R.sqy=1+br*.014;R.sqx=1-br*.01;}
  if(act==='Q'){const g=clamp(tt/.9,0,1),w=Math.sin(T*(9+g*10)),bow=CH&&(CH.w==='bow'||CH.w==='xbow'),coil=p.st==='skc'&&p.scS&&p.scS.rise;
-  if(bow){R.sqx*=1+.03*g;R.sqy*=1-.015*g;R.jx=g>.82?(Math.floor(T*24)%2?1:-1):0;R.bob=0;}
-  else if(coil){R.sqy*=1-.08*g;R.sqx*=1+.06*g;R.jx=g>.75?(Math.floor(T*24)%2?1:-1):0;R.bob=0;}
-  else{R.sqy*=1-.045*g+.01*w;R.sqx*=1+.03*g-.006*w;R.up*=1+.012*w;R.jx=g>.78?(Math.floor(T*24)%2?1:-1):0;R.bob=0;}}
+  { // 12/17: 눌리는 느낌 대신 웅크림 — 다리(허리 아래)만 접혀 낮아지고 상체는 키 그대로, 앞으로 숙임, 가로로 퍼지지 않음
+   const cr=g*g*(3-2*g),dp=bow?.07:coil?.2:.17,sy=1-dp*cr+.006*w;
+   R.sqy*=sy;R.up*=(1/sy)*(1-.015*cr);R.bend+=(bow?.04:.1)*cr+.004*w;R.bob=0;
+   R.jx=(!bow&&g>.8)||(bow&&g>.82)?(Math.floor(T*24)%2?1:-1):0;}}
  if(act==='Au'){const rk=clamp(1-(T-(p._shotT||-9))/.09,0,1);R.jx=-mir*Math.round(rk*2);R.bend-=rk*.07;R.sqx*=1-rk*.05;R.sqy*=1+rk*.04;}
  if(act==='U'&&!p.bst&&CH&&CH.w==='pistol'&&U.gt&&U.gt.on){const gk=clamp(U.gt.kick||0,0,1.4);R.jx=-mir*Math.round(gk*2.2);R.bend-=gk*.06;R.sqx*=1-gk*.04;R.sqy*=1+gk*.03;R.bob=0;}
  if(act==='BOSS'&&(p.bst==='ult0'||p.bst==='ultW')){R.jx=Math.floor(T*26)%2?1:-1;}
