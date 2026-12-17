@@ -5224,7 +5224,7 @@ const OUTF={
 const GSV=window.QKV?'?v='+window.QKV:'?v='+Date.now();
 const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_ember','m_fhammer','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_lsword','m_mage','m_mgolem','m_rarcher','m_rguard','m_rknight','m_rmage','m_rose','m_rpriest','m_rslime','m_sentry','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
- const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{}};}
+ const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{},ds:j.ds?(j.ds[(nm.match(/^(SE|NE|S|E|N)/)||['S'])[0]]||1):1};} // 12/17: 방향별 몸 크기 맞춤 배율(tools/rl_gsnorm.py)
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
 function gsOf(id,g){if(SDOFF===2)return null;return GSM[id+'_'+g]||(id==='ancient'?GSM.ancient_m:id==='soul'?GSM.soul_f:null)||null;}
 const GSDIR=['S','SE','E','NE','N'],GSFB={S:['SE'],SE:['S','E'],E:['SE','NE','S'],NE:['N','E'],N:['NE']},GSMEM=new WeakMap();
@@ -5349,7 +5349,7 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  if(act==='Au'){const rk=clamp(1-(T-(p._shotT||-9))/.09,0,1);R.jx=-mir*Math.round(rk*2);R.bend-=rk*.07;R.sqx*=1-rk*.05;R.sqy*=1+rk*.04;}
  if(act==='U'&&!p.bst&&CH&&CH.w==='pistol'&&U.gt&&U.gt.on){const gk=clamp(U.gt.kick||0,0,1.4);R.jx=-mir*Math.round(gk*2.2);R.bend-=gk*.06;R.sqx*=1-gk*.04;R.sqy*=1+gk*.03;R.bob=0;}
  if(act==='BOSS'&&(p.bst==='ult0'||p.bst==='ultW')){R.jx=Math.floor(T*26)%2?1:-1;}
- const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,sc=Math.hypot(m.a,m.b),k=44*(WS/.625)/M.H*sc/(WS*BSC),bob=R.bob*sc*.4;
+ const m=ctx.getTransform(),X=m.a*gx+m.c*(gy-z)+m.e,Y=m.b*gx+m.d*(gy-z)+m.f,sc=Math.hypot(m.a,m.b),k=44*(WS/.625)/M.H*sc/(WS*BSC)*(v.ds||1),bob=R.bob*sc*.4;
  const Hl=v.h*k,hi=SPR&&!CO&&!SPR_LO;
  if(!hi){const lc=sdLow(v,Math.round(Hl)),lk=lc.height/v.h;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(Math.round(X+(R.jx||0)),Math.round(Y-bob));ctx.imageSmoothingEnabled=false;gsRig(ctx,CO?sdTint(lc,CO,v.tint):lc,lc.width,lc.height,v.ax*lk,v.ay*lk,1,R,mir);ctx.restore();return;}
  const ext=Math.max(v.ax,v.w-v.ax)*k*1.2+Math.abs(R.bend)*v.h*k*.6+5,x0=Math.floor(X-ext),x1=Math.ceil(X+ext),y0=Math.floor(Y-bob-v.ay*k*1.16-6),y1=Math.ceil(Y-bob+(v.h-v.ay)*k+5);
