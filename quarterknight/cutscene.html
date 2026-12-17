@@ -12,6 +12,7 @@ h1{font-size:20px;margin:6px 0 4px}h2{font-size:16px;margin:26px 0 8px;color:#ff
 .t{font-weight:700;margin:6px 0 2px}.t span{display:block;font-weight:400;font-size:12.5px;color:#9f97b4}
 .ko{font-size:13.5px;color:#cfc7e0;margin:6px 0}
 .prompt{background:#110e18;border-radius:8px;padding:10px;font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#e9f0ff}
+.refs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.refs figure{margin:0;width:31%;min-width:150px;background:#110e18;border-radius:8px;padding:6px;text-align:center}.refs img{width:100%;border-radius:6px;display:block}.refs .sv{display:inline-block;margin-top:6px;background:#ffd682;color:#1b1626;border-radius:6px;padding:5px 12px;font-weight:700;font-size:13px;text-decoration:none}
 button{margin-top:8px;background:#8cc8ff;color:#10131c;border:0;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}button.ok{background:#9be8a8}
 </style></head><body><main>
 <h1>쿼터나이트 컷씬 주문서</h1>
@@ -19,7 +20,8 @@ button{margin-top:8px;background:#8cc8ff;color:#10131c;border:0;border-radius:8p
 <h2>6스테이지 · 시간의 감시자 에온 (12/17)</h2>
 <div class="item"><span class="id">C6-1</span><span class="tool">ChatGPT 그림</span>
 <div class="t">시간의 감시자 에온 · 전신 일러스트<span>→ raw/B-09.png</span></div>
-<p class="ko">첨부: 다른 보스 일러스트 2~3장(예: 몰락한 왕·근위대장 일러스트)을 화풍 참고로. 받으면 rl_img/boss_eon.webp로 넣어요(상반신이 없을 때 등장 컷·필살기 띠에 쓰임). <b>세로 3:4</b>.</p>
+<p class="ko">첨부: 아래 참고 일러스트 3장(화풍 참고, 저장 버튼으로 받아서 첨부). 받으면 rl_img/boss_eon.webp로 넣어요(상반신이 없을 때 등장 컷·필살기 띠에 쓰임). <b>세로 3:4</b>.</p>
+<div class="refs"><figure><img src="ref/boss_king.png" alt="몰락한 왕"><button class="sv" data-src="ref/boss_king.png" data-fn="ref_boss_king.png">몰락한 왕 저장</button></figure><figure><img src="ref/boss_guard.png" alt="근위대장"><button class="sv" data-src="ref/boss_guard.png" data-fn="ref_boss_guard.png">근위대장 저장</button></figure><figure><img src="ref/boss_belian.png" alt="심연의 왕"><button class="sv" data-src="ref/boss_belian.png" data-fn="ref_boss_belian.png">심연의 왕 저장</button></figure></div>
 <div class="prompt">Create a full-body character illustration of a boss for a 2D fantasy action game. Match the art style of the attached boss illustrations exactly (same anime game rendering, line weight, cel shading and lighting).
 
 Character: Eon the Timekeeper, keeper of a star clock tower who was never touched by the curse: a calm, tall, ageless man with long silver-white hair tied low, golden eyes, a small gold clock-lens monocle over his left eye, a long starry midnight-navy coat with gold gear trims and a short navy shoulder cape, a thin brass celestial ring floating behind his back, holding a tall glaive shaped like a giant golden clock hand with both hands (right hand behind).
@@ -67,4 +69,12 @@ DESIGN LOCK (highest priority - if anything above conflicts, follow this). Use t
 function cp(b){const t=b.previousElementSibling.textContent;const done=()=>{b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='프롬프트 복사';b.classList.remove('ok')},1500)};
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>sel(b,done));else sel(b,done)}
 function sel(b,done){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(e){}done()}
+
+let DL=null;(window.claude&&claude.use?claude.use("downloads"):Promise.resolve(null)).then(d=>{DL=d});
+document.addEventListener('click',async e=>{const b=e.target.closest('.sv');if(!b)return;const t=b.textContent;
+ try{const blob=await (await fetch(b.dataset.src)).blob();
+  if(DL){await DL.save({filename:b.dataset.fn,data:blob});b.textContent='저장됨';}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.dataset.fn;a.click();b.textContent='저장됨';}
+ }catch(err){b.textContent=(err&&err.code==='declined')?'취소됨':'꾹 눌러 저장';}
+ setTimeout(()=>b.textContent=t,1800);});
 </script></body></html>
