@@ -2817,7 +2817,9 @@ function updPlayer(dt){
  U.inA=inpA;if(p.st==='ult'){p.pose=knightPose(p);updScarf(dt);return;}
  {const fs=p.qU>0&&U.ph!=='act'&&USUM.find(q=>q.fin&&!q.fz&&q.t>.9);if(fs){p.qU=0;fs.fz=1;fs.fin(fs);}} // 31차: 소환형 필살기는 다시 누르면 마지막 폭격 후 사라짐
  if(p.qU>0&&p.cdU<=0&&(free||inRec||inWind||gC||p.st==='charge'||p.st==='auto'||p.st==='hrec'||p.st==='skc'||p.st==='kata')){if(p.st==='kata'||p.st==='skc')hsEnd();p.qU=0;startUlt();p.pose=knightPose(p);return;}
- if(p.qD>0&&p.cdD<=0&&!tutLkDash()&&(free||inRec||inWind||p.st==='charge'||p.st==='auto'||p.st==='hrec'||p.st==='skc'||p.st==='kata'||(p.st==='skill'&&p.t>SK.c+SK.a+.08))){startDash(inpA!=null?inpA:p.face);}
+ if(p.qD>0&&p.cdD<=0&&!tutLkDash()&&p.st!=='dash'&&p.st!=='gguard'){ // 12/17: 궁극기·사망 빼고 모든 동작 중 회피 가능(동작 취소)
+  if(p.st!=='idle'&&p.st!=='run'){if(p.z>0)p.z=0;if(p.gE)p.gE=null;if(p.skTg){p.skTg.dead=true;p.skTg=null;}p.hide=0;}
+  startDash(inpA!=null?inpA:p.face);}
  else if((free||inRec||gC||p.st==='hrec')&&(si=p.qk.findIndex((q,i)=>i<SKL.length&&q>0&&p.cdk[i]<=0&&!tutLk(i)))>=0){p.qk[si]=0;p.cdk[si]=SKL[si].cd();useSkill(si,aS);}
  else if(canHold){startHold(HW,aA);}
  else if(p.buf>0&&(free||gC)){startAttack(aA);}
