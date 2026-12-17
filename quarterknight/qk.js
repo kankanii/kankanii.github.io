@@ -432,7 +432,9 @@ const UNLC={
  knuck_m:{t:'허수아비를 1,000번 공격',v:()=>av('dummy'),n:1000},
  knuck_f:{h:1,t:'히든 미션 · 벼랑 끝에서 왕을 꺾어라',v:()=>av('lowB'),n:1}};
 let UNL2=['sword_m'];try{const u=JSON.parse(localStorage.getItem('qk.unl.v2')||'[]');if(Array.isArray(u))UNL2=[...new Set(['sword_m',...u])];}catch(e){}
-const isOpen=k=>tst()||UNL2.includes(k);
+// 12/17: 모션 시트(8방향)가 적용된 클래스만 선택 가능 — 나머지는 테스트 모드에서도 잠금(모션 시트 반영하면 여기에 키 추가)
+const MOTION_OK=new Set(['sword_m','sword_f','xbow_m','whip_m','whip_f']);
+const isOpen=k=>MOTION_OK.has(k)&&(tst()||UNL2.includes(k));
 const clsKey=()=>SEL.c+'_'+SEL.g;
 function achBump(k,n){if(!(n>0))return;ACH[k]=(ACH[k]||0)+n;achDirty=1;achCheck();}
 function achCheck(){let nw=null;for(const k in UNLC){const u=UNLC[k];if(UNL2.includes(k)||!u.v)continue;if(u.v()>=u.n){UNL2.push(k);nw=k;try{localStorage.setItem('qk.unl.v2',JSON.stringify(UNL2));}catch(e){}achSave();try{clsToast(k);}catch(e){}}}return nw;}
@@ -7366,7 +7368,7 @@ function renderChars(){if(CCAT<0)CCAT=Math.max(0,kcatOf(CH.id,SEL.g));const box=
  clsBtns();
  $('cStats').innerHTML=CH.st.map((v,i)=>`<span>${STN[i]}</span><i class="${i===4?'dif':''}" aria-label="${STN[i]} ${v}/5">${[1,2,3,4,5].map(j=>`<b class="${j<=v?'on':''}"></b>`).join('')}</i>`).join('');}
 // 잠긴 클래스: 이름·분류·능력치·기술은 ?, 그림은 검은 실루엣, 아래에 해금 방법만
-function clsLocked(k){const u=UNLC[k]||{t:'???'},[id,g]=k.split('_'),c=CHAR.find(q=>q.id===id);
+function clsLocked(k){const u=MOTION_OK.has(k)?(UNLC[k]||{t:'???'}):{t:'모션 제작 중 · 준비 중'},[id,g]=k.split('_'),c=CHAR.find(q=>q.id===id);
  $('cName').textContent='???';$('cRng').textContent='???';$('cDot').style.visibility='hidden';
  const im=$('cImg');im.classList.add('lk');im.onload=cselFit;if(c)setImg(im,imgP(c,'full',g),fbP(c,g));im.alt='잠긴 클래스';
  $('cStats').innerHTML=STN.map(()=>`<span>?</span><i aria-label="?">${[1,2,3,4,5].map(()=>'<b></b>').join('')}</i>`).join('');
