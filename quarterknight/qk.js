@@ -9485,8 +9485,10 @@ function krsBar(x,y){const w=25,c=x+12,n=Math.round(Math.abs(KRS)/100*12),bl=G.k
 // --- 엔딩(프롤로그 화면을 빌려 씀) ---
 const ENDS={dawn:[[4,'마지막 저주가 흩어졌다.'],[4.2,'성을 감싸던 보랏빛이 걷혀 간다.'],[4.4,'천 년의 밤 끝에, 아르덴에 새벽이 왔다.'],[4.8,'빛을 이은 자와 루미는 다시 길을 나섰다.'],[4.6,'— 새벽 엔딩 —'],[5.2,'이 이야기는 끝났지만, 길은 아직 이어진다.']],
  curse:[[4,'마지막 저주가 쓰러졌다.'],[4.2,'흩어진 저주가 갈 곳을 찾아 모여들었다.'],[4.4,'빛을 이은 자의 그림자가 짙어졌다.'],[4.8,'성은 새 주인을 맞았다. 밤은 끝나지 않는다.'],[4.6,'— 저주 엔딩 —'],[5.2,'왕좌는 다음 빛이 올 날을 기다린다.']]};
+// 엔딩 스테이지: 0 = 엔딩 꺼짐(사용자 12/17: 스테이지 20 이상 예정, 엔딩은 사용자가 말할 때만 작업)
+const END_ST=0;
 {const oc0=openClear;openClear=function(){const id=G.stDone||stageOf(G.room).id;
- if(id>=STG.length&&!G.endDone&&!TUT.on&&G.map&&G.map.boss&&!G.map.prev){G.endDone=1;const v=KRS>=K_END?'curse':'dawn';talk(LN36['end_'+v],()=>endStart(v,oc0));return;}oc0();};}
+ if(END_ST&&id>=END_ST&&!G.endDone&&!TUT.on&&G.map&&G.map.boss&&!G.map.prev){G.endDone=1;const v=KRS>=K_END?'curse':'dawn';talk(LN36['end_'+v],()=>endStart(v,oc0));return;}oc0();};}
 function endStart(v,done){au();for(const id of['csel','smap','dead','clear','choose','shop','settings','ask'])$(id).hidden=true;proModels();
  PRO.end={v,done,img:null,cr:null};$('proCr').hidden=true;
  PRO.c=$('proC');PRO.W=0;proSize();PRO.on=true;PRO.t=0;PRO.a=0;PRO.i=0;PRO.cap=-1;PRO.pt=[];PRO.bat=[];PRO.beat=0;PRO.bolt=0;PRO.fl=0;PRO.ep=null;$('pro').hidden=false;G.state='pro';playBgm('end_'+v);
