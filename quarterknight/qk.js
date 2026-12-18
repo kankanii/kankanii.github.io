@@ -2830,6 +2830,7 @@ function getInput(){
  if(joy){const dx=joy.x-joy.bx,dy=joy.y-joy.by,l=Math.hypot(dx,dy);if(l<8)return [0,0];const m=Math.min(1,l/50);return [dx/l*m,dy/l*m];}
  return [0,0];
 }
+const BUOK={buff:1,parry:1,guard:1};
 function updPlayer(dt){
  const p=P,cdt=dt*(1+ebv('cd'));p.t+=dt;p.inv-=dt;p.cdD-=cdt;p.buf-=dt;p.qD-=dt;p.flash-=dt;p.chainT-=dt;for(let i=0;i<4;i++){p.cdk[i]-=cdt;p.qk[i]-=dt;}p.cdU=(p.cdU||0)-dt;p.qU=(p.qU||0)-dt;let si=-1;
  const [ix,iy]=getInput(),mag=Math.min(1,Math.hypot(ix,iy)),mv=mag>.12;
@@ -2840,7 +2841,11 @@ function updPlayer(dt){
  const free=p.st==='idle'||p.st==='run';
  const c=p.cur,inRec=p.st==='atk'&&p.t>=c.wind+c.act,inWind=p.st==='atk'&&p.t<c.wind;
  // 대시: 이동/공격 후딜/선딜/피격 중 취소 가능
- const HW=WEP[CH.w].hold,canHold=HW&&held&&p.holdT>=HOLD_T&&(free||(p.st==='atk'&&p.t>=c.wind+c.act));
+ const sealed=!!G.bu&&!TUT.on; // 12/18: 보스 궁극기 중엔 공격·공격 스킬·궁극기 봉인(버프·회복·반격 자세·회피만)
+ if(sealed){p.qU=0;p.buf=0;for(let i=0;i<p.qk.length;i++){const k=SKL[i]&&SKL[i].kind;if(p.qk[i]>0&&!BUOK[k])p.qk[i]=0;}
+  if(p.st==='charge'||p.st==='auto'){p.st='idle';p.t=0;}
+  if(p.st==='skc'&&p.scS&&!BUOK[p.scS.kind]){hsEnd();for(const f of FX)if(f.own==='skc')f.dur=0;p.st='idle';p.t=0;}}
+ const HW=WEP[CH.w].hold,canHold=!sealed&&HW&&held&&p.holdT>=HOLD_T&&(free||(p.st==='atk'&&p.t>=c.wind+c.act));
  const gC=p.st==='gguard'&&p.t>.3;
  U.inA=inpA;if(p.st==='ult'){p.pose=knightPose(p);updScarf(dt);return;}
  {const fs=p.qU>0&&U.ph!=='act'&&USUM.find(q=>q.fin&&!q.fz&&q.t>.9);if(fs){p.qU=0;fs.fz=1;fs.fin(fs);}} // 31차: 소환형 필살기는 다시 누르면 마지막 폭격 후 사라짐
@@ -2982,7 +2987,7 @@ const holdCh=h=>(h.ch||0)*(1-(IA.chgFast||0));
 function atkFxCut(){for(const f of FX){if(f.k==='spr'&&f.atk)f.t=Math.max(f.t,f.dur*.9);else if(f.k==='slash'&&f.own===P)f.t=f.dur+.2;}}
 function startHold(h,inpA){const p=P;p.buf=0;if(h.kind==='auto'){p.st='auto';p.t=0;p.aT=0;itemHold();holdCue('au');return;}
  atkFxCut(); // 꾹 누르면 첫 휘두름의 칼자국·검기가 남아 모으는 동안 보이던 것 → 모으기 시작할 때 바로 걷어 냄
- p.st='charge';p.t=0;p.full=0;p.plant=0;p.hst=0;p.hit.clear();if(h.kind==='iai'||h.kind==='whirl')p.face=inpA!=null?inpA:p.face;sfx(h.kind==='whirl'?'scrape':'tink');holdCue('ch');}
+ if(!FX.some(f=>f.draw===kChgRing))FX.push({k:'ug',t:0,dur:9,own:'skc',draw:kChgRing});p.st='charge';p.t=0;p.full=0;p.plant=0;p.hst=0;p.hit.clear();if(h.kind==='iai'||h.kind==='whirl')p.face=inpA!=null?inpA:p.face;sfx(h.kind==='whirl'?'scrape':'tink');holdCue('ch');}
 function releaseHold(h,g,inpA){SHOT_SRC='hold';try{releaseHold0(h,g,inpA);}finally{SHOT_SRC='skill';}itemHold();}
 function releaseHold0(h,g,inpA){const p=P;p.t=0;if(CH.id==='ancient'&&!FXM.ancient)ancSlashFx(p.x,p.y,18,p.face,1.65+g*.45,1,1);else holdCue('rel',{x:p.x+Math.cos(p.face)*1.15,y:p.y+Math.sin(p.face)*1.15});
  if(h.kind==='iai'){const t=AIM.a==='man'?null:nearestEnemy(4.2,inpA,inpA!=null?.9:PI_);const a=t?Math.atan2(t.y-p.y,t.x-p.x):(inpA!=null?inpA:p.face);
@@ -3219,7 +3224,7 @@ function sparks(x,y,z,n,col){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(3,8);
 // 타격감 단계(히트 플래시·히트스탑·화면 흔들림): light = 1·2타·돌·대시 / heavy = 3타·충격파 / spin·lunge·skill = 스킬. 치명타는 한 단계 더 세게
 const FEEL={light:{hs:.045,sh:2.6,fl:.09,st:1,c:'206,234,255',sp:6},heavy:{hs:.085,sh:6,fl:.13,st:1.35,c:'255,226,160',sp:10},
  spin:{hs:.06,sh:5,fl:.13,st:1.3,c:'255,196,212',sp:9},lunge:{hs:.09,sh:7,fl:.15,st:1.5,c:'255,196,212',sp:12},skill:{hs:.12,sh:11,fl:.18,st:1.8,c:'255,196,212',sp:14,scr:.22}};
-const HEAVYK={gsword:1,hammer:1};function hsOk(){return !!(G.bu||(CH&&HEAVYK[CH.w]));}
+const HEAVYK={gsword:1,hammer:1};function hsOk(){return false;} // 12/18: 타격 멈춤(경직) 전부 0 — 연타 때 끊기는 느낌 제거
 function feel(tier,crit){const f=FEEL[tier];G.hs=Math.max(G.hs,(f.hs+(crit?.025:0))*(U.on||SUMF?(U.on&&U.hsm||.3):1)); // 필살기·소환물은(U.hsm = 필살기별 배율) 타격 멈춤을 짧게(여러 번 맞아도 연출 길이가 늘지 않게)
  G.shake=Math.max(G.shake,f.sh+(crit?2.5:0));if(f.scr||crit)G.flash=Math.max(G.flash,f.scr||.08);}
 function hitSpark(x,y,z,crit,tier,e){const f=FEEL[tier||'light'];if(e)e.flash=Math.max(e.flash,e.rh?.04:f.fl+(crit?.04:0));const en=e&&e!==P&&e.type,ge=GE&&en?GE:null,K=en&&CH?KF():null,c0=K?(crit?K.a:K.b):(crit?'255,214,110':f.c),an=K?kHit(x,y,z,crit,tier):rnd(0,TAU); // 25차: 키트 색·타격 모양·재질 파편
@@ -4087,7 +4092,8 @@ function deadVolley(){const L=E.filter(e=>e.dEye&&!e.dead&&!e.hide);for(const e 
 // ---- 스킬 꾹: hc 차징 · hs 유지 · gt 모으기 · sc 퍼트리기 · pull0 쓰는 순간 끌어모음 ----
 const SKC_T=.16;
 function startSkc(i,s,inpA){const p=P;p.st='skc';p.t=0;p.scI=i;p.scS=s;p.scK=0;p.vx*=.3;p.vy*=.3;p.sd=s;p.sslot=i;p.face=inpA!=null?inpA:aimDir(null,s.aim||s.rng||(s.R||2)+1.5);sfx('tink');
- if(s.gt)FX.push({k:'ug',t:0,dur:9,own:'skc',draw:kGatherDraw});}
+ if(s.gt)FX.push({k:'ug',t:0,dur:9,own:'skc',draw:kGatherDraw});
+ if(s.hc&&!FX.some(f=>f.draw===kChgRing))FX.push({k:'ug',t:0,dur:9,own:'skc',draw:kChgRing});}
 function updSkc(dt,mv,inpA,wx,wy){const p=P,s=p.scS,held=skHeld(p.scI),h=s.hc||{n:0,t:.4};
  if(mv){const k=1-Math.exp(-10*dt);p.vx=lerp(p.vx,wx*S.spd*.3,k);p.vy=lerp(p.vy,wy*S.spd*.3,k);}else{const f=Math.exp(-14*dt);p.vx*=f;p.vy*=f;}
  const t=(s.kind==='sweep'&&s.rot)||AIM.s==='man'?null:nearestEnemy(s.aim||WEP[CH.w].aim||s.rng||4.5,inpA,inpA!=null?aimCone():0),a=t?Math.atan2(t.y-p.y,t.x-p.x):inpA!=null?inpA:p.face;p.face+=angD(p.face,a)*Math.min(1,dt*10);
@@ -4110,6 +4116,12 @@ function scatterFrom(x,y,R,kb,db){const K=KF();for(const e of E){if(e.dead||e.hi
  dustRing(x,y,14,R*.6);uDRing(x,y,R,K.b,.4,3);for(let i=0;i<16;i++){const a=i/16*TAU;addP({kind:'streak',x:x+Math.cos(a)*.5,y:y+Math.sin(a)*.4,z:rnd(6,24),vx:Math.cos(a)*R*3,vy:Math.sin(a)*R*3,vz:0,g:0,dur:.28,c:i%2?K.a:K.b,fr:2});}G.shake=Math.max(G.shake,6);sfx('swing3');}
 function kSwirl(x,y,R,dur){const K=KF();for(let i=0;i<18;i++){const a=i/18*TAU,r=R*rnd(.6,1);addP({kind:'streak',x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,z:rnd(6,28),vx:-Math.cos(a)*r/dur-Math.sin(a)*2,vy:-Math.sin(a)*r/dur+Math.cos(a)*2,vz:0,g:0,dur,c:i%2?K.a:K.b});}}
 // 모으는 동안 바닥: 안으로 좁아지는 점선 고리 셋 + 소용돌이 줄
+function kChgRing(f){ // 12/18: 모으기 진행 고리 — 발밑 바닥에 크게(몸에 안 가림)
+ const sk=P.st==='skc'&&P.scS;if(!sk&&P.st!=='charge'){f.dur=0;return;}
+ const h=sk&&P.scS.hc,g=sk?(h?clamp((P.t-SKC_T)/(h.n*h.t),0,1):clamp(P.t/.9,0,1)):clamp(P.t/(holdCh(WEP[CH.w].hold)||1),0,1),K=KF(),R=.95,full=g>=1;
+ gpBegin(0);ctx.lineCap='butt';ctx.lineWidth=.16;ctx.strokeStyle='rgb(40,28,20)';ctx.beginPath();ctx.arc(P.x,P.y,R,0,TAU);ctx.stroke();
+ if(g>0){ctx.lineWidth=.12;ctx.strokeStyle=full&&Math.floor(T*14)%2?'rgb(255,255,235)':(full?'rgb(255,214,90)':'rgb('+K.b+')');ctx.beginPath();ctx.arc(P.x,P.y,R,-Math.PI/2,-Math.PI/2+TAU*g);ctx.stroke();}
+ ctx.restore();}
 function kGatherDraw(f){if(P.st!=='skc'||!P.scS||!P.scS.gt){f.dur=0;return;}const g=P.scS.gt,K=KF(),x=P.x+Math.cos(P.face)*(g.d||0),y=P.y+Math.sin(P.face)*(g.d||0),R=g.R*S.areaMul;gpBegin(0);ctx.lineWidth=.05;ctx.setLineDash([.3,.2]);
  for(let j=0;j<3;j++){const r=R*(1-((T*.75+j/3)%1));ctx.lineDashOffset=-T*2*(j+1);ctx.strokeStyle=`rgba(${K.b},${.25+.45*(1-r/R)})`;ctx.beginPath();ctx.arc(x,y,Math.max(.05,r),0,TAU);ctx.stroke();}
  ctx.setLineDash([]);ctx.strokeStyle=`rgba(${K.a},.45)`;ctx.lineWidth=.035;for(let i=0;i<6;i++){const a=i/6*TAU+T*2.5;ctx.beginPath();for(let s=0;s<=10;s++){const q=s/10,rr=R*(1-q),aa=a+q*2.2;s?ctx.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr):ctx.moveTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr);}ctx.stroke();}ctx.restore();}
@@ -7190,7 +7202,7 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
  if(G.map&&G.map.camp&&!(G.photo>.5)&&G.state!=='title'){const m=G.map,d=iso(m.door.x+.5,.4,74+Math.sin(T*3)*2);ptextS('START',ox+d[0]*WS,oy+d[1]*WS,'#d9a84a','c');const c=iso(5.6,2.1,64);ptextS('ITEMS',ox+c[0]*WS,oy+c[1]*WS,'#a898cc','c');
   let pi=0;const rec=ISN.slice(-8);for(const q of m.props)if(q.k==='pedestal'){const a=iso(q.x,q.y,40+Math.sin(T*2.4+q.x)*2.5),id=rec[pi++];if(id){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.drawImage(ITEMI[id].ic,Math.round(ox+a[0]*WS)-5,Math.round(oy+a[1]*WS)-8);lctx.restore();}else ptext('?',ox+a[0]*WS,oy+a[1]*WS,'#e4d6ff',1,'c');}}
  if(G.map){kIcons(ox,oy);for(const t of TXT){const k=t.t/t.dur,[ax,ay]=iso(t.x,t.y,t.z+eOut(k)*34);if(k>.8&&Math.floor(T*30)%2)continue;ptext(t.s,ox+ax*WS,oy+ay*WS,t.c,(k<.1||t.sc>1.2)?2:1,'c');}
-  if(G.camLook){const b=Math.round(LH*.11*eOut(G.camLook.b||0));lctx.fillStyle='#07040c';lctx.fillRect(0,0,LW,b);lctx.fillRect(0,LH-b,LW,b);}
+  if(G.camLook&&!G.camLook.tk){const b=Math.round(LH*.11*eOut(G.camLook.b||0));lctx.fillStyle='#07040c';lctx.fillRect(0,0,LW,b);lctx.fillRect(0,LH-b,LW,b);}
   else if(!G.frz&&!(TK.zm>1.001))drawHUD();}
  if(G.fade>0){lctx.fillStyle=`rgba(26,20,32,${G.fade})`;lctx.fillRect(0,0,LW,LH);}
  sdMark('b'); // 글자·HUD·암전이 덮은 칸
@@ -7201,7 +7213,7 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
   M(z);mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);sdComposite();
   if(TK.zb>.02){mctx.globalAlpha=Math.min(.4,TK.zb);M(z*1.035);mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.globalAlpha=Math.min(.22,TK.zb*.5);M(z*1.075);mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.globalAlpha=1;}
   mctx.setTransform(1,0,0,1,0,0);
-  if(G.map&&!G.camLook&&!G.frz){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);drawHUD();mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);}}
+  if(G.map&&(!G.camLook||G.camLook.tk)&&!G.frz){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);drawHUD();mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);}}
  else{mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);const ovN=SDQ.some(e=>e.pl&&e.ok);sdComposite();if(ovN)fxOverlay();}
  FXOVO=null;
 }
@@ -7278,10 +7290,12 @@ function drawHUD(){
   if(P.st==='charge'){const b=BTN.atk,cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX)+2,g=clamp(P.t/holdCh(WEP[CH.w].hold),0,1);lctx.fillStyle=g>=1?'#ffffff':'#ffc85a';for(let a=0;a<g*TAU;a+=.7/r)lctx.fillRect(Math.round(cx+Math.sin(a)*r),Math.round(cy-Math.cos(a)*r),1,1);}
   for(const d of BDR.values()){const dx=d.x-d.x0,dy=d.y-d.y0,l=Math.hypot(dx,dy),man=d.k==='atk'?AIM.a==='man':AIM.s==='man';if(!man||l<16)continue;const b=BTN[d.k];if(!b)continue; // 27차: 직접 조준 끌기 표시
    const cx=b.x/PX,cy=b.y/PX,r=b.r/PX,ux=dx/l,uy=dy/l;lctx.fillStyle='#ffe08a';for(let j=0;j<7;j++){const q=r+3+j*2;lctx.fillRect(Math.round(cx+ux*q)-(j>4?0:1),Math.round(cy+uy*q)-(j>4?0:1),j>4?1:2,j>4?1:2);}}
-  SKL.forEach((s,i)=>{dB(BTN['s'+i],s.icon,Math.max(0,P.cdk[i]),s.cd(),false);skType(BTN['s'+i],skKind(s),i);if(tutLk(i))tutLockDraw(BTN['s'+i]);});
+  SKL.forEach((s,i)=>{dB(BTN['s'+i],s.icon,Math.max(0,P.cdk[i]),s.cd(),false);skType(BTN['s'+i],skKind(s),i);if(tutLk(i)||(G.bu&&!TUT.on&&!BUOK[s.kind]))tutLockDraw(BTN['s'+i]);});
+  if(G.bu&&!TUT.on)tutLockDraw(BTN.atk);
   skType(BTN.atk,WEP[CH.w].hold.kind==='auto'?'rep':'chg',-1);
   dB(BTN.dash,DASH[CH.w].icon||'dash',Math.max(0,P.cdD),S.dashCd,false);if(tutLkDash())tutLockDraw(BTN.dash);
   {const ur=Math.max(0,P.cdU||0),fin=USUM.some(q=>q.fin&&!q.fz&&q.t>.9);dB(BTN.ult,'ult_'+CH.w,fin?0:ur,ultCd(),U.on);if((ur<=0||fin)&&!ed){const b=BTN.ult,cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX)+1+(Math.floor(T*6)%2);pring(cx,cy,r,Math.floor(T*6)%2?'#fff0b0':'#e8bb55');}}
+  if(G.bu&&!TUT.on)tutLockDraw(BTN.ult);
   if(joy&&!ed){const bx=joy.bx/PX,by=joy.by/PX,R=Math.round(50/PX);pring(bx,by,R,'#a3b1cd');const dx=joy.x-joy.bx,dy=joy.y-joy.by,l=Math.hypot(dx,dy),mm=Math.min(l,50)/(l||1);pdisc(bx+dx*mm/PX,by+dy*mm/PX,Math.round(20/PX),'#c4475f');}
  }else{
   const cdBar=(lbl,cd,max,i)=>{const bx=6,by=LH-12-i*11,bw=72;pbar(bx,by,bw,7,1-cd/max,cd>0?'#5e5470':'#e8bb55');ptext(lbl,bx+2,by+1,'#ffffff');};
@@ -7782,7 +7796,7 @@ function frame1(now){{const[a_,b_,c_,d_]=vvSize();if(Math.abs(a_-W)>1||Math.abs(
   if(G.tsT>0){G.tsT-=dt;if(G.tsT<=0)G.ts=1;}
   if(G.state==='prev')prvTick(dt);
   if(G.hs>0&&!hsOk())G.hs=0; // 26차: 묵직한 키트(대검·해머)만 타격 멈춤
-  if(G.hsA>0){G.hs=Math.max(G.hs,G.hsA);G.hsA=0;} // 12/10: 기본 공격은 모든 클래스가 피해 비율대로
+  G.hsA=0; // 12/10: 기본 공격은 모든 클래스가 피해 비율대로
   if(G.hs>0)G.hs-=dt;else update(dt*G.ts);
   if(G.camLook&&!G.camLook.out){}
   else if(G.state!=='prev'){const bu_=G.bu&&G.bu.ph!=='act'&&G.bu.ph!=='stop',bo=(G.bi&&G.boss)||(bu_&&G.bu.e)||(G.frz&&G.boss),[sx,sy]=bo?iso(bo.x,bo.y,30):iso(P.x,P.y,P.z*.4),[fx,fy]=bo?[0,0]:scrDir(P.face),k=1-Math.exp(-(bu_?6:bo?4:7)*dt);const[cx,cy]=camClamp(sx+fx*18,sy-20+fy*10-(G.photo||0)*170);G.camX=lerp(G.camX,cx,k);G.camY=lerp(G.camY,cy,k);}
@@ -7947,18 +7961,18 @@ function drawFai(L){if(!FAI.on)return;const x=FAI.x,y=FAI.y;shadow(x,y,.1,FAI.z,
 // --- 대사 모음 ---
 /* ===== 대사 표(LN): 키마다 [화자,대사] 목록. 빈 [] = 대사 없음. 고치려면 이 표를 수정하거나 localStorage 'qk.ln.v1' 에 {키:[[화자,대사],…]} JSON을 넣으면 덮어씀 ===== */
 const LN={
- tutIntro:[['fairy','아우렐, 정신 차려요! 저주가 성 전체로 번져요','e'],['anc','…알고 있다. 오늘 밤, 벨리안을 막는다.'],['fairy','왕을… 정말 베실 거예요?','w'],['anc','친구였기에 내가 가야 한다.'],['fairy','그럼 몸부터 풀어요. 화면 왼쪽을 끌면 걸어요.']],
- tutAtk:[['fairy','저기! 저주에 물든 것들이에요','e'],['fairy','가장 큰 버튼으로 베어요. 연달아 누르면 이어져요.']],
- tutHold:[['anc','…한때는 아르덴의 백성이었겠지.','w'],['fairy','이번엔 공격 버튼을 꾹 눌렀다 떼 봐요.'],['fairy','힘을 모은 일격이 나가요. 저 허수아비에!']],
- tutSkill:[['fairy','바로 그거예요!','e'],['fairy','둘레의 작은 버튼 셋은 기술이에요. 지금은 잠겨 있고, 하나씩 열어 줄게요.'],['fairy','첫 번째, 주황 고리 기술이 열렸어요. 꾹 눌러 힘을 모았다가 떼면 나가요.'],['fairy','고리가 금색으로 차오를수록 세져요. 검풍을 모았다가 떼 봐요!']],
- tutRep:[['fairy','훌륭해요! 두 번째 기술이 열렸어요.','e'],['fairy','파란 점선 고리 기술은 누르고 있는 동안 계속 이어져요.'],['fairy','오래 누를수록 다시 쓰기까지 오래 걸려요. 성검 난무를 꾹 누르고 있어 봐요!']],
- tutTap:[['anc','…손이 기억하는군.'],['fairy','마지막 세 번째 기술이 열렸어요. 고리가 없는 기술은 누르면 바로 나가요. 함성도 질러 봐요!']],
- tutDash:[['fairy','기술은 쓰고 나면 잠깐 쉬어야 해요.'],['fairy','회피 버튼도 이제 열렸어요. 공격 버튼 바로 위예요. 눌러 봐요!'],['fairy','피하는 동안엔 공격을 안 맞아요.']],
- tutWave:[['anc','…온다. 성문을 지키던 것들이.'],['fairy','배운 대로만 하면 돼요. 조심해요','e']],
- tutUlt:[['fairy','아우렐, 왕이 흔들려요! 지금이에요','e'],['fairy','맨 위에 빛나는 버튼, 필살기예요! 힘을 전부 담아요!'],['anc','…벨리안. 이 일격으로 끝낸다','e']],
- tutGo:[['fairy','왕좌의 방이에요. 이 아래가… 심연이에요.','w'],['anc','가자. 벨리안이 기다린다.']],
- tutBoss:[['belian','왔는가, 아우렐. 나의 오랜 벗이여.'],['anc','벨리안. 그 힘을 내려놓아라.'],['fairy','왕님…! 그 힘, 왕님을 갉아먹고 있어요','e'],['belian','역병에 죽어 가던 백성을 보았나?'],['belian','나는 그들을 지키려 했을 뿐이다.'],['anc','그 대가로 성 전체를 바쳤지.'],['belian','…말로는 안 되겠군. 오너라','s']],
- tutExe:[['belian','…이 정도인가, 아우렐.'],['belian','허나 심연은 끝이 없다.'],['belian','심연이여. 일격에 삼켜라','S']],
+ tutIntro:[['fairy','아우렐, 정신 차려요! 저주가 벌써 성문 안까지 번졌어요','e'],['anc','…알고 있다. 오늘 밤 안에 끝내야 해.'],['fairy','왕님을… 정말 베실 거예요? 그분은 아우렐의 오랜 친구잖아요.','w'],['anc','친구라서 내가 가는 거다. 다른 사람에게 맡길 수는 없어.'],['fairy','…알겠어요. 대신 무사히 도착해야 해요. 먼저 몸부터 풀어요. 화면 왼쪽을 끌면 걸어요.']],
+ tutAtk:[['fairy','잠깐, 앞에 뭔가 있어요! 저주에 물든 성문 근위병들이에요','e'],['anc','…한때는 같이 훈련하던 동료들이었지.','w'],['fairy','마음 아프지만 이미 돌아올 수 없어요. 가장 큰 버튼으로 베어요. 연달아 누르면 이어져요.']],
+ tutHold:[['anc','…길을 열었군. 하지만 벨리안은 이 정도로 쓰러지지 않아.'],['fairy','그러니 더 센 일격이 필요해요. 공격 버튼을 꾹 눌렀다 떼 봐요.'],['fairy','힘을 모은 만큼 강하게 나가요. 저 허수아비에게 먼저 시험해요!']],
+ tutSkill:[['fairy','좋아요, 그 느낌이에요!','e'],['anc','검에 빛이 깃드는군. 오랜만이다.'],['fairy','아우렐의 기술은 셋이에요. 지금은 잠겨 있으니 하나씩 열어 줄게요.'],['fairy','첫 번째, 주황 고리 기술이에요. 꾹 눌러 힘을 모았다가 떼면 나가요. 검풍을 날려 봐요!']],
+ tutRep:[['fairy','잘했어요! 두 번째 기술이 열렸어요.','e'],['fairy','파란 점선 고리 기술은 누르고 있는 동안 계속 이어져요. 오래 누를수록 다시 쓰기까지 오래 걸려요.'],['anc','…성검 난무다. 길게 휘둘러 보자.']],
+ tutTap:[['anc','…손이 기억하는군.'],['fairy','마지막 세 번째 기술이에요. 고리가 없는 기술은 누르면 바로 나가요.'],['fairy','함성으로 병사들의 기세를 꺾어 봐요!']],
+ tutDash:[['fairy','기술은 쓰고 나면 잠깐 쉬어야 해요. 대신 회피는 언제든 쓸 수 있어요.'],['fairy','공격 버튼 바로 위 회피 버튼을 눌러 봐요. 피하는 동안엔 공격을 안 맞아요!']],
+ tutWave:[['anc','…온다. 성문을 지키던 자들이 한꺼번에.'],['fairy','당황하지 말고 배운 대로만 해요. 제가 뒤에서 볼게요','e']],
+ tutUlt:[['fairy','아우렐, 왕이 흔들려요! 지금이에요','e'],['fairy','맨 위에 빛나는 버튼이 필살기예요! 힘을 전부 담아요!'],['anc','…벨리안. 이 일격으로 끝낸다','e']],
+ tutGo:[['fairy','여기가 왕좌의 방이에요. 이 아래가… 심연이고요.','w'],['anc','벨리안이 기다리고 있다. 가자.'],['fairy','제가 곁에 있을게요. 끝까지요.']],
+ tutBoss:[['belian','왔는가, 아우렐. 오랜 벗이여. 올 줄 알았다.'],['anc','벨리안. 그 힘을 내려놓아라. 아직 늦지 않았다.'],['fairy','왕님…! 그 힘이 왕님을 갉아먹고 있어요','e'],['belian','역병으로 죽어 가던 백성들을 보았나? 약도, 기도도 닿지 않았지.'],['belian','그래서 심연의 힘을 빌렸다. 단 하나라도 더 살리려고.'],['anc','그 대가로 성 전체가 저주에 잠겼다. 네가 지킨 건 누구지?'],['belian','…그 말은 이미 수없이 스스로에게 물었다.'],['belian','말로는 끝나지 않겠군. 오너라, 아우렐','s']],
+ tutExe:[['belian','…이 정도인가, 아우렐.'],['belian','허나 심연은 끝이 없다. 네 빛으로는 닿지 않아.'],['belian','심연이여. 모든 것을 삼켜라','S']],
  tutDie:[['anc','큭… 역시 심연까지는… 닿지 못하는군.','w'],['fairy','아우렐! 안 돼요, 일어나요','e'],['anc','벨리안은… 남은 빛으로 봉인한다.','w'],['anc','뿌리는… 다음 사람이 끊어 줄 거다.','w'],['anc','내 빛을… 이 땅에 묻어 다오.','w'],['anc','루미. 그 사람을… 부탁한다.','w'],['fairy','죽지 마요… 이런 데서 죽으면 안 돼요','e'],['fairy','…약속할게요. 몇 년이 걸려도 기다릴게요.','w']],
  tutEnd:[['anc','심연까지는… 닿지 못하겠군.'],['fairy','뿌리를 못 끊으면… 봉인밖에 없어요.'],['anc','벨리안은 봉인한다. 뿌리는 다음 사람이.'],['fairy','그럼 아우렐은요…?'],['anc','내 빛은 다음 사람에게 남겨 두면 된다.'],['anc','루미. 그 사람을… 부탁한다.']],
  camp:[['fairy','…일어났어요? 다행이다!','e'],['p',{h:'여긴… 어디죠?',n:'…여긴 어디지.',c:'…시끄럽네. 여긴 어디야.'}],['fairy','감옥 밑 야영지예요. 저는 루미, 천 년 전부터 여기 있었어요.'],['p',{h:'처, 천 년이요…?',n:'…천 년?',c:'…천 년?'},'?'],['fairy','…왜 그런 눈으로 봐요. 요정은 원래 오래 살아요!','e'],['fairy','당신 몸에서… 아우렐의 빛이 느껴져요.','w'],['p',{h:'아우렐…? 따뜻한 이름이네요.',n:'아우렐? 모르는 이름이야.',c:'남의 빛 따위, 관심 없어.'}],['fairy','아르덴이라는 나라가 있었어요. 지금은 저주가 다시 번지고 있고요.'],['fairy','그 빛, 꼭 지켜 줘요. 저주에 물들면… 돌아올 수 없어요.'],['p',{h:'알겠어요. 빛을 지킬게요.',n:'…알았어. 어떻게 싸울지부터 정하자.',c:'그래.. 뭐~ 써먹을 데는 있겠지.'}],['fairy','모닥불 곁에서 싸울 모습을 고를 수 있어요.']],
