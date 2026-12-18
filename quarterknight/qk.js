@@ -1968,15 +1968,15 @@ const AFLK=['cut','arc','x','arcR','two','v','cut','arcR'];
 // 12/18: 모션 시트가 있는 캐릭터는 일반 공격(연타) 때 코드로 그린 칼자국·이펙트를 안 그림(시트 모션만)
 const ATKNOFX=()=>{try{return CH.id==='ancient'&&!!gsOf(CH.id,SEL.g);}catch(e){return false;}}; // 12/18(5): 궤적이 그림에 구워진 아우렐만 코드 궤적 생략, 검사는 칼 궤적 그림
 function ancFlurry(i){if(i)return;const n0=(P.aN=(P.aN||0)+1),N=11,dir=n0%2?1:-1;
- for(let j=0;j<N;j++){const kd=AFLK[(n0*N+j)%AFLK.length],a=P.face+dir*((j/(N-1)-.5)*1.9)+rnd(-.12,.12),d=rnd(.55,1.15),rot=rnd(-PI_,PI_),sz=rnd(1.15,1.6),dl=j*.055;
+ for(let j=0;j<N;j++){const kd=AFLK[(n0*N+j)%AFLK.length],a=P.face+dir*((j/(N-1)-.5)*1.9)+rnd(-.12,.12),d=rnd(.6,1.2),rot=rnd(-PI_,PI_),sz=rnd(1.05,1.3),dl=j*.055;
   FX.push({k:'uL',t:-dl,dur:.22,dy:()=>P.y+Math.sin(a)*d+.05,draw:f=>{if(f.t<0)return;ancFl(f.t/f.dur,kd,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,rot,sz);}});}}
 function ancFlPath(kd){const L=[];const ln=(x0,y0,x1,y1)=>{const p=[];for(let i=0;i<=44;i++){const u=i/44;p.push([x0+(x1-x0)*u,y0+(y1-y0)*u]);}return p;},arc=(s)=>{const p=[];for(let i=0;i<=48;i++){const t=-1.1+2.2*i/48;p.push([Math.cos(t)*s-.4*s,Math.sin(t)*s*1.1]);}return p;};
  if(kd==='cut')L.push(ln(-1,-.55,1,.55));else if(kd==='arc')L.push(arc(1));else if(kd==='arcR')L.push(arc(1).map(([x,y])=>[-x,y]));
  else if(kd==='x'){L.push(ln(-.9,-.8,.9,.8));L.push(ln(-.9,.8,.9,-.8));}else if(kd==='two'){L.push(ln(-1,-.75,.9,.25));L.push(ln(-.9,-.15,1,.85));}else L.push(ln(-.9,-.8,.3,0).concat(ln(.3,0,-.9,.8)));return L;}
-function ancFl(k,kd,x,y,rot,sz){const[sx,sy]=iso(x,y,20),S=15*sz,cr=Math.cos(rot),sr=Math.sin(rot),paths=ancFlPath(kd),A=k<.7?1:1-(k-.7)/.3;ctx.save();
+function ancFl(k,kd,x,y,rot,sz){const[sx,sy]=iso(x,y,20),S=21*sz,cr=Math.cos(rot),sr=Math.sin(rot),paths=ancFlPath(kd),A=k<.7?1:1-(k-.7)/.3;ctx.save();
  paths.forEach((p,pi)=>{const k2=clamp(k*3.2-pi*.45,0,1),hd=Math.floor(k2*(p.length-1)),tl=Math.floor(clamp((k-.5)/.45,0,1)*(p.length-1));
-  for(let i=tl;i<=hd;i++){const u=(i-tl)/Math.max(1,hd-tl)*.6+.4,q=p[i],px=sx+(q[0]*cr-q[1]*sr)*S,py=sy+(q[0]*sr+q[1]*cr)*S*.8,mid=1-Math.abs(i/(p.length-1)-.5)*2,w=Math.max(1,Math.round(1+mid*3*u))/WS,X=gwSn(px),Y=gwSn(py);
-   ctx.fillStyle=`rgba(96,176,232,${.32*A})`;ctx.fillRect(X-w/2-.5/WS,Y-w/2-.5/WS,w+1/WS,w+1/WS);ctx.fillStyle=u>.7?`rgba(244,250,255,${.62*A})`:`rgba(150,220,250,${.5*A})`;ctx.fillRect(X-w/2,Y-w/2,w,w);}});
+  for(let i=tl;i<=hd;i++){const u=(i-tl)/Math.max(1,hd-tl)*.6+.4,q=p[i],px=sx+(q[0]*cr-q[1]*sr)*S,py=sy+(q[0]*sr+q[1]*cr)*S*.8,mid=1-Math.abs(i/(p.length-1)-.5)*2,w=Math.max(1,Math.round(1.5+mid*4*u))/WS,X=gwSn(px),Y=gwSn(py);
+   ctx.fillStyle=`rgba(214,150,60,${.4*A})`;ctx.fillRect(X-w/2-1/WS,Y-w/2-1/WS,w+2/WS,w+2/WS);ctx.fillStyle=`rgba(255,204,90,${A})`;ctx.fillRect(X-w/2,Y-w/2,w,w);if(u>.86&&w>1.5/WS){const c=w*.45;ctx.fillStyle=`rgba(255,248,222,${A})`;ctx.fillRect(X-c/2,Y-c/2,c,c);}}}); // 12/18: 청백 → 아우렐 색(금빛 몸·따뜻한 흰 심·망토색 파란 테)
  ctx.restore();}
 // 12/17(14) 땅 파동: 고리 빛 대신 발로 내리친 땅이 솟았다 가라앉으며 퍼지는 돌판 줄(앞줄이 가장 높고 뒤로 가라앉음, 깊이 정렬)
 const GWP={abyss:['#170b22','#33204a','#5c3f7e','#b48ad8','240,120,220'],stone:['#1f1a22','#463d4a','#76687a','#cdbba6','255,170,90'],thorn:['#1a2416','#3b4a2a','#6a7a44','#c0cf8e','150,220,110']};
@@ -2528,8 +2528,11 @@ function uSpr(fk,row,fi,x,y,z,wT,ang,add,al,gnd){const pal=pfxPal(fk,row),f={fk,
 // 레이저 띠: 흰 심·밝은 톤·가장자리 디더, 띠를 따라 흐르는 빛 마디와 출렁이는 가장자리
 function uBeam(fk,x0,y0,x1,y1,wT,i,z0,z1,al){const pal=pfxPal(fk,0),[ax,ay]=xwp(x0,y0,z0!=null?z0:16),[bx,by]=xwp(x1,y1,z1!=null?z1:16),L=Math.hypot(bx-ax,by-ay);if(L<1)return;const dx=(bx-ax)/L,dy=(by-ay)/L,nx=-dy,ny=dx,A=al==null?1:clamp(al,0,1),hw=Math.max(2,wT*TY*WS*.75);
  // 12/17(20) 검은 점 제거: 비스듬한 빛줄기는 1칸 간격으로 찍으면 반올림 때문에 구멍(배경이 비침)이 생김 → 반 칸 간격으로 촘촘히
- for(let s=0;s<=L;s+=.5){const nd=(s-T*160-i*37)%22,node=nd<0?nd+22:nd,bump=node<5?1.35-node*.07:1,w=hw*bump*(.9+.1*Math.sin(s*.35+T*30+i)),cx=ax+dx*s,cy=ay+dy*s;
-  for(let o=-Math.ceil(w);o<=Math.ceil(w);o+=.5){const e=Math.abs(o)/w;if(e>1)continue;xpd(cx+nx*o,cy+ny*o,e<.28?4:e<.62?3:2,A>.97?1:A);}}
+ // 12/18 렉: 화면 밖으로 길게 뻗은 부분은 안 그림(선분을 화면 사각형으로 자름)
+ let s0=0,s1=L;{const m=hw*1.4+4,cl=(p,q)=>{if(Math.abs(p)<1e-9)return q>=0;const r=q/p;if(p<0){if(r>s1)return false;if(r>s0)s0=r;}else{if(r<s0)return false;if(r<s1)s1=r;}return true;};
+  if(!(cl(-dx,ax+m)&&cl(dx,LW+m-ax)&&cl(-dy,ay+m)&&cl(dy,LH+m-ay))){const g=Math.ceil(hw*1.8);xEll(ax,ay,g,g*.8,3,A);xEll(ax,ay,g*.55,g*.45,4,A);pqFlush(pal);return;}s0=Math.max(0,Math.floor(s0*2)/2);}
+ for(let s=s0;s<=s1;s+=.7){const nd=(s-T*160-i*37)%22,node=nd<0?nd+22:nd,bump=node<5?1.35-node*.07:1,w=hw*bump*(.9+.1*Math.sin(s*.35+T*30+i)),cx=ax+dx*s,cy=ay+dy*s;
+  for(let o=-Math.ceil(w);o<=Math.ceil(w);o+=.7){const e=Math.abs(o)/w;if(e>1)continue;xpd(cx+nx*o,cy+ny*o,e<.28?4:e<.62?3:2,A>.97?1:A);}}
  const g=Math.ceil(hw*1.8);xEll(ax,ay,g,g*.8,3,A);xEll(ax,ay,g*.55,g*.45,4,A);pqFlush(pal);}
 function uRingFx(b){const fk=uFxK(b);if(fk)fxSpr(fk,3,b.e.x,b.e.y,2,0,2.6,.5,{gnd:1,add:1,rot:0});}
 function uFin(b,R){const fk=uFxK(b);if(!fk)return;let n=0;for(let y=R.y0+.8;y<R.y1;y+=2.1)for(let x=R.x0+.8;x<R.x1;x+=2.3){const jx=x+rnd(-.5,.5),jy=y+rnd(-.5,.5);if(b.safe.some(s=>Math.hypot(jx-s.x,jy-s.y)<s.r+.6))continue;const d=n++*.012+rnd(0,.08);FX.push({k:'delay',t:0,dur:d,f:()=>fxSpr(fk,1,jx,jy,18,0,1.9,.62,{add:1,rot:0})});}
@@ -5398,7 +5401,19 @@ function xpg(x,y,a){x=Math.round(x);y=Math.round(y);if(a<1&&BAYER4[(x&3)+((y&3)<
 function pqFlush(pal){const g=lctx;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
  if(PQG.length){g.globalCompositeOperation='lighter';g.fillStyle=`rgba(${pal[1]},.42)`;for(let j=0;j<PQG.length;j+=2)g.fillRect(PQG[j],PQG[j+1],1,1);PQG.length=0;}
  g.globalCompositeOperation='source-over';
- for(let i=0;i<5;i++){const L=PQ[i];if(!L.length)continue;g.fillStyle=i===4?'#ffffff':`rgb(${pal[i]})`;for(let j=0;j<L.length;j+=2)g.fillRect(L[j],L[j+1],1,1);L.length=0;}g.restore();}
+ // 12/18 렉: 같은 칸을 여러 번 찍던 것(레이저 반 칸 간격 등) → 칸마다 마지막 톤 하나만 한 번 그림
+ const N=LW*LH;if(!PQB||PQB.length!==N){PQB=new Uint8Array(N);}const touched=PQT;touched.length=0;
+ for(let i=0;i<5;i++){const L=PQ[i];for(let j=0;j<L.length;j+=2){const x=L[j],y=L[j+1];if(x<0||y<0||x>=LW||y>=LH)continue;const q=y*LW+x;if(!PQB[q])touched.push(q);PQB[q]=i+1;}L.length=0;}
+ if(touched.length<160){for(let i=0;i<5;i++){let any=false;for(let j=0;j<touched.length;j++){const q=touched[j];if(PQB[q]!==i+1)continue;if(!any){any=true;g.fillStyle=i===4?'#ffffff':`rgb(${pal[i]})`;}g.fillRect(q%LW,(q/LW)|0,1,1);}}}
+ else{ // 점이 많으면(레이저 등) 점마다 fillRect 대신 픽셀을 직접 써서 그림 한 장으로 한 번에 찍음
+  if(!PQC||PQC.width!==LW||PQC.height!==LH){PQC=document.createElement('canvas');PQC.width=LW;PQC.height=LH;PQX=PQC.getContext('2d');PQI=PQX.createImageData(LW,LH);PQU=new Uint32Array(PQI.data.buffer);}
+  const cs=[0,1,2,3].map(i=>pqCol(pal[i])).concat([0xffffffff]);let x0=LW,y0=LH,x1=-1,y1=-1;
+  for(let j=0;j<touched.length;j++){const q=touched[j],x=q%LW,y=(q/LW)|0;PQU[q]=cs[PQB[q]-1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  const w=x1-x0+1,h=y1-y0+1;PQX.putImageData(PQI,0,0,x0,y0,w,h);g.drawImage(PQC,x0,y0,w,h,x0,y0,w,h);
+  for(let j=0;j<touched.length;j++)PQU[touched[j]]=0;}
+ for(let j=0;j<touched.length;j++)PQB[touched[j]]=0;g.restore();}
+let PQB=null,PQC=null,PQX=null,PQI=null,PQU=null;const PQT=[],PQCC={};
+function pqCol(c){let v=PQCC[c];if(v==null){const a=String(c).split(',').map(Number);v=PQCC[c]=((255<<24)|((a[2]&255)<<16)|((a[1]&255)<<8)|(a[0]&255))>>>0;}return v;}
 const xwp=(x,y,z)=>[CAMO[0]+x*TX*WS,CAMO[1]+(y*TY-(z||0))*WS];
 const xhs=(i,s)=>{let n=(i*374761393+(s|0)*668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296;};
 function xLine(x0,y0,x1,y1,i,a,th){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));for(let s=0;s<=n;s++){const x=lerp(x0,x1,s/n),y=lerp(y0,y1,s/n);xpd(x,y,i,a);if(th>1){xpd(x+1,y,i,a);if(th>2)xpd(x,y+1,i,a);}}}
@@ -7822,7 +7837,7 @@ function tkAnchor(w){if(!G.map)return null;
  if(w==='mer')return G.mer?{x:G.mer.x,y:G.mer.y,z:60,b:28}:null;
  const e=G.boss;if(e&&!e.dead&&(e.bk===w||w==='belian'||w==='king'))return{x:e.x,y:e.y,z:(e.bk==='stone'||e.bk==='thorn'||e.bk==='vulca'?100:84),b:40};
  if(G.lastBoss&&w!=='belian')return{x:G.lastBoss.x,y:G.lastBoss.y,z:50,b:24};return null;}
-function tkJag(){let a=[];const n=22;for(let i=0;i<n;i++){const t=i/n*Math.PI*2,r=i%2?.40:.5+Math.random()*.08,x=50+Math.cos(t)*r*100*1.04,y=50+Math.sin(t)*r*100*1.18;a.push(`${clamp(x,0,100).toFixed(1)}% ${clamp(y,0,100).toFixed(1)}%`);}return `polygon(${a.join(',')})`;}
+function tkJag(){let a=[];const n=26,se=c=>Math.sign(c)*Math.pow(Math.abs(c),.5);for(let i=0;i<n;i++){const t=i/n*Math.PI*2,r=i%2?.44:.5,ox=i%2?0:Math.random()*2,x=50+se(Math.cos(t))*r*100+Math.cos(t)*ox,y=50+se(Math.sin(t))*r*100+Math.sin(t)*ox;a.push(`${clamp(x,0,100).toFixed(1)}% ${clamp(y,0,100).toFixed(1)}%`);}return `polygon(${a.join(',')})`;} // 12/18: 네모에 가까운 가시 모양(글자 모서리가 안 잘리게)
 function tkShow(){const L=TK.q[TK.i],w=L[0],tone=tkTone(w,L[2]||''),s=spk(w),b=$('tkB');TK.w=w;TK.tone=tone;
  TK.full=shoutTx(w==='p'?pTone(L[1]):String(L[1]||''),tone);TK.ch=0;$('tkT').textContent='';$('tkM').hidden=true;$('tkN').textContent=s.n;b.style.setProperty('--sc',s.c);
  b.className=(w==='fairy'?'fy':s.boss?'bs':w==='mer'?'mr':w==='anc'?'an':w==='p'?'pp':'')+(tone?' '+tone:'');if(tone==='s'||tone==='S')b.style.setProperty('--jp',tkJag());
@@ -10119,8 +10134,10 @@ function fRays(x,y,col,len,n,dur,inw){const[sx,sy]=iso(x,y,10),ang=[],ln=[];for(
  FX.push({k:'u',t:0,dur,draw:f=>{const k=f.t/f.dur,cx=CAMO[0]+sx*WS,cy=CAMO[1]+sy*WS;lctx.save();lctx.setTransform(1,0,0,1,0,0);
   for(let i=0;i<n;i++){const ca=Math.cos(ang[i]),sa=Math.sin(ang[i])*.7,L=ln[i],r1=inw?L*(1-k*.3):L*eOut(k),r0=inw?r1*.7:r1*.22;
    for(let d=r0;d<=r1;d+=.8){const px=Math.round(cx+ca*d),py=Math.round(cy+sa*d),q=(d-r0)/Math.max(1,r1-r0),a=(1-k)*(inw?.35+q*.65:1-q*.55);
-    if(BAYER4[(px&3)+((py&3)<<2)]/16<a){lctx.fillStyle=(inw?q>.55:q<.4)?'#ffffff':`rgb(${col})`;lctx.fillRect(px,py,1,1);}}}
+    if(px>=0&&py>=0&&px<LW&&py<LH&&BAYER4[(px&3)+((py&3)<<2)]/16<a)((inw?q>.55:q<.4)?RYW:RYC).push(px,py);}}
+  lctx.fillStyle='#ffffff';for(let j=0;j<RYW.length;j+=2)lctx.fillRect(RYW[j],RYW[j+1],1,1);lctx.fillStyle=`rgb(${col})`;for(let j=0;j<RYC.length;j+=2)lctx.fillRect(RYC[j],RYC[j+1],1,1);RYW.length=0;RYC.length=0;
   lctx.restore();}});}
+const RYW=[],RYC=[]; // 12/18 렉: 색을 점마다 바꾸던 것 → 색별로 모아 한 번에
 // 방 가장자리 디더 암전(화면 가운데는 그대로 보임)
 let FVG=null;
 function fWindup(b){const col=FNC[b.k]||'200,160,255';
@@ -10154,6 +10171,6 @@ function fxOverlay(){if(!G.map||!FXOVO||!P||P.hide)return;const near=[];for(cons
  try{for(const f of near){if(f.k==='slash')drawSlash(f);else fxSprDraw(f);}}catch(e){}finally{ctx=prev;g.restore();}
  mctx.save();mctx.setTransform(1,0,0,1,0,0);mctx.globalAlpha=.55;mctx.imageSmoothingEnabled=false;mctx.drawImage(OVC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.restore();}
 
-Object.assign(window.__qk,{bxy:()=>G.boss?[G.boss.x,G.boss.y]:null,pxy:(x,y)=>{P.x=x;P.y=y;}}); // 12/18 시험 훅: 보스·플레이어 위치
+Object.assign(window.__qk,{bxy:()=>G.boss?[G.boss.x,G.boss.y]:null,pxy:(x,y)=>{P.x=x;P.y=y;},tkL:a=>talk(a),gv:k=>G[k]}); // 12/18 시험 훅: 보스·플레이어 위치
 
 })();
