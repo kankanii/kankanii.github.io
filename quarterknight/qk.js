@@ -5226,7 +5226,7 @@ const OUTF={
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
 // 12/17: 시트 파일에 버전을 붙여 폰 캐시가 옛 json·새 png를 섞지 않게(섞이면 칸이 어긋나 엉뚱한 부분·위치 흔들림)
 const GSV=window.QKV?'?v='+window.QKV:'?v='+Date.now();
-const GSF=['ancient_m','sword_m'];const GSM={};
+const GSF=['ancient_m','sword_m','bbelian_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{},ds:j.ds?(j.ds[nm]||j.ds[(nm.match(/^(SE|NE|S|E|N)/)||['S'])[0]]||1):1};} // 12/17: 방향별 몸 크기 맞춤 배율(tools/rl_gsnorm.py)
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
@@ -6951,7 +6951,7 @@ function sdDraw(e,dst,K,dx,dy){if(!SDT){SDT=document.createElement('canvas');SDM
    if(e.R){gsRig(g,im,Wv,Hv,N>1?vv.ax*N:vv.ax,N>1?vv.ay*N:vv.ay,K2,e.R,e.mir);}
    else{g.scale(e.mir,1);g.drawImage(im,-Math.round(Av*K2),-Math.round(Yv*K2),Wv*K2,Hv*K2);}}
   else g.drawImage(e.v.img,-e.v.ax*k,-e.Hl,e.v.w*k,e.Hl);
-  SDM.width=e.rw;SDM.height=e.rh;const mg=SDM.getContext('2d'),md=mg.createImageData(e.rw,e.rh),d=md.data;for(let i=0;i<e.occ.length;i++){const q=e.occ[i];if(!q)d[i*4+3]=255;else if(q===2)d[i*4+3]=170;}mg.putImageData(md,0,0);
+  SDM.width=e.rw;SDM.height=e.rh;const mg=SDM.getContext('2d'),md=mg.createImageData(e.rw,e.rh),d=md.data;for(let i=0;i<e.occ.length;i++){const q=e.occ[i];if(!q)d[i*4+3]=255;else if(q===2)d[i*4+3]=225;}mg.putImageData(md,0,0);
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=false;g.drawImage(SDM,0,0,tw,th);g.globalCompositeOperation='source-over';
   dst.drawImage(SDT,0,0,tw,th,e.rx*K+dx,e.ry*K+dy,tw,th);}
 let SPR_LO=false;
@@ -7131,6 +7131,7 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
  else if(f.k==='beam'){const k=clamp(f.t/f.dur,0,1),a=iso(f.x0,f.y0,16),b=iso(f.x1,f.y1,16),bc=f.c||'255,214,120',bw=f.w||1;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ln(a,b,(14*(1-k)+2)*bw,`rgba(${bc},${.5*(1-k)})`);ln(a,b,(5*(1-k)+1)*bw,`rgba(255,255,255,${1-k})`);ctx.restore();}
  else if(f.k==='poof'){const k=f.t/f.dur,[sx,sy]=iso(f.x,f.y,f.z);ctx.fillStyle=`rgba(255,255,255,${.8*(1-k)})`;ctx.beginPath();ctx.arc(sx,sy,(10+26*eOut(k))*f.s,0,TAU);ctx.fill();}
  else if(f.k==='spr'&&!f.gnd&&f.t>=0)fxSprDraw(f);
+ FXOVO=[ox,oy];
  lctx.setTransform(1,0,0,1,0,0);
  ultOverlay(ox,oy,psx,psy);kOverlay(ox,oy,psx,psy);
  sdMark('b',2); // 효과·덧씌움이 덮은 칸(빛은 뺌) → 반투명: 몸 위로 터지는 효과 사이로 캐릭터·몬스터가 비쳐 보임
@@ -7159,7 +7160,8 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
   if(TK.zb>.02){mctx.globalAlpha=Math.min(.4,TK.zb);M(z*1.035);mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.globalAlpha=Math.min(.22,TK.zb*.5);M(z*1.075);mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.globalAlpha=1;}
   mctx.setTransform(1,0,0,1,0,0);
   if(G.map&&!G.camLook&&!G.frz){lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,LW,LH);drawHUD();mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);}}
- else{mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);sdComposite();}
+ else{mctx.drawImage(LC,0,0,LW*PX*DPR,LH*PX*DPR);const ovN=SDQ.some(e=>e.pl&&e.ok);sdComposite();if(ovN)fxOverlay();}
+ FXOVO=null;
 }
 
 // ================= HUD / 터치 =================
@@ -10141,5 +10143,17 @@ function fImpact(x,y,r,big){const b=G.bu,c=fcol(),k=b&&b.k;uCol(x,y,c,Math.max(1
 // 맞는 순간: 집중선(안쪽으로 모임 + 바깥으로 터짐)·색수차·히트 스톱·짧은 슬로모션
 {const _fH=fHit;fHit=function(fx,fy,kb){const hp0=P.hp,r=_fH(fx,fy,kb);if(r&&P.hp<hp0){fRays(P.x,P.y,'255,70,70',Math.round(LW*.55),26,.3,true);fRays(P.x,P.y,'255,255,255',70,16,.34);uDRing(P.x,P.y,2.6,'255,90,90',.42,3);U.ca=Math.max(U.ca||0,.35);G.hs=Math.max(G.hs,.16);G.shake=Math.max(G.shake,24);if(P.hp>0){G.ts=.38;G.tsT=.3;}}return r;};}
 {const _bg=buGo;buGo=function(b){_bg(b);if(b.fin&&!b._fw){b._fw=1;fWindup(b);const e=b.e;fRays(e.x,e.y,FNC[b.k]||'255,200,200',Math.round(LW*.5),22,.6,true);}};}
+
+// 12/18(6) 사용자: 스킬 이펙트가 고해상도 몸에 가려짐 → 몸을 덮어 그린 뒤, 플레이어 둘레 이펙트(그림·칼 궤적)를 한 번 더 반투명(.55)으로 덧그림.
+// 가슴선 아래(몸 앞쪽)만 덧그려 위쪽(몸 뒤)은 몸에 가려지고 앞쪽은 몸을 감싸며 비쳐 보이게. 몸 자체도 이펙트 칸에서 덜 투명하게(170→225).
+let OVC=null,FXOVO=null;
+function fxOverlay(){if(!G.map||!FXOVO||!P||P.hide)return;const near=[];for(const f of FX){if(f.t<0)continue;if(!((f.k==='spr'&&!f.gnd)||f.k==='slash'))continue;if(!(Math.hypot((f.x||0)-P.x,(f.y||0)-P.y)<=3.2))continue;near.push(f);}if(!near.length)return;
+ if(!OVC)OVC=document.createElement('canvas');if(OVC.width!==LW||OVC.height!==LH){OVC.width=LW;OVC.height=LH;}
+ const g=OVC.getContext('2d'),[ox,oy]=FXOVO,cy=oy+iso(P.x,P.y,(P.z||0)+16)[1]*WS;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,LW,LH);
+ g.save();g.beginPath();g.rect(0,cy,LW,LH-cy);g.clip();g.setTransform(WS,0,0,WS,ox,oy);const prev=ctx;ctx=g;
+ try{for(const f of near){if(f.k==='slash')drawSlash(f);else fxSprDraw(f);}}catch(e){}finally{ctx=prev;g.restore();}
+ mctx.save();mctx.setTransform(1,0,0,1,0,0);mctx.globalAlpha=.55;mctx.imageSmoothingEnabled=false;mctx.drawImage(OVC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.restore();}
+
+Object.assign(window.__qk,{bxy:()=>G.boss?[G.boss.x,G.boss.y]:null,pxy:(x,y)=>{P.x=x;P.y=y;}}); // 12/18 시험 훅: 보스·플레이어 위치
 
 })();
