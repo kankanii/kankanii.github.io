@@ -5226,7 +5226,7 @@ const OUTF={
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
 // 12/17: 시트 파일에 버전을 붙여 폰 캐시가 옛 json·새 png를 섞지 않게(섞이면 칸이 어긋나 엉뚱한 부분·위치 흔들림)
 const GSV=window.QKV?'?v='+window.QKV:'?v='+Date.now();
-const GSF=['ancient_m'];const GSM={};
+const GSF=['ancient_m','sword_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{},ds:j.ds?(j.ds[nm]||j.ds[(nm.match(/^(SE|NE|S|E|N)/)||['S'])[0]]||1):1};} // 12/17: 방향별 몸 크기 맞춤 배율(tools/rl_gsnorm.py)
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
@@ -5344,7 +5344,7 @@ function gsBody(M,K){const{p,o}=K,[gx,gy]=iso(p.x,p.y,0),z=p.z+(o.jz||0),act=gsA
  const st=p.bst||p.st;if(st!==mem.st){if(/^(atk|auto)$/.test(st))mem.n++;mem.st=st;}
  const tt=p.bt!=null?p.bt:(p.t||0),pk=gsPick(M,K,act,tt,mem),v=pk.v||M.F.Si0||Object.values(M.F)[0],mir=pk.mir?-1:1;if(!v)return;
  if(v!==mem.v){mem.pv=mem.v;mem.pm=mem.mir;mem.v=v;mem.mir=mir;mem.ft=T;}const xa=mem.pv?clamp((T-mem.ft)/GSX,0,1):1;
- const R=gsPose(o,K.fsx,K.fsy,pk.act);if(pk.idle){const br=Math.sin(T*2.2);R.rot=0;R.bend=0;R.up=1;R.bob=0;R.jx=0;R.sqy=1+br*.014;R.sqx=1-br*.01;}
+ const R=gsPose(o,K.fsx,K.fsy,pk.act);if(pk.idle){const br=Math.sin(T*2.2);R.rot=0;R.bend=0;R.up=1;R.bob=0;R.jx=0;R.sqy=1;R.sqx=1;} // 12/18 사용자 지시: 숨쉬기(대기 호흡) 동작 전부 제거
  if(act==='Q'){const g=clamp(tt/.9,0,1),w=Math.sin(T*(9+g*10)),bow=CH&&(CH.w==='bow'||CH.w==='xbow'),coil=p.st==='skc'&&p.scS&&p.scS.rise;
   { // 12/17: 눌리는 느낌 대신 웅크림 — 다리(허리 아래)만 접혀 낮아지고 상체는 키 그대로, 앞으로 숙임, 가로로 퍼지지 않음
    const cr=g*g*(3-2*g),dp=bow?.07:coil?.2:.17,sy=1-dp*cr+.006*w;
