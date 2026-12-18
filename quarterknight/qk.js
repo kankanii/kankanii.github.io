@@ -1965,6 +1965,8 @@ function cresLead(x,y,a,len,dur,R,col){const c=col||TGC;FX.push({k:'u',t:0,dur:d
 // 12/17(14) 아우렐 성검 난무: 타마다 몸 가까이에 모양·방향이 다른 청백 검격 2개(곧은 베기·초승달·반대 초승달·X자·두 줄·V자)
 const AFLK=['cut','arc','x','arcR','two','v','cut','arcR'];
 // 12/17(20) 성검 난무 다시: 한 번에 여러 개 뭉치던 것 → 검격이 하나씩 '촤라라락' 0.055초 간격으로 앞쪽 부채꼴을 훑으며 차례로 나타났다 사라짐(첫 타 때 전체 예약, 방향은 매번 번갈아 좌→우/우→좌), 투명도·색은 연한 청백으로 낮춤
+// 12/18: 모션 시트가 있는 캐릭터는 일반 공격(연타) 때 코드로 그린 칼자국·이펙트를 안 그림(시트 모션만)
+const ATKNOFX=()=>{try{return !!gsOf(CH.id,SEL.g);}catch(e){return false;}};
 function ancFlurry(i){if(i)return;const n0=(P.aN=(P.aN||0)+1),N=11,dir=n0%2?1:-1;
  for(let j=0;j<N;j++){const kd=AFLK[(n0*N+j)%AFLK.length],a=P.face+dir*((j/(N-1)-.5)*1.9)+rnd(-.12,.12),d=rnd(.55,1.15),rot=rnd(-PI_,PI_),sz=rnd(1.15,1.6),dl=j*.055;
   FX.push({k:'uL',t:-dl,dur:.22,dy:()=>P.y+Math.sin(a)*d+.05,draw:f=>{if(f.t<0)return;ancFl(f.t/f.dur,kd,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,rot,sz);}});}}
@@ -2837,12 +2839,12 @@ function updPlayer(dt){
   if(p.t<c.wind&&aA!=null)p.face+=angD(p.face,aA)*Math.min(1,dt*10);
   if(!p.didAct&&p.t>=c.wind&&c.shot){p.didAct=true;p.vx-=Math.cos(p.face)*1.2;p.vy-=Math.sin(p.face)*1.2;SHOT_SRC='atk';fireShot(c.shot,S.atk*c.dmg);SHOT_SRC='skill';{const mz=ATKF.MZ[CH.w]||[0,1],mo=mz[2]||{};fxSpr(CH.w,mo.row!=null?mo.row:1,p.x+Math.cos(p.face)*.75,p.y+Math.sin(p.face)*.75,fxZf(p.face,.75,18),p.face,mo.sc||1,.14,{add:1,f0:mz[0],f1:mz[1],cl:mo.cl,pk:'mz'});}}
   if(!p.didAct&&p.t>=c.wind){p.didAct=true;p.vx+=Math.cos(p.face)*c.lunge;p.vy+=Math.sin(p.face)*c.lunge;sfx(wsnd(c.heavy?1:0));
-   if(CH.id==='ancient'){if(FXM.ancient){const af=ANCF[clamp(p.combo||0,0,ANCF.length-1)];fxSpr('ancient',1,p.x+Math.cos(p.face)*.8,p.y+Math.sin(p.face)*.8,fxZf(p.face,.8,18),p.face,c.heavy?1.35:1.15,Math.max(.24,c.act+.1),{add:0,f0:af[0],f1:af[1],fy:(c.h1||0)>(c.h0||0)?1:0,pk:c.heavy?'ov':'sl',rch:c.rng,arh:c.arc,own:p,hv:c.heavy});const f=FX[FX.length-1];if(f&&f.k==='spr'){f.gr=1;f.atk=1;}}else ancSlashFx(p.x,p.y,18,p.face,c.rng,c.heavy,0);swingWall(p,c);}
-   else{const ty=atkTy(c,CH.w),fr=FXM[CH.w]&&fxAtkFr(CH.w,ty,p.combo);
-    FX.push({k:'slash',own:p,x:p.x,y:p.y,z:18,face:p.face,h0:c.h0,h1:c.h1,e0:c.e0,e1:c.e1,over:c.over,R:c.rng,t:0,act:c.multi?c.act/(c.multi.length+1):c.act,dur:c.act,col:c.heavy?'255,226,160':'196,230,255',hv:c.heavy,nd:fr?1:0});swingWall(p,c);
+   if(CH.id==='ancient'){if(ATKNOFX()){}else if(FXM.ancient){const af=ANCF[clamp(p.combo||0,0,ANCF.length-1)];fxSpr('ancient',1,p.x+Math.cos(p.face)*.8,p.y+Math.sin(p.face)*.8,fxZf(p.face,.8,18),p.face,c.heavy?1.35:1.15,Math.max(.24,c.act+.1),{add:0,f0:af[0],f1:af[1],fy:(c.h1||0)>(c.h0||0)?1:0,pk:c.heavy?'ov':'sl',rch:c.rng,arh:c.arc,own:p,hv:c.heavy});const f=FX[FX.length-1];if(f&&f.k==='spr'){f.gr=1;f.atk=1;}}else ancSlashFx(p.x,p.y,18,p.face,c.rng,c.heavy,0);swingWall(p,c);}
+   else{const ty=atkTy(c,CH.w),fr=!ATKNOFX()&&FXM[CH.w]&&fxAtkFr(CH.w,ty,p.combo);
+    if(!ATKNOFX())FX.push({k:'slash',own:p,x:p.x,y:p.y,z:18,face:p.face,h0:c.h0,h1:c.h1,e0:c.e0,e1:c.e1,over:c.over,R:c.rng,t:0,act:c.multi?c.act/(c.multi.length+1):c.act,dur:c.act,col:c.heavy?'255,226,160':'196,230,255',hv:c.heavy,nd:fr?1:0});swingWall(p,c);
     if(fr)fxAtk(p,c,ty,fr,0);}
    if(c.heavy&&(S.wave||IA.wave||bfv('wave')))B.push({type:'wave',x:p.x+Math.cos(p.face)*.5,y:p.y+Math.sin(p.face)*.5,z:14,face:p.face,vx:Math.cos(p.face)*9,vy:Math.sin(p.face)*9,r:.5,life:.55,t:0,hit:new Set()});}
-  if(c.multi)while(p.mI<c.multi.length&&p.t>=c.wind+c.multi[p.mI]){p.mI++;p.hit.clear();sfx(wsnd(0));const fr=FXM[fxK()]&&CH.id!=='ancient'&&fxAtkFr(CH.w,'t',0,p.mI),jf=rnd(-.08,.08);FX.push({k:'slash',own:p,x:p.x,y:p.y,z:18,face:p.face+jf,h0:-.05,h1:.05,e0:0,e1:0,R:c.rng,t:0,act:.05,dur:.05,col:'255,226,160',nd:fr?1:0});if(fr)fxAtk(p,c,'t',fr,jf);}
+  if(c.multi)while(p.mI<c.multi.length&&p.t>=c.wind+c.multi[p.mI]){p.mI++;p.hit.clear();sfx(wsnd(0));const fr=!ATKNOFX()&&FXM[fxK()]&&CH.id!=='ancient'&&fxAtkFr(CH.w,'t',0,p.mI),jf=rnd(-.08,.08);if(!ATKNOFX())FX.push({k:'slash',own:p,x:p.x,y:p.y,z:18,face:p.face+jf,h0:-.05,h1:.05,e0:0,e1:0,R:c.rng,t:0,act:.05,dur:.05,col:'255,226,160',nd:fr?1:0});if(fr)fxAtk(p,c,'t',fr,jf);}
   if(!c.shot&&p.t>=c.wind&&p.t<c.wind+c.act+.03)doHits(c);
   if(c.over&&!p.didImp&&p.t>=c.wind+c.act*.85){p.didImp=true;const fx=p.x+Math.cos(p.face)*.85,fy=p.y+Math.sin(p.face)*.85;FX.push({k:'ring',x:fx,y:fy,R:.8,t:0,dur:.22,c:KF().b});uLight(fx,fy,KF().b,1,.3,.7);kParts(fx,fy,6,5,null,null,.9);dust(fx,fy,6,1.5);debris(fx,fy,5);scrape(fx,fy,p.face);}
   const f=Math.exp(-13*dt);p.vx*=f;p.vy*=f;
