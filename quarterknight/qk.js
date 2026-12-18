@@ -1117,7 +1117,7 @@ function newRoom(){try{bvPrep(G.forceBk||BKS[stageOf(G.room).id-1]);}catch(_){}
  G.mer=null;G.merPend=0;if(rIn(G.room)===1)G.shopN=0;
  G.waves=[];G.waveI=0;G.waveDelay=.7;G.pend=0;G.pendD=0;G.act=null;G.cleared=false;LOOT=[];G.flowK='';G.portal=null;G.boss=null;G.clearT=0;G.doorK=0;G.exit=false;G.photo=0;G.bi=null;
  if(m.trial){P.x=m.start.x;P.y=m.start.y;resetScarf();G.cleared=true;G.doorK=1;playBgm('camp');const [sx,sy]=iso(P.x,P.y,0);[G.camX,G.camY]=camClamp(sx,sy-20);return;}
- if(m.camp){P.x=15.5;P.y=9.7;G.waves=[];G.cleared=true;G.doorK=1;for(const x of[12.4,18.6]){const e=mkEnemy('dummy',x,9.1);e.st='idle';e.face=PI_/2;E.push(e);}
+ if(m.camp){P.x=15.5;P.y=9.7;G.waves=[];G.cleared=true;G.doorK=1;for(const x of[23.6,27.4]){const e=mkEnemy('dummy',x,8.2);e.st='idle';e.face=PI_/2;E.push(e);}
   playBgm('camp');const [sx,sy]=iso(P.x,P.y,0);[G.camX,G.camY]=camClamp(sx,sy-20);return;}
  if(m.start){P.x=m.start.x;P.y=m.start.y;resetScarf();}
  if(m.sec&&m.sec.kind==='shop')merSpawnSec(m.sec);
@@ -6999,6 +6999,8 @@ function ptext(s,x,y,col,sc,al){
  const draw=(ox,oy,c)=>{lctx.fillStyle=c;for(let k=0;k<s.length;k++){const gl=FONT[s[k]];if(!gl)continue;for(let q=0;q<15;q++)if(gl[q]==='1')lctx.fillRect(x+k*adv+(q%3)*sc+ox,y+((q/3)|0)*sc+oy,sc,sc);}};
  for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])draw(a,b,'#2a1a24');draw(0,0,col);
 }
+// 12/18 이정표(START·ITEMS)용 작은 글자: 외곽선 없이 아래 1칸 그림자만
+function ptextS(s,x,y,col,al){s=String(s).toUpperCase();const adv=4,tw=s.length*adv-1;x=Math.round(al==='c'?x-tw/2:x);y=Math.round(y);for(const[oy,c]of[[1,'#2a1a24'],[0,col]]){lctx.fillStyle=c;for(let k=0;k<s.length;k++){const gl=FONT[s[k]];if(!gl)continue;for(let q=0;q<15;q++)if(gl[q]==='1')lctx.fillRect(x+k*adv+(q%3),y+((q/3)|0)+oy,1,1);}}}
 function pdisc(cx,cy,r,col){cx=Math.round(cx);cy=Math.round(cy);lctx.fillStyle=col;for(let dy=-r;dy<=r;dy++){const dx=Math.floor(Math.sqrt(r*r-dy*dy+r*.8));lctx.fillRect(cx-dx,cy+dy,dx*2+1,1);}}
 function pring(cx,cy,r,col){cx=Math.round(cx);cy=Math.round(cy);lctx.fillStyle=col;for(let dy=-r;dy<=r;dy++){const o=Math.floor(Math.sqrt(r*r-dy*dy+r*.8)),ii=Math.abs(dy)>=r-1?-1:Math.floor(Math.sqrt(Math.max(0,(r-1)*(r-1)-dy*dy+(r-1)*.8)));if(ii<0){lctx.fillRect(cx-o,cy+dy,o*2+1,1);}else{lctx.fillRect(cx-o,cy+dy,o-ii,1);lctx.fillRect(cx+ii+1,cy+dy,o-ii,1);}}}
 const ICON={
@@ -7142,7 +7144,7 @@ for(const f of FX)if(f.k==='hitf'&&f.sh)kHitDraw(f);else if(f.k==='mfl')kMfl(f);
  if(G.map&&G.bu)buPost(); // 23차: 보스 필살기 — 멈춘 세상 회색
  if(G.map&&U.on&&U.post)U.post(); // 21차: 양자화 뒤 화면 그림(펜서 멈춘 세계·갈라짐·조각)
  sdMark('a');
- if(G.map&&G.map.camp&&!(G.photo>.5)&&G.state!=='title'){const m=G.map,d=iso(m.door.x+.5,.4,74+Math.sin(T*3)*2);ptext('START',ox+d[0]*WS,oy+d[1]*WS,'#ffc85a',1,'c');const c=iso(5.6,2.1,64);ptext('ITEMS',ox+c[0]*WS,oy+c[1]*WS,'#c6b0f2',1,'c');
+ if(G.map&&G.map.camp&&!(G.photo>.5)&&G.state!=='title'){const m=G.map,d=iso(m.door.x+.5,.4,74+Math.sin(T*3)*2);ptextS('START',ox+d[0]*WS,oy+d[1]*WS,'#d9a84a','c');const c=iso(5.6,2.1,64);ptextS('ITEMS',ox+c[0]*WS,oy+c[1]*WS,'#a898cc','c');
   let pi=0;const rec=ISN.slice(-8);for(const q of m.props)if(q.k==='pedestal'){const a=iso(q.x,q.y,40+Math.sin(T*2.4+q.x)*2.5),id=rec[pi++];if(id){lctx.save();lctx.setTransform(1,0,0,1,0,0);lctx.drawImage(ITEMI[id].ic,Math.round(ox+a[0]*WS)-5,Math.round(oy+a[1]*WS)-8);lctx.restore();}else ptext('?',ox+a[0]*WS,oy+a[1]*WS,'#e4d6ff',1,'c');}}
  if(G.map){kIcons(ox,oy);for(const t of TXT){const k=t.t/t.dur,[ax,ay]=iso(t.x,t.y,t.z+eOut(k)*34);if(k>.8&&Math.floor(T*30)%2)continue;ptext(t.s,ox+ax*WS,oy+ay*WS,t.c,(k<.1||t.sc>1.2)?2:1,'c');}
   if(G.camLook){const b=Math.round(LH*.11*eOut(G.camLook.b||0));lctx.fillStyle='#07040c';lctx.fillRect(0,0,LW,b);lctx.fillRect(0,LH-b,LW,b);}
@@ -7308,7 +7310,8 @@ let ANC0=null,BEL0=null;
 // 12/15 V2 = 제미나이 8방향 기준 그림(raw/GA-01·GB-01 → rl_gs/ancient_m_v2·bbelian_m_v2, tools/rl_ref8.py)
 function tutSwap(){}
 $('tv2Btn').addEventListener('click',()=>startTut());
-$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
+$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){STORY.tut=1;storySave();} // 12/18 시작 = 바로 캠프(튜토리얼은 별도 버튼)
+ $('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
 function openCsel(){if(G.state!=='play')return;CLK=null;if(!isOpen(clsKey())){SEL.c='sword';SEL.g='m';applySel();campSwap();}G.state='csel';touchAtk=mouseAtk=false;joy=null;roles.clear();P.buf=0;P.vx=P.vy=0;sfx('uiOpen');CCAT=-1;renderChars();$('csel').hidden=false;document.body.classList.add('ovcsel');}
 function closeCsel(){if(G.state!=='csel')return;CLK=null;$('csel').hidden=true;document.body.classList.remove('ovcsel');G.state='play';P.buf=0;sfx('uiClose');}
@@ -7914,7 +7917,7 @@ const LN={
  tutExe:[['belian','…이 정도인가, 아우렐.'],['belian','허나 심연은 끝이 없다.'],['belian','심연이여. 일격에 삼켜라','S']],
  tutDie:[['anc','큭… 역시 심연까지는… 닿지 못하는군.','w'],['fairy','아우렐! 안 돼요, 일어나요','e'],['anc','벨리안은… 남은 빛으로 봉인한다.','w'],['anc','뿌리는… 다음 사람이 끊어 줄 거다.','w'],['anc','내 빛을… 이 땅에 묻어 다오.','w'],['anc','루미. 그 사람을… 부탁한다.','w'],['fairy','죽지 마요… 이런 데서 죽으면 안 돼요','e'],['fairy','…약속할게요. 몇 년이 걸려도 기다릴게요.','w']],
  tutEnd:[['anc','심연까지는… 닿지 못하겠군.'],['fairy','뿌리를 못 끊으면… 봉인밖에 없어요.'],['anc','벨리안은 봉인한다. 뿌리는 다음 사람이.'],['fairy','그럼 아우렐은요…?'],['anc','내 빛은 다음 사람에게 남겨 두면 된다.'],['anc','루미. 그 사람을… 부탁한다.']],
- camp:[['fairy','…일어났어요? 다행이다!','e'],['p',{h:'여긴… 어디죠?',n:'…여긴 어디지.',c:'…시끄럽네. 여긴 어디야.'}],['fairy','감옥 밑 야영지예요. 저는 루미, 천 년 전부터 여기 있었어요.'],['p',{h:'처, 천 년이요…?',n:'…천 년?',c:'…천 년?'},'?'],['fairy','…왜 그런 눈으로 봐요. 요정은 원래 오래 살아요!','e'],['fairy','당신 몸에서… 아우렐의 빛이 느껴져요.','w'],['p',{h:'아우렐…? 따뜻한 이름이네요.',n:'아우렐? 모르는 이름이야.',c:'남의 빛 따위, 관심 없어.'}],['fairy','아르덴이라는 나라가 있었어요. 지금은 저주가 다시 번지고 있고요.'],['fairy','그 빛, 꼭 지켜 줘요. 저주에 물들면… 돌아올 수 없어요.'],['p',{h:'알겠어요. 빛을 지킬게요.',n:'…일단 여기서 나가자.',c:'그래.. 뭐~ 나가기나 하자.'}],['fairy','모닥불 곁에서 싸울 모습을 고를 수 있어요.']],
+ camp:[['fairy','…일어났어요? 다행이다!','e'],['p',{h:'여긴… 어디죠?',n:'…여긴 어디지.',c:'…시끄럽네. 여긴 어디야.'}],['fairy','감옥 밑 야영지예요. 저는 루미, 천 년 전부터 여기 있었어요.'],['p',{h:'처, 천 년이요…?',n:'…천 년?',c:'…천 년?'},'?'],['fairy','…왜 그런 눈으로 봐요. 요정은 원래 오래 살아요!','e'],['fairy','당신 몸에서… 아우렐의 빛이 느껴져요.','w'],['p',{h:'아우렐…? 따뜻한 이름이네요.',n:'아우렐? 모르는 이름이야.',c:'남의 빛 따위, 관심 없어.'}],['fairy','아르덴이라는 나라가 있었어요. 지금은 저주가 다시 번지고 있고요.'],['fairy','그 빛, 꼭 지켜 줘요. 저주에 물들면… 돌아올 수 없어요.'],['p',{h:'알겠어요. 빛을 지킬게요.',n:'…알았어. 어떻게 싸울지부터 정하자.',c:'그래.. 뭐~ 써먹을 데는 있겠지.'}],['fairy','모닥불 곁에서 싸울 모습을 고를 수 있어요.']],
  c1:[['fairy','감옥을 빠져나왔어요!','e'],['p',{h:'루미 덕분이에요.',n:'천 년이나 갇혀 있던 곳이라니.',c:'별거 없네.'}],['fairy','저주는 시간을 멈춰 버려요. 빛만이 그걸 다시 흐르게 하고요.'],['p',{h:'그럼 계속 빛을 따라가요.',n:'…그래.',c:'…그래? 내 알바는 아니지~'}]],
  c2:[['fairy','성문이 열렸어요. 이제 알현실이에요.'],['fairy','벨리안 왕님은… 백성을 정말 아끼던 분이었어요.','w'],['p',{h:'그래서 더 구해 드려야겠네요.',n:'그런 왕이 왜.',c:'아끼다 망했군.'}],['fairy','…저주는 마음이 착한 사람부터 갉아먹어요.']],
  c3:[['fairy','돌아왔어요! 이제 저주도 걷히겠…','e'],['fairy','…어? 잠깐만요. 저기, 성을 봐요.','w']],
