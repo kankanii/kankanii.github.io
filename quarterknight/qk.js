@@ -10266,4 +10266,7 @@ function buffShell(){if(!G.map||!FXOVO||!P||P.hide||P.st==='dead')return;let col
  mctx.save();mctx.setTransform(1,0,0,1,0,0);mctx.globalAlpha=.9*al;mctx.imageSmoothingEnabled=false;mctx.drawImage(BSHC,0,0,LW*PX*DPR,LH*PX*DPR);mctx.restore();}
 Object.assign(window.__qk,{proj:o=>B.push(o),itm:(id,on)=>on?itemAdd(id):itemDrop(id),bf:()=>P.bf});
 
+// 12/18(13) 검사 공격: 시트 모션은 콤보마다 똑같이(오른쪽 보면 아래→앞으로 올려 베기, 왼쪽은 좌우 반전) 휘두르는데 이펙트·판정 호는 콤보마다 번갈아 반대로 돌아 어긋남 → 시트 모션 쪽으로 맞춤(안 반전 = 화면 반시계, 반전 = 시계)
+(function(){const _sa=startAttack;startAttack=function(inpA){_sa(inpA);try{const c=P.cur;if(!c||CH.id!=='sword'||!gsOf(CH.id,SEL.g))return;const h0=c.h0||0,h1=c.h1||0;if(Math.abs(h1-h0)<.6)return;const mir=scrDir(P.face)[0]<-.05,wantCW=mir;if((h1>h0)!==wantCW){c.h0=h1;c.h1=h0;const e0=c.e0;c.e0=c.e1;c.e1=e0;}}catch(e){}};})();
+
 })();
