@@ -1967,9 +1967,26 @@ const AFLK=['cut','arc','x','arcR','two','v','cut','arcR'];
 // 12/17(20) 성검 난무 다시: 한 번에 여러 개 뭉치던 것 → 검격이 하나씩 '촤라라락' 0.055초 간격으로 앞쪽 부채꼴을 훑으며 차례로 나타났다 사라짐(첫 타 때 전체 예약, 방향은 매번 번갈아 좌→우/우→좌), 투명도·색은 연한 청백으로 낮춤
 // 12/18: 모션 시트가 있는 캐릭터는 일반 공격(연타) 때 코드로 그린 칼자국·이펙트를 안 그림(시트 모션만)
 const ATKNOFX=()=>{try{return CH.id==='ancient'&&!!gsOf(CH.id,SEL.g);}catch(e){return false;}}; // 12/18(5): 궤적이 그림에 구워진 아우렐만 코드 궤적 생략, 검사는 칼 궤적 그림
-function ancFlurry(i){if(i)return;const n0=(P.aN=(P.aN||0)+1),N=11,dir=n0%2?1:-1;
- for(let j=0;j<N;j++){const kd=AFLK[(n0*N+j)%AFLK.length],a=P.face+dir*((j/(N-1)-.5)*1.9)+rnd(-.12,.12),d=rnd(.6,1.2),rot=rnd(-PI_,PI_),sz=rnd(1.05,1.3),dl=j*.055;
-  FX.push({k:'uL',t:-dl,dur:.22,dy:()=>P.y+Math.sin(a)*d+.05,draw:f=>{if(f.t<0)return;ancFl(f.t/f.dur,kd,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,rot,sz);}});}}
+// 12/18(10) 성검 난무 다시(사용자: 덩어리 말고 도트 기법으로 얇은 검날이 실제 판정 타이밍·횟수만큼): 판정 한 번(hits 4타, 꾹 반복도) = 검격 하나.
+//  스미어 프레임(1~2칸 두께 초승달, 머리 굵고 꼬리 1칸으로 가늘어짐) · 팔레트 4톤(어두운 금 테·금·밝은 금·따뜻한 흰 심) · 1px 픽셀 외곽선(바깥쪽 테) ·
+//  바이어 디더 잔상(지나온 자리 한 겹이 디더로 흐려짐) · 4점 픽셀 별(검 끝 반짝) · 판정 반지름·각도(s.R·s.arc)대로 좌우 번갈아 · 위아래로 기울여 베는 방향 다양하게
+const AFLC=['#6b3f1a','#d99a32','#ffd56a','#fff6dc'];
+function ancFlurry(i){const s=P.sd&&P.sd.id==='aflurry'?P.sd:SKD.aflurry,R=(s.R||2.2)*(S.areaMul||1),arc=s.arc||.95,n0=(P.aN=(P.aN||0)+1),sg=n0%2?1:-1,
+  face=P.face,tilt=[.0,.55,-.45,.3,-.6][n0%5],rr=R*(n0%3===1?.78:.9);
+ FX.push({k:'uL',t:0,dur:.15,dy:()=>P.y+.06,draw:f=>ancFl2(f.t/f.dur,P.x,P.y,face,sg,arc,rr,tilt)});}
+function ancFl2(k,px,py,face,sg,arc,R,tilt){const g=lctx;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+ const a0=face+sg*arc*1.15,a1=face-sg*arc*1.15,head=eOut(clamp(k/.5,0,1)),tail=clamp((k-.18)/.72,0,1),N=Math.ceil(R*TX*WS*arc*2.6)+8,
+  P_=u=>{const a=a0+(a1-a0)*u,z=16+tilt*Math.sin((u-.5)*Math.PI)*TY*.9;return xwp(px+Math.cos(a)*R,py+Math.sin(a)*R,z);},
+  P2=u=>{const a=a0+(a1-a0)*u,z=16+tilt*Math.sin((u-.5)*Math.PI)*TY*.9;return xwp(px+Math.cos(a)*(R+.12),py+Math.sin(a)*(R+.12),z);},
+  dot=(x,y,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),1,1);};
+ // 잔상: 꼬리 뒤 한 구간을 바이어 디더로(밝은 금, 사라지며 성겨짐)
+ const ga=1-k;for(let j=0;j<=N;j++){const u=tail*(j/N)*.9;if(u>=head)break;const[x,y]=P_(u),X=Math.round(x),Y=Math.round(y);if(BAYER4[(X&3)+((Y&3)<<2)]/16<ga*.55)dot(X,Y,AFLC[1]);}
+ // 본 검날: 꼬리→머리, 굵기 = 머리 쪽 2칸·꼬리 1칸, 바깥 1px 테 + 안쪽 심
+ for(let j=0;j<=N;j++){const u=tail+(head-tail)*j/N;if(head-tail<.01)break;const[x,y]=P_(u),[ox,oy]=P2(u),nx=ox-x,ny=oy-y,nl=Math.hypot(nx,ny)||1,ux=nx/nl,uy=ny/nl,q=j/N;
+  dot(x+ux,y+uy,AFLC[0]);dot(x,y,q>.55?AFLC[2]:AFLC[1]);if(q>.45){dot(x-ux,y-uy,AFLC[2]);dot(x-ux*.5,y-uy*.5,q>.8?AFLC[3]:AFLC[2]);}}
+ // 4점 별: 검 끝(머리)이 지나가는 동안
+ if(k<.6){const[x,y]=P_(head),L=k<.3?3:2;dot(x,y,AFLC[3]);for(let d=1;d<=L;d++){const c=d===L?AFLC[2]:AFLC[3];dot(x+d,y,c);dot(x-d,y,c);dot(x,y+d,c);dot(x,y-d,c);}}
+ g.restore();}
 function ancFlPath(kd){const L=[];const ln=(x0,y0,x1,y1)=>{const p=[];for(let i=0;i<=44;i++){const u=i/44;p.push([x0+(x1-x0)*u,y0+(y1-y0)*u]);}return p;},arc=(s)=>{const p=[];for(let i=0;i<=48;i++){const t=-1.1+2.2*i/48;p.push([Math.cos(t)*s-.4*s,Math.sin(t)*s*1.1]);}return p;};
  if(kd==='cut')L.push(ln(-1,-.55,1,.55));else if(kd==='arc')L.push(arc(1));else if(kd==='arcR')L.push(arc(1).map(([x,y])=>[-x,y]));
  else if(kd==='x'){L.push(ln(-.9,-.8,.9,.8));L.push(ln(-.9,.8,.9,-.8));}else if(kd==='two'){L.push(ln(-1,-.75,.9,.25));L.push(ln(-.9,-.15,1,.85));}else L.push(ln(-.9,-.8,.3,0).concat(ln(.3,0,-.9,.8)));return L;}
@@ -2531,8 +2548,12 @@ function uBeam(fk,x0,y0,x1,y1,wT,i,z0,z1,al){const pal=pfxPal(fk,0),[ax,ay]=xwp(
  // 12/18 렉: 화면 밖으로 길게 뻗은 부분은 안 그림(선분을 화면 사각형으로 자름)
  let s0=0,s1=L;{const m=hw*1.4+4,cl=(p,q)=>{if(Math.abs(p)<1e-9)return q>=0;const r=q/p;if(p<0){if(r>s1)return false;if(r>s0)s0=r;}else{if(r<s0)return false;if(r<s1)s1=r;}return true;};
   if(!(cl(-dx,ax+m)&&cl(dx,LW+m-ax)&&cl(-dy,ay+m)&&cl(dy,LH+m-ay))){const g=Math.ceil(hw*1.8);xEll(ax,ay,g,g*.8,3,A);xEll(ax,ay,g*.55,g*.45,4,A);pqFlush(pal);return;}s0=Math.max(0,Math.floor(s0*2)/2);}
- for(let s=s0;s<=s1;s+=.7){const nd=(s-T*160-i*37)%22,node=nd<0?nd+22:nd,bump=node<5?1.35-node*.07:1,w=hw*bump*(.9+.1*Math.sin(s*.35+T*30+i)),cx=ax+dx*s,cy=ay+dy*s;
-  for(let o=-Math.ceil(w);o<=Math.ceil(w);o+=.7){const e=Math.abs(o)/w;if(e>1)continue;xpd(cx+nx*o,cy+ny*o,e<.28?4:e<.62?3:2,A>.97?1:A);}}
+ // 12/18(10) 렉: 점 수천 개 대신 띠 3겹(바깥 톤2·가운데 톤3·심 톤4)을 다각형으로 한 번에 칠함(모양·출렁임 같음, 색은 화면 팔레트 맞추기가 도트로 정리)
+ {const W=[],C=[];for(let s=s0;;s+=2){const ss=Math.min(s,s1),nd=(ss-T*160-i*37)%22,node=nd<0?nd+22:nd,bump=node<5?1.35-node*.07:1;W.push(hw*bump*(.9+.1*Math.sin(ss*.35+T*30+i)));C.push(ss);if(ss>=s1)break;}
+  const g=lctx;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=A>.97?1:A;
+  for(const[k,t]of[[1,2],[.62,3],[.28,4]]){g.beginPath();for(let j=0;j<C.length;j++){const w=W[j]*k;g.lineTo(Math.round(ax+dx*C[j]+nx*w),Math.round(ay+dy*C[j]+ny*w));}
+   for(let j=C.length-1;j>=0;j--){const w=W[j]*k;g.lineTo(Math.round(ax+dx*C[j]-nx*w),Math.round(ay+dy*C[j]-ny*w));}g.closePath();g.fillStyle=t===4?'#ffffff':`rgb(${pal[t]})`;g.fill();}
+  g.restore();}
  const g=Math.ceil(hw*1.8);xEll(ax,ay,g,g*.8,3,A);xEll(ax,ay,g*.55,g*.45,4,A);pqFlush(pal);}
 function uRingFx(b){const fk=uFxK(b);if(fk)fxSpr(fk,3,b.e.x,b.e.y,2,0,2.6,.5,{gnd:1,add:1,rot:0});}
 function uFin(b,R){const fk=uFxK(b);if(!fk)return;let n=0;for(let y=R.y0+.8;y<R.y1;y+=2.1)for(let x=R.x0+.8;x<R.x1;x+=2.3){const jx=x+rnd(-.5,.5),jy=y+rnd(-.5,.5);if(b.safe.some(s=>Math.hypot(jx-s.x,jy-s.y)<s.r+.6))continue;const d=n++*.012+rnd(0,.08);FX.push({k:'delay',t:0,dur:d,f:()=>fxSpr(fk,1,jx,jy,18,0,1.9,.62,{add:1,rot:0})});}
@@ -7011,9 +7032,15 @@ const FONT={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3
 A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010'};
 function ptext(s,x,y,col,sc,al){
  sc=sc||1;s=String(s).toUpperCase();const adv=4*sc,tw=s.length*adv-sc;x=Math.round(al==='c'?x-tw/2:al==='r'?x-tw:x);y=Math.round(y);
- const draw=(ox,oy,c)=>{lctx.fillStyle=c;for(let k=0;k<s.length;k++){const gl=FONT[s[k]];if(!gl)continue;for(let q=0;q<15;q++)if(gl[q]==='1')lctx.fillRect(x+k*adv+(q%3)*sc+ox,y+((q/3)|0)*sc+oy,sc,sc);}};
- for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])draw(a,b,'#2a1a24');draw(0,0,col);
+ // 12/18(10) 렉: 글자마다 점 수백 개를 매 프레임 찍던 것 → 같은 글자·색·크기는 한 번 그려 둔 그림을 붙임(데미지 숫자가 많을 때 큰 차이)
+ const key=s+'|'+col+'|'+sc;let cv=PTC.get(key);
+ if(!cv){cv=document.createElement('canvas');cv.width=tw+3;cv.height=5*sc+3;const g=cv.getContext('2d');
+  const draw=(ox,oy,c)=>{g.fillStyle=c;for(let k=0;k<s.length;k++){const gl=FONT[s[k]];if(!gl)continue;for(let q=0;q<15;q++)if(gl[q]==='1')g.fillRect(1+k*adv+(q%3)*sc+ox,1+((q/3)|0)*sc+oy,sc,sc);}};
+  for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])draw(a,b,'#2a1a24');draw(0,0,col);
+  if(PTC.size>400)PTC.clear();PTC.set(key,cv);}
+ lctx.drawImage(cv,x-1,y-1);
 }
+const PTC=new Map();
 // 12/18 이정표(START·ITEMS)용 작은 글자: 외곽선 없이 아래 1칸 그림자만
 function ptextS(s,x,y,col,al){s=String(s).toUpperCase();const adv=4,tw=s.length*adv-1;x=Math.round(al==='c'?x-tw/2:x);y=Math.round(y);for(const[oy,c]of[[1,'#2a1a24'],[0,col]]){lctx.fillStyle=c;for(let k=0;k<s.length;k++){const gl=FONT[s[k]];if(!gl)continue;for(let q=0;q<15;q++)if(gl[q]==='1')lctx.fillRect(x+k*adv+(q%3),y+((q/3)|0)+oy,1,1);}}}
 function pdisc(cx,cy,r,col){cx=Math.round(cx);cy=Math.round(cy);lctx.fillStyle=col;for(let dy=-r;dy<=r;dy++){const dx=Math.floor(Math.sqrt(r*r-dy*dy+r*.8));lctx.fillRect(cx-dx,cy+dy,dx*2+1,1);}}
