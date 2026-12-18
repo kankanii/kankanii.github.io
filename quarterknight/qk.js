@@ -433,7 +433,7 @@ const UNLC={
  knuck_f:{h:1,t:'히든 미션 · 벼랑 끝에서 왕을 꺾어라',v:()=>av('lowB'),n:1}};
 let UNL2=['sword_m'];try{const u=JSON.parse(localStorage.getItem('qk.unl.v2')||'[]');if(Array.isArray(u))UNL2=[...new Set(['sword_m',...u])];}catch(e){}
 // 12/17: 모션 시트(8방향)가 적용된 클래스만 선택 가능 — 나머지는 테스트 모드에서도 잠금(모션 시트 반영하면 여기에 키 추가)
-const MOTION_OK=new Set(['sword_m','sword_f','xbow_m','whip_m','whip_f']);
+const MOTION_OK=new Set(['sword_m']);
 const isOpen=k=>MOTION_OK.has(k)&&(tst()||UNL2.includes(k));
 const clsKey=()=>SEL.c+'_'+SEL.g;
 function achBump(k,n){if(!(n>0))return;ACH[k]=(ACH[k]||0)+n;achDirty=1;achCheck();}
@@ -5224,7 +5224,7 @@ const OUTF={
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
 // 12/17: 시트 파일에 버전을 붙여 폰 캐시가 옛 json·새 png를 섞지 않게(섞이면 칸이 어긋나 엉뚱한 부분·위치 흔들림)
 const GSV=window.QKV?'?v='+window.QKV:'?v='+Date.now();
-const GSF=['ancient_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_ember','m_fhammer','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_lsword','m_mage','m_mgolem','m_rarcher','m_rguard','m_rknight','m_rmage','m_rose','m_rpriest','m_rslime','m_sentry','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','sword_f','sword_m','whip_f','whip_m','xbow_f','xbow_m'];const GSM={};
+const GSF=['ancient_m','sword_m','bbelian_m','bguard_m','bking_m','bstone_m','bthorn_m','bvulca_m','gsword_f','gsword_m','gun_f','gun_m','knuck_f','knuck_m','m_archer','m_bat','m_caster','m_ember','m_fhammer','m_garg','m_grunt','m_hound','m_knight','m_larmor','m_lsword','m_mage','m_mgolem','m_rarcher','m_rguard','m_rknight','m_rmage','m_rose','m_rpriest','m_rslime','m_sentry','m_shroom','m_slime','m_vine','m_wolf','m_wraith','soul_f','spear_f','spear_m','xbow_f'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{},ds:j.ds?(j.ds[nm]||j.ds[(nm.match(/^(SE|NE|S|E|N)/)||['S'])[0]]||1):1};} // 12/17: 방향별 몸 크기 맞춤 배율(tools/rl_gsnorm.py)
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
@@ -7305,11 +7305,11 @@ const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
 let ANC0=null,BEL0=null;
 // 12/15 V2 = 제미나이 8방향 기준 그림(raw/GA-01·GB-01 → rl_gs/ancient_m_v2·bbelian_m_v2, tools/rl_ref8.py)
 // 12/15 튜토리얼은 V2(제미나이 8방향 기준 그림 rl_gs/ancient_m_v2·bbelian_m_v2)만: startTut이 시트를 불러와 튜토리얼 동안만 바꿔 끼우고 tutRestore에서 되돌림
-function tutSwap(on){if(on){if(!ANC0){ANC0=GSM.ancient_m;BEL0=GSM.bbelian_m;}const ak=TUTV===2?'ancient_m_pl':'ancient_m_v2';if(GSM[ak])GSM.ancient_m=GSM[ak];if(GSM.bbelian_m_v2)GSM.bbelian_m=GSM.bbelian_m_v2;}
+function tutSwap(on){if(on){if(!ANC0){ANC0=GSM.ancient_m;BEL0=GSM.bbelian_m;}const ak='ancient_m_pl';if(GSM[ak])GSM.ancient_m=GSM[ak];}
  else if(ANC0){GSM.ancient_m=ANC0;GSM.bbelian_m=BEL0;}}
 // 12/17 튜토리얼 두 판: V1 = 제미나이 모션 시트 아우렐(ancient_m_v2) · V2 = PixelLab 아우렐(ancient_m_pl). 벨리안은 둘 다 bbelian_m_v2
 let TUTV=1;function tutVer(v){TUTV=v===2?2:1;startTut();}
-$('tv1Btn').addEventListener('click',()=>tutVer(1));$('tv2Btn').addEventListener('click',()=>tutVer(2));
+$('tv2Btn').addEventListener('click',()=>tutVer(2));
 $('m3dBtn').addEventListener('click',m3dStart);$('m3dX').addEventListener('click',()=>{location.reload();});$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
 function openCsel(){if(G.state!=='play')return;CLK=null;if(!isOpen(clsKey())){SEL.c='sword';SEL.g='m';applySel();campSwap();}G.state='csel';touchAtk=mouseAtk=false;joy=null;roles.clear();P.buf=0;P.vx=P.vy=0;sfx('uiOpen');CCAT=-1;renderChars();$('csel').hidden=false;document.body.classList.add('ovcsel');}
@@ -8002,7 +8002,7 @@ function tutLkDash(){return TUT.on&&TUT.st<5;}
 function tutLockDraw(b){const cx=Math.round(b.x/PX),cy=Math.round(b.y/PX),r=Math.round(b.r/PX);pdisc(cx,cy,r,'rgba(10,6,16,.74)');lctx.fillStyle='#c9bfe0';lctx.fillRect(cx-3,cy-1,7,5);lctx.fillStyle='#2a1e33';lctx.fillRect(cx,cy+1,1,2);lctx.fillStyle='#c9bfe0';lctx.fillRect(cx-2,cy-4,1,3);lctx.fillRect(cx+2,cy-4,1,3);lctx.fillRect(cx-1,cy-5,3,1);}
 function tutSpawn(type,n){const r=G.room;G.room=1;for(let i=0;i<n;i++){let x=P.x,y=P.y-2;for(let k=0;k<30;k++){const a=rnd(0,TAU),d=rnd(2.2,3.6),tx=P.x+Math.cos(a)*d,ty=P.y+Math.sin(a)*d;if(walkable(tx,ty,.4)){x=tx;y=ty;break;}}const e=mkEnemy(type,x,y);if(type==='dummy'){e.z=0;e.st='idle';e.face=Math.atan2(P.y-y,P.x-x);}else fxSpr('m_royal',7,x,y,2,0,1.25,.5,{gnd:1,add:1,rot:0});E.push(e);TUT.mine.push(e);}G.room=r;}
 function tutAlive(){return TUT.mine.filter(e=>!e.dead&&E.includes(e)&&e.type!=='dummy').length;}
-function startTut(){au();const tak=TUTV===2?'ancient_m_pl':'ancient_m_v2';if(!(GSM[tak]&&GSM.bbelian_m_v2)&&!startTut.ld){startTut.ld=1;const bs=[$('tv1Btn'),$('tv2Btn')];bs.forEach(b=>{if(b)b.disabled=true;});const f=()=>{startTut.ld=0;bs.forEach(b=>{if(b)b.disabled=false;});startTut();};m3dLoad([tak,'bbelian_m_v2']).then(f,f);return;}
+function startTut(){au();const tak='ancient_m_pl';if(!GSM[tak]&&!startTut.ld){startTut.ld=1;const bs=[$('tv2Btn')];bs.forEach(b=>{if(b)b.disabled=true;});const f=()=>{startTut.ld=0;bs.forEach(b=>{if(b)b.disabled=false;});startTut();};m3dLoad([tak]).then(f,f);return;}
  if(startTut.ld)return;tutSwap(1);for(const id of['title','csel','smap','dead','clear','choose','shop','settings'])$(id).hidden=true;document.body.classList.remove('ovcsel');
  TUT.on=true;TUT.st=0;TUT.t=0;TUT.mv=0;TUT.sk=0;TUT.ch=0;TUT.u=0;TUT.ul=0;TUT.mine=[];TUT.sv={c:SEL.c,g:SEL.g};SEL.g='m';
  CH=Object.assign({},ANC);fxLoad('ancient');fxLoad('u_belian');PK=Object.assign({},PKB,HAIR.m,CH.pal,OUTF.ancient.pal,CH.hair.m,{helm:false});[GE,GEW,GWG]=gearMake('sword',3,3);buildSkl();$('pimg').src=NPCF.anc||pxPort('anc');
