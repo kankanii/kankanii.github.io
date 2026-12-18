@@ -1966,7 +1966,7 @@ function cresLead(x,y,a,len,dur,R,col){const c=col||TGC;FX.push({k:'u',t:0,dur:d
 const AFLK=['cut','arc','x','arcR','two','v','cut','arcR'];
 // 12/17(20) 성검 난무 다시: 한 번에 여러 개 뭉치던 것 → 검격이 하나씩 '촤라라락' 0.055초 간격으로 앞쪽 부채꼴을 훑으며 차례로 나타났다 사라짐(첫 타 때 전체 예약, 방향은 매번 번갈아 좌→우/우→좌), 투명도·색은 연한 청백으로 낮춤
 // 12/18: 모션 시트가 있는 캐릭터는 일반 공격(연타) 때 코드로 그린 칼자국·이펙트를 안 그림(시트 모션만)
-const ATKNOFX=()=>{try{return !!gsOf(CH.id,SEL.g);}catch(e){return false;}};
+const ATKNOFX=()=>{try{return CH.id==='ancient'&&!!gsOf(CH.id,SEL.g);}catch(e){return false;}}; // 12/18(5): 궤적이 그림에 구워진 아우렐만 코드 궤적 생략, 검사는 칼 궤적 그림
 function ancFlurry(i){if(i)return;const n0=(P.aN=(P.aN||0)+1),N=11,dir=n0%2?1:-1;
  for(let j=0;j<N;j++){const kd=AFLK[(n0*N+j)%AFLK.length],a=P.face+dir*((j/(N-1)-.5)*1.9)+rnd(-.12,.12),d=rnd(.55,1.15),rot=rnd(-PI_,PI_),sz=rnd(1.15,1.6),dl=j*.055;
   FX.push({k:'uL',t:-dl,dur:.22,dy:()=>P.y+Math.sin(a)*d+.05,draw:f=>{if(f.t<0)return;ancFl(f.t/f.dur,kd,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d,rot,sz);}});}}
