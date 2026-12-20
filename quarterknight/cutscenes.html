@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUARTER KNIGHT · 궁극기 컷씬 제작 보드 (대검사 · 영혼술사 · 격투가)</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #120d1a;
+  --card: #1d1629;
+  --card2: #271e38;
+  --line: #3e3354;
+  --txt: #f5eefb;
+  --mut: #a99cc0;
+  --gold: #ffd678;
+  --cyan: #8fe3ff;
+  --ok: #7fe0a0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #241738 0%, var(--bg) 55%);
+  color: var(--txt);
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  padding: 20px 14px 48px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+}
+h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; color: var(--gold); }
+.sub { margin: 4px 0 0; font-size: 12.5px; color: var(--mut); }
+.spec { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  background: #2b2140; border: 1px solid #4c3d69; color: var(--cyan);
+  font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+}
+.grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.38);
+}
+.chead {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 15px; background: var(--card2); border-bottom: 1px solid var(--line);
+}
+.ctitle { display: flex; align-items: center; gap: 10px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 10px currentColor; }
+.cname { font-weight: 800; font-size: 16px; }
+.cult { font-size: 12.5px; color: var(--mut); }
+.comp {
+  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: rgba(143,227,255,.12); color: var(--cyan); border: 1px solid rgba(143,227,255,.35);
+}
+.content {
+  display: grid; grid-template-columns: 360px 1fr; gap: 14px; padding: 14px;
+}
+.media { display: flex; flex-direction: column; gap: 8px; }
+.mrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mbox {
+  position: relative; aspect-ratio: 16/9; background: #0d0914; border-radius: 8px;
+  overflow: hidden; border: 1px solid #332946;
+}
+.mbox img, .mbox video { width: 100%; height: 100%; display: block; }
+.mbox video { object-fit: cover; }
+.mbox img.full { object-fit: contain; background: radial-gradient(circle, #2a2040, #0d0914); }
+.mlbl {
+  position: absolute; left: 6px; top: 6px; background: rgba(12,8,20,.8);
+  color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+}
+.preview-slot {
+  display: none; position: relative; aspect-ratio: 16/9; background: #000;
+  border-radius: 8px; overflow: hidden; border: 1px solid var(--ok);
+}
+.preview-slot.on { display: block; }
+.preview-slot video, .preview-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.ko { margin: 0; font-size: 13px; color: #e8e0f5; }
+.pbox {
+  background: #130e1e; border: 1px solid #322846; border-radius: 8px; padding: 9px 11px;
+  font-size: 11.5px; color: #c4b8dc; line-height: 1.5; word-break: break-word;
+}
+.plbl { font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 4px; display: block; }
+.plbl.flow { color: var(--cyan); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 2px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  background: #33274d; color: #fff; border: 1px solid #56447d; border-radius: 8px;
+  padding: 7px 12px; font: 700 12px inherit; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: #433466; }
+.btn.pri { background: #266082; border-color: #6cc9f0; }
+.btn.pri:hover { background: #2f749c; }
+.btn.sec { background: #241c33; border-color: #463a5e; color: #cfc3e6; }
+#toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  background: #221933; color: var(--gold); border: 1px solid var(--gold);
+  padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
+  opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99;
+}
+#toast.on { opacity: 1; }
+@media (max-width: 760px) {
+  .content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>QUARTER KNIGHT · 궁극기 컷씬 리뉴얼 (대검사 · 영혼술사 · 격투가)</h1>
+      <p class="sub">캐릭터별 고유 구도(로우앵글 포효 / 3/4 손끝 영혼불 / 초광각 정권 돌진) · 나머지 클래스는 기존 컷씬 유지</p>
+    </div>
+    <div class="spec">
+      <span class="pill">Google Flow</span>
+      <span class="pill">Omni 1.2 Flash</span>
+      <span class="pill">360p · 16:9 · 3초</span>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+</div>
+<div id="toast">복사되었습니다</div>
+
+<script>
+const DATA = [{"w": "gsword", "name": "대검사", "ult": "패왕 붕천", "color": "#ff6a3d", "colorName": "패왕 흑염·용암 진홍", "full": "rl_img/full_gsword_m.webp", "composition": "로우앵글 사선 포효 클로즈업 + 등 뒤 거대 검은 패왕 실루엣의 붉은 안광", "ko": "아래에서 올려다보는 사선 앵글: 뿔 투구·붉은 머리·뺨 흉터의 대검사가 포효하고, 뒤 어둠 속 거대한 검은 패왕의 붉은 눈이 번뜩이며 용암 불꽃 균열이 치솟는 구도", "imgPrompt": "High-impact 2D Japanese anime sakuga ultimate cut-in keyframe (16:9 landscape, crisp cel-shaded black lineart like Ufotable anime, NO painterly blur). Attach the full Greatsword Warrior illustration as character reference. UNIQUE DRAMATIC LOW-ANGLE DIAGONAL COMPOSITION (NOT a static straight-on eye shot): looking sharply upward from below at the fierce red-haired warrior in his horned steel helmet with cheek scar, head tilted dynamically in a furious battle roar with teeth bared and blazing molten-amber eyes looking off-axis toward the upper right. Looming immediately behind him in dark shadow is the towering silhouette of the colossal black-armored Overlord phantom with two piercing glowing crimson eyes and volcanic magma cracks erupting upward with flying sparks and shattered rock embers. Vivid dark-crimson and molten-orange rim lighting, clean 2D anime illustration, no text, no watermark.", "flowPrompt": "2D Japanese anime sakuga ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic low-angle anime close-up of the roaring horned red-haired greatsword warrior with the towering shadowy Overlord phantom behind him. Camera violently shakes and tilts upward as the warrior's roar intensifies; the giant phantom's glowing crimson eyes flare blindingly bright, dark black-red flames and volcanic lava cracks erupt upward across the screen, ending in a massive crimson-orange downward greatsword shockwave flash filling the entire frame. Crisp anime cel shading, heavy impact frames, no text, no watermark."}, {"w": "soul", "name": "영혼술사", "ult": "영혼 해방", "color": "#c58cff", "colorName": "영혼 바이올렛·청록 위습", "full": "rl_img/full_soul_f.webp", "composition": "고개 젖힌 반측면 나른한 시선 + 전경 손끝 위 일렁이는 영혼불", "ko": "고개를 살짝 젖혀 반쯤 감은 눈으로 비스듬히 내려다보는 3/4 측면 얼굴 클로즈업(라벤더 머리·이마 보석·눈 아래 보라 문신), 화면 앞쪽 보라색 손톱 손끝 위로 영혼불 위습이 일렁이는 몽환 구도", "imgPrompt": "High-impact 2D Japanese anime sakuga ultimate cut-in keyframe (16:9 landscape, crisp cel-shaded black lineart like Ufotable anime, NO painterly blur). Attach the full Soul Mage illustration as character reference. UNIQUE ETHEREAL 3/4 PROFILE COMPOSITION (NOT a straight-on stare): the pale lavender-haired sorceress with her purple forehead diamond ornament and vertical purple tear-mark under her right eye has her head slightly tilted back, gazing calmly downward from half-lidded luminous violet eyes with cool detachment. In the soft foreground on one side, her slender hand with dark purple nails is delicately raised as a glowing violet-and-teal spectral spirit flame wisp dances right above her fingertips, with long lavender hair strands floating weightlessly in eerie purple mist. Clean 2D anime illustration, dramatic violet-teal rim light, no text, no watermark.", "flowPrompt": "2D Japanese anime sakuga ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the ethereal 3/4 close-up of the lavender-haired soul mage with her head tilted back and a glowing purple-teal spirit wisp hovering above her raised fingertips. She gently closes her eyes for a beat, then snaps her luminous violet eyes wide open as her fingers flick gracefully; the spirit flame ignites wildly into dozens of swirling ghostly violet-and-teal soul wisps and arcane runes surging across the screen into a radiant amethyst-white burst. Crisp anime cel shading, fluid flowing hair and spectral flames, no text, no watermark."}, {"w": "knuck", "name": "격투가", "ult": "찰나천타", "color": "#ffd65c", "colorName": "황금 용 기공·백열 번개", "full": "rl_img/full_knuck_m.webp", "composition": "초광각 원근 정권 돌진 샷 + 주먹 너머 기합 얼굴 & 황금 용 번개", "ko": "카메라를 향해 황금 가시 너클 주먹이 초광각으로 크게 뻗어 나오고, 그 주먹 너머로 붉은 머리띠·볼 반창고의 격투가가 포효하며 뒤에서 황금 용 기공과 번개가 터지는 초역동 구도", "imgPrompt": "High-impact 2D Japanese anime sakuga ultimate cut-in keyframe (16:9 landscape, crisp cel-shaded black lineart like Ufotable/Trigger anime, NO painterly blur). Attach the full Martial Artist Fighter illustration as character reference. UNIQUE EXTREME FORESHORTENED ACTION PERSPECTIVE (NOT a calm eye close-up): his massive bandaged fist wearing the spiked golden knuckle gauntlet thrusts explosively toward the camera lens in extreme foreground perspective, crackling with blazing golden ki lightning. Just behind the surging fist, his dynamic tilted face—spiky black hair, fluttering red headband, small cheek bandage, fierce burning golden eyes, mouth wide in a passionate shout—charges forward with a shimmering golden aura dragon coiling through speedlines in the background. High-energy warm gold and electric white lighting, clean 2D anime illustration, no text, no watermark.", "flowPrompt": "2D Japanese anime sakuga ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the extreme foreshortened anime action shot of the martial artist thrusting his spiked golden knuckle fist toward the camera with his red headband whipping behind him. Camera zooms rapidly into the impact as blazing golden lightning erupts around his fist and a roaring golden ki dragon flashes behind him; he unleashes a blinding barrage of rapid golden afterimage punches straight into the lens, exploding into high-speed white-gold impact frames filling the screen. Crisp anime cel shading, intense sakuga speedlines, no text, no watermark."}];
+const grid = document.getElementById('grid');
+const toast = document.getElementById('toast');
+let toastT = 0;
+function showToast(msg) {
+  toast.textContent = msg; toast.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 1800);
+}
+function copyText(txt, msg) {
+  navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); showToast(msg);
+  });
+}
+
+DATA.forEach(d => {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="chead">
+      <div class="ctitle">
+        <span class="dot" style="background:${d.color};color:${d.color}"></span>
+        <div>
+          <div class="cname">${d.name} <span class="cult">· ${d.ult} (${d.colorName})</span></div>
+        </div>
+      </div>
+      <span class="comp">${d.composition}</span>
+    </div>
+    <div class="content">
+      <div class="media">
+        <div class="mrow">
+          <div class="mbox">
+            <img class="full" src="${d.full}" alt="${d.name} 전신 일러스트">
+            <span class="mlbl">전신 일러스트</span>
+          </div>
+          <div class="mbox">
+            <video src="rl_vid/cut2_${d.w}.mp4" autoplay loop muted playsinline controls></video>
+            <span class="mlbl">기존 컷씬</span>
+          </div>
+        </div>
+        <div class="preview-slot" id="pv_${d.w}">
+          <video autoplay loop muted playsinline controls></video>
+          <span class="mlbl" style="background:rgba(20,90,50,.88)">새 Flow 컷씬 미리보기</span>
+        </div>
+      </div>
+      <div class="info">
+        <p class="ko">${d.ko}</p>
+        <div class="pbox"><span class="plbl">1단계 · 애니 클로즈업 이미지 프롬프트 (전신 일러스트 첨부 · 16:9)</span>${d.imgPrompt}</div>
+        <div class="pbox"><span class="plbl flow">2단계 · 구글 플로우 Omni (360p · 가로 16:9 · 3초) 프롬프트</span>${d.flowPrompt}</div>
+        <div class="acts">
+          <a class="btn sec" href="${d.full}" download="full_${d.w}.webp">전신 일러 저장</a>
+          <button class="btn" data-cp-img="${d.w}">1단계 이미지 프롬프트 복사</button>
+          <button class="btn pri" data-cp-flow="${d.w}">2단계 Flow 프롬프트 복사</button>
+          <label class="btn sec">뽑은 Flow MP4 비교<input type="file" accept="video/mp4,video/webm" hidden data-mp4="${d.w}"></label>
+        </div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+grid.addEventListener('click', e => {
+  const b1 = e.target.closest('[data-cp-img]');
+  if (b1) {
+    const d = DATA.find(x => x.w === b1.dataset.cpImg);
+    if (d) copyText(d.imgPrompt, d.name + ' 1단계 이미지 프롬프트 복사됨');
+  }
+  const b2 = e.target.closest('[data-cp-flow]');
+  if (b2) {
+    const d = DATA.find(x => x.w === b2.dataset.cpFlow);
+    if (d) copyText(d.flowPrompt, d.name + ' 2단계 Flow 프롬프트 복사됨');
+  }
+});
+
+grid.addEventListener('change', e => {
+  const inp = e.target.closest('[data-mp4]');
+  if (!inp || !inp.files || !inp.files[0]) return;
+  const slot = document.getElementById('pv_' + inp.dataset.mp4);
+  if (!slot) return;
+  slot.querySelector('video').src = URL.createObjectURL(inp.files[0]);
+  slot.classList.add('on');
+  showToast('새 Flow 컷씬 미리보기 로드됨');
+});
+</script>
+</body>
+</html>
