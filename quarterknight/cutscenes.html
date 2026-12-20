@@ -1,98 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QUARTER KNIGHT · 궁극기 컷씬 제작 보드 (대검사 · 영혼술사 · 격투가)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Quarter Knight · 보스 궁극기 컷씬 리뉴얼 (벨리안 제외 5보스 · 10종)</title>
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #120d1a;
-  --card: #1d1629;
-  --card2: #271e38;
-  --line: #3e3354;
-  --txt: #f5eefb;
-  --mut: #a99cc0;
-  --gold: #ffd678;
-  --cyan: #8fe3ff;
-  --ok: #7fe0a0;
+  --bg: #0c0a13;
+  --card: #161222;
+  --card2: #1e1930;
+  --line: #32284a;
+  --txt: #f2eefc;
+  --sub: #a89dc4;
+  --gold: #ffd479;
+  --green: #6ee7b7;
+  --amber: #fbbf24;
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0;
-  background: radial-gradient(circle at top, #241738 0%, var(--bg) 55%);
+  margin: 0; padding: 24px 16px 64px;
+  background: radial-gradient(circle at 20% 0%, #201638, #0c0a13 58%);
   color: var(--txt);
-  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-  padding: 20px 14px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
 }
-.wrap { max-width: 1080px; margin: 0 auto; }
+.wrap { max-width: 1120px; margin: 0 auto; }
 header {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-  gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 18px;
 }
-h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; color: var(--gold); }
-.sub { margin: 4px 0 0; font-size: 12.5px; color: var(--mut); }
-.spec { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.01em; color: var(--gold); }
+.sub { margin: 0; font-size: 13px; color: var(--sub); }
+.spec { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
-  background: #2b2140; border: 1px solid #4c3d69; color: var(--cyan);
-  font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  background: var(--card2); border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px; font-size: 12px; color: #ddd4f3; font-weight: 600;
 }
-.grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.refbar {
+  background: #13101d; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 16px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between;
+}
+.refbar .rtxt { font-size: 12.5px; color: #cfc6e6; max-width: 520px; }
+.refbar .rtxt b { color: var(--gold); }
+.refvids { display: flex; gap: 10px; flex-wrap: wrap; }
+.refv {
+  position: relative; width: 170px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden;
+  border: 1px solid #49386e; background: #09070f;
+}
+.refv video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.refv span {
+  position: absolute; left: 6px; bottom: 5px; background: rgba(8,6,14,.84);
+  color: #e4dcfa; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+}
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+}
+.fbtn {
+  background: var(--card); color: var(--sub); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; font: 700 12.5px inherit; cursor: pointer;
+}
+.fbtn.on { background: #372859; color: #fff; border-color: #8c6ee8; }
+.grid { display: flex; flex-direction: column; gap: 18px; }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.38);
+  overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.38);
 }
 .chead {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 12px 15px; background: var(--card2); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 18px; background: linear-gradient(90deg, rgba(255,255,255,.04), transparent);
+  border-bottom: 1px solid var(--line);
 }
-.ctitle { display: flex; align-items: center; gap: 10px; }
-.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 10px currentColor; }
-.cname { font-weight: 800; font-size: 16px; }
-.cult { font-size: 12.5px; color: var(--mut); }
-.comp {
-  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-  background: rgba(143,227,255,.12); color: var(--cyan); border: 1px solid rgba(143,227,255,.35);
+.ctitle { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dot { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 12px currentColor; }
+.cname { font-size: 16.5px; font-weight: 800; }
+.cult { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.badge {
+  font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
 }
-.content {
-  display: grid; grid-template-columns: 360px 1fr; gap: 14px; padding: 14px;
-}
-.media { display: flex; flex-direction: column; gap: 8px; }
-.mrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.badge.vid { background: rgba(16,185,129,.16); border: 1px solid rgba(110,231,183,.55); color: var(--green); }
+.badge.both { background: rgba(251,191,36,.14); border: 1px solid rgba(251,191,36,.5); color: var(--amber); }
+.badge.file { background: #231c36; border: 1px solid #483a6b; color: #d6ccf0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.content { display: grid; grid-template-columns: 380px 1fr; gap: 18px; padding: 16px 18px 18px; }
+.media { display: flex; flex-direction: column; gap: 10px; }
+.mrow { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
 .mbox {
-  position: relative; aspect-ratio: 16/9; background: #0d0914; border-radius: 8px;
-  overflow: hidden; border: 1px solid #332946;
+  position: relative; background: #09070f; border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 126px; display: flex; align-items: center; justify-content: center;
 }
-.mbox img, .mbox video { width: 100%; height: 100%; display: block; }
-.mbox video { object-fit: cover; }
-.mbox img.full { object-fit: contain; background: radial-gradient(circle, #2a2040, #0d0914); }
+.mbox img.full { max-height: 152px; max-width: 100%; object-fit: contain; display: block; }
+.mbox img.still { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.mbox video { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
 .mlbl {
-  position: absolute; left: 6px; top: 6px; background: rgba(12,8,20,.8);
-  color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+  position: absolute; left: 6px; bottom: 6px; background: rgba(8,6,14,.84);
+  color: #e6defa; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
 }
 .preview-slot {
-  display: none; position: relative; aspect-ratio: 16/9; background: #000;
-  border-radius: 8px; overflow: hidden; border: 1px solid var(--ok);
+  display: none; position: relative; background: #05040a; border: 1px solid #6a569e;
+  border-radius: 10px; overflow: hidden;
 }
 .preview-slot.on { display: block; }
-.preview-slot video, .preview-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.info { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-.ko { margin: 0; font-size: 13px; color: #e8e0f5; }
-.pbox {
-  background: #130e1e; border: 1px solid #322846; border-radius: 8px; padding: 9px 11px;
-  font-size: 11.5px; color: #c4b8dc; line-height: 1.5; word-break: break-word;
+.preview-slot video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; }
+.prompts { display: flex; flex-direction: column; gap: 11px; }
+.why {
+  background: #1a1428; border: 1px solid #3c2f5c; border-radius: 9px;
+  padding: 9px 12px; font-size: 12.5px; color: #ddd3f4;
 }
-.plbl { font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 4px; display: block; }
-.plbl.flow { color: var(--cyan); }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 2px; }
+.why b { color: var(--gold); }
+.pbox {
+  background: #100d1a; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+}
+.plbl {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+}
+.plbl span { font-size: 12px; font-weight: 700; color: var(--gold); }
+.plbl small { font-size: 11px; color: var(--sub); }
+pre {
+  margin: 0; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px; color: #ddd6ee; line-height: 1.52;
+  max-height: 136px; overflow: auto;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   background: #33274d; color: #fff; border: 1px solid #56447d; border-radius: 8px;
   padding: 7px 12px; font: 700 12px inherit; cursor: pointer; text-decoration: none;
 }
 .btn:hover { background: #433466; }
 .btn.pri { background: #266082; border-color: #6cc9f0; }
 .btn.pri:hover { background: #2f749c; }
+.btn.grn { background: #175c48; border-color: #5eead4; }
+.btn.grn:hover { background: #1e755c; }
 .btn.sec { background: #241c33; border-color: #463a5e; color: #cfc3e6; }
 #toast {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
@@ -101,7 +140,7 @@ h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; color: var(--gold); }
   opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99;
 }
 #toast.on { opacity: 1; }
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .content { grid-template-columns: 1fr; }
 }
 </style>
@@ -110,8 +149,8 @@ h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; color: var(--gold); }
 <div class="wrap">
   <header>
     <div>
-      <h1>QUARTER KNIGHT · 궁극기 컷씬 리뉴얼</h1>
-      <p class="sub">대기 중인 컷씬 프롬프트가 없습니다 (대검사 · 영혼술사 · 격투가 반영 완료)</p>
+      <h1>QUARTER KNIGHT · 보스 컷씬 리뉴얼 (벨리안 제외 5보스 · 10종)</h1>
+      <p class="sub">벨리안처럼 전신 컷씬 + 보스별 고유 카메라 무빙 적용 · 기존 장면 활용 가능(2종) / 새 전신 키프레임 필요(8종) 구분</p>
     </div>
     <div class="spec">
       <span class="pill">Google Flow</span>
@@ -120,12 +159,153 @@ h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; color: var(--gold); }
     </div>
   </header>
 
+  <section class="refbar">
+    <div class="rtxt">
+      <b>기준 레퍼런스 (벨리안)</b> · 전신 실루엣과 배경 스케일이 다 보이면서, 역동적인 동작과 폭발 피니시로 이어지는 구도.<br>
+      아래 10종은 <b>카메라 앵글·무빙이 하나도 겹치지 않게</b>(로우앵글 크레인 / 측면 트래킹 / 360° 오빗 / 수직 급강하 / 더치 틸트 돌리줌 등) 설계했습니다.
+    </div>
+    <div class="refvids">
+      <div class="refv"><video src="rl_vid/bcut_king.mp4" autoplay loop muted playsinline></video><span>참고 · 몰락한 왕 벨리안</span></div>
+      <div class="refv"><video src="rl_vid/bcut_belian.mp4" autoplay loop muted playsinline></video><span>참고 · 심연의 왕 벨리안</span></div>
+    </div>
+  </section>
+
+  <div class="filters" id="filters">
+    <button class="fbtn on" data-f="all">전체 (10)</button>
+    <button class="fbtn" data-f="vid">영상 프롬프트만 (2)</button>
+    <button class="fbtn" data-f="both">이미지 변경 + 영상 (8)</button>
+    <button class="fbtn" data-f="p1">1차 필살기 (5)</button>
+    <button class="fbtn" data-f="p2">2차 마지막 필살기 (5)</button>
+  </div>
+
   <div class="grid" id="grid"></div>
 </div>
 <div id="toast">복사되었습니다</div>
 
 <script>
-const DATA = [];
+const DATA = [
+  {
+    id: "bcut_stone", phase: 1, mode: "vid",
+    boss: "1스테이지 · 돌 간수", ult: "1차 필살기 · 감옥 붕괴",
+    color: "#ff9650",
+    full: "rl_img/boss_stone.webp",
+    startStill: "cutscenes_ref/bcut_stone_f0.png",
+    curVid: "rl_vid/bcut_stone.mp4",
+    camera: "초로우앵글 상승 크레인 → 내려찍기 급줌아웃",
+    reason: "기존 1차 첫 프레임이 이미 전신+지하감옥 배경+쇠사슬 주먹 구도로 잘 나와 있습니다. 이미지 재생성 없이 아래 '기존 첫 프레임 PNG 저장'을 첨부해 영상 프롬프트만 적용해도 카메라 무빙이 확 살아납니다.",
+    imgPrompt: "",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the full-body dungeon shot of the colossal stone prison golem with glowing orange core, purple back crystals, and chained stone fist. Dynamic camera movement (NOT a static camera): start low near the cracked prison floor looking steeply upward as the camera rapidly cranes upward and orbits slightly right while the giant golem raises its chained fist skyward and purple crystal lightning surges; then the camera violently whips downward and snaps out wide with heavy ground-impact shake as the fist smashes the dungeon floor, erupting molten orange shockwaves, flying boulders, and shattered chain links across the entire screen. Crisp anime cel shading, dramatic depth and dust clouds, no text, no watermark."
+  },
+  {
+    id: "bcut_guard", phase: 1, mode: "vid",
+    boss: "4스테이지 · 녹슨 근위대장", ult: "1차 필살기 · 근위대의 진군",
+    color: "#d68c5a",
+    full: "rl_img/boss_guard.webp",
+    startStill: "cutscenes_ref/bcut_guard_f0.png",
+    curVid: "rl_vid/bcut_guard.mp4",
+    camera: "회랑 측면 스윕 트래킹 → 유령 군단 돌파 돌진",
+    reason: "기존 1차 첫 프레임에 전신 갑옷·할버드·방패와 뒤쪽 유령 근위대 행렬까지 완성도 높게 담겨 있습니다. 이미지 변경 없이 '기존 첫 프레임 PNG 저장'으로 영상 프롬프트만 돌려 카메라를 측면 추격 돌진으로 바꾸면 충분합니다.",
+    imgPrompt: "",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the wide full-body corridor shot of the rusted royal guard captain in dark corroded plate armor, blue plumed visor helmet, kite shield, and halberd standing before a legion of glowing cyan phantom soldiers. Dynamic camera movement (NOT a static front camera): the camera sweeps rapidly from an angled left-flank corridor position curving around the captain toward the front as his cyan visor flares; he lowers his halberd and signals the charge, triggering a fast low-angle backward tracking shot as the captain and the spectral blue phalanx surge forward together through swirling ghostly mist, ending in a blinding cyan-white spearhead shockwave cutting across the frame. Crisp dark anime cel shading, energetic motion blur, no text, no watermark."
+  },
+  {
+    id: "bcut_thorn", phase: 1, mode: "both",
+    boss: "2스테이지 · 가시 간수", ult: "1차 필살기 · 가시 만개",
+    color: "#ff6082",
+    full: "rl_img/boss_thorn.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut_thorn.mp4",
+    camera: "측면 3/4 와이드 전신 → 가시 덩굴 오빗 & 만개",
+    reason: "현재 1차는 정면 중앙에 꼿꼿이 서 있는 정적인 구도라 카메라가 움직여도 단조롭습니다. 측면 사선 전신 키프레임을 새로 뽑아 덩굴 사이를 훑고 도는 오빗 카메라로 바꾸는 것을 권장합니다.",
+    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and bold ink linework like Ufotable/Castlevania anime). Attach the full-body Thorn Warden boss illustration as exact character reference. DYNAMIC SIDE-3/4 WIDE FULL-BODY SHOT (NOT a static straight-on front pose): the towering ancient gnarled wood-and-vine guardian with antler branches, glowing emerald-amber inner core, crimson roses tangled on its shoulders, and thorny vine whips is captured full-body from head to rooted feet in a dramatic diagonal 3/4 side stance inside a moonlit overgrown forest ruin. Massive barbed thorn vines curve across the extreme foreground left and right creating strong depth framing while crimson rose buds swell along the forest floor. Moody emerald moonlight and crimson rim light, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the diagonal 3/4 wide full-body shot of the ancient antlered thorn warden in the moonlit forest ruins. Dynamic sweeping orbit camera: the camera glides swiftly past foreground barbed vines, orbiting from the boss's side around to a dramatic low front-diagonal angle as the warden throws back its horned head and lashes both thorny vine whips wide. Giant thorny vines burst out of the ground around the full body and hundreds of crimson roses violently bloom and shatter into a whirlwind of razor-sharp red petals rushing straight past the camera lens. Crisp anime cel shading, rich parallax foreground vines, no text, no watermark."
+  },
+  {
+    id: "bcut_vulca", phase: 1, mode: "both",
+    boss: "5스테이지 · 강철 대장장이 불카", ult: "1차 필살기 · 용광로 개방",
+    color: "#ff7828",
+    full: "rl_img/boss_vulca.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut_vulca.mp4",
+    camera: "대장간 바닥 초로우앵글 전신 → 수직 크레인업 & 해머 강타",
+    reason: "현재 1차는 모루 뒤에 하체가 완전히 가려져 상반신 컷씬처럼 보입니다. 거대한 전신과 모루가 함께 들어오는 대각 초로우앵글 전신 이미지로 바꾸면 위압감이 훨씬 살아납니다.",
+    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and heavy ink linework). Attach the full-body Steel Blacksmith Vulca boss illustration as exact character reference. DRAMATIC ULTRA-LOW WIDE FULL-BODY SHOT (NOT hidden behind an anvil from the waist down): the colossal soot-black bald bearded blacksmith giant with glowing molten cracks on his skin, roaring furnace grate embedded in his belly, waist chains, torn leather apron, heavy iron boots, and massive squared black-iron forge hammer is shown FULL-BODY from boots to head inside a cavernous royal foundry. Positioned slightly off-center right in a powerful angled stance with molten lava channels glowing across the stone floor and a heavy anvil beside his knee, he heaves his colossal glowing rune hammer high behind his shoulder. Intense fiery orange under-lighting and flying forge embers, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the ultra-low wide full-body shot of the colossal blacksmith giant Vulca standing in the molten royal foundry with his massive squared iron hammer cocked back. Dynamic camera movement: starting near the glowing lava floor, the camera cranes rapidly upward and pulls slightly back in a dramatic arc as Vulca roars, his belly furnace grate bursts wide open pouring blinding white-hot magma, and he slams his giant rune hammer downward with earth-shattering force—sending a towering volcanic fountain of molten steel sparks and fiery shockwaves erupting up across the entire screen. Crisp dark anime cel shading, intense heat glow, no text, no watermark."
+  },
+  {
+    id: "bcut_eon", phase: 1, mode: "both",
+    boss: "6스테이지 · 시간의 문지기 이온", ult: "1차 필살기 · 멈춘 시계",
+    color: "#98c8ff",
+    full: "rl_img/boss_eon.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut_eon.mp4",
+    camera: "거대 시계탑 부감(하이앵글) 전신 → 시계 회전 나선 줌인",
+    reason: "현재 이온 1차는 전신이 아예 아니라 정면 바스트 클로즈업입니다. 벨리안처럼 압도적인 전신 스케일이 느껴지도록 거대 황금 톱니바퀴 시계판 위에 떠 있는 부감 전신 이미지가 반드시 필요합니다.",
+    imgPrompt: "High-impact 2D anime fantasy boss ultimate cut-in keyframe (16:9 wide landscape, luminous crisp cel-shading like Ufotable anime). Attach the full-body Timekeeper Eon boss illustration as exact character reference. DRAMATIC HIGH-ANGLE WIDE FULL-BODY SHOT (NOT a close-up bust): the serene silver-haired timekeeper in his flowing royal navy-and-gold coat, golden monocle, and long ornate golden clock-hand spear is levitating FULL-BODY from head to boots at the center of an immense astral cathedral clockface floating in starry midnight space. Giant interlocking golden Roman-numeral clock gears and suspended silver pendulum rings orbit diagonally around his full figure in dramatic perspective, viewed from an elevated tilted high angle. Radiant pale-gold and astral-blue rim lighting, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D anime fantasy boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic high-angle wide full-body shot of the silver-haired timekeeper Eon floating gracefully with his golden clock-hand spear above giant interlocking celestial clock gears. Dynamic spiral camera movement: the camera smoothly rolls clockwise while diving down in a sweeping spiral arc around Eon's full figure as golden clock hands spin wildly in reverse; he raises and strikes his clock spear cleanly through the air, freezing every gear and star particle dead in mid-motion with a crisp golden-blue time-stop ripple shockwave expanding across the entire frame. Crisp anime cel shading, majestic astral lighting, no text, no watermark."
+  },
+  {
+    id: "bcut2_stone", phase: 2, mode: "both",
+    boss: "1스테이지 · 돌 간수 (2차)", ult: "마지막 필살기 · 대지 강타",
+    color: "#ff6b3d",
+    full: "rl_img/boss_stone.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut2_stone.mp4",
+    camera: "공중 초부감(버드아이) 전신 → 지면 수직 급강하 충격",
+    reason: "현재 2차 컷씬은 전부 똑같은 정면 상반신 고정+눈빛 점멸 구도입니다. 1차(로우앵글)와 완전히 대비되는 '공중 초부감 전신 → 수직 급강하'로 차별화하면 마지막 필살기 박력이 확 달라집니다.",
+    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and dynamic ink lines). Attach the full-body Stone Warden boss illustration as exact character reference. EXTREME HIGH-ANGLE BIRD'S-EYE FULL-BODY SHOT (NOT a front bust close-up): looking steeply down from high above the shattered dungeon floor at the colossal enraged stone golem shown FULL-BODY—jagged violet crystal spikes supercharged with purple-red lightning along its back, body split with glowing molten-lava cracks, mouth roaring open, leaping upward with BOTH massive chained stone fists raised high overhead to crush the ground. Circular cracks of glowing magma radiate beneath its feet across the dark prison chamber. Intense molten-orange and electric-violet lighting, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the extreme high-angle bird's-eye full-body shot looking down at the enraged molten-cracked stone golem leaping upward with both chained fists raised overhead. Dynamic camera plunge: the camera pitches sharply and dives vertically straight down alongside the plummeting golem as electric purple crystal lightning and fiery magma veins flare across its entire body; both colossal fists slam simultaneously into the dungeon floor below, triggering a violent radial shockwave of shattered stone slabs, white-hot magma geysers, and blinding impact frames exploding toward the lens. Crisp anime cel shading, extreme kinetic impact, no text, no watermark."
+  },
+  {
+    id: "bcut2_thorn", phase: 2, mode: "both",
+    boss: "2스테이지 · 가시 간수 (2차)", ult: "마지막 필살기 · 가시 감옥",
+    color: "#e62e5c",
+    full: "rl_img/boss_thorn.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut2_thorn.mp4",
+    camera: "후면 3/4 돔 전신 → 가시 창살 사이를 뚫고 정면 180° 반전 오빗",
+    reason: "현재 2차는 얼굴 정면 바스트 고정 샷입니다. 붉은 가시 감옥 돔 한가운데 선 전신 뒷모습/측면에서 가시 사이를 뚫고 정면으로 휘감아 도는 반전 카메라로 교체하면 공포감과 입체감이 살아납니다.",
+    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and bold dark ink work). Attach the full-body Thorn Warden boss illustration as exact character reference. DRAMATIC 3/4 BACK-TO-SIDE FULL-BODY SILHOUETTE SHOT (NOT a front face close-up): viewed from slightly behind and to the side inside a towering cathedral-like cage of interlocking crimson-black thorny vines, the enraged ancient Thorn Warden stands FULL-BODY from rooted feet to towering antlers, head turned sharply over its shoulder with blazing blood-red eyes and molten-crimson sap glowing inside its bark chest, arms spread wide as blood-red thorns erupt skyward into a dome prison. Swirling crimson embers and dark rose petals fill the air. Stark blood-red backlight and deep forest shadows, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic 3/4 rear-side full-body shot of the enraged Thorn Warden standing inside a towering dome of crimson-black thorns, glaring over its shoulder with blazing red eyes. Dynamic 180-degree whip-orbit camera: the camera threads rapidly through foreground thorny vine bars, sweeping from behind the boss around to a steep low front angle as the warden clenches both hands inward—massive barbed crimson thorn cages snap shut from every corner of the screen with explosive speedlines, thorny chains, and a blinding blood-red petal burst engulfing the frame. Crisp dark anime cel shading, dramatic camera sweep, no text, no watermark."
+  },
+  {
+    id: "bcut2_guard", phase: 2, mode: "both",
+    boss: "4스테이지 · 녹슨 근위대장 (2차)", ult: "마지막 필살기 · 근위대 돌격",
+    color: "#ff5c42",
+    full: "rl_img/boss_guard.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut2_guard.mp4",
+    camera: "지면 밀착 측면 질주 전신 → 고속 역주행 돌리백 & 정면 충돌",
+    reason: "현재 2차는 정면 바스트에서 눈만 붉게 변하는 고정 샷입니다. 부서진 회랑을 지면 바로 위에서 측면 질주 전신으로 잡고, 카메라가 뒤로 전력 질주하며 정면 돌격을 받아내는 구도로 바꾸면 속도감이 압도적입니다.",
+    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and gritty action linework). Attach the full-body Rusted Royal Guard Captain boss illustration as exact character reference. EXTREME LOW GROUND-LEVEL SIDE-DIAGONAL SPRINT FULL-BODY SHOT (NOT a static front bust): captured from ankle height inside a crumbling gothic stone corridor, the enraged rusted plate-armored captain is caught FULL-BODY mid-sprint leaning aggressively forward—blazing crimson lightning tearing out of his helmet visor, molten-orange armor cracks glowing, heavy crescent kite shield braced ahead and halberd couched low for a full-speed lance charge, while ghostly red-eyed cyan phantom knights charge behind him in formation. Shattered floor tiles and cyan-crimson sparks kick up around his armored boots. High-contrast dynamic lighting, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the extreme low ground-level diagonal full-body shot of the enraged rusted guard captain sprinting forward with shield braced, halberd lowered, blazing red visor lightning, and phantom knights charging behind him. Dynamic high-speed backward dolly camera: the camera races low along the crumbling stone floor in front of the charging captain, swinging from a side-diagonal angle straight into a dead-on collision course as stone debris flies past the lens; his halberd tip ignites with scorching crimson-cyan energy and thrusts explosively straight through the camera in a shattering high-speed impact flash. Crisp anime sakuga motion blur and speedlines, no text, no watermark."
+  },
+  {
+    id: "bcut2_vulca", phase: 2, mode: "both",
+    boss: "5스테이지 · 강철 대장장이 불카 (2차)", ult: "마지막 필살기 · 용광로 붕괴",
+    color: "#ff4820",
+    full: "rl_img/boss_vulca.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut2_vulca.mp4",
+    camera: "어깨 너머 후면 3/4 전신 → 고속 휩오빗 정면 전환 & 용암 붕괴",
+    reason: "현재 2차는 정면 상반신에서 가슴에 불만 타오르는 고정 샷입니다. 전신이 백열 용광로처럼 끓어오르는 후면 3/4 전신에서 어깨 너머로 휙 돌아 정면 초로우앵글로 전환하는 휩오빗(Whip-orbit) 카메라를 추천합니다.",
+    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and heavy fiery ink linework). Attach the full-body Steel Blacksmith Vulca boss illustration as exact character reference. DRAMATIC BACK-3/4 LOW-ANGLE FULL-BODY SHOT (NOT a front bust): viewed from behind and to the side of the colossal enraged blacksmith giant standing FULL-BODY at the center of a collapsing molten royal armory—his soot-black muscular back and arms splitting open with blinding white-gold magma fissures, glowing iron chains whipping off his waist, both hands hoisting his superheated incandescent-gold squared hammer straight above his head as lava pillars erupt from the crumbling floor and foundry arches shatter around him. Intense volcanic backlighting and billowing sparks, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic back-3/4 low-angle full-body shot of the enraged molten-cracked giant Vulca hoisting his blindingly superheated iron hammer overhead in the collapsing foundry. Dynamic whip-orbit camera: the camera swings rapidly around Vulca's towering shoulder from behind to a steep front low-angle shot, capturing his roaring furnace-lit face and overflowing chest magma as the armory ceiling collapses in fiery embers; he brings the incandescent hammer crashing down with devastating weight, detonating the entire forge into a blinding white-gold and crimson lava meltdown engulfing the screen. Crisp anime cel shading, heavy impact frames, no text, no watermark."
+  },
+  {
+    id: "bcut2_eon", phase: 2, mode: "both",
+    boss: "6스테이지 · 시간의 문지기 이온 (2차)", ult: "마지막 필살기 · 마지막 시각",
+    color: "#b8e4ff",
+    full: "rl_img/boss_eon.webp",
+    startStill: "",
+    curVid: "rl_vid/bcut2_eon.mp4",
+    camera: "기울어진 더치 틸트 광각 전신 → 돌리줌(현기증 줌) & 시간 빙결",
+    reason: "현재 2차는 1차와 똑같은 정면 바스트에 눈만 하얗게 변하는 구성입니다. 부서져 내리는 거대 청백색 시계판 한가운데 선 기울어진 대각(더치 틸트) 전신 샷에 돌리줌(Vertigo) 카메라를 쓰면 최종 보스급 냉정함이 살아납니다.",
+    imgPrompt: "High-impact 2D anime fantasy boss ultimate cut-in keyframe (16:9 wide landscape, razor-sharp crisp anime cel-shading). Attach the full-body Timekeeper Eon boss illustration as exact character reference. DRAMATIC DUTCH-TILT WIDE FULL-BODY SHOT (NOT a static front face close-up): tilted at a striking 20-degree diagonal angle in a fracturing crystalline-blue void, the cold unsmiling silver-haired timekeeper stands FULL-BODY from floating coat hem to head atop a shattered glass-and-ice giant clockface—his golden monocle glowing icy pale-white, long silver hair billowing upward, gripping his ornate golden clock-hand spear vertically and driving its tip down into the glowing XII center of the clock while frozen crystal shards and broken clock numerals hang suspended in midair around his full figure. Piercing ice-blue and pale-silver lighting, full body clearly visible, no text, no watermark.",
+    flowPrompt: "2D anime fantasy boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic 20-degree Dutch-tilt wide full-body shot of the cold silver-haired timekeeper Eon driving his golden clock spear into a shattered crystalline-blue clockface surrounded by suspended ice shards. Dynamic dolly-zoom (vertigo) camera: the tilted horizon straightens sharply while the camera pulls rapidly backward and zooms tightly forward simultaneously, warping the giant shattering clock background behind Eon's motionless full figure; his monocle flashes blinding icy-white as the clock strikes midnight, snapping the entire world into jagged crystalline blue-white glass fractures radiating explosively across the screen. Crisp anime cel shading, surreal time-freeze distortion, no text, no watermark."
+  }
+];
+
 const grid = document.getElementById('grid');
 const toast = document.getElementById('toast');
 let toastT = 0;
@@ -141,84 +321,107 @@ function copyText(txt, msg) {
   });
 }
 
-if (!DATA.length) {
-  const empty = document.createElement('article');
-  empty.className = 'card';
-  empty.innerHTML = `<div style="padding:36px 24px;text-align:center;color:var(--sub);font-size:14px;">
-    <div style="font-size:16px;font-weight:800;color:var(--gold);margin-bottom:8px;">확인된 컷씬 항목을 모두 정리했습니다</div>
-    <div>대검사 · 영혼술사 · 격투가 신규 궁극기 컷씬이 게임에 반영되었습니다.</div>
-  </div>`;
-  grid.appendChild(empty);
+function render(filter) {
+  grid.innerHTML = '';
+  const list = DATA.filter(d => {
+    if (filter === 'vid') return d.mode === 'vid';
+    if (filter === 'both') return d.mode === 'both';
+    if (filter === 'p1') return d.phase === 1;
+    if (filter === 'p2') return d.phase === 2;
+    return true;
+  });
+
+  list.forEach(d => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const isVidOnly = d.mode === 'vid';
+    card.innerHTML = `
+      <div class="chead">
+        <div class="ctitle">
+          <span class="dot" style="background:${d.color};color:${d.color}"></span>
+          <div>
+            <div class="cname">${d.boss} <span class="cult">· ${d.ult}</span></div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge ${isVidOnly ? 'vid' : 'both'}">${isVidOnly ? '영상 프롬프트만 (기존 장면 OK)' : '이미지 변경 필요 + 영상 프롬프트'}</span>
+          <span class="badge file">${d.id}.mp4</span>
+        </div>
+      </div>
+      <div class="content">
+        <div class="media">
+          <div class="mrow">
+            <div class="mbox">
+              <img class="full" src="${d.full}" alt="${d.boss} 전신 일러스트">
+              <span class="mlbl">전신 일러</span>
+            </div>
+            <div class="mbox">
+              <video src="${d.curVid}" autoplay loop muted playsinline controls></video>
+              <span class="mlbl">현재 컷씬</span>
+            </div>
+          </div>
+          ${isVidOnly ? `
+            <div class="mbox">
+              <img class="still" src="${d.startStill}" alt="${d.id} 기존 첫 프레임">
+              <span class="mlbl">기존 1프레임 (Flow 영상 시작 이미지용)</span>
+            </div>
+          ` : ''}
+          <div class="preview-slot" id="pv_${d.id}">
+            <video autoplay loop muted playsinline controls></video>
+            <span class="mlbl">새로 만든 영상 (로컬 미리보기)</span>
+          </div>
+        </div>
+        <div class="prompts">
+          <div class="why"><b>카메라 구도:</b> ${d.camera}<br>${d.reason}</div>
+          ${!isVidOnly ? `
+          <div class="pbox">
+            <div class="plbl">
+              <span>1단계 · 전신 키프레임 이미지 프롬프트 (16:9)</span>
+              <small>전신 일러 첨부 후 생성</small>
+            </div>
+            <pre>${d.imgPrompt}</pre>
+          </div>` : ''}
+          <div class="pbox">
+            <div class="plbl">
+              <span>${isVidOnly ? '영상 프롬프트 · Google Flow Omni (360p · 16:9 · 3초)' : '2단계 · Google Flow Omni 영상 프롬프트 (360p · 16:9 · 3초)'}</span>
+              <small>${isVidOnly ? '기존 1프레임 PNG 첨부' : '1단계 결과 이미지 첨부'}</small>
+            </div>
+            <pre>${d.flowPrompt}</pre>
+          </div>
+          <div class="actions">
+            ${isVidOnly ? `
+              <a class="btn grn" href="${d.startStill}" download="${d.id}_start.png">기존 1프레임 PNG 저장</a>
+            ` : `
+              <a class="btn sec" href="${d.full}" download="${d.id}_ref.webp">전신 일러 저장</a>
+              <button class="btn" data-copy="img">1단계 이미지 프롬프트 복사</button>
+            `}
+            <button class="btn pri" data-copy="flow">${isVidOnly ? 'Flow 영상 프롬프트 복사' : '2단계 Flow 영상 프롬프트 복사'}</button>
+            <label class="btn sec">새 영상 비교<input type="file" accept="video/*" hidden></label>
+          </div>
+        </div>
+      </div>
+    `;
+    const imgBtn = card.querySelector('[data-copy="img"]');
+    if (imgBtn) imgBtn.addEventListener('click', () => copyText(d.imgPrompt, `${d.boss} 1단계 이미지 프롬프트 복사됨`));
+    card.querySelector('[data-copy="flow"]').addEventListener('click', () => copyText(d.flowPrompt, `${d.boss} Flow 영상 프롬프트 복사됨`));
+    card.querySelector('input[type=file]').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const slot = card.querySelector(`#pv_${d.id}`);
+      slot.querySelector('video').src = URL.createObjectURL(f);
+      slot.classList.add('on');
+      showToast(`${d.boss} 새 영상 로드 완료`);
+    });
+    grid.appendChild(card);
+  });
 }
 
-DATA.forEach(d => {
-  const card = document.createElement('article');
-  card.className = 'card';
-  card.innerHTML = `
-    <div class="chead">
-      <div class="ctitle">
-        <span class="dot" style="background:${d.color};color:${d.color}"></span>
-        <div>
-          <div class="cname">${d.name} <span class="cult">· ${d.ult} (${d.colorName})</span></div>
-        </div>
-      </div>
-      <span class="comp">${d.composition}</span>
-    </div>
-    <div class="content">
-      <div class="media">
-        <div class="mrow">
-          <div class="mbox">
-            <img class="full" src="${d.full}" alt="${d.name} 전신 일러스트">
-            <span class="mlbl">전신 일러스트</span>
-          </div>
-          <div class="mbox">
-            <video src="rl_vid/cut2_${d.w}.mp4" autoplay loop muted playsinline controls></video>
-            <span class="mlbl">기존 컷씬</span>
-          </div>
-        </div>
-        <div class="preview-slot" id="pv_${d.w}">
-          <video autoplay loop muted playsinline controls></video>
-          <span class="mlbl" style="background:rgba(20,90,50,.88)">새 Flow 컷씬 미리보기</span>
-        </div>
-      </div>
-      <div class="info">
-        <p class="ko">${d.ko}</p>
-        <div class="pbox"><span class="plbl">1단계 · 애니 클로즈업 이미지 프롬프트 (전신 일러스트 첨부 · 16:9)</span>${d.imgPrompt}</div>
-        <div class="pbox"><span class="plbl flow">2단계 · 구글 플로우 Omni (360p · 가로 16:9 · 3초) 프롬프트</span>${d.flowPrompt}</div>
-        <div class="acts">
-          <a class="btn sec" href="${d.full}" download="full_${d.w}.webp">전신 일러 저장</a>
-          <button class="btn" data-cp-img="${d.w}">1단계 이미지 프롬프트 복사</button>
-          <button class="btn pri" data-cp-flow="${d.w}">2단계 Flow 프롬프트 복사</button>
-          <label class="btn sec">뽑은 Flow MP4 비교<input type="file" accept="video/mp4,video/webm" hidden data-mp4="${d.w}"></label>
-        </div>
-      </div>
-    </div>
-  `;
-  grid.appendChild(card);
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('.fbtn'); if (!b) return;
+  document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  render(b.dataset.f);
 });
-
-grid.addEventListener('click', e => {
-  const b1 = e.target.closest('[data-cp-img]');
-  if (b1) {
-    const d = DATA.find(x => x.w === b1.dataset.cpImg);
-    if (d) copyText(d.imgPrompt, d.name + ' 1단계 이미지 프롬프트 복사됨');
-  }
-  const b2 = e.target.closest('[data-cp-flow]');
-  if (b2) {
-    const d = DATA.find(x => x.w === b2.dataset.cpFlow);
-    if (d) copyText(d.flowPrompt, d.name + ' 2단계 Flow 프롬프트 복사됨');
-  }
-});
-
-grid.addEventListener('change', e => {
-  const inp = e.target.closest('[data-mp4]');
-  if (!inp || !inp.files || !inp.files[0]) return;
-  const slot = document.getElementById('pv_' + inp.dataset.mp4);
-  if (!slot) return;
-  slot.querySelector('video').src = URL.createObjectURL(inp.files[0]);
-  slot.classList.add('on');
-  showToast('새 Flow 컷씬 미리보기 로드됨');
-});
+render('all');
 </script>
 </body>
 </html>
