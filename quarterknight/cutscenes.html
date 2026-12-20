@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Quarter Knight · 보스 궁극기 컷씬 리뉴얼 (벨리안 제외 5보스 · 10종)</title>
+<title>Quarter Knight · 보스 궁극기 컷씬 리뉴얼 (4보스)</title>
 <style>
 :root {
   --bg: #0c0a13;
@@ -120,7 +120,7 @@ pre {
   margin: 0; white-space: pre-wrap; word-break: break-word;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11.5px; color: #ddd6ee; line-height: 1.52;
-  max-height: 136px; overflow: auto;
+  max-height: 140px; overflow: auto;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .btn {
@@ -149,8 +149,8 @@ pre {
 <div class="wrap">
   <header>
     <div>
-      <h1>QUARTER KNIGHT · 보스 컷씬 리뉴얼 (벨리안 제외 5보스 · 10종)</h1>
-      <p class="sub">벨리안처럼 전신 컷씬 + 보스별 고유 카메라 무빙 적용 · 기존 장면 활용 가능(2종) / 새 전신 키프레임 필요(8종) 구분</p>
+      <h1>QUARTER KNIGHT · 보스 컷씬 리뉴얼 (돌 간수 · 가시 간수 · 불카 · 이온)</h1>
+      <p class="sub">2차 컷씬 제거(체력 15% 이하 광폭화 시 컷씬 없이 즉시 발동) · 벨리안 &amp; 녹슨 근위대장은 기존 컷씬 유지</p>
     </div>
     <div class="spec">
       <span class="pill">Google Flow</span>
@@ -161,21 +161,20 @@ pre {
 
   <section class="refbar">
     <div class="rtxt">
-      <b>기준 레퍼런스 (벨리안)</b> · 전신 실루엣과 배경 스케일이 다 보이면서, 역동적인 동작과 폭발 피니시로 이어지는 구도.<br>
-      아래 10종은 <b>카메라 앵글·무빙이 하나도 겹치지 않게</b>(로우앵글 크레인 / 측면 트래킹 / 360° 오빗 / 수직 급강하 / 더치 틸트 돌리줌 등) 설계했습니다.
+      <b>기준 레퍼런스 (벨리안 · 근위대장)</b> · 전신 실루엣과 배경 스케일이 다 보이면서, 역동적인 카메라 무빙으로 이어지는 구도.<br>
+      아래 4종은 <b>영상만 교체 1종(돌 간수) + 새 전신 이미지·영상 3종(가시 간수·불카·이온)</b>으로 정리했습니다.
     </div>
     <div class="refvids">
       <div class="refv"><video src="rl_vid/bcut_king.mp4" autoplay loop muted playsinline></video><span>참고 · 몰락한 왕 벨리안</span></div>
       <div class="refv"><video src="rl_vid/bcut_belian.mp4" autoplay loop muted playsinline></video><span>참고 · 심연의 왕 벨리안</span></div>
+      <div class="refv"><video src="rl_vid/bcut_guard.mp4" autoplay loop muted playsinline></video><span>유지 · 녹슨 근위대장</span></div>
     </div>
   </section>
 
   <div class="filters" id="filters">
-    <button class="fbtn on" data-f="all">전체 (10)</button>
-    <button class="fbtn" data-f="vid">영상 프롬프트만 (2)</button>
-    <button class="fbtn" data-f="both">이미지 변경 + 영상 (8)</button>
-    <button class="fbtn" data-f="p1">1차 필살기 (5)</button>
-    <button class="fbtn" data-f="p2">2차 마지막 필살기 (5)</button>
+    <button class="fbtn on" data-f="all">전체 (4)</button>
+    <button class="fbtn" data-f="vid">영상 프롬프트만 (1)</button>
+    <button class="fbtn" data-f="both">이미지 변경 + 영상 (3)</button>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -185,124 +184,52 @@ pre {
 <script>
 const DATA = [
   {
-    id: "bcut_stone", phase: 1, mode: "vid",
-    boss: "1스테이지 · 돌 간수", ult: "1차 필살기 · 감옥 붕괴",
+    id: "bcut_stone", mode: "vid",
+    boss: "1스테이지 · 돌 간수", ult: "감옥 붕괴",
     color: "#ff9650",
     full: "rl_img/boss_stone.webp",
     startStill: "cutscenes_ref/bcut_stone_f0.png",
     curVid: "rl_vid/bcut_stone.mp4",
     camera: "초로우앵글 상승 크레인 → 내려찍기 급줌아웃",
-    reason: "기존 1차 첫 프레임이 이미 전신+지하감옥 배경+쇠사슬 주먹 구도로 잘 나와 있습니다. 이미지 재생성 없이 아래 '기존 첫 프레임 PNG 저장'을 첨부해 영상 프롬프트만 적용해도 카메라 무빙이 확 살아납니다.",
+    reason: "기존 첫 프레임이 이미 전신+지하감옥 배경+쇠사슬 주먹 구도로 잘 나와 있습니다. 이미지 재생성 없이 아래 '기존 1프레임 PNG 저장'을 첨부해 영상 프롬프트만 적용해도 카메라 무빙이 확 살아납니다.",
     imgPrompt: "",
     flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the full-body dungeon shot of the colossal stone prison golem with glowing orange core, purple back crystals, and chained stone fist. Dynamic camera movement (NOT a static camera): start low near the cracked prison floor looking steeply upward as the camera rapidly cranes upward and orbits slightly right while the giant golem raises its chained fist skyward and purple crystal lightning surges; then the camera violently whips downward and snaps out wide with heavy ground-impact shake as the fist smashes the dungeon floor, erupting molten orange shockwaves, flying boulders, and shattered chain links across the entire screen. Crisp anime cel shading, dramatic depth and dust clouds, no text, no watermark."
   },
   {
-    id: "bcut_guard", phase: 1, mode: "vid",
-    boss: "4스테이지 · 녹슨 근위대장", ult: "1차 필살기 · 근위대의 진군",
-    color: "#d68c5a",
-    full: "rl_img/boss_guard.webp",
-    startStill: "cutscenes_ref/bcut_guard_f0.png",
-    curVid: "rl_vid/bcut_guard.mp4",
-    camera: "회랑 측면 스윕 트래킹 → 유령 군단 돌파 돌진",
-    reason: "기존 1차 첫 프레임에 전신 갑옷·할버드·방패와 뒤쪽 유령 근위대 행렬까지 완성도 높게 담겨 있습니다. 이미지 변경 없이 '기존 첫 프레임 PNG 저장'으로 영상 프롬프트만 돌려 카메라를 측면 추격 돌진으로 바꾸면 충분합니다.",
-    imgPrompt: "",
-    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the wide full-body corridor shot of the rusted royal guard captain in dark corroded plate armor, blue plumed visor helmet, kite shield, and halberd standing before a legion of glowing cyan phantom soldiers. Dynamic camera movement (NOT a static front camera): the camera sweeps rapidly from an angled left-flank corridor position curving around the captain toward the front as his cyan visor flares; he lowers his halberd and signals the charge, triggering a fast low-angle backward tracking shot as the captain and the spectral blue phalanx surge forward together through swirling ghostly mist, ending in a blinding cyan-white spearhead shockwave cutting across the frame. Crisp dark anime cel shading, energetic motion blur, no text, no watermark."
-  },
-  {
-    id: "bcut_thorn", phase: 1, mode: "both",
-    boss: "2스테이지 · 가시 간수", ult: "1차 필살기 · 가시 만개",
+    id: "bcut_thorn", mode: "both",
+    boss: "2스테이지 · 가시 간수", ult: "가시 만개",
     color: "#ff6082",
     full: "rl_img/boss_thorn.webp",
     startStill: "",
     curVid: "rl_vid/bcut_thorn.mp4",
     camera: "측면 3/4 와이드 전신 → 가시 덩굴 오빗 & 만개",
-    reason: "현재 1차는 정면 중앙에 꼿꼿이 서 있는 정적인 구도라 카메라가 움직여도 단조롭습니다. 측면 사선 전신 키프레임을 새로 뽑아 덩굴 사이를 훑고 도는 오빗 카메라로 바꾸는 것을 권장합니다.",
+    reason: "현재 컷씬은 정면 중앙에 꼿꼿이 서 있는 정적인 구도라 카메라가 움직여도 단조롭습니다. 측면 사선 전신 키프레임을 새로 뽑아 덩굴 사이를 훑고 도는 오빗 카메라로 바꾸는 것을 권장합니다.",
     imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and bold ink linework like Ufotable/Castlevania anime). Attach the full-body Thorn Warden boss illustration as exact character reference. DYNAMIC SIDE-3/4 WIDE FULL-BODY SHOT (NOT a static straight-on front pose): the towering ancient gnarled wood-and-vine guardian with antler branches, glowing emerald-amber inner core, crimson roses tangled on its shoulders, and thorny vine whips is captured full-body from head to rooted feet in a dramatic diagonal 3/4 side stance inside a moonlit overgrown forest ruin. Massive barbed thorn vines curve across the extreme foreground left and right creating strong depth framing while crimson rose buds swell along the forest floor. Moody emerald moonlight and crimson rim light, full body clearly visible, no text, no watermark.",
     flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the diagonal 3/4 wide full-body shot of the ancient antlered thorn warden in the moonlit forest ruins. Dynamic sweeping orbit camera: the camera glides swiftly past foreground barbed vines, orbiting from the boss's side around to a dramatic low front-diagonal angle as the warden throws back its horned head and lashes both thorny vine whips wide. Giant thorny vines burst out of the ground around the full body and hundreds of crimson roses violently bloom and shatter into a whirlwind of razor-sharp red petals rushing straight past the camera lens. Crisp anime cel shading, rich parallax foreground vines, no text, no watermark."
   },
   {
-    id: "bcut_vulca", phase: 1, mode: "both",
-    boss: "5스테이지 · 강철 대장장이 불카", ult: "1차 필살기 · 용광로 개방",
+    id: "bcut_vulca", mode: "both",
+    boss: "5스테이지 · 강철 대장장이 불카", ult: "용광로 개방",
     color: "#ff7828",
     full: "rl_img/boss_vulca.webp",
     startStill: "",
     curVid: "rl_vid/bcut_vulca.mp4",
     camera: "대장간 바닥 초로우앵글 전신 → 수직 크레인업 & 해머 강타",
-    reason: "현재 1차는 모루 뒤에 하체가 완전히 가려져 상반신 컷씬처럼 보입니다. 거대한 전신과 모루가 함께 들어오는 대각 초로우앵글 전신 이미지로 바꾸면 위압감이 훨씬 살아납니다.",
+    reason: "현재 컷씬은 모루 뒤에 하체가 완전히 가려져 상반신 컷씬처럼 보입니다. 거대한 전신과 모루가 함께 들어오는 대각 초로우앵글 전신 이미지로 바꾸면 위압감이 훨씬 살아납니다.",
     imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and heavy ink linework). Attach the full-body Steel Blacksmith Vulca boss illustration as exact character reference. DRAMATIC ULTRA-LOW WIDE FULL-BODY SHOT (NOT hidden behind an anvil from the waist down): the colossal soot-black bald bearded blacksmith giant with glowing molten cracks on his skin, roaring furnace grate embedded in his belly, waist chains, torn leather apron, heavy iron boots, and massive squared black-iron forge hammer is shown FULL-BODY from boots to head inside a cavernous royal foundry. Positioned slightly off-center right in a powerful angled stance with molten lava channels glowing across the stone floor and a heavy anvil beside his knee, he heaves his colossal glowing rune hammer high behind his shoulder. Intense fiery orange under-lighting and flying forge embers, full body clearly visible, no text, no watermark.",
     flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the ultra-low wide full-body shot of the colossal blacksmith giant Vulca standing in the molten royal foundry with his massive squared iron hammer cocked back. Dynamic camera movement: starting near the glowing lava floor, the camera cranes rapidly upward and pulls slightly back in a dramatic arc as Vulca roars, his belly furnace grate bursts wide open pouring blinding white-hot magma, and he slams his giant rune hammer downward with earth-shattering force—sending a towering volcanic fountain of molten steel sparks and fiery shockwaves erupting up across the entire screen. Crisp dark anime cel shading, intense heat glow, no text, no watermark."
   },
   {
-    id: "bcut_eon", phase: 1, mode: "both",
-    boss: "6스테이지 · 시간의 문지기 이온", ult: "1차 필살기 · 멈춘 시계",
+    id: "bcut_eon", mode: "both",
+    boss: "6스테이지 · 시간의 문지기 이온", ult: "멈춘 시계",
     color: "#98c8ff",
     full: "rl_img/boss_eon.webp",
     startStill: "",
     curVid: "rl_vid/bcut_eon.mp4",
     camera: "거대 시계탑 부감(하이앵글) 전신 → 시계 회전 나선 줌인",
-    reason: "현재 이온 1차는 전신이 아예 아니라 정면 바스트 클로즈업입니다. 벨리안처럼 압도적인 전신 스케일이 느껴지도록 거대 황금 톱니바퀴 시계판 위에 떠 있는 부감 전신 이미지가 반드시 필요합니다.",
+    reason: "현재 이온 컷씬은 전신이 아니라 정면 바스트 클로즈업입니다. 벨리안처럼 압도적인 전신 스케일이 느껴지도록 거대 황금 톱니바퀴 시계판 위에 떠 있는 부감 전신 이미지가 반드시 필요합니다.",
     imgPrompt: "High-impact 2D anime fantasy boss ultimate cut-in keyframe (16:9 wide landscape, luminous crisp cel-shading like Ufotable anime). Attach the full-body Timekeeper Eon boss illustration as exact character reference. DRAMATIC HIGH-ANGLE WIDE FULL-BODY SHOT (NOT a close-up bust): the serene silver-haired timekeeper in his flowing royal navy-and-gold coat, golden monocle, and long ornate golden clock-hand spear is levitating FULL-BODY from head to boots at the center of an immense astral cathedral clockface floating in starry midnight space. Giant interlocking golden Roman-numeral clock gears and suspended silver pendulum rings orbit diagonally around his full figure in dramatic perspective, viewed from an elevated tilted high angle. Radiant pale-gold and astral-blue rim lighting, full body clearly visible, no text, no watermark.",
     flowPrompt: "2D anime fantasy boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic high-angle wide full-body shot of the silver-haired timekeeper Eon floating gracefully with his golden clock-hand spear above giant interlocking celestial clock gears. Dynamic spiral camera movement: the camera smoothly rolls clockwise while diving down in a sweeping spiral arc around Eon's full figure as golden clock hands spin wildly in reverse; he raises and strikes his clock spear cleanly through the air, freezing every gear and star particle dead in mid-motion with a crisp golden-blue time-stop ripple shockwave expanding across the entire frame. Crisp anime cel shading, majestic astral lighting, no text, no watermark."
-  },
-  {
-    id: "bcut2_stone", phase: 2, mode: "both",
-    boss: "1스테이지 · 돌 간수 (2차)", ult: "마지막 필살기 · 대지 강타",
-    color: "#ff6b3d",
-    full: "rl_img/boss_stone.webp",
-    startStill: "",
-    curVid: "rl_vid/bcut2_stone.mp4",
-    camera: "공중 초부감(버드아이) 전신 → 지면 수직 급강하 충격",
-    reason: "현재 2차 컷씬은 전부 똑같은 정면 상반신 고정+눈빛 점멸 구도입니다. 1차(로우앵글)와 완전히 대비되는 '공중 초부감 전신 → 수직 급강하'로 차별화하면 마지막 필살기 박력이 확 달라집니다.",
-    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and dynamic ink lines). Attach the full-body Stone Warden boss illustration as exact character reference. EXTREME HIGH-ANGLE BIRD'S-EYE FULL-BODY SHOT (NOT a front bust close-up): looking steeply down from high above the shattered dungeon floor at the colossal enraged stone golem shown FULL-BODY—jagged violet crystal spikes supercharged with purple-red lightning along its back, body split with glowing molten-lava cracks, mouth roaring open, leaping upward with BOTH massive chained stone fists raised high overhead to crush the ground. Circular cracks of glowing magma radiate beneath its feet across the dark prison chamber. Intense molten-orange and electric-violet lighting, full body clearly visible, no text, no watermark.",
-    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the extreme high-angle bird's-eye full-body shot looking down at the enraged molten-cracked stone golem leaping upward with both chained fists raised overhead. Dynamic camera plunge: the camera pitches sharply and dives vertically straight down alongside the plummeting golem as electric purple crystal lightning and fiery magma veins flare across its entire body; both colossal fists slam simultaneously into the dungeon floor below, triggering a violent radial shockwave of shattered stone slabs, white-hot magma geysers, and blinding impact frames exploding toward the lens. Crisp anime cel shading, extreme kinetic impact, no text, no watermark."
-  },
-  {
-    id: "bcut2_thorn", phase: 2, mode: "both",
-    boss: "2스테이지 · 가시 간수 (2차)", ult: "마지막 필살기 · 가시 감옥",
-    color: "#e62e5c",
-    full: "rl_img/boss_thorn.webp",
-    startStill: "",
-    curVid: "rl_vid/bcut2_thorn.mp4",
-    camera: "후면 3/4 돔 전신 → 가시 창살 사이를 뚫고 정면 180° 반전 오빗",
-    reason: "현재 2차는 얼굴 정면 바스트 고정 샷입니다. 붉은 가시 감옥 돔 한가운데 선 전신 뒷모습/측면에서 가시 사이를 뚫고 정면으로 휘감아 도는 반전 카메라로 교체하면 공포감과 입체감이 살아납니다.",
-    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and bold dark ink work). Attach the full-body Thorn Warden boss illustration as exact character reference. DRAMATIC 3/4 BACK-TO-SIDE FULL-BODY SILHOUETTE SHOT (NOT a front face close-up): viewed from slightly behind and to the side inside a towering cathedral-like cage of interlocking crimson-black thorny vines, the enraged ancient Thorn Warden stands FULL-BODY from rooted feet to towering antlers, head turned sharply over its shoulder with blazing blood-red eyes and molten-crimson sap glowing inside its bark chest, arms spread wide as blood-red thorns erupt skyward into a dome prison. Swirling crimson embers and dark rose petals fill the air. Stark blood-red backlight and deep forest shadows, full body clearly visible, no text, no watermark.",
-    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic 3/4 rear-side full-body shot of the enraged Thorn Warden standing inside a towering dome of crimson-black thorns, glaring over its shoulder with blazing red eyes. Dynamic 180-degree whip-orbit camera: the camera threads rapidly through foreground thorny vine bars, sweeping from behind the boss around to a steep low front angle as the warden clenches both hands inward—massive barbed crimson thorn cages snap shut from every corner of the screen with explosive speedlines, thorny chains, and a blinding blood-red petal burst engulfing the frame. Crisp dark anime cel shading, dramatic camera sweep, no text, no watermark."
-  },
-  {
-    id: "bcut2_guard", phase: 2, mode: "both",
-    boss: "4스테이지 · 녹슨 근위대장 (2차)", ult: "마지막 필살기 · 근위대 돌격",
-    color: "#ff5c42",
-    full: "rl_img/boss_guard.webp",
-    startStill: "",
-    curVid: "rl_vid/bcut2_guard.mp4",
-    camera: "지면 밀착 측면 질주 전신 → 고속 역주행 돌리백 & 정면 충돌",
-    reason: "현재 2차는 정면 바스트에서 눈만 붉게 변하는 고정 샷입니다. 부서진 회랑을 지면 바로 위에서 측면 질주 전신으로 잡고, 카메라가 뒤로 전력 질주하며 정면 돌격을 받아내는 구도로 바꾸면 속도감이 압도적입니다.",
-    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and gritty action linework). Attach the full-body Rusted Royal Guard Captain boss illustration as exact character reference. EXTREME LOW GROUND-LEVEL SIDE-DIAGONAL SPRINT FULL-BODY SHOT (NOT a static front bust): captured from ankle height inside a crumbling gothic stone corridor, the enraged rusted plate-armored captain is caught FULL-BODY mid-sprint leaning aggressively forward—blazing crimson lightning tearing out of his helmet visor, molten-orange armor cracks glowing, heavy crescent kite shield braced ahead and halberd couched low for a full-speed lance charge, while ghostly red-eyed cyan phantom knights charge behind him in formation. Shattered floor tiles and cyan-crimson sparks kick up around his armored boots. High-contrast dynamic lighting, full body clearly visible, no text, no watermark.",
-    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the extreme low ground-level diagonal full-body shot of the enraged rusted guard captain sprinting forward with shield braced, halberd lowered, blazing red visor lightning, and phantom knights charging behind him. Dynamic high-speed backward dolly camera: the camera races low along the crumbling stone floor in front of the charging captain, swinging from a side-diagonal angle straight into a dead-on collision course as stone debris flies past the lens; his halberd tip ignites with scorching crimson-cyan energy and thrusts explosively straight through the camera in a shattering high-speed impact flash. Crisp anime sakuga motion blur and speedlines, no text, no watermark."
-  },
-  {
-    id: "bcut2_vulca", phase: 2, mode: "both",
-    boss: "5스테이지 · 강철 대장장이 불카 (2차)", ult: "마지막 필살기 · 용광로 붕괴",
-    color: "#ff4820",
-    full: "rl_img/boss_vulca.webp",
-    startStill: "",
-    curVid: "rl_vid/bcut2_vulca.mp4",
-    camera: "어깨 너머 후면 3/4 전신 → 고속 휩오빗 정면 전환 & 용암 붕괴",
-    reason: "현재 2차는 정면 상반신에서 가슴에 불만 타오르는 고정 샷입니다. 전신이 백열 용광로처럼 끓어오르는 후면 3/4 전신에서 어깨 너머로 휙 돌아 정면 초로우앵글로 전환하는 휩오빗(Whip-orbit) 카메라를 추천합니다.",
-    imgPrompt: "High-impact 2D dark-fantasy Japanese anime boss ultimate cut-in keyframe (16:9 wide landscape, crisp anime cel-shading and heavy fiery ink linework). Attach the full-body Steel Blacksmith Vulca boss illustration as exact character reference. DRAMATIC BACK-3/4 LOW-ANGLE FULL-BODY SHOT (NOT a front bust): viewed from behind and to the side of the colossal enraged blacksmith giant standing FULL-BODY at the center of a collapsing molten royal armory—his soot-black muscular back and arms splitting open with blinding white-gold magma fissures, glowing iron chains whipping off his waist, both hands hoisting his superheated incandescent-gold squared hammer straight above his head as lava pillars erupt from the crumbling floor and foundry arches shatter around him. Intense volcanic backlighting and billowing sparks, full body clearly visible, no text, no watermark.",
-    flowPrompt: "2D dark-fantasy anime boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic back-3/4 low-angle full-body shot of the enraged molten-cracked giant Vulca hoisting his blindingly superheated iron hammer overhead in the collapsing foundry. Dynamic whip-orbit camera: the camera swings rapidly around Vulca's towering shoulder from behind to a steep front low-angle shot, capturing his roaring furnace-lit face and overflowing chest magma as the armory ceiling collapses in fiery embers; he brings the incandescent hammer crashing down with devastating weight, detonating the entire forge into a blinding white-gold and crimson lava meltdown engulfing the screen. Crisp anime cel shading, heavy impact frames, no text, no watermark."
-  },
-  {
-    id: "bcut2_eon", phase: 2, mode: "both",
-    boss: "6스테이지 · 시간의 문지기 이온 (2차)", ult: "마지막 필살기 · 마지막 시각",
-    color: "#b8e4ff",
-    full: "rl_img/boss_eon.webp",
-    startStill: "",
-    curVid: "rl_vid/bcut2_eon.mp4",
-    camera: "기울어진 더치 틸트 광각 전신 → 돌리줌(현기증 줌) & 시간 빙결",
-    reason: "현재 2차는 1차와 똑같은 정면 바스트에 눈만 하얗게 변하는 구성입니다. 부서져 내리는 거대 청백색 시계판 한가운데 선 기울어진 대각(더치 틸트) 전신 샷에 돌리줌(Vertigo) 카메라를 쓰면 최종 보스급 냉정함이 살아납니다.",
-    imgPrompt: "High-impact 2D anime fantasy boss ultimate cut-in keyframe (16:9 wide landscape, razor-sharp crisp anime cel-shading). Attach the full-body Timekeeper Eon boss illustration as exact character reference. DRAMATIC DUTCH-TILT WIDE FULL-BODY SHOT (NOT a static front face close-up): tilted at a striking 20-degree diagonal angle in a fracturing crystalline-blue void, the cold unsmiling silver-haired timekeeper stands FULL-BODY from floating coat hem to head atop a shattered glass-and-ice giant clockface—his golden monocle glowing icy pale-white, long silver hair billowing upward, gripping his ornate golden clock-hand spear vertically and driving its tip down into the glowing XII center of the clock while frozen crystal shards and broken clock numerals hang suspended in midair around his full figure. Piercing ice-blue and pale-silver lighting, full body clearly visible, no text, no watermark.",
-    flowPrompt: "2D anime fantasy boss ultimate cut-in, 3 seconds, 16:9 landscape, 360p. Start from the dramatic 20-degree Dutch-tilt wide full-body shot of the cold silver-haired timekeeper Eon driving his golden clock spear into a shattered crystalline-blue clockface surrounded by suspended ice shards. Dynamic dolly-zoom (vertigo) camera: the tilted horizon straightens sharply while the camera pulls rapidly backward and zooms tightly forward simultaneously, warping the giant shattering clock background behind Eon's motionless full figure; his monocle flashes blinding icy-white as the clock strikes midnight, snapping the entire world into jagged crystalline blue-white glass fractures radiating explosively across the screen. Crisp anime cel shading, surreal time-freeze distortion, no text, no watermark."
   }
 ];
 
@@ -326,8 +253,6 @@ function render(filter) {
   const list = DATA.filter(d => {
     if (filter === 'vid') return d.mode === 'vid';
     if (filter === 'both') return d.mode === 'both';
-    if (filter === 'p1') return d.phase === 1;
-    if (filter === 'p2') return d.phase === 2;
     return true;
   });
 

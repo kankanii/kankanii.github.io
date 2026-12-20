@@ -1423,9 +1423,10 @@ function updBoss(e,dt,d,toP,ux,uy,TF,pAlive){
  bossAmb(e,dt);bossFx(e);
  if(e.st==='intro'){enemyFric(e,dt,10);e.face=e.face+angD(e.face,toP)*Math.min(1,dt*2);return;}
  if(String(e.st).startsWith('ult')){enemyFric(e,dt,14);e.face=e.face+angD(e.face,toP)*Math.min(1,dt*2);return;}
+ if(e.enrUltCd>0)e.enrUltCd-=dt;
  if(buCan(e)){e.buW=(e.buW||0)+dt;if(['chase','slamR','swR','chR','thR','qkR','spR','rfR','lpR','tpE','dizzy'].includes(e.st)||e.buW>1.5){e.buW=0;bossUltStart(e);return;}}else e.buW=0; // 12/05: 다른 동작 중이어도 1.5초 안에 필살기로
  if(e.bk==='belian'){bossPhase(e);if(e.ph>=2){dt*=1.2;e.cd-=dt*.2;}if(updBelian(e,dt,d,toP,ux,uy,TF,pAlive))return;}
- bossPhase(e);if(e.ph>=2){dt*=1.25;e.cd-=dt*.2;} // 31차: 25% 아래 광폭화 = 이동·공격 25% 빠름
+ bossPhase(e);if(e.ph>=2){dt*=1.25;e.cd-=dt*.2;} // 12/20: 15% 이하 광폭화 = 이동·공격 25% 빠름 + 컷씬 없이 궁극기 즉시 시전
  if(e.bk==='eon'){if(updEon(e,dt,d,toP,ux,uy,TF,pAlive))return;}else if(bossX(e,dt,d,toP,ux,uy,TF,pAlive))return;
  if(!e.enr&&e.hp<e.max*.5&&e.bk==='eon')e.enr=true;if(!e.enr&&e.hp<e.max*.5){e.enr=true;G.pend+=0;spawnWave(rmap(['slime','slime','grunt'],G.room));G.shake=Math.max(G.shake,8);FX.push({k:'ring',x:e.x,y:e.y,R:3.5,t:0,dur:.5,c:'255,110,80'});sfx('bRoar');}
  if(e.bk==='thorn'&&updThorn(e,dt,d,toP,ux,uy,TF,pAlive))return;
@@ -1524,7 +1525,7 @@ function updBoss(e,dt,d,toP,ux,uy,TF,pAlive){
 const BPC={stone:'255,150,70',thorn:'255,200,90',king:'190,150,255',belian:'240,90,200'},BPD={stone:['#a89cc0','#6a5a86','#3b3e62','#e8bb55'],thorn:['#6a4a30','#3d6a34','#c4475f','#a6e07a'],king:['#2a2840','#3b3e62','#e8bb55','#5a3f9a'],belian:['#261a32','#4a1048','#d04ab8','#160e1e']};
 function bossPhase(e){const r=e.hp/e.max;if(!e.ph)e.ph=0;
  if(e.ph<1&&r<.7){e.ph=1;bossShatter(e,1);e.sumPend=1;}
- if(e.ph<2&&r<.25){e.ph=2;e.enr=true;e.spd*=1.25;bossShatter(e,2);e.sumPend=1;}
+ if(e.ph<2&&r<=.15){e.ph=2;e.enr=true;e.spd*=1.25;bossShatter(e,2);e.sumPend=1;}
  if(e.ph>=2&&Math.random()<.5)addP({kind:'tw',x:e.x+rnd(-.6,.6),y:e.y+rnd(-.4,.4),z:rnd(10,60),vx:0,vy:0,vz:rnd(40,90),g:0,dur:rnd(.5,.9),s:rnd(2,3.4),c:Math.random()<.6?'255,80,50':'255,180,90'});
  else if(e.ph>=1&&Math.random()<.06)addP({kind:'chunk',x:e.x+rnd(-.4,.4),y:e.y+rnd(-.3,.3),z:rnd(40,70),vx:rnd(-1,1),vy:rnd(-1,1),vz:rnd(0,40),dur:.8,s:2,c:BPD[e.bk||'stone'][ri(0,2)],bounce:1});}
 function bossShatter(e,n){const C=BPD[e.bk||'stone'];sfx('bRoar');sfx('break');G.shake=Math.max(G.shake,n>1?18:12);G.flash=Math.max(G.flash,n>1?.25:.12);
@@ -2398,13 +2399,22 @@ function thornBurst(x,y,dmg){rockSpike(x,y,0,true,1);FX.push({k:'ring',x,y,R:.95
 // 돌 간수 '감옥 붕괴': 낙석 줄이 방을 위→아래, 아래→위로 훑음(빈칸 2칸이 조금씩 옮겨 감) → 돌기둥 3개가 솟고 그 둘레만 남기고 바닥이 무너짐
 // 가시 간수 '가시 만개': 가시 덤불 벽이 방 끝에서 끝으로 밀려옴(틈으로 빠지거나 대시로 통과) → 큰 장미 3송이 둘레만 남기고 바닥 전체에서 가시가 솟음
 const BU_N={stone:'감옥 붕괴',thorn:'가시 만개',king:'왕의 심판',belian:'심연 강림'},BU_C={stone:'255,150,80',thorn:'255,96,130',king:'176,140,255',belian:'240,90,200'},BU_HOST=['orb','rock','thorn','arrow','qring','fire','seedT','bfn','bshot'];
-// 12/05: 보스 필살기는 체력 50%·30%·10%에서 한 번씩(BUTH). 그 선을 한 번에 넘지 못하게 막고, 한 번에 받는 피해도 최대체력 4%까지(넘으면 반투명 방패가 흐리게 돌아감)
-const BUTH=[.5,.3,.1],BCAP=.04;
+// 12/20: 보스 필살기는 50%·30%(컷씬 1차) + 15% 이하 광폭화 시 컷씬·멈춤 없이 일반 스킬처럼 즉시 시전(8초마다 재사용). 한 번에 받는 피해 최대체력 4%(BCAP)
+const BUTH=[.5,.3,.15],BCAP=.04;
 function bossGuardHp(e){if(e.type!=='boss'||e.prv||(G.map&&G.map.prev))return;const n=e.uN||0,BT=buTh(e);if(n<BT.length){const th=e.max*BT[n]-1;if(e.hp<th)e.hp=th;}}
-function buCan(e){const BT=buTh(e);return (e.uN||0)<BT.length&&!e.prv&&!(G.map&&G.map.prev)&&e.hp<e.max*BT[e.uN||0]&&!U.on&&!G.bu&&!e.hide&&e.z<=.5&&G.state==='play'&&P.st!=='dead';}
-function bossUltStart(e){killTG(e);e.hide=0;for(const q of E)if(q.sum===e&&!q.dead)killEnemy(q);e.uN=(e.uN||0)+1;e.uDone=e.uN>=buTh(e).length?1:0;e.st='ult0';e.t=0;e.vx=e.vy=0;e.flash=0;
+function buCan(e){const BT=buTh(e),enr=e.hp<=e.max*.15&&!TUT.on;
+ const okTh=(e.uN||0)<BT.length&&e.hp<=e.max*BT[e.uN||0];
+ const okEnr=enr&&(e.uN||0)>=BT.length&&e.bk!=='eon'&&(e.enrUltCd||0)<=0;
+ return (okTh||okEnr)&&!e.prv&&!(G.map&&G.map.prev)&&!U.on&&!G.bu&&!e.hide&&e.z<=.5&&G.state==='play'&&P.st!=='dead';}
+function bossUltStart(e){killTG(e);e.hide=0;for(const q of E)if(q.sum===e&&!q.dead)killEnemy(q);e.uN=(e.uN||0)+1;e.uDone=e.uN>=buTh(e).length?1:0;
+ const fast=!TUT.on&&(e.hp<=e.max*.15||e.ph>=2);
+ e.st=fast?'ult':'ult0';e.t=0;e.vx=e.vy=0;e.flash=0;
  TG=TG.filter(g=>g.ally);B=B.filter(b=>!BU_HOST.includes(b.type));
- const k=e.bk||'stone';fxLoad('u_'+k);G.bu={e,k,ph:'stop',t:0,col:BU_C[k],hz:[],safe:[],ev:[],des:0,pit:0};
+ const k=e.bk||'stone';fxLoad('u_'+k);G.bu={e,k,ph:fast?'act':'stop',t:0,col:BU_C[k],hz:[],safe:[],ev:[],des:0,pit:0,fast};
+ if(fast){if(e.ph<2){e.ph=2;e.enr=true;e.spd*=1.25;bossShatter(e,2);}
+  G.flash=Math.max(G.flash,.3);G.shake=Math.max(G.shake,12);sfx('bRoar');sfx('bSlam');
+  for(let i=0;i<3;i++)FX.push({k:'ring',x:e.x,y:e.y,R:1.8+i*1.2,t:-i*.05,dur:.38,c:i?G.bu.col:'255,255,255'});dustRing(e.x,e.y,16,2.2);
+  buGo(G.bu);fxSpr('b_'+k,7,e.x,e.y,4,e.face,2.2,1.25,{gnd:1,add:k==='king'||k==='belian'||k==='vulca',rot:0});return;}
  G.flash=Math.max(G.flash,.45);sfx('uFreeze');P.vx=P.vy=0;if(P.st!=='dead'&&P.st!=='ult'){P.st='idle';P.t=0;P.z=0;}}
 // 연출(세상 멈춤): stop .35초 → pan .6초(시야 보스로) → gather .8초(기 모음·포효) → cut(컷씬 UCUT초) → act
 function buPre(dt){const b=G.bu,e=b.e;b.t+=dt;P.vx=P.vy=0;
@@ -2535,7 +2545,7 @@ function buAct(dt){const b=G.bu,e=b.e;b.t+=dt;const t=b.t;
  if(Math.random()<dt*14){const x=rnd(R.x0,R.x1),y=rnd(R.y0,R.y1);if(b.k==='belian')addP({kind:'tw',x,y,z:rnd(0,20),vx:0,vy:0,vz:rnd(20,60),g:0,dur:rnd(.8,1.3),s:rnd(1.4,2.6),c:Math.random()<.6?BLC2:'40,10,50'});else if(b.k==='king')addP({kind:'tw',x,y,z:rnd(60,140),vx:0,vy:0,vz:-rnd(10,30),g:0,dur:rnd(.8,1.3),s:rnd(1.4,2.4),c:Math.random()<.6?'200,190,255':'143,227,255'});else if(b.k==='thorn')addP({kind:'tw',x,y,z:rnd(60,140),vx:rnd(-.6,.6),vy:rnd(-.2,.2),vz:-rnd(20,50),g:0,dur:rnd(.8,1.3),s:rnd(1.6,2.6),c:Math.random()<.7?'224,71,95':'255,192,198'});else addP({kind:'chunk',x,y,z:rnd(150,240),vx:0,vy:0,vz:0,dur:1,s:rnd(1,2),c:'#7a6f5e',bounce:1});}
  if(e.st==='ult'&&Math.random()<dt*6)addP({kind:'tw',x:e.x+rnd(-.6,.6),y:e.y+rnd(-.4,.4),z:rnd(30,110),vx:0,vy:0,vz:rnd(30,70),g:0,dur:.6,s:2.4,c:b.col});
  if(t>=b.end)buEnd();}
-function buEnd(){const b=G.bu;if(!b)return;G.bu=null;const el=$('ultIn');if(el&&!U.on)el.hidden=true;const e=b.e;if(e&&!e.dead&&String(e.st).startsWith('ult')){e.st='chase';e.t=0;}if(e&&!e.dead){e.cd=Math.max(e.cd,.6);e.enr=true;}}
+function buEnd(){const b=G.bu;if(!b)return;G.bu=null;const el=$('ultIn');if(el&&!U.on)el.hidden=true;const e=b.e;if(e&&!e.dead&&String(e.st).startsWith('ult')){e.st='chase';e.t=0;}if(e&&!e.dead){e.cd=Math.max(e.cd,.6);e.enr=true;if(e.hp<=e.max*.15)e.enrUltCd=8;}}
 // ---- 그리기 ----
 // 바닥(예고·안전지대·무너진 바닥): drawTG 다음에 부름
 // 12/10: 보스 필살기 도트 이펙트 시트(안티그래비티 생성, rl_fx/u_<보스>.png): 줄0 레이저 띠(가로로 이어 붙임)·줄1 분출(즉사 폭발)·줄2 안전지대 문양·줄3 충격파
@@ -7450,7 +7460,7 @@ function openChoose(bonus){
 function gameOver(){G.state='dead';achBump('death',1);const c=stageEnd();$('deadStat').textContent=`STAGE ${stageOf(G.room).id}-${rIn(G.room)} · 처치 ${G.kills} · 번 금화 ${G.goldE||0} · 반출 +${c} G`;$('dead').hidden=false;playBgm('over');}
 // 12/06: 컷씬 영상 전부 미리 받기(처음 필살기에서 늦게 뜨던 것) — 받은 건 blob 주소로 바로 재생. 받는 동안 타이틀에 로딩바, 다 받으면(또는 25초 지나면) 시작 버튼 켜짐
 const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
-(function vPreload(){const L=[...Object.keys(BHUM).map(k=>'rl_vid/bcut_'+k+'.mp4'),...Object.keys(BHUM).map(k=>'rl_vid/bcut2_'+k+'.mp4'),...Object.keys(C2F).filter(w=>C2F[w]==='v').map(w=>'rl_vid/cut2_'+w+'.mp4')];
+(function vPreload(){const L=[...Object.keys(BHUM).map(k=>'rl_vid/bcut_'+k+'.mp4'),...Object.keys(C2F).filter(w=>C2F[w]==='v').map(w=>'rl_vid/cut2_'+w+'.mp4')];
  const sb=$('startBtn'),tb=$('tTestBtn'),W=$('ldW'),bar=$('ldBar'),tx=$('ldTx');if(!window.fetch||!window.URL||location.protocol==='file:'){VLD.done=true;return;}
  const pr=L.map(()=>0);let fin=0;sb.disabled=true;if(tb)tb.disabled=true;W.hidden=false;
  const ui=()=>{const f=pr.reduce((a,b)=>a+b,0)/L.length;bar.style.width=Math.round(f*100)+'%';tx.textContent='불러오는 중 '+Math.round(f*100)+'%';};
@@ -10021,7 +10031,7 @@ Object.assign(window.__qk,{tk:k=>talk(LN[k]||LN36[k]),pose:()=>{const o=knightPo
 // 에온: 체력 50·25%에서 필살기, 5%가 되면 무적 → 마지막 시험(안전지대 하나뿐인 즉사기) → 살아남으면 인정하고 동료로 함께 다님(STORY.eon)
 STG.push({id:6,en:'STARLIT HAVEN',ko:'별시계 마을',boss:'EON THE TIMEKEEPER',ko2:'시간의 감시자 에온',bgm:'haven',bossBgm:'boss_eon'});BKS.push('eon');BOSSHP.push(4.6);
 Object.assign(BGM_ALT,{haven:'st2',havenb:'st2b',boss_eon:'boss_king'});BGM_ORDER.push('haven','havenb','boss_eon');
-const ECOL='255,214,130',ECOL2='140,200,255',EONTH=[.5,.25,.05];
+const ECOL='255,214,130',ECOL2='140,200,255',EONTH=[.5,.25,.15];
 function buTh(e){return e&&e.bk==='eon'?EONTH:BUTH;}
 // --- 마을 테마: 바닥(크림색 판석 + 틈 사이 풀 + 금빛 별 상감 + 문까지 푸른 별빛 길) ---
 Object.assign(ROSTER,{haven:{sw:['wolf','bat','hound'],ml:['knight','larmor'],rg:['archer','mage','wraith']}});
@@ -10222,16 +10232,9 @@ LN.bR.eon=[['eon','다시 시험받으러 왔나. 좋다, 바늘을 돌려 주�
 LN.st[6]=['종소리가 맑다.','저주 냄새가 없어.','사람들이 웃던 흔적이 남아 있네.','시계탑 그림자가 길게 늘어진다.','별빛이 바닥에 고여 있어.'];
 Object.assign(window.__qk||{},{eonJoin:()=>{STORY.eon=1;storySave();},eonLeave:()=>{STORY.eon=0;storySave();ALLY.e=null;},ally:()=>ALLY.e,eonHp:(r)=>{const e=G.boss;if(e&&e.bk==='eon')e.hp=e.max*r;}});
 
-// 12/17(18): 보스 컷씬 두 개 — 1·2번째 필살기 = bcut_키.mp4, 마지막 필살기 = bcut2_키.mp4(분노·냉정으로 바뀐 모습, 없으면 1번 컷씬).
-// 마지막 필살기에 맞으면 즉사 대신 최대 체력의 80% 피해(BUFIN).
-const BUFIN=.8;const buFin=e=>!!e&&(e.uN||0)>=buTh(e).length;
-{const _bvPrep=bvPrep;bvPrep=function(k){_bvPrep(k);if(!BHUM[k]||BVOK2[k]!==undefined)return;BVOK2[k]=0;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
- v.addEventListener('loadeddata',()=>{BVOK2[k]=1;},{once:true});v.src=vsrc('rl_vid/bcut2_'+k+'.mp4');try{v.load();}catch(_){}};}
-{const _bvCut=bvCut;bvCut=function(b){if(b&&buFin(b.e)&&BVOK2[b.k]&&BHUM[b.k]){const H=BHUM[b.k],v2=H.v2||H.v;
-  C2O={st:H.st,v:v2,col:b.col,src:['v',vsrc('rl_vid/bcut2_'+b.k+'.mp4')]};C2.kit='';c2Show();
-  const el=$('ultIn');el.className='ul';el.style.setProperty('--uc',b.col);$('ultNm').textContent=BU_N[b.k];$('ultImg').removeAttribute('src');el.hidden=false;void el.offsetWidth;el.classList.add('on','unmOnly');unmPos();
-  setTimeout(()=>{if(G.bu===b)el.hidden=true;el.classList.remove('unmOnly');el.style.top='';},C2T+150);return true;}
- return _bvCut(b);};}
+// 12/20: 보스 2차 컷씬(bcut2_) 제거 — 50%·30%는 1차 컷씬(bcut_키.mp4), 15% 이하 광폭화부터는 컷씬 없이 일반 스킬처럼 즉시 발동.
+// 마지막/광폭 필살기에 맞으면 즉사 대신 최대 체력의 80% 피해(BUFIN).
+const BUFIN=.8;const buFin=e=>!!e&&((e.uN||0)>=buTh(e).length||e.hp<=e.max*.15);
 {const _buKill=buKill;buKill=function(b){if(!b||!buFin(b.e)||TUT.on)return _buKill(b);
  if(P.st==='dead'||U.on||inSafe(b)||GOD())return;if(b.fhT&&T-b.fhT<.6)return;b.fhT=T; // 한 번의 판정에서 여러 번 깎이지 않게
  const d=Math.round(S.maxhp*BUFIN);P.hp-=d;P.flash=.3;G.red=1;G.shake=Math.max(G.shake,18);sfx('hurt');hudHurt();addTxt(P.x,P.y,52,'-'+d,'#ff6b6b',1.4);
