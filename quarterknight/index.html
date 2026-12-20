@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="bb838eb";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="쿼터나이트"><meta name="theme-color" content="#1a1420"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}#qkv{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;font:11px monospace;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:4px;color:#fff;opacity:.55;pointer-events:none;transition:opacity 1s}</style><script>window.QKV="fb5ca2e";fetch("ver.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(v&&v.length<16&&v!==QKV&&sessionStorage.qkr!==v){sessionStorage.qkr=v;location.replace(location.pathname+"?v="+v);}}).catch(()=>{});addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="qkv";d.textContent="v "+QKV;document.body.appendChild(d);const h=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1100);};if(document.readyState==="complete")setTimeout(h,800);else addEventListener("load",()=>setTimeout(h,800),{once:true});setTimeout(h,4000);});</script></head><body>
 <meta charset="utf-8">
 <title>Quarter Knight Dot</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -61,6 +61,15 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .card .d{font-size:12px;color:var(--lav);line-height:1.6}
 .card .k{position:absolute;right:10px;top:8px;font:700 11px var(--px);letter-spacing:.06em;color:var(--ink);background:var(--gold);padding:2px 6px;box-shadow:inset 0 -2px 0 var(--goldD)}
 @media (max-width:520px){.card{width:100%;min-height:0}}
+.chw{display:flex;gap:14px;width:100%;align-items:stretch;justify-content:center}
+.chs{flex:0 0 190px;box-sizing:border-box;padding:10px 12px;background:rgba(10,6,18,.78);box-shadow:inset 0 0 0 2px var(--stoneD);font:12px var(--px);color:var(--cream);display:flex;flex-direction:column;gap:3px}
+.chs .chn{font:700 13px var(--px);color:var(--goldL);margin-bottom:4px}
+.chs div{display:flex;justify-content:space-between;gap:6px;line-height:1.5}.chs i{font-style:normal;color:var(--lav);text-align:right}
+.chs .up{color:var(--goldL)}.chs .up i{color:var(--cream)}.chs u{text-decoration:none;color:var(--gold)}.chs em{font-style:normal;color:#9dffb0;font-weight:700}
+.chw .cards{flex:1 1 0;min-width:0;width:auto}
+.card .cf{display:none;font-size:11px;color:var(--gold)}.card.on .cf{display:block}
+.card.on{transform:translateY(calc(var(--u)*-1));box-shadow:var(--pxo),inset 0 0 0 calc(var(--u)*2) var(--gold),inset 0 calc(var(--u)*7) 0 0 rgba(176,58,82,.75),inset 0 0 0 calc(var(--u)*2) var(--ink)}
+@media (max-width:520px){.chw{flex-direction:column}.chs{flex:none}}
 /* 위 오른쪽 작은 버튼 */
 #mute,#gear{position:fixed;top:calc(max(14px, var(--sat,0px) + 8px) + var(--vt,0px));width:39px;height:39px;border:0;border-radius:0;background:var(--stone);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:6;font:700 16px var(--px);
   box-shadow:var(--pxo),inset 0 var(--u) 0 0 var(--stoneL),inset 0 calc(var(--u)*-1) 0 0 var(--stoneD),0 calc(var(--u)*2) 0 0 var(--ink)}
@@ -68,6 +77,11 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 #mute{display:none!important}
 #gear{right:calc(10px + var(--sar,0px))}
 /* 왼쪽 위 초상화: 픽셀 액자 */
+#bfBar[hidden],#bfPanel[hidden]{display:none}
+#bfBar{position:fixed;z-index:4;display:flex;gap:4px;flex-wrap:wrap;max-width:200px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bfi{position:relative;width:26px;height:26px}.bfi canvas{position:static;width:26px;height:26px;image-rendering:pixelated;display:block}.bfi .bfd{position:absolute;inset:1px;border-radius:50%;pointer-events:none}
+#bfPanel{position:fixed;z-index:5;width:max-content;min-width:150px;max-width:230px;padding:6px 8px;background:#2a1e33;border:2px solid #8e84a8;box-shadow:0 3px 0 rgba(8,4,12,.55);color:#f1e9d8;font-size:11px;line-height:1.35;cursor:pointer}
+#bfPanel .bfr{display:grid;grid-template-columns:22px 1fr auto;gap:1px 6px;align-items:center;padding:3px 0}#bfPanel .bfr+.bfr{border-top:1px solid #4a4462}#bfPanel canvas{position:static;grid-row:1/3;width:22px;height:22px;image-rendering:pixelated}#bfPanel b{font-weight:700}#bfPanel i{grid-column:2;font-style:normal;color:#b8afd0;font-size:10px}#bfPanel u{grid-row:1;grid-column:3;text-decoration:none;color:#ffd77a;text-align:right}
 #hudP{position:fixed;top:calc(max(14px, var(--sat,0px) + 8px) + var(--vt,0px));left:calc(max(12px, var(--sal,0px) + 8px) + var(--vl,0px));z-index:4;width:60px;height:60px;padding:0;pointer-events:none;box-sizing:border-box;background:var(--pnl2);
   box-shadow:var(--pxo),inset 0 0 0 2px var(--gold),inset 0 0 0 4px var(--ink),0 calc(var(--u)*2) 0 0 rgba(8,4,12,.5)}
 .pf{position:absolute;inset:4px;overflow:hidden;background:linear-gradient(180deg,#5a4670,#2e2238)}
@@ -200,6 +214,7 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 .sgrp{display:flex;flex-direction:column;gap:5px;padding:6px 6px 8px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px #4a4462}
 .sgrp h3{margin:0;font:700 11px var(--px);letter-spacing:.14em;color:var(--goldL);text-align:left;padding-left:2px;text-shadow:0 1px 0 var(--ink)}
 .sg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vols{display:flex;flex-direction:column;gap:8px;margin-top:10px;width:100%}.vols label{display:flex;align-items:center;gap:10px;font:12px var(--px);color:var(--lav)}.vols label b{min-width:44px;color:var(--goldL);font:700 12px var(--px)}.vols input{flex:1;min-width:0;height:28px;accent-color:#e8bb55}
 .sg2 .btn,.sgo .btn{font-size:13px;padding:8px 6px 9px;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}.sgo .btn:only-child,.sgo .btn:first-child[hidden]+.btn{grid-column:1/-1}
 #editBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + var(--sat,0px));z-index:6;display:flex;gap:10px;align-items:center;color:var(--cream);font:700 12px var(--px);max-width:calc(calc(var(--vw,1vw)*100) - 32px);flex-wrap:wrap;justify-content:center;box-sizing:border-box;padding:10px 12px}
@@ -273,7 +288,7 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 .shsign::before,.shsign::after{content:'';position:absolute;top:-14px;width:3px;height:14px;background:#c4b8a8;box-shadow:1px 0 0 #7a6f5e}.shsign::before{left:14px}.shsign::after{right:14px}
 .shmid{display:grid;grid-template-columns:minmax(96px,30%) 1fr;gap:10px;align-items:stretch}
 .shmer{position:relative;min-height:140px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 70%,rgba(255,200,120,.28),rgba(255,200,120,0) 70%)}
-.shmer img{width:100%;max-width:150px;height:auto;filter:drop-shadow(0 4px 0 rgba(8,4,12,.5));animation:fl 3.2s steps(8) infinite}
+.shmer img{width:100%;max-width:190px;height:auto;filter:drop-shadow(0 4px 0 rgba(8,4,12,.5));animation:fl 3.2s steps(8) infinite}
 .shmer img.px{image-rendering:pixelated}
 .shshelf{position:relative;padding:28px 8px 12px;background:repeating-linear-gradient(180deg,#5a3a22 0 2px,#7a4e2c 2px 60px,#4a2e1a 60px 66px,#3a2414 66px 70px),#6a4428;
  box-shadow:var(--pxo),inset 0 0 0 var(--u) #a8744a,inset 0 0 0 calc(var(--u)*2) #2a1a10,0 calc(var(--u)*3) 0 0 rgba(8,4,12,.55)}
@@ -298,7 +313,7 @@ canvas.ic{width:30px;height:30px;image-rendering:pixelated;flex:none}canvas.ic.b
 .shbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (orientation:landscape) and (max-height:600px){
  .shpan{width:min(100%,800px);display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,34%);grid-template-areas:"s s" "m t" "b b";gap:8px 12px;align-items:stretch}
- .shsign{grid-area:s;justify-self:center;padding:3px 24px 5px;font-size:15px}.shmid{grid-area:m;grid-template-columns:96px 1fr}.shmer{min-height:0}.shmer img{max-width:96px}
+ .shsign{grid-area:s;justify-self:center;padding:3px 24px 5px;font-size:15px}.shmid{grid-area:m;grid-template-columns:128px 1fr}.shmer{min-height:0}.shmer img{max-width:124px}
  .shtk{grid-area:t;min-height:0}.shbtns{grid-area:b;width:min(100%,520px);justify-self:center}.shbtns .btn{min-height:38px;padding-top:5px;padding-bottom:5px}
  .shshelf{padding:24px 6px 12px}.shgrid{grid-template-columns:repeat(3,1fr);gap:14px 5px}.slot{min-height:62px;padding:4px 2px 14px}.slot canvas{width:28px;height:28px}
 }
@@ -386,6 +401,7 @@ body.ovcsel #gear,body.ovcsel #mute{visibility:hidden}
 #cut2 .c2t{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(var(--uc),.42),#120c1e 70%);will-change:clip-path,transform,opacity}
 #cut2 .c2m{position:absolute;inset:0}
 #cut2 .c2m img,#cut2 .c2m video{position:absolute;max-width:none;max-height:none;image-rendering:auto}
+#cut2 .c2m video.c2b{z-index:-1;filter:blur(12px) brightness(.72) saturate(1.15)}
 @keyframes c2sl{to{transform:translate(var(--sx,40px),var(--sy,0))}}
 /* 22차 2: 궁수 사냥꾼의 눈 — 일러스트를 원래 해상도로(캔버스 도트 처리 안 거침) */
 #eyeCut{position:fixed;left:0;right:0;overflow:hidden;pointer-events:none;z-index:5;background:#0b0a12;box-shadow:0 -2px 0 rgba(166,255,184,.9),0 2px 0 rgba(166,255,184,.9),0 0 18px rgba(166,255,184,.45)}
@@ -463,6 +479,7 @@ html.rot90 body{position:fixed;left:0;top:0;width:var(--rh,100vh);height:var(--r
 <div id="ultIn" hidden><div class="uw"><div class="ucut"><img id="ultImg" alt=""></div></div><div class="unm" id="ultNm"></div></div>
 <div id="safeP" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)"></div>
 <div id="hudP" hidden><div class="pf" id="pf"><img id="pimg" alt=""></div></div>
+<div id="bfBar" hidden></div><div id="bfPanel" hidden></div>
 <div id="splash" aria-label="STUDIO HANKAN"><canvas id="splC"></canvas></div>
 <div id="editBar" class="box" hidden><span>버튼을 끌어서 옮기세요</span><button type="button" class="btn sub k" id="editReset">기본 위치</button><button type="button" class="btn k" id="editDone">완료</button></div>
 
@@ -571,15 +588,15 @@ html.rot90 body{position:fixed;left:0;top:0;width:var(--rh,100vh);height:var(--r
  <div class="panel">
   <h2 class="kh">강화 선택</h2>
   <div class="stat" id="chooseSub"></div>
-  <div class="cards" id="cards"></div>
+  <div class="chw"><div class="chs" id="chStat"></div><div class="cards" id="cards"></div></div>
  </div>
 </div>
 <div class="ov" id="settings" hidden>
  <div class="panel">
   <h2 class="kh">설정</h2>
   <div class="menu box">
-   <section class="sgrp"><h3>소리</h3><div class="sg2"><button class="btn k sub" type="button" id="bgmBtn" aria-pressed="true">배경음: 켬</button><button class="btn k sub" type="button" id="sfxBtn" aria-pressed="true">효과음: 켬</button></div></section>
-   <section class="sgrp"><h3>조준</h3><div class="sg2"><button class="btn k sub" type="button" id="aimABtn">공격: 자동</button><button class="btn k sub" type="button" id="aimSBtn">스킬: 자동</button></div></section>
+   <section class="sgrp"><h3>소리</h3><div class="sg2"><button class="btn k sub" type="button" id="bgmBtn" aria-pressed="true">배경음: 켬</button><button class="btn k sub" type="button" id="sfxBtn" aria-pressed="true">효과음: 켬</button></div><div class="vols"><label>배경음 크기 <b id="bgmVv">100%</b><input type="range" id="bgmVol" min="0" max="150" step="5" value="100"></label><label>효과음 크기 <b id="sfxVv">100%</b><input type="range" id="sfxVol" min="0" max="150" step="5" value="100"></label></div></section>
+   <section class="sgrp"><h3>조준</h3><div class="sg2"><button class="btn k sub" type="button" id="aimABtn">공격: 자동</button><button class="btn k sub" type="button" id="aimSBtn">스킬: 자동</button></div><div class="vols"><label>자동 조준 범위 <b id="aimRv">60%</b><input type="range" id="aimR" min="20" max="120" step="5" value="60"></label></div></section>
    <section class="sgrp"><h3>버튼</h3><div class="sg2"><button class="btn k" type="button" id="btnEditBtn">위치 바꾸기</button><button class="btn k sub" type="button" id="btnResetBtn">기본 위치로</button></div></section>
    <section class="sgrp"><h3>테스트</h3><div class="sg2"><button class="btn k sub" type="button" id="testBtn" aria-pressed="false">테스트: 끔</button><button class="btn k sub" type="button" id="godBtn" aria-pressed="false" hidden>무적: 끔</button><button class="btn k sub" type="button" id="atkBtn" hidden>공격력 ×1</button><button class="btn k sub" type="button" id="storyBtn" hidden>튜토리얼 다시</button><button class="btn k sub" type="button" id="wipeBtn" hidden>진행도 초기화</button></div></section>
    <div class="sgo"><button class="btn k sub" type="button" id="toTitle" hidden>타이틀로</button><button class="btn k" type="button" id="closeSet">계속하기</button></div>
@@ -596,6 +613,6 @@ html.rot90 body{position:fixed;left:0;top:0;width:var(--rh,100vh);height:var(--r
  </div>
 </div>
 
-<script src="qk.js?v=bb838eb"></script>
+<script src="qk.js?v=fb5ca2e"></script>
 
 </body></html>
