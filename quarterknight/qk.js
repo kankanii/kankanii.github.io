@@ -5295,7 +5295,7 @@ const OUTF={
 // 그림 1칸 = 화면 칸의 절반(2배 촘촘한 도트), 저해상도 화면엔 줄인 몸으로 깊이·가림을 따르고 폰 해상도로 원본 칸을 덧그림(sd 덧그리기 재사용).
 // 12/17: 시트 파일에 버전을 붙여 폰 캐시가 옛 json·새 png를 섞지 않게(섞이면 칸이 어긋나 엉뚱한 부분·위치 흔들림)
 const GSV=window.QKV?'?v='+window.QKV:'?v='+Date.now();
-const GSF=['ancient_m','sword_m','sword_f','gun_f','bbelian_m'];const GSM={};
+const GSF=['ancient_m','bbelian_m','bstone_m','gun_f','m_bat','m_caster','m_grunt','m_slime','sword_f','sword_m'];const GSM={};
 for(const k of GSF)Promise.all([fetch('rl_gs/'+k+'.json'+GSV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='rl_gs/'+k+'.png'+GSV;})]).then(([j,im])=>{
  const F={};for(const nm in j.f){const[x,y,w,h,ax,ay]=j.f[nm],c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);F[nm]={img:c,c,w,h,ax,ay,low:{},tint:{},ds:j.ds?(j.ds[nm]||j.ds[(nm.match(/^(SE|NE|S|E|N)/)||['S'])[0]]||1):1,mz:j.mz&&j.mz[nm]||null};} // 12/17: 방향별 몸 크기 맞춤 배율(tools/rl_gsnorm.py)
  const L={};for(const nm in F){const m=nm.match(/^([A-Za-z]+)(\d+)$/);if(m)(L[m[1]]=L[m[1]]||[]).push(F[nm]);}GSM[k]={H:j.H,F,L,d8:j.d8};}).catch(()=>{});
