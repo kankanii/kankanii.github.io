@@ -3441,7 +3441,7 @@ function ultNmShow(){const el=$('ultIn'),d=U.d;if(!el||!d||!d.n)return;el.classN
 // 그림: C2F[무기]에 'v'면 rl_vid/cut2_{무기}.mp4, 'i'면 rl_img/cut2_{무기}.webp(받으면 여기에 적기), 없으면 캐릭터 일러스트를 얼굴 중심으로 확대해서 씀. 궁수(bow)도 시전 컷씬 = 눈 영상(29차, 발동 중 눈 띠는 미리보기에서만)
 // 28차: 사용자 영상 13개(CX-01~14, 궁수 제외) → rl_vid/cut2_무기.mp4(2배속·무음·640×360). C2V = 영상 안 눈·얼굴 중심(비율)
 const C2F={sword:'v',rapier:'v',spear:'v',glaive:'v',xbow:'v',gun:'v',pistol:'v',whip:'v',silk:'v',gsword:'v',hammer:'v',knuck:'v',claw:'v',bow:'v',soul:'v',ancient:'v'};let C2T=1250;const C2T_P=1250,C2T_B=1900; // 12/05: 보스 컷씬은 클래스보다 길게(1.25→1.9초). ancient(아우렐): 영상 받기 전엔 일러스트 확대('f'), 받으면 'v'
-const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.62],hammer:[.5,.45],knuck:[.48,.55],claw:[.45,.45],bow:[.45,.45],soul:[.5,.46],ancient:[.54,.5]}; // 31차: 영상 프레임에서 다시 잰 눈 자리
+const C2V={sword:[.5,.5],rapier:[.3,.4],spear:[.42,.45],glaive:[.74,.52],xbow:[.55,.47],gun:[.56,.45],pistol:[.38,.48],whip:[.42,.45],silk:[.55,.53],gsword:[.5,.38],hammer:[.5,.45],knuck:[.5,.38],claw:[.45,.45],bow:[.45,.45],soul:[.55,.36],ancient:[.54,.5]}; // 12/20: 대검사·영혼술사·격투가 신규 애니 컷씬 얼굴 중심 반영
 const c2P=a=>'polygon('+a.map(q=>q[0]+'% '+q[1]+'%').join(',')+')';
 function c2Wipe(full,st,en,o){return[{offset:0,clipPath:c2P(st)},{offset:o||.15,clipPath:c2P(full)},{offset:.8,clipPath:c2P(full)},{offset:1,clipPath:c2P(en||st)}];}
 const C2L={
@@ -4429,13 +4429,17 @@ const ULT={
      st.sh=[];for(let i=0;i<4;i++)for(let j=0;j<R;j++){const a=GX[i][j],b=GX[i+1][j],c=GX[i+1][j+1],d=GX[i][j+1],sd=i<2?-1:1;
       for(const tri of(Math.random()<.5?[[a,b,c],[a,c,d]]:[[a,b,d],[b,c,d]])){const ccx=(tri[0][0]+tri[1][0]+tri[2][0])/3,ccy=(tri[0][1]+tri[1][1]+tri[2][1])/3;
        st.sh.push({p:tri,cx:ccx,cy:ccy,ox:sd*5,oy:sd*14,vx:sd*rnd(40,150)+(ccx-cx)*.7,vy:rnd(-170,-30)+(ccy-(vy+vh/2))*.6,w:rnd(-6,6)});}}
-     st.t0=U.t;u.pose=UPOSE.thrust;const L=[...new Set([...(st.hit||[]),...uScrEn()])].filter(e=>!e.dead);st.L=L;for(const e of L){uHit(e,16,'skill',(e.x-P.x)||.01,e.y-P.y,8,180);uStar(e.x,e.y,22,34,col,.35);uCol(e.x,e.y,col,8,.4);sparks(e.x,e.y,20,8,col);}
+     st.t0=U.t;u.pose=UPOSE.thrust;const L=[...new Set([...(st.hit||[]),...uScrEn()])].filter(e=>!e.dead);st.L=L;for(const e of L){uHit(e,16,'skill',(e.x-P.x)||.01,e.y-P.y,8,180);uStar(e.x,e.y,22,34,col,.35);FX.push({k:'ring',x:e.x,y:e.y,R:1.05,t:0,dur:.3,c:col});sparks(e.x,e.y,20,10,col);}
      if(L.length)feel('skill',true);G.flash=Math.max(G.flash,.55);G.shake=Math.max(G.shake,22);U.lines=.5;U.lx=[P.x,P.y];sfx('uGlass');sfx('slam');});
    U.post=()=>{const t=U.t;if(!st.c){st.v=uView();st.c=uSnap(st.v);sfx('uFreeze');}const[vx,vy,vw,vh]=st.v,c=st.c,cx=Math.round(vw/2),g=lctx;g.save();g.setTransform(1,0,0,1,0,0);
     if(!st.sh){const sp=t<.66?0:eOut(clamp((t-.66)/.5,0,1)),dx=Math.round(sp*5),dy=Math.round(sp*14);
      g.fillStyle='#0b0a12';g.fillRect(vx,vy,vw,vh);g.drawImage(c,0,0,cx,vh,vx-dx,vy-dy,cx,vh);g.drawImage(c,cx,0,vw-cx,vh,vx+cx+dx,vy+dy,vw-cx,vh);
      g.globalCompositeOperation='lighter';
-     if(st.hit&&t>.66){for(const e of st.hit){if(e.dead)continue;const[ex,ey]=w2l(e.x,e.y,(e.z||0)+14),k=clamp((t-.66)/.2,0,1),L_=10;g.fillStyle=`rgba(${col},.95)`;for(let i=-L_;i<=-L_+2*L_*k;i++)g.fillRect(Math.round(ex+i),Math.round(ey-i*.9),2,1);g.fillStyle='#ffffff';for(let i=-L_+3;i<=-L_+2*L_*k-3;i++)g.fillRect(Math.round(ex+i),Math.round(ey-i*.9),1,1);}}
+     if(st.hit&&t>.66){for(const e of st.hit){if(e.dead)continue;const[ex0,ey0]=w2l(e.x,e.y,(e.z||0)+14),sd=ex0<vx+cx?-1:1,ex=Math.round(ex0+sd*dx),ey=Math.round(ey0+sd*dy),k=clamp((t-.66)/.28,0,1),al=clamp(1-(t-1.12)/.14,0,1),r=Math.round(lerp(3,11,eOut(k)));
+      // 12/20 펜서 궁극기 판정 연출: 몬스터 위 단선 제거 → 별빛 결정 다이아 고리 + 십자 별 섬광 + 유리 파편 점
+      g.fillStyle=`rgba(${col},${.85*al})`;for(let i=0;i<=r;i++){const j=r-i;g.fillRect(ex+i,ey-j,1,1);g.fillRect(ex-i,ey-j,1,1);g.fillRect(ex+i,ey+j,1,1);g.fillRect(ex-i,ey+j,1,1);}
+      const spL=Math.round(lerp(2,9,eOut(k)));g.fillStyle=`rgba(235,244,255,${.9*al})`;g.fillRect(ex-spL,ey,spL*2+1,1);g.fillRect(ex,ey-spL,1,spL*2+1);g.fillStyle='#ffffff';g.fillRect(ex-1,ey-1,3,3);
+      for(let p=0;p<4;p++){const pa=p*PI_*.5+PI_*.25,pr=lerp(3,14,eOut(k));g.fillStyle=p%2?`rgba(255,255,255,${al})`:`rgba(${col},${.9*al})`;g.fillRect(Math.round(ex+Math.cos(pa)*pr),Math.round(ey+Math.sin(pa)*pr),2,2);}}}
      if(sp>0){const w=dx*2+14,gr=g.createLinearGradient(vx+cx-w/2,0,vx+cx+w/2,0);gr.addColorStop(0,`rgba(${col},0)`);gr.addColorStop(.5,'rgba(255,255,255,.95)');gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(vx+cx-w/2,vy,w,vh);}
      if(t>.2){const k=clamp((t-.2)/.3,0,1),yh=vy+vh*eIO(k);g.fillStyle=`rgba(${col},.6)`;g.fillRect(vx+cx-2,vy,4,yh-vy);g.fillStyle='#ffffff';g.fillRect(vx+cx-1,vy,2,yh-vy);
       if(k<1){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(vx+cx,yh-9,3,6,0,0,TAU);g.fill();g.fillRect(vx+cx-1,yh-6,2,16);g.restore();uStarL(vx+cx,yh+8,20,col);g.save();g.setTransform(1,0,0,1,0,0);}}}
