@@ -3850,6 +3850,47 @@ function uBodyAura(a){a.s+=(a.ts-a.s)*.12;const fade=clamp((3.3-U.t)/.45,0,1),s=
  for(let i=0;i<4;i++){const ph=T*9+i*1.6,w=6+i*2+4*s,h=(26+i*7)*(.7+.5*s)*(1+.15*Math.sin(ph));ctx.fillStyle=`rgba(${col},${.16*s})`;ctx.beginPath();ctx.moveTo(sx-w,sy+16);ctx.quadraticCurveTo(sx-w*.4+Math.sin(ph)*3,sy-h*.4,sx+Math.sin(ph*1.3)*3,sy-h);ctx.quadraticCurveTo(sx+w*.4+Math.sin(ph)*3,sy-h*.4,sx+w,sy+16);ctx.closePath();ctx.fill();}
  if(s>.5&&Math.random()<s*.8){ctx.strokeStyle=`rgba(255,240,210,${s})`;ctx.lineWidth=1;ctx.beginPath();let x=sx+rnd(-14,14),y=sy+rnd(-24,10);ctx.moveTo(x,y);for(let k=0;k<4;k++){x+=rnd(-7,7);y+=rnd(-7,7);ctx.lineTo(x,y);}ctx.stroke();}
  ctx.fillStyle=`rgba(255,255,255,${.85*s*fl})`;ctx.beginPath();ctx.arc(sx,sy-2,2+3*s,0,TAU);ctx.fill();ctx.restore();}
+// 12/20 대검사 궁극기 '패왕 붕천' 등 뒤 거대 검은 패왕 기사 형체(도트·바이어 4×4 디더 희미한 반투명): 뿔 투구·붉은 안광·가시 견갑·용암 균열·거대 대검 내려찍기
+function uOverlord(f,a){if(P.hide)return;const t=f.t,rise=eOut(clamp(t/.8,0,1)),out=t>2.78?1-clamp((t-2.78)/.68,0,1):1;if(out<=.01)return;
+ const stS=t>=2.28&&t<=2.76?1:(a?a.s:1),vis=clamp((.34+.42*stS)*rise*out,0,.76),mir=Math.cos(P.face)<0?-1:1,u=Math.max(.85,WS/.625);
+ const lift=t<2.3?0:t<2.55?eOut((t-2.3)/.25)*11*u:t<2.64?lerp(11*u,-4*u,(t-2.55)/.09):-4*u-(t>2.78?(t-2.78)*14*u:0);
+ const sh=t<2.3&&t>.35?Math.sin(T*34)*(a?a.s:0)*1.2:0;
+ const[bx,by]=xwp(P.x,P.y-.14,P.z*.45),cx=Math.round(bx+sh),cy=Math.round(by+(1-rise)*22*u-lift);
+ const g=lctx;g.save();g.setTransform(1,0,0,1,0,0);
+ const dp=(x,y,col,d)=>{const ix=Math.round(x),iy=Math.round(y);if(ix<0||iy<0||ix>=LW||iy>=LH)return;if(BAYER4[(ix&3)+((iy&3)<<2)]/16<d){g.fillStyle=col;g.fillRect(ix,iy,1,1);}};
+ const disc=(ox,oy,rx,ry,col,d)=>{const x0=Math.floor(ox-rx),x1=Math.ceil(ox+rx),y0=Math.floor(oy-ry),y1=Math.ceil(oy+ry);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=(x-ox)/Math.max(.5,rx),dy=(y-oy)/Math.max(.5,ry),r2=dx*dx+dy*dy;if(r2<=1)dp(x,y,col,d*(r2>.74?.74:1));}};
+ const seg=(x0,y0,x1,y1,w,col,d)=>{const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));for(let i=0;i<=n;i++){const q=i/n,px=lerp(x0,x1,q),py=lerp(y0,y1,q);for(let dy=-w;dy<=w;dy++)for(let dx=-w;dx<=w;dx++)if(dx*dx+dy*dy<=w*w+.5)dp(px+dx,py+dy,col,d);}};
+ const pulse=.72+.28*Math.sin(T*18),magD=clamp((.32+.62*(a?a.s:1))*rise*out*pulse,0,.95);
+ // 1. 거대 대검(일러스트 구도: 왼쪽 어깨 위 손잡이 → 머리 위로 비스듬히 가로지르는 거대 흑철 대검 → 2.3s 도약 시 높게 치켜듦 → 2.55~2.64s 전방 내려찍기)
+ const swA=t<2.3?lerp(-.12,-.28,clamp(t/2.3,0,1))+Math.sin(T*9)*.03:t<2.55?lerp(-.28,-.72,eOut((t-2.3)/.25)):lerp(-.72,.82,eIn(clamp((t-2.55)/.085,0,1)));
+ const hx=cx-mir*(t<2.55?24:14)*u,hy=cy-(t<2.55?64:54)*u,ca=Math.cos(swA)*mir,sa=Math.sin(swA),nx=-sa,ny=ca,BL=62*u,BW=4.2*u;
+ if(t>=2.55&&t<2.86){const sk=1-(t-2.55)/.31;for(let s=0;s<=30;s++){const q=s/30,aa=lerp(-.78,.86,q),r0=BL*.45,r1=BL*1.12;for(let r=r0;r<=r1;r+=1.4){const sx=hx+Math.cos(aa)*mir*r,sy=hy+Math.sin(aa)*r,e=(r-r0)/(r1-r0);dp(sx,sy,e>.76?'#ffe8b0':e>.38?'#ff6a2e':'#b8203c',sk*(.42+.58*e)*out);}}}
+ for(let i=-10;i<=Math.ceil(BL);i++){const q=i/BL,w=i<0?1.4*u:q>.86?BW*(1-(q-.86)/.14):BW*(.76+.24*Math.sin(q*PI_)),px=hx+ca*i,py=hy+sa*i;
+  for(let o=-Math.ceil(w);o<=Math.ceil(w);o++){const e=Math.abs(o)/Math.max(.5,w),rim=e>.74,core=e<.22&&q>.05&&q<.88;
+   const col=i<0?'#482032':rim?'#8a283e':core?'#ff6230':'#160a1c';
+   dp(px+nx*o,py+ny*o,col,core?magD:rim?vis*.82:vis*(.75+.25*(1-e)));}}
+ seg(hx-nx*8*u,hy-ny*8*u,hx+nx*8*u,hy+ny*8*u,1.6*u,'#6a2236',vis*.9);
+ // 2. 일렁이는 검은 연기 하체(바닥으로 희미하게 바이어 디더 소멸)
+ for(let i=-3;i<=3;i++){const sx=cx+i*6.5*u+Math.sin(T*6+i*1.3)*2.2*u,h=(26+Math.sin(T*7+i*2)*4)*u;for(let y=0;y<=h;y++){const q=y/h,w=(5.5-Math.abs(i)*.5)*(1-q*.55)*u,fadeY=(1-q*q);for(let x=-Math.ceil(w);x<=Math.ceil(w);x++)dp(sx+x,cy-12*u+y,Math.abs(x)>w*.6?'#321436':'#14091a',vis*fadeY*.78);}}
+ // 3. 거대한 갑옷 상체 · 뾰족한 가시 견갑 · 팔
+ for(let y=0;y<=38*u;y++){const q=y/(38*u),w=lerp(18*u,9*u,q)+Math.sin(y*.35+T*5)*.8;for(let x=-Math.ceil(w);x<=Math.ceil(w);x++){const e=Math.abs(x)/Math.max(1,w),rib=(Math.floor(y/u)%5===0&&e<.72);dp(cx+x,cy-46*u+y,e>.84?'#6e2038':rib?'#2e1432':'#150a1b',vis*(1-q*.42));}}
+ for(const sd of[-1,1]){const sx=cx+sd*21*u,sy=cy-42*u;disc(sx,sy,10.5*u,8.5*u,'#180b20',vis*.95);disc(sx+sd*1.5*u,sy-1.5*u,7*u,5*u,'#4a1936',vis*.75);
+  for(let k=0;k<3;k++){const sa2=-PI_*.55+sd*(.22+k*.36);seg(sx+sd*k*2*u,sy-3*u,sx+Math.cos(sa2)*13*u,sy-3*u+Math.sin(sa2)*12*u,1.2*u,'#6a2038',vis*.88);}}
+ // 대검 잡은 거대 팔(어깨 → 칼자루)
+ seg(cx-mir*20*u,cy-41*u,hx,hy,2.4*u,'#1b0c22',vis*.9);seg(cx-mir*20*u,cy-41*u,hx,hy,1*u,'#5a1d34',vis*.65);
+ // 4. 용암·혈염 균열 맥(갑옷을 가르는 붉은 주황 실선)
+ for(let k=0;k<5;k++){let px=cx+(k-2)*6*u,py=cy-42*u+(k%2)*4*u;for(let s=0;s<5;s++){const nx2=px+Math.sin(k*3.1+s*2.2+Math.floor(T*8)*.15)*4.5*u,ny2=py+5.5*u;seg(px,py,nx2,ny2,.45*u,s<2?'#ffaa50':'#ff3c2e',magD*(1-s*.14));px=nx2;py=ny2;}}
+ // 5. 뿔 달린 검은 패왕 투구 + 붉은 테두리 + 번뜩이는 붉은 안광
+ const hx0=cx,hy0=cy-57*u;disc(hx0,hy0,10.8*u,11.2*u,'#14091a',vis*1.05);disc(hx0,hy0-2*u,8.2*u,7.2*u,'#381534',vis*.78);
+ seg(hx0,hy0-8*u,hx0,hy0-17*u,1.4*u,'#6e2038',vis*.92);
+ for(const sd of[-1,1]){let px=hx0+sd*8*u,py=hy0-4*u;for(let s=1;s<=7;s++){const q=s/7,nx2=hx0+sd*(8+q*12)*u,ny2=hy0-(4+q*q*15)*u;seg(px,py,nx2,ny2,Math.max(.5,(2.1-q*1.4)*u),q>.5?'#7a223a':'#200d26',vis*.95);px=nx2;py=ny2;}}
+ // 붉은 두 눈(사선 매서운 안광 + 도약/내려찍기 시 가로 안광 섬광)
+ const eyeD=clamp((.85+.15*pulse)*rise*out,0,1),gl=t>=2.2&&t<=2.78?1:0;
+ for(const sd of[-1,1]){const ex=hx0+sd*3.8*u,ey=hy0+.5*u;
+  dp(ex-sd*1.6*u,ey-.8*u,'#ff1e46',eyeD);dp(ex-sd*.6*u,ey-.3*u,'#ff4a68',eyeD);dp(ex,ey,'#ff94a8',eyeD);dp(ex+sd*1.2*u,ey+.4*u,'#ff1e46',eyeD);
+  dp(ex,ey-.3*u,'#ffffff',eyeD);
+  if(gl){for(let k=1;k<=8;k++)dp(ex+sd*k*1.6*u,ey,k<4?'#ff809a':'#ff1e46',eyeD*(1-k/9));}}
+ g.restore();}
 // 글레이버 초승달 소환: 밤(주인공 둘레는 달빛) + 칼날 여섯이 곁을 돌다가 적에게 차례로 날아갔다 돌아옴(9초, 그동안 자유롭게 움직임)
 function uSummonMoon(){const NB=6,s={t:0,dur:9,nl:.7,bl:[],li:0};
  for(let i=0;i<NB;i++)s.bl.push({i,m:0,tr:[],hit:new Map(),x:P.x,y:P.y});
@@ -4541,6 +4582,7 @@ const ULT={
    uAt(3.45,()=>{u.pose=UPOSE.raise;sfx('uSilk');});}},
  // 대검사(남): 패왕 붕천 — 온몸에 기운이 세 번 모여(몸을 감싼 빛·빨려 드는 빛줄기·번개, 땅이 갈라짐) → 뛰어올라 한 번에 내리찍음(화면 크게 흔들림·번쩍·폰 진동)
  gsword:{n:'패왕 붕천',col:'255,120,60',d:'온몸으로 기운을 세 번 끌어모아 땅을 가르고, 대검을 한 번에 내리찍어 모든 것을 무너뜨림',go(u){u.end=3.5;u.pose=UPOSE.charge;const au={s:0,ts:0};
+   FX.push({k:'ud',t:0,dur:3.5,draw:f=>uOverlord(f,au)});
    FX.push({k:'u',t:0,dur:3.5,draw:()=>uBodyAura(au)});
    [[0,.4,1.2],[.78,.72,2.2],[1.56,1,3.2]].forEach(([s,as,cr],i)=>uAt(s,()=>{au.ts=as;sfx('bCharge');if(i)sfx('bRoar');
      FX.push({k:'crack',x:P.x,y:P.y,R:cr,t:0,dur:3.4-s,seed:Math.random()*99});dustRing(P.x,P.y,10+i*6,cr*.8);G.flash=Math.max(G.flash,.1+i*.06);uStar(P.x,P.y,22,22+i*12,U.col,.3);U.lines=Math.max(U.lines,.2+i*.1);uRune(P.x,P.y,1.2+i*.7,U.col,.75);
@@ -7189,6 +7231,7 @@ function render(){
   else{const win=m.camp?null:wallDeco(m,x,y,h,back,v);if(win==='w')WINS.push([x,y]);L.push({d:y+1,f:()=>{drawBlock(x,y,h,pal,a,TP.style,win);if(v===5)drawCrack(x,y,h,back);if(a>=1)sdBlockMask(x,y,h);}});}}
  if(m.trees)for(const t of m.trees)L.push({d:t.y+(t.side?1.2:.3),f:()=>SS.draw('tree',t.x,t.y,0,t.yaw)});
  drawMer(L);drawFai(L);blClones(L);abyssList(L);soulList(L);
+ for(const f of FX)if(f.k==='ud'&&f.t>=0)L.push({d:f.d!=null?f.d:P.y-.01,f:()=>f.draw(f)});
  for(const l of LOOT){if(l.k==='gold')shadow(l.x,l.y,.09,l.z,.3);else shadow(l.x,l.y,.13,l.z,.3);L.push({d:l.y,f:()=>drawLoot(l)});}
  for(const t of m.torches)L.push({d:t.y+.01,f:()=>drawTorch(t)});
  for(const q of m.props){if(q.sec&&m.sec&&!m.sec.open)continue;shadow(q.x,q.y,q.r*1.15,0,.35);const near=q.y>pd&&Math.hypot(q.x-P.x,q.y-P.y)<1.1;
