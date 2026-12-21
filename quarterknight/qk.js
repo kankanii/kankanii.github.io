@@ -2849,7 +2849,7 @@ function getInput(){
 }
 const BUOK={buff:1,parry:1,guard:1};
 function updPlayer(dt){
- const p=P,cdt=dt*(1+ebv('cd'));p.t+=dt;p.inv-=dt;p.cdD-=cdt;p.buf-=dt;p.qD-=dt;p.flash-=dt;p.chainT-=dt;for(let i=0;i<4;i++){p.cdk[i]-=cdt;p.qk[i]-=dt;}p.cdU=(p.cdU||0)-dt;p.qU=(p.qU||0)-dt;let si=-1;
+ const p=P,cdt=dt*(1+ebv('cd'));p.t+=dt;p.inv-=dt;p.cdD-=cdt;p.buf-=dt;p.qD-=dt;p.flash-=dt;p.chainT-=dt;for(let i=0;i<4;i++){p.cdk[i]-=cdt;p.qk[i]-=dt;}p.cdU=(p.cdU||0)-dt;p.qU=(p.qU||0)-dt;if(DEV&&DEV_NOCD){p.cdD=0;p.cdU=0;for(let i=0;i<4;i++)p.cdk[i]=0;}let si=-1;
  const [ix,iy]=getInput(),mag=Math.min(1,Math.hypot(ix,iy)),mv=mag>.12;
  const [wx,wy]=mv?inpToWorld(ix,iy):[0,0];const inpA=mv?Math.atan2(wy,wx):null,aA=aimIn('a',inpA),aS=aimIn('s',inpA);
  const held=atkHeld();p.holdT=held?(p.holdT||0)+dt:0;for(const k in p.bf)p.bf[k].t-=dt;KDB=null;
@@ -4694,7 +4694,7 @@ function update(dt){
  if(G.cleared){G.clearT+=dt;const dr=m.door;
   if(G.doorK===0&&G.clearT>.5){G.doorK=.001;sfx('gate');dust(dr.x+.5,dr.y+1.05,6,1);G.shake=Math.max(G.shake,2);G.flowK='';}
   if(G.doorK>0&&G.doorK<1){G.doorK=Math.min(1,G.doorK+dt/1.0);if(G.doorK>=1){G.shake=Math.max(G.shake,3);dust(dr.x+.5,dr.y+1.05,5,.8);}}
-  if(G.doorK>=.95&&!G.exit&&P.st!=='dead'&&!(G.mer&&(G.mer.st==='in'||G.mer.st==='stop'))&&!(G.merPend>0)&&P.y<dr.y+.85&&Math.abs(P.x-(dr.x+.5))<.7){G.exit=true;if(m.trial){endTrial();return;}if(m.camp)openMap();else if(m.boss)openClear();else openChoose();}}
+  if(G.doorK>=.95&&!G.exit&&P.st!=='dead'&&!(G.mer&&(G.mer.st==='in'||G.mer.st==='stop'))&&!(G.merPend>0)&&P.y<dr.y+.85&&Math.abs(P.x-(dr.x+.5))<.7){G.exit=true;if(m.trial){endTrial();return;}if(DEV&&DEV_SLICE&&G.room>=DEV_SLICE.endRoom){devSliceDone();return;}if(m.camp)openMap();else if(m.boss)openClear();else openChoose();}}
  for(const q of m.props)if(q.cache&&Math.random()<dt*4)addP({kind:'tw',x:q.x+rnd(-.25,.25),y:q.y,z:rnd(8,30),vx:0,vy:0,vz:20,g:0,dur:.5,s:2,c:'255,230,150'});
  flowUpd();updLoot(dt);decorTick(dt);try{mapAmbTick(dt);}catch(e){}lavaTick(dt);soulTick(dt);if(sc&&!sc.open&&Math.random()<dt*.7){const c=sc.crack,fx=c.x+.5+(sc.side==='left'?.6:sc.side==='right'?-.6:rnd(-.25,.25)),fy=sc.side==='top'?c.y+1.02:c.y+.5+rnd(-.3,.3);addP({kind:'chunk',x:fx,y:fy,z:sc.side==='top'?rnd(20,40):48,vx:rnd(-.3,.3),vy:sc.side==='top'?.3:0,vz:0,dur:.9,s:rnd(1.5,2.4),c:(THEME[m.theme]||THEME.prison).wall[1],bounce:1});}if(sc)sc.crack.shk=(sc.crack.shk||0)-dt;G.goldT=Math.max(0,(G.goldT||0)-dt);
  if(m.camp){const fg=m.props.find(q=>q.k==='forge');G.forgeNear=!!fg&&P.st!=='dead'&&Math.hypot(fg.x-P.x,fg.y-P.y)<1.5;if(G.forgeNear&&G.state==='play'&&P.buf>0&&(P.st==='idle'||P.st==='run')){openForge();return;}
@@ -7461,23 +7461,25 @@ function gameOver(){G.state='dead';achBump('death',1);const c=stageEnd();$('dead
 // 12/06: 컷씬 영상 전부 미리 받기(처음 필살기에서 늦게 뜨던 것) — 받은 건 blob 주소로 바로 재생. 받는 동안 타이틀에 로딩바, 다 받으면(또는 25초 지나면) 시작 버튼 켜짐
 const VBLOB={},VLD={done:false};function vsrc(p){return VBLOB[p]||p;}
 (function vPreload(){const L=[...Object.keys(BHUM).map(k=>'rl_vid/bcut_'+k+'.mp4'),...Object.keys(C2F).filter(w=>C2F[w]==='v').map(w=>'rl_vid/cut2_'+w+'.mp4')];
- const sb=$('startBtn'),tb=$('tTestBtn'),W=$('ldW'),bar=$('ldBar'),tx=$('ldTx');if(!window.fetch||!window.URL||location.protocol==='file:'){VLD.done=true;return;}
- const pr=L.map(()=>0);let fin=0;sb.disabled=true;if(tb)tb.disabled=true;W.hidden=false;
+ const sb=$('startBtn'),tb=$('tTestBtn'),db=$('tDevBtn'),W=$('ldW'),bar=$('ldBar'),tx=$('ldTx');if(!window.fetch||!window.URL||location.protocol==='file:'){VLD.done=true;return;}
+ const pr=L.map(()=>0);let fin=0;sb.disabled=true;if(tb)tb.disabled=true;if(db)db.disabled=true;W.hidden=false;
  const ui=()=>{const f=pr.reduce((a,b)=>a+b,0)/L.length;bar.style.width=Math.round(f*100)+'%';tx.textContent='불러오는 중 '+Math.round(f*100)+'%';};
- const end=()=>{if(VLD.done)return;VLD.done=true;sb.disabled=false;if(tb)tb.disabled=false;W.hidden=true;};setTimeout(end,25000);
+ const end=()=>{if(VLD.done)return;VLD.done=true;sb.disabled=false;if(tb)tb.disabled=false;if(db)db.disabled=false;W.hidden=true;};setTimeout(end,25000);
  const one=async(p,i)=>{try{const r=await fetch(p);if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0;let b;
    if(n&&r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;pr[i]=Math.min(.99,got/n);ui();}b=new Blob(ch,{type:'video/mp4'});}
    else b=await r.blob();VBLOB[p]=URL.createObjectURL(b);const m=p.match(/bcut(2?)_(\w+)\.mp4/);if(m)(m[1]?BVOK2:BVOK)[m[2]]=1;}catch(_){}
   pr[i]=1;fin++;ui();if(fin>=L.length)end();};
  let q=0;const run=async()=>{while(q<L.length){const i=q++;await one(L[i],i);}};for(let k=0;k<4;k++)run();})();
 // 12/14 튜토리얼 비교: V1 = 제미나이 시트(기본) · V2 = 직접 도트로 그린 아우렐(rl_gs/ancient_m_v2, tools/rl_aurel_dot.py)
-let ANC0=null,BEL0=null,TSKIP=false;
+let ANC0=null,BEL0=null,TSKIP=false,DEV=false,DEV_NOCD=false,DEV_SLICE=null;
 // 12/15 V2 = 제미나이 8방향 기준 그림(raw/GA-01·GB-01 → rl_gs/ancient_m_v2·bbelian_m_v2, tools/rl_ref8.py)
 function tutSwap(){}
-$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');TSKIP=false;try{TEST=localStorage.getItem('qk.test.v1')==='1';}catch(e){}testUI();
+$('startBtn').addEventListener('click',()=>{au();sfx('uiStart');DEV=false;DEV_SLICE=null;$('devFab').hidden=true;$('devP').hidden=true;TSKIP=false;try{TEST=localStorage.getItem('qk.test.v1')==='1';}catch(e){}testUI();
  if(!STORY.tut){proStart();return;}$('title').hidden=true;newRun();G.state='play';G.fade=1;bgfxOn();});
-$('tTestBtn').addEventListener('click',()=>{au();sfx('uiStart');TSKIP=true;TEST=true;testUI();
+$('tTestBtn').addEventListener('click',()=>{au();sfx('uiStart');DEV=false;DEV_SLICE=null;$('devFab').hidden=true;$('devP').hidden=true;TSKIP=true;TEST=true;testUI();
  $('title').hidden=true;newRun();SQ.length=0;G.state='play';G.fade=1;bgfxOn();});
+$('tDevBtn').addEventListener('click',()=>{au();sfx('uiStart');DEV=true;DEV_SLICE=null;TSKIP=true;TEST=true;testUI();
+ $('title').hidden=true;newRun();SQ.length=0;G.state='play';G.fade=1;bgfxOn();$('devFab').hidden=false;devOpen('개발자 모드 활성화 · 원하는 테스트를 선택하세요');});
 // ===== 19차: 캠프 모닥불 → 캐릭터 선택 창(게임 멈춤, 뒤 캠프가 보임). 고르면 캠프 주인공이 바로 바뀜 =====
 function openCsel(){if(G.state!=='play')return;CLK=null;if(!isOpen(clsKey())){SEL.c='sword';SEL.g='m';applySel();campSwap();}G.state='csel';touchAtk=mouseAtk=false;joy=null;roles.clear();P.buf=0;P.vx=P.vy=0;sfx('uiOpen');CCAT=-1;renderChars();$('csel').hidden=false;document.body.classList.add('ovcsel');}
 function closeCsel(){if(G.state!=='csel')return;CLK=null;$('csel').hidden=true;document.body.classList.remove('ovcsel');G.state='play';P.buf=0;sfx('uiClose');}
@@ -7862,7 +7864,7 @@ $('gear').addEventListener('click',e=>{au();e.currentTarget.blur();if(G.state===
  const si=$('setItems');si.innerHTML='';if(prevState!=='title'&&S&&S.items)for(const id of S.items){const it=ITEMI[id],r=document.createElement('div');r.className='row';r.appendChild(icEl(it));const t=document.createElement('div');t.innerHTML=`<b>${it.n}</b><br><span>${it.d}</span>`;r.appendChild(t);si.appendChild(r);}
  $('settings').hidden=false;});
 // 게임 중 → 타이틀(한 번 더 눌러 확인). 런은 버리고 캠프부터 다시
-function goTitle(){try{if(TUT.on)tutRestore(false);TK.on=false;tkZoomOff();$('talk').hidden=true;bubClear();SQ.length=0;FAI.on=false;$('chap').hidden=true;}catch(e){}if(G.map&&!G.map.camp)stageEnd();for(const id of['choose','dead','settings','csel','skP','smap','clear','bossIn','swap','codex','itT','shop','forge'])$(id).hidden=true;GPV=null;PRV.on=false;G.bi=null;$('editBar').hidden=true;touchAtk=mouseAtk=false;joy=null;roles.clear();
+function goTitle(){DEV=false;DEV_SLICE=null;try{if(TUT.on)tutRestore(false);TK.on=false;tkZoomOff();$('talk').hidden=true;bubClear();SQ.length=0;FAI.on=false;$('chap').hidden=true;}catch(e){}if(G.map&&!G.map.camp)stageEnd();for(const id of['choose','dead','settings','csel','skP','smap','clear','bossIn','swap','codex','itT','shop','forge','devP','devFab'])$(id).hidden=true;GPV=null;PRV.on=false;G.bi=null;$('editBar').hidden=true;touchAtk=mouseAtk=false;joy=null;roles.clear();
  newRun();G.state='title';G.fade=1;$('title').hidden=false;playBgm('title');renderChars();bgfxOn();}
 $('toTitle').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.k!=='1'){b.dataset.k='1';b.textContent=TUT.on?'한 번 더 누르면 건너뜀':'한 번 더 누르면 타이틀로';sfx('uiTap');return;}sfx('uiBack');
  if(TUT.on){$('settings').hidden=true;TK.on=false;tkZoomOff();$('talk').hidden=true;SQ.length=0;tutRestore(true);newRun();G.state='play';G.fade=1;return;}goTitle();});
@@ -10452,5 +10454,155 @@ Object.assign(window.__qk,{proj:o=>B.push(o),itm:(id,on)=>on?itemAdd(id):itemDro
 
 // 12/18(13) 검사·글레이버 공격: 시트 모션은 콤보마다 같은 방향으로 휘두르는데 이펙트·판정 호는 콤보마다 번갈아 반대로 돌아 어긋남 → 시트 모션 쪽으로 맞춤(안 반전 = 화면 반시계, 반전 = 시계)
 (function(){const _sa=startAttack;startAttack=function(inpA){_sa(inpA);try{const c=P.cur;if(!c||(CH.id!=='sword'&&CH.w!=='glaive')||!gsOf(CH.id,SEL.g))return;const h0=c.h0||0,h1=c.h1||0;if(Math.abs(h1-h0)<.6)return;const mir=scrDir(P.face)[0]<-.05,wantCW=mir;if((h1>h0)!==wantCW){c.h0=h1;c.h1=h0;const e0=c.e0;c.e0=c.e1;c.e1=e0;}}catch(e){}};})();
+
+// 12/20 개발자 모드 통합 컨트롤러 (스테이지 전반부/후반부/보스만 · 몬스터/보스 소환(벨리안 포함) · 캐릭터 선택(아우렐 포함) · 쿨타임 초기화/없음 · 허수아비 · 무적 · 맵/보스맵 테스트)
+let DEV_TAB='stg',DEV_SP_STG='s1',DEV_SP_N=1,DEV_MAP_STG=1,DEV_MAP_EMPTY=false,DEV_BMAP_EMPTY=false,DEV_PREV_ST='play';
+const DEV_MONS={
+ s1:{n:'1 감옥',l:[['slime','슬라임'],['bat','박쥐'],['grunt','고블린'],['caster','마법사'],['boss:stone','★ 돌 간수']]},
+ s2:{n:'2 가시숲',l:[['shroom','버섯'],['wolf','늑대'],['vine','가시 덩굴'],['rose','장미'],['knight','방패병'],['archer','석궁병'],['boss:thorn','★ 가시 간수']]},
+ s3:{n:'3 알현실',l:[['hound','사냥개'],['garg','가고일'],['larmor','살아있는 갑옷'],['mage','궁정 마법사'],['boss:king','★ 몰락한 왕 벨리안'],['boss:belian','★ 심연의 왕 벨리안']]},
+ s4:{n:'4 회랑',l:[['rslime','녹 슬라임'],['wraith','망령'],['rguard','녹슨 근위병'],['sentry','감시탑'],['boss:guard','★ 녹슨 근위대장']]},
+ s5:{n:'5 무기고',l:[['lsword','살아있는 검'],['ember','불씨 정령'],['mgolem','쇳물 골렘'],['fhammer','화염 망치병'],['boss:vulca','★ 강철 대장장이 불카']]},
+ s6:{n:'6 별시계',l:[['wolf','늑대'],['bat','박쥐'],['hound','사냥개'],['knight','방패병'],['larmor','살아있는 갑옷'],['archer','석궁병'],['mage','궁정 마법사'],['wraith','망령'],['boss:eon','★ 시간의 감시자 에온']]},
+ ex:{n:'왕실/기타',l:[['rknight','왕실 기사'],['rarcher','왕실 궁수'],['rmage','왕실 마법사'],['rpriest','왕실 사제'],['dummy','허수아비']]},
+ bs:{n:'보스 7종',l:[['boss:stone','돌 간수 (1)'],['boss:thorn','가시 간수 (2)'],['boss:king','몰락한 왕 벨리안 (3)'],['boss:guard','녹슨 근위대장 (4)'],['boss:vulca','불카 (5)'],['boss:eon','에온 (6)'],['boss:belian','심연의 왕 벨리안']]}
+};
+const DEV_CHARS=[
+ ['sword','m','검사'],['sword','f','펜서'],['spear','m','창술사'],['spear','f','글레이버'],
+ ['xbow','m','석궁수'],['xbow','f','궁수'],['gun','m','총잡이'],['gun','f','쌍권총사'],
+ ['whip','m','채찍술사'],['whip','f','비단술사'],['gsword','m','대검사'],['gsword','f','해머전사'],
+ ['knuck','m','격투가'],['knuck','f','클로전사'],['soul','f','영혼술사'],['ancient','m','★ 아우렐']
+];
+const DEV_BMAPS=[
+ [1,'stone','1 돌 간수'],[2,'thorn','2 가시 간수'],[3,'king','3 몰락한 왕 벨리안'],
+ [4,'guard','4 녹슨 근위대장'],[5,'vulca','5 불카'],[6,'eon','6 에온'],[0,'belian','★ 심연의 왕 벨리안']
+];
+function devMsg(t){const el=$('devMsg');if(el)el.textContent=t||'';}
+function devResetCd(){if(!P)return;P.cdk=[0,0,0,0];P.cdD=0;P.cdU=0;devMsg('모든 쿨타임 초기화 완료');}
+function devToggleNoCd(){DEV_NOCD=!DEV_NOCD;if(DEV_NOCD&&P){P.cdk=[0,0,0,0];P.cdD=0;P.cdU=0;}devRender();devMsg('쿨타임 없음: '+(DEV_NOCD?'ON':'OFF'));}
+function devToggleGod(){TEST=true;GODF=!GODF;try{localStorage.setItem('qk.god.v1',GODF?'1':'0');}catch(e){}testUI();devRender();devMsg('무적 모드: '+(GODF?'ON':'OFF'));}
+function devHeal(){if(!P)return;if(P.st==='dead'){P.st='idle';P.t=0;$('dead').hidden=true;}P.hp=S.maxhp;P.inv=Math.max(P.inv||0,.6);devMsg('체력 100% 회복 ('+Math.round(S.maxhp)+')');}
+function devClearAll(){E=[];B=[];TG=[];G.waves=[];G.pend=0;G.bu=null;G.bi=null;$('bossIn').hidden=true;G.boss=null;G.cleared=true;G.doorK=1;devMsg('현재 방 적·탄·장판 전부 제거 & 문 열림');}
+function devSpot(){const m=G.map;for(let k=0;k<36;k++){const a=k?rnd(0,TAU):(P.face||0),d=k?rnd(1.6,3.4):2.2,tx=P.x+Math.cos(a)*d,ty=P.y+Math.sin(a)*d;if(m&&tx>1.1&&tx<m.w-1.1&&ty>1.1&&ty<m.h-1.1&&walkable(tx,ty,.45))return[tx,ty];}return[P.x+1.5,P.y];}
+function devSpawn(spec,cnt){cnt=cnt||1;const isB=spec.startsWith('boss:'),bk=isB?spec.slice(5):null,tp=isB?'boss':spec;const n=isB?1:cnt;let last=null;
+ for(let i=0;i<n;i++){const[x,y]=devSpot();if(isB){G.forceBk=bk;try{bvPrep(bk);}catch(_){}}const e=mkEnemy(tp,x,y);if(isB)G.forceBk=null;
+  e.z=0;e.st=tp==='dummy'?'idle':'chase';e.face=Math.atan2(P.y-y,P.x-x);E.push(e);if(isB)G.boss=e;last=e;}
+ sfx('uiSel');devMsg((isB?'보스 소환: '+bk:tp+' ×'+n)+' 소환 완료');return last;}
+function devPickChar(id,g){
+ const x=P.x,y=P.y,f=P.face,dead=P.st==='dead';TUT.on=false;
+ if(id==='ancient'){SEL.g='m';CH=Object.assign({},ANC);fxLoad('ancient');PK=Object.assign({},PKB,HAIR.m,CH.pal,OUTF.ancient.pal,CH.hair.m,{helm:false});[GE,GEW,GWG]=gearMake('sword',3,3);buildSkl();$('pimg').src=NPCF.anc||pxPort('anc');setTimeout(()=>{try{c2Prep();}catch(_){}},100);}
+ else{SEL.c=id;SEL.g=g||'m';applySel();setImg($('pimg'),imgP(CH,'portrait',SEL.g),fbP(CH,SEL.g));}
+ P.x=x;P.y=y;P.face=f;if(dead){P.st='idle';$('dead').hidden=true;}P.hp=S.maxhp;P.cdk=[0,0,0,0];P.cdD=0;P.cdU=0;resetScarf();
+ devRender();sfx('uiUpg');devMsg('캐릭터 변경: '+(CH.id==='ancient'?'고대 기사 아우렐':CH.n));}
+function devGoSlice(stId,part){
+ ultReset();$('dead').hidden=true;$('clear').hidden=true;$('choose').hidden=true;G.exit=false;
+ if(part==='belian'){DEV_SLICE={st:0,part:'belian',endRoom:3*RPS,lbl:'심연의 왕 벨리안'};belianFight();devClose();return;}
+ const base=(stId-1)*RPS;
+ const rm=part==='front'?base+1:part==='back'?base+5:base+RPS;
+ const endR=part==='front'?base+4:part==='back'?base+8:base+RPS;
+ const pl=part==='front'?'전반부(1~4)':part==='back'?'후반부(5~8)':'보스만(9)';
+ DEV_SLICE={st:stId,part,endRoom:endR,lbl:`STG ${stId} ${pl}`};
+ G.room=rm;G.fade=1;newRoom();G.state='play';devClose();}
+function devSliceDone(){const s=DEV_SLICE;DEV_SLICE=null;G.exit=false;devOpen((s?s.lbl:'구간')+' 테스트 완료! 다음 테스트를 선택하세요');}
+function devTestMap(stId,opts){opts=opts||{};ultReset();$('dead').hidden=true;$('clear').hidden=true;$('choose').hidden=true;DEV_SLICE=null;G.exit=false;
+ G.forceTheme=opts.theme||null;G.forceLay=opts.lay||null;G.forceKind=opts.kind||null;G.forceSec=opts.sec||null;
+ G.room=stId===0?0:(stId-1)*RPS+(opts.theme==='castle'?RPS-1:2);
+ newRoom();G.forceTheme=null;G.forceLay=null;G.forceKind=null;G.forceSec=null;
+ if(opts.empty&&G.map){if(G.map.reg)G.map.reg.forEach(r=>{r.waves=[];r.st=2;});G.waves=[];E=[];B=[];TG=[];G.boss=null;G.bi=null;G.cleared=true;G.doorK=1;}
+ G.fade=1;G.state='play';devClose();}
+function devTestBossMap(stId,bk,empty){ultReset();$('dead').hidden=true;$('clear').hidden=true;$('choose').hidden=true;DEV_SLICE=null;G.exit=false;
+ if(bk==='belian'){G.forceTheme='abyss';G.forceBk='belian';G.forceSec='none';G.room=3*RPS;}
+ else{G.forceBk=bk;G.forceSec='none';G.room=stId*RPS;}
+ newRoom();G.forceTheme=null;G.forceBk=null;G.forceSec=null;
+ if(empty){E=[];G.boss=null;G.bi=null;$('bossIn').hidden=true;G.cleared=true;G.doorK=1;}
+ G.fade=1;G.state='play';devClose();}
+function devOpen(msg){if(!DEV)return;if(G.state!=='dev')DEV_PREV_ST=G.state==='play'?'play':DEV_PREV_ST;G.state='dev';touchAtk=mouseAtk=false;joy=null;roles.clear();if(P){P.vx=P.vy=0;P.buf=0;}
+ $('devP').hidden=false;devRender();if(msg)devMsg(msg);sfx('uiOpen');}
+function devClose(){$('devP').hidden=true;if(G.state==='dev')G.state='play';sfx('uiClose');}
+function devRender(){
+ const m=G.map,rn=m&&m.camp?'캠프':(m&&m.boss?'보스방 ':'방 ')+stageOf(Math.max(1,G.room)).id+'-'+rIn(Math.max(1,G.room));
+ const cn=CH?(CH.id==='ancient'?'고대 기사 아우렐':CH.n):'';
+ $('devMeta').textContent=`${rn} · ${cn} · 적 ${E.length}${DEV_SLICE?' · ['+DEV_SLICE.lbl+']':''}`;
+ const qb=$('devQbar');qb.innerHTML='';
+ const mk=(p,txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='dbtn'+(cls?' '+cls:'');b.textContent=txt;b.onclick=fn;p.appendChild(b);return b;};
+ mk(qb,'쿨타임 초기화','pri',devResetCd);
+ mk(qb,'쿨타임 없음: '+(DEV_NOCD?'ON':'OFF'),DEV_NOCD?'on':'',devToggleNoCd);
+ mk(qb,'무적: '+(GODF?'ON':'OFF'),GODF?'on':'',devToggleGod);
+ mk(qb,'허수아비 소환','',()=>{devSpawn('dummy',1);devRender();});
+ mk(qb,'체력 회복','',devHeal);
+ mk(qb,'적 전부 제거','warn',()=>{devClearAll();devRender();});
+ const tb=$('devTabs');tb.innerHTML='';
+ [['stg','스테이지 구간'],['spn','몬스터·보스 소환'],['chr','캐릭터 (아우렐)'],['map','맵·보스맵 테스트']].forEach(([k,l])=>{
+  const b=document.createElement('button');b.type='button';b.className='dtab'+(DEV_TAB===k?' on':'');b.textContent=l;b.onclick=()=>{DEV_TAB=k;devRender();};tb.appendChild(b);});
+ const bd=$('devBody');bd.innerHTML='';
+ if(DEV_TAB==='stg'){
+  const s1=document.createElement('div');s1.className='dsec';s1.innerHTML='<h3>스테이지별 구간 플레이 (전반부 1~4 / 후반부 5~8 / 보스 9)</h3>';
+  STG.forEach(st=>{const r=document.createElement('div');r.className='dsrow';r.innerHTML=`<b>${st.id}. ${st.ko}</b>`;
+   mk(r,'전반부','',()=>devGoSlice(st.id,'front'));mk(r,'후반부','',()=>devGoSlice(st.id,'back'));mk(r,'보스만','warn',()=>devGoSlice(st.id,'boss'));s1.appendChild(r);});
+  const ex=document.createElement('div');ex.className='drow';
+  mk(ex,'심연의 왕 벨리안 (보스전)','warn',()=>devGoSlice(0,'belian'));
+  mk(ex,'캠프 복귀','pri',()=>devTestMap(0));
+  if(DEV_SLICE)mk(ex,'구간 제한 해제','',()=>{DEV_SLICE=null;devRender();devMsg('구간 제한 해제됨');});
+  s1.appendChild(ex);bd.appendChild(s1);
+  const s2=document.createElement('div');s2.className='dsec';s2.innerHTML='<h3>현재 보스 즉시 조작</h3>';
+  const br=document.createElement('div');br.className='drow';
+  const bHp=(r,lb)=>mk(br,lb,'',()=>{const e=G.boss||E.find(q=>q.type==='boss'&&!q.dead);if(!e){devMsg('현재 방에 보스가 없습니다');return;}e.hp=Math.max(1,Math.round(e.max*r));devMsg('보스 체력 '+Math.round(r*100)+'% 설정');});
+  bHp(.5,'HP 50%');bHp(.3,'HP 30%');bHp(.15,'HP 15% (광폭)');
+  mk(br,'보스 필살기 즉시','warn',()=>{const e=G.boss||E.find(q=>q.type==='boss'&&!q.dead);if(!e){devMsg('현재 방에 보스가 없습니다');return;}e.st='chase';G.bi=null;$('bossIn').hidden=true;bossUltStart(e);devClose();});
+  mk(br,'인트로 스킵','',()=>{const e=G.boss;if(e&&e.st==='intro'){e.st='chase';e.t=0;}G.bi=null;$('bossIn').hidden=true;devClose();});
+  s2.appendChild(br);bd.appendChild(s2);
+ }else if(DEV_TAB==='spn'){
+  const s1=document.createElement('div');s1.className='dsec';s1.innerHTML='<h3>스테이지 · 종류 선택</h3>';
+  const fr=document.createElement('div');fr.className='drow';
+  for(const k in DEV_MONS)mk(fr,DEV_MONS[k].n,DEV_SP_STG===k?'gold':'',()=>{DEV_SP_STG=k;devRender();});
+  s1.appendChild(fr);
+  const nr=document.createElement('div');nr.className='drow';
+  [1,3,5].forEach(n=>mk(nr,'소환 수 ×'+n,DEV_SP_N===n?'on':'',()=>{DEV_SP_N=n;devRender();}));
+  s1.appendChild(nr);bd.appendChild(s1);
+  const s2=document.createElement('div');s2.className='dsec';s2.innerHTML=`<h3>${DEV_MONS[DEV_SP_STG].n} 소환 (클릭 시 플레이어 앞 즉시 소환)</h3>`;
+  const gr=document.createElement('div');gr.className='dgrid';
+  DEV_MONS[DEV_SP_STG].l.forEach(([spec,nm])=>mk(gr,nm,spec.startsWith('boss:')?'warn':'',()=>{devSpawn(spec,DEV_SP_N);devRender();}));
+  s2.appendChild(gr);bd.appendChild(s2);
+ }else if(DEV_TAB==='chr'){
+  const s1=document.createElement('div');s1.className='dsec';s1.innerHTML='<h3>캐릭터 즉시 전환 (15클래스 + 고대 기사 아우렐)</h3>';
+  const gr=document.createElement('div');gr.className='dgrid ch';
+  DEV_CHARS.forEach(([id,g,nm])=>{const cur=(id==='ancient'&&CH&&CH.id==='ancient')||(id!=='ancient'&&CH&&CH.id===id&&SEL.g===g);
+   mk(gr,nm,cur?'gold':id==='ancient'?'pri':'',()=>devPickChar(id,g));});
+  s1.appendChild(gr);bd.appendChild(s1);
+  const s2=document.createElement('div');s2.className='dsec';s2.innerHTML='<h3>공격력 배율 · 전용 장비 등급</h3>';
+  const ar=document.createElement('div');ar.className='drow';
+  [.5,1,3,10,100].forEach(v=>mk(ar,'공격 ×'+v,TATK===v?'on':'',()=>{TATK=v;try{localStorage.setItem('qk.tatk.v1',String(v));}catch(e){}testUI();devRender();devMsg('공격력 배율 ×'+v);}));
+  s2.appendChild(ar);
+  const gr2=document.createElement('div');gr2.className='drow';
+  [[0,'장비 없음'],[1,'하급 장비'],[2,'중급 장비'],[3,'상급 장비']].forEach(([lv,lb])=>mk(gr2,lb,'',()=>{if(CH.id==='ancient'){[GE,GEW,GWG]=gearMake('sword',lv,lv);}else{GEARS.w[CH.w]=lv;GEARS.g[CH.w]=lv;applyGear();}devMsg(lb+' 적용 완료');}));
+  s2.appendChild(gr2);bd.appendChild(s2);
+ }else if(DEV_TAB==='map'){
+  const s1=document.createElement('div');s1.className='dsec';s1.innerHTML='<h3>스테이지별 맵 테스트</h3>';
+  const sr=document.createElement('div');sr.className='drow';
+  STG.forEach(st=>mk(sr,`${st.id}.${st.ko}`,DEV_MAP_STG===st.id?'gold':'',()=>{DEV_MAP_STG=st.id;devRender();}));
+  mk(sr,'빈 맵(적 없음): '+(DEV_MAP_EMPTY?'ON':'OFF'),DEV_MAP_EMPTY?'on':'',()=>{DEV_MAP_EMPTY=!DEV_MAP_EMPTY;devRender();});
+  s1.appendChild(sr);
+  const mr=document.createElement('div');mr.className='drow';
+  mk(mr,'일반 맵(자동)','pri',()=>devTestMap(DEV_MAP_STG,{empty:DEV_MAP_EMPTY}));
+  [['single','단일 방'],['multi','다중 방'],['hall','회랑형'],['arena','아레나형']].forEach(([ly,lb])=>mk(mr,lb,'',()=>devTestMap(DEV_MAP_STG,{lay:ly,empty:DEV_MAP_EMPTY})));
+  [['trap','트랩 방'],['sanct','성소 방'],['curse','저주의 방']].forEach(([kd,lb])=>mk(mr,lb,'',()=>devTestMap(DEV_MAP_STG,{kind:kd,empty:DEV_MAP_EMPTY})));
+  [['treasure','숨겨진 보물'],['shrine','숨겨진 제단'],['den','숨겨진 소굴'],['shop','숨겨진 상점']].forEach(([sc,lb])=>mk(mr,lb,'',()=>devTestMap(DEV_MAP_STG,{sec:sc,empty:DEV_MAP_EMPTY})));
+  mk(mr,'성곽 테마','',()=>devTestMap(2,{theme:'castle',empty:DEV_MAP_EMPTY}));
+  mk(mr,'심연 테마','',()=>devTestMap(3,{theme:'abyss',empty:DEV_MAP_EMPTY}));
+  mk(mr,'캠프','',()=>devTestMap(0));
+  s1.appendChild(mr);bd.appendChild(s1);
+  const s2=document.createElement('div');s2.className='dsec';s2.innerHTML='<h3>보스맵 테스트 (7종)</h3>';
+  const br0=document.createElement('div');br0.className='drow';
+  mk(br0,'빈 보스맵만 (보스 없음): '+(DEV_BMAP_EMPTY?'ON':'OFF'),DEV_BMAP_EMPTY?'on':'',()=>{DEV_BMAP_EMPTY=!DEV_BMAP_EMPTY;devRender();});
+  s2.appendChild(br0);
+  const bg=document.createElement('div');bg.className='dgrid';
+  DEV_BMAPS.forEach(([stId,bk,lb])=>mk(bg,lb,'warn',()=>devTestBossMap(stId,bk,DEV_BMAP_EMPTY)));
+  s2.appendChild(bg);bd.appendChild(s2);
+ }
+}
+$('devFab').addEventListener('click',()=>{au();if($('devP').hidden)devOpen();else devClose();});
+$('devClose').addEventListener('click',()=>{au();devClose();});
+window.addEventListener('keydown',e=>{if(!DEV)return;if(e.code==='F2'||e.code==='Backquote'){e.preventDefault();if($('devP').hidden)devOpen();else devClose();}else if(e.code==='Escape'&&!$('devP').hidden){e.preventDefault();devClose();}});
+Object.assign(window.__qk,{devOpen,devClose,devPickChar,devSpawn,devGoSlice,devTestMap,devTestBossMap,devResetCd,devToggleNoCd,devToggleGod,devState:()=>({DEV,DEV_NOCD,GODF,DEV_SLICE,CH:CH&&CH.id,SEL:{c:SEL.c,g:SEL.g},room:G.room,E:E.length,boss:G.boss&&G.boss.bk})});
 
 })();
