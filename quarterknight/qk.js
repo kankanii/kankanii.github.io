@@ -1969,7 +1969,7 @@ function cresLead(x,y,a,len,dur,R,col){const c=col||TGC;FX.push({k:'u',t:0,dur:d
 const AFLK=['cut','arc','x','arcR','two','v','cut','arcR'];
 // 12/17(20) 성검 난무 다시: 한 번에 여러 개 뭉치던 것 → 검격이 하나씩 '촤라라락' 0.055초 간격으로 앞쪽 부채꼴을 훑으며 차례로 나타났다 사라짐(첫 타 때 전체 예약, 방향은 매번 번갈아 좌→우/우→좌), 투명도·색은 연한 청백으로 낮춤
 // 12/18: 모션 시트가 있는 캐릭터는 일반 공격(연타) 때 코드로 그린 칼자국·이펙트를 안 그림(시트 모션만)
-const ATKNOFX=()=>{try{return CH.id==='ancient'&&!!gsOf(CH.id,SEL.g);}catch(e){return false;}}; // 12/18(5): 궤적이 그림에 구워진 아우렐만 코드 궤적 생략, 검사는 칼 궤적 그림
+const ATKNOFX=()=>{try{return (CH.id==='ancient'||CH.w==='glaive')&&!!gsOf(CH.id,SEL.g);}catch(e){return false;}}; // 12/21: 궤적이 모션 시트에 구워진 아우렐·글레이버는 일반 공격 코드 궤적 생략(이중 이펙트 방지)
 // 12/18(10) 성검 난무 다시(사용자: 덩어리 말고 도트 기법으로 얇은 검날이 실제 판정 타이밍·횟수만큼): 판정 한 번(hits 4타, 꾹 반복도) = 검격 하나.
 //  스미어 프레임(1~2칸 두께 초승달, 머리 굵고 꼬리 1칸으로 가늘어짐) · 팔레트 4톤(어두운 금 테·금·밝은 금·따뜻한 흰 심) · 1px 픽셀 외곽선(바깥쪽 테) ·
 //  바이어 디더 잔상(지나온 자리 한 겹이 디더로 흐려짐) · 4점 픽셀 별(검 끝 반짝) · 판정 반지름·각도(s.R·s.arc)대로 좌우 번갈아 · 위아래로 기울여 베는 방향 다양하게
@@ -2744,11 +2744,11 @@ function startSweep(inpA,s){P.st='spin';P.t=0;P._mLand=0;P.vx*=.3;P.vy*=.3;P.hit
  if(s.moon){const sp=s.moon>=2?4.8:3.4;P.vx=Math.cos(P.face)*sp;P.vy=Math.sin(P.face)*sp;sfx('jump');dustRing(P.x,P.y,10,1.3);uDRing(P.x,P.y,1.4,KF().b,.3,2);}
  else sfx(s.rot?'swing3':wsnd(0));}
 function sweepHit(s,i){if(i>0)sfx(s.rot?'swing3':wsnd(0));skCue(s,'h',i,{rch:s.R*(S.areaMul||1),arh:s.arc>=3?0:s.arc});KDB=s.db?{k:s.db,v:s.dbv}:null;try{sweepHit0(s,i);}finally{KDB=null;}
- if(s.moon){const K=KF(),a=P.face+(i%2?.35:-.35),x=P.x+Math.cos(a)*1.4,y=P.y+Math.sin(a)*1.4;FX.push({k:'hitf',x,y,z:16+P.z*.5,t:0,dur:.32,a,sh:'cres',s:3.4+i*.6,c:K.b,ring:true});kImpact(x,y,1.6,false);kParts(x,y,20,12,'moon',null,1.2);G.shake=Math.max(G.shake,5+i*3);sfx('uMoon');sfx(i?'slam':'swing3');if(i||s.moon<2){U.ca=Math.max(U.ca||0,.1);uDRing(P.x,P.y,2.4,K.a,.4,3);}}
+ if(s.moon){const K=KF(),a=P.face+(i%2?.35:-.35),x=P.x+Math.cos(a)*1.4,y=P.y+Math.sin(a)*1.4;if(!ATKNOFX())FX.push({k:'hitf',x,y,z:16+P.z*.5,t:0,dur:.32,a,sh:'cres',s:3.4+i*.6,c:K.b,ring:true});kImpact(x,y,1.6,false);kParts(x,y,20,12,'moon',null,1.2);G.shake=Math.max(G.shake,5+i*3);sfx('uMoon');sfx(i?'slam':'swing3');if(i||s.moon<2){U.ca=Math.max(U.ca||0,.1);uDRing(P.x,P.y,2.4,K.a,.4,3);}}
  if(s.pullIn)for(const e of E){if(e.dead||e.hide||heavyE(e))continue;const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy);if(d<s.R*S.areaMul*1.5&&d>.7){e.vx+=dx/d*3.2;e.vy+=dy/d*3.2;}}
  if(s.roseBoom&&!s.rbD){const x=P.x+Math.cos(P.face)*1.05,y=P.y+Math.sin(P.face)*1.05;FX.push({k:'delay',t:0,dur:.24,f:()=>roseBoom(x,y,1.45*S.areaMul,1.3,{k:'thorn'})});}}
 function sweepHit0(s,i){const R=s.R*S.areaMul,arc=s.arc,full=arc>=3,mul=s.mul,F=P.face+(s.jit?rnd(-s.jit,s.jit):0),kb=s.kbS!=null?s.kbS:s.pull?0:full?6:3;G.shake=Math.max(G.shake,full?4:2);if(i>0||full)sfx(full?'swing3':WEP[CH.w].snd[0]);
- const sg=i%2?1:-1,th=s.jit!=null;if(s.id!=='aflurry')FX.push({k:'slash',own:P,x:P.x,y:P.y,z:16,face:F,h0:full?-PI_:th?-.06:sg*arc*1.3,h1:full?PI_:th?.06:-sg*arc*1.3,e0:0,e1:0,R,t:0,act:full?.16:.08,dur:full?.16:.08,col:s.col||(s.pull?'255,226,160':'255,196,212')});
+ const sg=i%2?1:-1,th=s.jit!=null;if(s.id!=='aflurry'&&!(ATKNOFX()&&s.id==='reap'))FX.push({k:'slash',own:P,x:P.x,y:P.y,z:16,face:F,h0:full?-PI_:th?-.06:sg*arc*1.3,h1:full?PI_:th?.06:-sg*arc*1.3,e0:0,e1:0,R,t:0,act:full?.16:.08,dur:full?.16:.08,col:s.col||(s.pull?'255,226,160':'255,196,212')});
  wallArc(P.x,P.y,F-arc,F+arc,R,full?12:4,full?3:1);
  let any=false,crit=false;for(const e of E){if(e.dead||e.st==='drop'||e.z>60)continue;if(!inSector(e.x,e.y,P.x,P.y,F,R,arc,e.r))continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;any=true;const cr=rollC(s.critAdd);crit=crit||cr;
   hurtEnemy(e,S.atk*mul*(cr?1.8:1),dx||.01,dy,kb,0,s.stun||.35,cr);hitSpark(e.x,e.y,e.z+18,cr,s.tier||'spin',e);
@@ -5419,7 +5419,7 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
   if(CH&&CH.w==='pistol'){const ev=P.qkOn>T?4:8;if(n>0&&n%ev===0&&rk)return ret(pf('A3'));return ret(pf(n%2?'A1':'A2'));}
   if(n>0&&n%5===0&&rk)return ret(pf('K2'));return ret(pf(n%2?'A1':'A2'));}
  if(act==='Kt')return ret(pf(['K1','A2','K2','A1'][(p.kTot||0)%4]));
- if(act==='W')return ret(pf(['A1','K2','A2','K1'][Math.floor(t0*14)%4]));
+ if(act==='W')return ret(pf((CH&&CH.w==='glaive'?['A0','A3','K0','K3']:['A1','K2','A2','K1'])[Math.floor(t0*14)%4]));
  if(act==='Y')return ret(pf(tt<.16?'K1':tt<.34?'K2':'K3'));
  if(act==='Hr'){const d0=p.hrd||.25;return ret(pf(tt<d0*.45?'A2':'A3'));}
  if(act==='L'){const rs=p.rs||{},rd=rs.dur||.18;if(tt<rd)return ret(pf(rs.iai?'K2':'Dh0'));return ret(pf(tt<rd+.1?'K2':'K3'));}
@@ -5427,18 +5427,20 @@ function gsPick(M,K,act,t,mem){const{fsx,fsy,p}=K,mir=fsx<-.05,d=gsDir(M,fsx,fsy
  if(act==='Gb')return ret(pf(tt<.12?'K0':tt<.4?'K1':tt<.54?'K2':'K3'));
  if(act==='Cs'){const s=p.sd||{},md=s.move?s.move.dur:0;if(md>0&&tt<md)return ret(pf('Dh0'));
   if(!(p.fired||0))return ret(pf(s.id==='snipe'||s.id==='crescent'?'K0':s.id==='nade'?'K1':CH&&CH.w==='pistol'?'A0':'C0'));
-  const lt=tt-(md+(s.wind||0)+Math.max(0,(p.fired||1)-1)*(s.iv||0)),fm=CH&&CH.w==='pistol'?((p.fired||0)%2?'A1':'A2'):s.id==='crescent'?'K2':((p.fired||0)%2?'K2':'A2');return ret(pf(lt<.09?fm:s.id==='crescent'?'K3':'A3'));}
+  const lt=tt-(md+(s.wind||0)+Math.max(0,(p.fired||1)-1)*(s.iv||0)),fm=CH&&CH.w==='pistol'?((p.fired||0)%2?'A1':'A2'):s.id==='crescent'?'K3':((p.fired||0)%2?'K2':'A2');return ret(pf(lt<.09?fm:s.id==='crescent'?'K3':'A3'));}
  if(act==='Ac'){const a0=p.actA||p.actP||'raise';if(a0==='sky')return ret(pf(tt<(p.actT||.12)+.1?'A1':'A0'));if(a0==='low')return ret(pf(tt<(p.actT||.12)?'C0':'K0'));if(a0==='aim')return ret(pf(tt<(p.actT||.12)?'K1':'K2'));return ret(pf('U0'));}
  if(act==='Gd')return ret(pf('C0'));
  if(act==='Ct')return ret(pf(tt<.05?'K1':tt<.22?'K2':'K3'));
  if(act==='Sp'){const s=p.sd||{},dur=s.dur||.45;
-  if(s.moon){const q=clamp(tt/dur,0,1);return ret(pf(q<.18?'K0':q<.42?'K1':q<.82?(s.moon>=2&&q>.56&&q<.66?'K1':'K2'):'K3'));}
-  if(s.rot)return ret(pf(tt>dur*.82?'K3':(Math.floor(t0*16)%2?'K1':'K2')));
+  if(s.moon){const q=clamp(tt/dur,0,1);return ret(pf(q<.18?'K0':q<.46?'K1':q<.8?(s.moon>=2&&q>.54&&q<.68?'K1':'K2'):'K3'));}
+  if(s.rot)return ret(pf(tt>dur*.82?'K3':(CH&&CH.w==='glaive'?(Math.floor(t0*16)%2?'A0':'K3'):(Math.floor(t0*16)%2?'K1':'K2'))));
   if(s.hits&&s.hits.length>=3)return ret(pf(['A1','A2','K2'][(p.hitI||0)%3]));
-  return ret(pf(tt<dur*.22?'K0':tt<dur*.45?'K1':tt<dur*.78?'K2':'K3'));}
+  return ret(pf(tt<dur*.22?'K0':tt<dur*.48?'K1':tt<dur*.78?'K2':'K3'));}
  if(act==='K'){if(tt<SK.c)return ret(pf('K0'));if(tt<SK.c+SK.a)return ret(pf('K1'));return ret(pf(tt<SK.c+SK.a+SK.r*.55?'K2':'K3'));}
  if(act==='A'&&p.cur){const c=p.cur,w=c.wind||.08,a=c.act||.12,r=c.rec||.18;
-  if(CH&&CH.w==='glaive'&&c.over){if(tt<w)return ret(pf('K0'));if(tt<w+a*.45)return ret(pf('K1'));if(tt<w+a+r*.55)return ret(pf('K2'));return ret(pf('K3'));}
+  if(CH&&CH.w==='glaive'){
+   if(c.over){if(tt<w)return ret(pf('K0'));if(tt<w+a)return ret(pf('K1'));if(tt<w+a+r*.38)return ret(pf('K2'));return ret(pf('K3'));}
+   if(tt<w)return ret(pf('A0'));if(tt<w+a)return ret(pf('A1'));if(tt<w+a+r*.42)return ret(pf('A2'));return ret(pf('A3'));}
   if(tt<w)return ret(pf('A0'));
   if(CH&&CH.w==='pistol'&&c.shot&&c.shot.n_>=2)return ret(pf(tt<w+a+r*.5?'A3':'A0')); // 12/20 두 발 = 방향 맞춤 정면 양손 직사(T포즈 K2 배제)
   if(tt<w+a){if(c.multi)return ret(pf(Math.floor((tt-w)/Math.max(.04,a/4))%2?'A2':'A1'));
@@ -5793,9 +5795,9 @@ const SKFX={
  pierce:{h:[[3,0,1,'f',1.05,.12,{d:1.05,pk:'thr'}],[3,1,2,'f',1.05,.12,{d:1.05,pk:'thr'}]],hl:[3,2,5,'f',1.2,.32,{d:1.6,pk:'thr'}]},
  grace:{c:[[4,5,6,'b',1.3,.35,{pk:'boom'}]]}, // 도는 검 3자루는 코드(graceBlades, 타격 위치와 맞음)만
  fleche:{c:[[5,0,3,'ff',1.2,.3,{d:.8,pk:'thr'}]],e:[[5,3,6,'f',1.25,.28,{d:.9,pk:'bst'}]]},
- // 글레이버
- reap:{h:[[4,0,3,'f',1.3,.26,{pk:'sl'}],[4,1,4,'f',1.35,.26,{fy:1,pk:'sl'}]]},
- crescent:{c:[[4,3,4,'f',1.1,.2,{d:.7,pk:'sl'}]]},
+ // 글레이버 (12/21: reap·crescent 중복 코드 베기 제거 — 시트 검기·초승달 투사체와 1:1 단일 이펙트 유지)
+ reap:{},
+ crescent:{},
  gsweep:{h:[[5,0,3,'b',1.5,.24,{pk:'whl',rch:2.45,al:.9}],[5,2,6,'b',1.6,.26,{fy:1,pk:'whl',rch:2.55,al:.95}]]},
  // 석궁수 / 궁수
  scatter:{c:[[1,3,4,'f',1.25,.16,{d:.7,pk:'mz'}]]},
