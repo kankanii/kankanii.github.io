@@ -1255,7 +1255,7 @@ body {
     <section class="tab-panel active" id="tab-issue">
       <div class="desk-note">
         <span>📌</span>
-        <span><strong>로컬 작성·점검·기록장</strong>이에요. 실제 홈택스 전자서명·전송은 여기서 바로 나가지 않으며, <strong>일괄발급 CSV 내려받기 · 입력값 복사</strong>로 홈택스에 그대로 옮겨 쓰실 수 있어요. 예시 자료 5곳·발급 8건·통장 8건이 미리 채워져 있습니다.</span>
+        <span><strong>로컬 작성·점검·기록장</strong>이에요. 실제 홈택스 전자서명·전송은 여기서 바로 나가지 않으며, <strong>일괄발급 CSV 내려받기 · 입력값 복사</strong>로 홈택스에 그대로 옮겨 쓰실 수 있어요. 예시 자료 5곳·발급 8건·통장 입금 7건이 미리 채워져 있습니다.</span>
       </div>
 
       <div class="issue-grid">
@@ -2102,14 +2102,19 @@ body {
       renderItems();
     }
 
-    // 8. Item extraction (strip recognized noise words)
+    // 8. Item extraction (strip only matched vendor, email, dates, exact matched amounts, and keywords)
     let item = text;
     if (exactVendor) item = item.replaceAll(exactVendor.name, ' ');
     if (em) item = item.replaceAll(em[0], ' ');
+    if (aRes.found && aRes.found.length) {
+      for (const f of aRes.found) {
+        item = item.replace(f.raw, ' ');
+      }
+    }
     item = item
-      .replace(/(?:\d+(?:\.\d+)?|[일이삼사오육륙칠팔구십백천만억]+)\s*(?:억|만|천|백)?\s*(?:\d+(?:\.\d+)?|[일이삼사오육륙칠팔구십백천만억]+)?\s*(?:원|\.-)?/g, ' ')
       .replace(/\d{4}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|\b\d{1,2}\.\d{1,2}\b/g, ' ')
-      .replace(/오늘|어제|지난달|말일|마지막|영업일|작년|별도|포함|합계|총액|공급가액|영세율|면세|계산서|외상으로|외상|입금됐어|받았어|영수|청구|말고|아니고|발행해줘|발행해|해줘|해주세요|으로|로|에/g, ' ')
+      .replace(/오늘|어제|지난달|말일|마지막\s*영업일|작년|별도|포함|합계|총액|공급가액|영세율|면세|계산서|외상으로|외상|입금됐어|받았어|영수|청구|말고|아니고|발행해줘|발행해|해줘|해주세요/g, ' ')
+      .replace(/\s+(?:으로|로|에)\s+/g, ' ')
       .replace(/\s{2,}/g, ' ')
       .trim();
     if (item && item.length >= 2 && !/^(네|넵|ㅇㅋ|그래|좋아)$/.test(item)) {
