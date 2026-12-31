@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>세금계산서 도장 발행기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hahmlet:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+/*
+  Three physical objects this page could be:
+  1. Warm vintage Korean accounting desk: deep forest-green cutting mat with millimeter grid, cream hanji red-ruled tax invoice slip held by a brass binder clip, yellow sticky-note reminders, and a heavy vermilion rubber stamp (인주).
+  2. Bank teller brass ticket dispenser & bright white thermal receipt roll.
+  3. Deep teal Korean postal mailbox & registered mail sticker sheet.
+
+  Chosen: #1 — 경리실 짙은 쑥색 커팅매트 위 붉은 공급자용 전자세금계산서 전표 철과 인주 도장.
+  Ground: #1D2E27 (deep cutting-mat green) with subtle ruled grid, warm amber desk-lamp glow from top-left, and SVG paper-fiber noise grain.
+  Objects sit physically stacked with offset shadows, slight paper tilts, brass clips, manila folder tabs, red hand-stamped seals, and ballpoint margin notes.
+*/
+
+:root {
+  --mat-bg: #1D2E27;
+  --mat-bg-deep: #15231D;
+  --mat-grid: rgba(235, 240, 224, 0.055);
+  --mat-grid-bold: rgba(235, 240, 224, 0.11);
+  --paper: #FBF5E8;
+  --paper-shade: #F2E9D5;
+  --paper-edge: #E0D3B8;
+  --rule-red: #B63A2E;
+  --rule-red-soft: rgba(182, 58, 46, 0.28);
+  --rule-red-faint: rgba(182, 58, 46, 0.11);
+  --ink: #1D2228;
+  --ink-soft: #4F565E;
+  --ink-faint: #787E84;
+  --pen-blue: #1D5586;
+  --stamp-red: #C22A1F;
+  --stamp-red-dark: #8E1B13;
+  --pass-green: #1F6E4A;
+  --warn-amber: #A65E10;
+  --sticky: #F6DF7D;
+  --sticky-edge: #E1C655;
+  --manila: #DFCEA9;
+  --manila-dark: #C8B58A;
+  --brass: #C8A04C;
+  --brass-light: #E8CA7A;
+  --brass-dark: #8B6926;
+  --shadow-paper: 0 18px 38px rgba(7, 15, 11, 0.42), 0 4px 10px rgba(7, 15, 11, 0.28);
+  --shadow-soft: 0 6px 14px rgba(15, 22, 18, 0.18);
+  --radius-paper: 4px;
+  --font-serif: "Hahmlet", Georgia, serif;
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Gaegu", "Nanum Pen Script", cursive;
+  --font-pen: "Nanum Pen Script", "Gaegu", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--mat-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--mat-bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 15% -5%, rgba(255, 224, 150, 0.16), transparent 62%),
+    radial-gradient(circle at 90% 100%, rgba(10, 18, 14, 0.5), transparent 55%),
+    linear-gradient(to right, var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--mat-grid-bold) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mat-grid-bold) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  padding: 12px 12px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* Subtle paper grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.desk {
+  max-width: 1120px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Micro desk shake on stamp slam */
+@keyframes desk-thump {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(0, 4px) rotate(-0.35deg); }
+  45% { transform: translate(-2px, -2px) rotate(0.25deg); }
+  70% { transform: translate(1px, 1px) rotate(-0.1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.desk.thump { animation: desk-thump 0.34s cubic-bezier(.22,.61,.36,1); }
+
+/* Brass Desk Header Bar */
+.desk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px 12px;
+  color: #EAE4D3;
+}
+
+.brass-plate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  background: linear-gradient(145deg, #273B33, #1B2A24);
+  border: 1px solid rgba(232, 202, 122, 0.32);
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.14), 0 4px 12px rgba(0,0,0,0.28);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+.brass-plate:active { transform: translateY(1.5px); }
+.brass-screw {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass-dark));
+  flex-shrink: 0;
+  box-shadow: inset 0 -1px 1px rgba(0,0,0,0.5);
+}
+.plate-text { min-width: 0; }
+.plate-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: #F6EED9;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plate-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #C7D1C8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 202, 122, 0.28);
+  background: rgba(20, 32, 27, 0.78);
+  color: #ECE5D2;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+  transition: transform 0.12s ease, background 0.18s ease;
+}
+.tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+.tool-btn.active { background: rgba(200, 160, 76, 0.22); border-color: var(--brass-light); color: #FFF3CC; }
+
+/* Physical Manila Folder Tabs */
+.folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 6px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 6;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.folder-tabs::-webkit-scrollbar { display: none; }
+
+.folder-tab {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 10px 14px 9px;
+  border: 1px solid #B5A177;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #E8D9B7 0%, var(--manila) 100%);
+  color: #463C2B;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  top: 2px;
+  transition: transform 0.15s ease, top 0.15s ease, background 0.15s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.folder-tab:active { transform: translateY(1px); }
+.folder-tab.active {
+  background: var(--paper);
+  border-color: var(--paper-edge);
+  color: var(--rule-red);
+  font-weight: 800;
+  top: 0;
+  padding-bottom: 11px;
+  z-index: 8;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.12), inset 0 2px 0 rgba(255,255,255,0.8);
+}
+.tab-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: rgba(70, 60, 43, 0.14);
+  color: #3F3524;
+}
+.folder-tab.active .tab-count {
+  background: rgba(182, 58, 46, 0.14);
+  color: var(--rule-red);
+}
+
+/* Main Folder Sheet */
+.folder-body {
+  position: relative;
+  z-index: 5;
+  background: var(--paper);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(210, 185, 130, 0.11), transparent 36%),
+    radial-gradient(circle at 92% 85%, rgba(182, 145, 95, 0.08), transparent 35%),
+    linear-gradient(180deg, rgba(255,255,255,0.42) 0%, transparent 18%);
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px 10px 6px 6px;
+  box-shadow: var(--shadow-paper);
+  padding: 18px 14px 26px;
+  min-width: 0;
+}
+
+/* Faint vintage coffee-ring mark in corner */
+.coffee-ring {
+  pointer-events: none;
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3px solid rgba(138, 92, 52, 0.055);
+  box-shadow: inset 0 0 8px rgba(138, 92, 52, 0.04);
+  transform: rotate(18deg) scaleX(1.06);
+}
+
+/* Perforated bottom tear line */
+.folder-body::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; bottom: 8px;
+  height: 1px;
+  border-bottom: 1.5px dashed rgba(130, 112, 82, 0.28);
+  pointer-events: none;
+}
+
+/* Brass Binder Clip SVG at top center */
+.clip-anchor {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+.brass-clip {
+  position: relative;
+  top: -28px;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.26));
+}
+
+.tab-panel { display: none; min-width: 0; }
+.tab-panel.active { display: block; animation: slip-in 0.24s cubic-bezier(.22,.61,.36,1); }
+@keyframes slip-in {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Two-column wide layout */
+.issue-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+@media (min-width: 860px) {
+  .folder-body { padding: 24px 26px 34px; }
+  .issue-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+  }
+}
+
+/* Notice strip (local tool honesty) */
+.desk-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  background: rgba(200, 160, 76, 0.13);
+  border: 1px dashed rgba(139, 105, 38, 0.42);
+  border-radius: 4px;
+  padding: 8px 11px;
+  margin-bottom: 14px;
+}
+.desk-note strong { color: #5C4312; }
+
+/* Natural Language Memo Input ("한 줄 메모 입력") */
+.memo-box {
+  position: relative;
+  background: #FFFDF7;
+  border: 1.5px solid #C9BB9C;
+  border-radius: 6px;
+  padding: 12px 12px 10px;
+  margin-bottom: 14px;
+  box-shadow: inset 0 2px 6px rgba(105, 86, 52, 0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
+.memo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.memo-title {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pen-blue);
+  line-height: 1.1;
+}
+.memo-hint {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+.memo-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.memo-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: none;
+  border-bottom: 2px solid rgba(29, 85, 134, 0.35);
+  background: repeating-linear-gradient(
+    transparent, transparent 27px, rgba(29, 85, 134, 0.09) 28px
+  );
+  font-family: var(--font-pen);
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--pen-blue);
+  padding: 6px 4px 4px;
+  resize: none;
+  outline: none;
+}
+.memo-input::placeholder { color: rgba(29, 85, 134, 0.42); }
+.memo-input:focus { border-bottom-color: var(--pen-blue); }
+
+.btn-parse {
+  min-width: 72px;
+  min-height: 46px;
+  border-radius: 5px;
+  border: 1.5px solid #163E62;
+  background: linear-gradient(180deg, #25649C 0%, #1B4E7C 100%);
+  color: #FFFDF7;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #123352, 0 5px 10px rgba(0,0,0,0.16);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  padding: 0 12px;
+}
+.btn-parse:active { transform: translateY(2px); box-shadow: 0 1px 0 #123352; }
+
+.quick-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0 2px;
+  scrollbar-width: none;
+}
+.quick-chips::-webkit-scrollbar { display: none; }
+.chip-memo {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px dashed rgba(29, 85, 134, 0.38);
+  border-radius: 4px;
+  background: rgba(29, 85, 134, 0.05);
+  color: var(--pen-blue);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.chip-memo:active { transform: scale(0.97); background: rgba(29, 85, 134, 0.14); }
+
+/* Parser chat bubble transcript */
+.memo-reply {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #2A323A;
+  background: rgba(246, 223, 125, 0.25);
+  border-radius: 4px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--brass);
+  display: none;
+}
+.memo-reply.show { display: block; animation: slip-in 0.2s ease; }
+
+/* Yellow Sticky Note for missing items / VAT choices */
+.sticky-note {
+  position: relative;
+  background: linear-gradient(170deg, #FAE892 0%, var(--sticky) 72%, #EED062 100%);
+  color: #3A3114;
+  padding: 12px 14px 13px;
+  border-radius: 2px 2px 10px 2px;
+  box-shadow: 2px 6px 14px rgba(32, 26, 8, 0.18), inset 0 18px 24px rgba(255,255,255,0.28);
+  transform: rotate(-0.9deg);
+  margin-bottom: 14px;
+  transition: transform 0.25s ease;
+}
+.sticky-note:hover { transform: rotate(-0.2deg); }
+.sticky-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 58px;
+  height: 16px;
+  background: rgba(255, 250, 232, 0.62);
+  border: 1px solid rgba(180, 165, 120, 0.35);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.sticky-head {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  font-weight: 700;
+  color: #6B3C0A;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sticky-body { font-size: 13px; line-height: 1.48; }
+.sticky-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.sticky-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1.5px solid #6E5210;
+  background: #FFF9DC;
+  color: #423007;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(110, 82, 16, 0.45);
+}
+.sticky-btn:active { transform: translateY(1.5px); box-shadow: none; }
+.sticky-btn.primary { background: #6E5210; color: #FFF9DC; }
+
+/* Traditional Red-Ruled Korean Tax Invoice Slip */
+.slip-wrap {
+  position: relative;
+  border: 2px solid var(--rule-red);
+  background: #FFFBF2;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 rgba(182,58,46,0.12), inset 0 0 0 3px #FFFBF2, inset 0 0 0 4px rgba(182,58,46,0.25);
+}
+
+.slip-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px 9px;
+  border-bottom: 2px solid var(--rule-red);
+  background: linear-gradient(180deg, rgba(182,58,46,0.08), rgba(182,58,46,0.02));
+}
+.slip-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--rule-red);
+  letter-spacing: 0.08em;
+}
+.slip-sub {
+  font-size: 11px;
+  color: var(--rule-red);
+  font-weight: 600;
+}
+.slip-kind-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.kind-pill {
+  min-height: 36px;
+  padding: 4px 9px;
+  border: 1.5px solid rgba(182,58,46,0.45);
+  border-radius: 3px;
+  background: #FFFBF2;
+  color: var(--rule-red);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kind-pill.active {
+  background: var(--rule-red);
+  color: #FFFBF2;
+  border-color: var(--rule-red);
+}
+
+/* Imprinted vermilion stamp overlay on the invoice slip */
+.slip-stamp-imprint {
+  position: absolute;
+  top: 44px;
+  right: 16px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(2.1) rotate(-24deg);
+  z-index: 15;
+}
+.slip-stamp-imprint.stamped {
+  opacity: 0.84;
+  transform: scale(1) rotate(-13deg);
+  transition: transform 0.16s cubic-bezier(.15,.85,.35,1.2), opacity 0.12s ease;
+}
+
+@keyframes ink-puff {
+  0% { transform: scale(0.4); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.ink-puff {
+  position: absolute;
+  top: 44px;
+  right: 16px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 6px solid rgba(194, 42, 31, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 14;
+}
+.ink-puff.go { animation: ink-puff 0.45s ease-out forwards; }
+
+/* Slip Table Sections */
+.slip-section {
+  border-bottom: 1.5px solid var(--rule-red);
+}
+.slip-section-label {
+  background: var(--rule-red-faint);
+  color: var(--rule-red);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--rule-red-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.slip-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.slip-cell {
+  padding: 7px 10px;
+  border-right: 1px solid var(--rule-red-soft);
+  border-bottom: 1px solid var(--rule-red-soft);
+  min-width: 0;
+}
+.slip-cell:nth-child(2n), .slip-cell.full { border-right: none; }
+.slip-cell.full { grid-column: 1 / -1; }
+.slip-cell.no-bb { border-bottom: none; }
+
+.cell-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--rule-red);
+  margin-bottom: 2px;
+  letter-spacing: 0.02em;
+}
+.cell-input, .cell-select {
+  width: 100%;
+  min-height: 36px;
+  border: none;
+  border-bottom: 1px dashed rgba(182, 58, 46, 0.25);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 3px 2px;
+  outline: none;
+  border-radius: 0;
+  transition: background 0.25s ease, border-color 0.2s ease;
+}
+.cell-input.mono { font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.02em; }
+.cell-input:focus, .cell-select:focus {
+  background: rgba(246, 223, 125, 0.24);
+  border-bottom-color: var(--pen-blue);
+}
+.cell-input.ink-flash {
+  animation: ink-flash 0.55s ease;
+}
+@keyframes ink-flash {
+  0% { background: rgba(29, 85, 134, 0.22); }
+  100% { background: transparent; }
+}
+
+/* Segmented 영수/청구 & 포함/별도 */
+.inline-toggle {
+  display: inline-flex;
+  border: 1px solid rgba(182, 58, 46, 0.45);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+}
+.inline-toggle button {
+  flex: 1;
+  min-height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--rule-red);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inline-toggle button.active {
+  background: var(--rule-red);
+  color: #FFFBF2;
+}
+
+/* Item Lines */
+.item-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule-red-soft);
+}
+.item-row:last-child { border-bottom: none; }
+.item-remove {
+  min-width: 34px;
+  min-height: 34px;
+  border: 1px solid rgba(182,58,46,0.3);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--rule-red);
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn-add-item {
+  width: 100%;
+  min-height: 38px;
+  border: none;
+  border-top: 1px dashed var(--rule-red-soft);
+  background: rgba(182,58,46,0.04);
+  color: var(--rule-red);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Totals Strip */
+.totals-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(182,58,46,0.06);
+  border-top: 1.5px solid var(--rule-red);
+}
+.total-col {
+  padding: 9px 10px;
+  border-right: 1px solid var(--rule-red-soft);
+  text-align: right;
+}
+.total-col:last-child { border-right: none; background: rgba(182,58,46,0.11); }
+.total-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--rule-red);
+  text-align: left;
+  margin-bottom: 2px;
+}
+.total-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.total-col:last-child .total-val { color: var(--rule-red); font-size: 16.5px; }
+
+/* Zero-rate / Tax-exempt warning banner inside slip */
+.tax-kind-note {
+  padding: 8px 11px;
+  background: #FFF3DA;
+  border-top: 1px dashed #C08328;
+  color: #6B4208;
+  font-size: 12px;
+  line-height: 1.45;
+  display: none;
+}
+.tax-kind-note.show { display: block; }
+
+/* Right Panel: Inspector & Rubber Stamp Station */
+.inspect-card {
+  border: 1.5px solid #C9BB9C;
+  background: #FFFDF7;
+  border-radius: 5px;
+  padding: 13px 13px 14px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
+.inspect-title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--paper-edge);
+  padding-bottom: 7px;
+}
+.summary-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+.summary-pill.ok { background: rgba(31, 110, 74, 0.14); color: var(--pass-green); }
+.summary-pill.warn { background: rgba(166, 94, 16, 0.15); color: var(--warn-amber); }
+.summary-pill.block { background: rgba(194, 42, 31, 0.14); color: var(--stamp-red); }
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 4px;
+  background: #FAF6EC;
+  border: 1px solid rgba(180, 164, 130, 0.35);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.check-item.block { background: rgba(194,42,31,0.06); border-color: rgba(194,42,31,0.34); }
+.check-item.warn { background: rgba(166,94,16,0.07); border-color: rgba(166,94,16,0.34); }
+.check-item.ok { background: rgba(31,110,74,0.05); border-color: rgba(31,110,74,0.25); }
+
+.check-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 700;
+  border: 1.8px solid currentColor;
+  transform: rotate(-8deg);
+}
+.check-item.ok .check-mark { color: var(--pass-green); }
+.check-item.warn .check-mark { color: var(--warn-amber); }
+.check-item.block .check-mark { color: var(--stamp-red); }
+
+.check-label { font-weight: 700; color: var(--ink); display: block; margin-bottom: 1px; }
+.check-detail { color: var(--ink-soft); font-size: 12px; }
+
+/* The Chunky Vermilion Stamp Button */
+.stamp-station {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.btn-stamp {
+  width: 100%;
+  min-height: 62px;
+  border-radius: 10px;
+  border: 2px solid #78130C;
+  background: linear-gradient(180deg, #D53629 0%, var(--stamp-red) 58%, var(--stamp-red-dark) 100%);
+  color: #FFF7EB;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #66100A, 0 10px 20px rgba(142, 27, 19, 0.32), inset 0 1px 0 rgba(255,220,200,0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-stamp:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #66100A, 0 3px 6px rgba(142,27,19,0.28);
+}
+.btn-stamp:disabled {
+  background: #A9A192;
+  border-color: #7D7669;
+  color: #EEE9DF;
+  box-shadow: 0 3px 0 #6B6559;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+.btn-stamp.ready-pulse {
+  animation: stamp-breathe 2.4s ease-in-out infinite;
+}
+@keyframes stamp-breathe {
+  0%, 100% { box-shadow: 0 5px 0 #66100A, 0 10px 20px rgba(194,42,31,0.3), inset 0 1px 0 rgba(255,220,200,0.45); }
+  50% { box-shadow: 0 5px 0 #66100A, 0 14px 28px rgba(194,42,31,0.48), inset 0 1px 0 rgba(255,220,200,0.65); }
+}
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn-paper {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1.5px solid #B5A482;
+  background: #FBF6EA;
+  color: #3B3427;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 2px 0 rgba(130, 114, 84, 0.45);
+}
+.btn-paper:active { transform: translateY(2px); box-shadow: none; }
+
+/* Stats Ribbon */
+.stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-slip {
+  background: #FFFDF7;
+  border: 1px solid #C9BB9C;
+  border-radius: 4px;
+  padding: 9px 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.stat-num {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-lbl {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* Ledger List (Issued / Purchase / Bank) */
+.sub-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sub-tab {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1.5px solid #BFA980;
+  background: #F1E8D4;
+  color: #4A3F2B;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sub-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FBF5E8;
+}
+
+.ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ledger-row {
+  background: #FFFDF7;
+  border: 1px solid #D3C5A8;
+  border-radius: 5px;
+  padding: 11px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  position: relative;
+}
+.ledger-main { min-width: 0; }
+.ledger-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ledger-vendor {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+}
+.badge-ink {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1.2px solid currentColor;
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+.badge-ink.red { color: var(--stamp-red); background: rgba(194,42,31,0.07); }
+.badge-ink.green { color: var(--pass-green); background: rgba(31,110,74,0.08); }
+.badge-ink.amber { color: var(--warn-amber); background: rgba(166,94,16,0.09); }
+.badge-ink.blue { color: var(--pen-blue); background: rgba(29,85,134,0.08); }
+
+.ledger-meta {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  font-family: var(--font-sans);
+}
+.ledger-appr {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+.ledger-amt {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-subamt {
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* Vendor Index Cards */
+.vendor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .vendor-grid { grid-template-columns: 1fr 1fr; }
+}
+.vendor-card {
+  background: repeating-linear-gradient(
+    #FFFDF7, #FFFDF7 23px, rgba(29,85,134,0.08) 24px
+  );
+  border: 1.5px solid #C9BB9C;
+  border-top: 4px solid var(--pen-blue);
+  border-radius: 3px 3px 5px 5px;
+  padding: 11px 12px 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vendor-name {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.vendor-biz {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--pen-blue);
+  font-weight: 700;
+}
+.vendor-info {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.vendor-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* Add forms inside tabs */
+.inline-form {
+  background: #F5EFE0;
+  border: 1.5px dashed #B5A482;
+  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.inline-form .full { grid-column: 1 / -1; }
+.form-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #544731;
+  margin-bottom: 3px;
+}
+.form-field input, .form-field select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #C4B494;
+  border-radius: 4px;
+  background: #FFFDF7;
+  padding: 6px 9px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* Modal Sheet (Stamp Confirm & Company Settings) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 20, 16, 0.68);
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+}
+.modal-backdrop.open { display: flex; animation: fade-in 0.18s ease; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-slip {
+  width: 100%;
+  max-width: 440px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 2px solid var(--rule-red);
+  border-radius: 6px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.52);
+  position: relative;
+}
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--rule-red);
+  margin: 0 0 4px;
+}
+.modal-sub {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+.confirm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+.confirm-table th, .confirm-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(182,58,46,0.22);
+  text-align: left;
+}
+.confirm-table th { width: 92px; color: var(--rule-red); font-weight: 700; font-size: 12px; }
+.confirm-table td { font-weight: 700; color: var(--ink); word-break: break-word; }
+.confirm-table tr.big td { font-family: var(--font-mono); font-size: 16.5px; color: var(--rule-red); }
+
+.modal-btns {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Toast Notification (hand-stamped slip) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #1B2922;
+  color: #F6EED9;
+  border: 1px solid var(--brass);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.desk-footer {
+  margin-top: 14px;
+  padding: 0 4px;
+  color: rgba(234, 228, 211, 0.72);
+  font-size: 11.5px;
+  line-height: 1.5;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.desk-footer code { font-family: var(--font-mono); font-size: 11px; color: var(--brass-light); }
+</style>
+</head>
+<body>
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<div class="desk" id="desk">
+  <!-- Brass Nameplate Header -->
+  <header class="desk-bar">
+    <button type="button" class="brass-plate" id="btnCompany" title="우리 회사 정보 수정">
+      <span class="brass-screw"></span>
+      <span class="plate-text">
+        <span class="plate-name" id="headerCompanyName">연습상사</span>
+        <span class="plate-meta" id="headerCompanyMeta">000-01-00098 · 김연습</span>
+      </span>
+      <span class="brass-screw"></span>
+    </button>
+    <div class="desk-tools">
+      <button type="button" class="tool-btn active" id="btnSound" aria-label="효과음 켜기/끄기">🔊 소리</button>
+      <button type="button" class="tool-btn" id="btnExportCsv" aria-label="홈택스 양식 CSV 내려받기">CSV</button>
+    </div>
+  </header>
+
+  <!-- Manila Folder Tabs -->
+  <nav class="folder-tabs" role="tablist">
+    <button type="button" class="folder-tab active" data-tab="issue" role="tab">발행 전표</button>
+    <button type="button" class="folder-tab" data-tab="ledger" role="tab">발급·매입 <span class="tab-count" id="cntLedger">8</span></button>
+    <button type="button" class="folder-tab" data-tab="bank" role="tab">미수금 대조 <span class="tab-count" id="cntBank">!</span></button>
+    <button type="button" class="folder-tab" data-tab="vendors" role="tab">거래처 <span class="tab-count" id="cntVendors">5</span></button>
+  </nav>
+
+  <!-- Main Paper Body -->
+  <main class="folder-body">
+    <div class="coffee-ring" aria-hidden="true"></div>
+    <div class="clip-anchor" aria-hidden="true">
+      <svg class="brass-clip" width="66" height="36" viewBox="0 0 66 36" fill="none">
+        <path d="M18 14C18 6 24 2 33 2C42 2 48 6 48 14V20H18V14Z" stroke="#E8CA7A" stroke-width="3.2"/>
+        <path d="M18 14C18 6 24 2 33 2C42 2 48 6 48 14V20H18V14Z" stroke="#8B6926" stroke-width="1"/>
+        <rect x="6" y="15" width="54" height="17" rx="4" fill="url(#brassGrad)" stroke="#70531A" stroke-width="1.2"/>
+        <rect x="11" y="18" width="44" height="3" rx="1.5" fill="rgba(255,244,200,0.45)"/>
+        <defs>
+          <linearGradient id="brassGrad" x1="6" y1="15" x2="6" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E7C977"/>
+            <stop offset="0.55" stop-color="#C8A04C"/>
+            <stop offset="1" stop-color="#9A762B"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- TAB 1: ISSUE -->
+    <section class="tab-panel active" id="tab-issue">
+      <div class="desk-note">
+        <span>📌</span>
+        <span><strong>로컬 작성·점검·기록장</strong>이에요. 실제 홈택스 전자서명·전송은 여기서 바로 나가지 않으며, <strong>일괄발급 CSV 내려받기 · 입력값 복사</strong>로 홈택스에 그대로 옮겨 쓰실 수 있어요. 예시 자료 5곳·발급 8건·통장 8건이 미리 채워져 있습니다.</span>
+      </div>
+
+      <div class="issue-grid">
+        <!-- Left: Memo Input + Red Invoice Slip -->
+        <div>
+          <div class="memo-box">
+            <div class="memo-head">
+              <span class="memo-title">한 문장으로 툭 던지기</span>
+              <span class="memo-hint">규칙으로 즉시 파싱 (외부 전송 없음)</span>
+            </div>
+            <div class="memo-row">
+              <textarea class="memo-input" id="memoInput" rows="1" placeholder="예: 가나상사 12월 납품대금 33만원 오늘"></textarea>
+              <button type="button" class="btn-parse" id="btnParse">적어 넣기</button>
+            </div>
+            <div class="quick-chips" aria-label="예시 문장 바로 채우기">
+              <button type="button" class="chip-memo" data-sample="가나상사 12월 납품대금 33만원 오늘">가나상사 33만 오늘</button>
+              <button type="button" class="chip-memo" data-sample="한빛산업 관리비 15만원 오늘">한빛 15만 (부가세 묻기)</button>
+              <button type="button" class="chip-memo" data-sample="푸른건축 공사비 3천5백만원 별도 12월 10일 외상">푸른건축 3천5백 별도</button>
+              <button type="button" class="chip-memo" data-sample="온유카페 쌀 면세 30만원 오늘">온유카페 면세</button>
+              <button type="button" class="chip-memo" data-sample="가나상사 수출분 영세율 500만원 어제">가나상사 영세율</button>
+              <button type="button" class="chip-memo" data-sample="가나상사 자문료 33만원 10월 31일">10/31 지연 테스트</button>
+            </div>
+            <div class="memo-reply" id="memoReply"></div>
+          </div>
+
+          <!-- Yellow Sticky Note (Missing fields / VAT question / Vendor pick) -->
+          <div class="sticky-note" id="stickyNote" style="display:none;">
+            <div class="sticky-tape"></div>
+            <div class="sticky-head">
+              <span id="stickyTitle">확인할 메모</span>
+              <button type="button" style="border:none;background:none;font-size:16px;color:#6B3C0A;cursor:pointer;padding:2px 6px;" id="stickyClose">✕</button>
+            </div>
+            <div class="sticky-body" id="stickyBody"></div>
+            <div class="sticky-actions" id="stickyActions"></div>
+          </div>
+
+          <!-- Traditional Red-Ruled Invoice Slip -->
+          <div class="slip-wrap" id="invoiceSlip">
+            <div class="ink-puff" id="inkPuff"></div>
+            <svg class="slip-stamp-imprint" id="stampImprint" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" stroke="#C22A1F" stroke-width="5" fill="rgba(194,42,31,0.06)"/>
+              <circle cx="60" cy="60" r="44" stroke="#C22A1F" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+              <text x="60" y="45" text-anchor="middle" fill="#C22A1F" font-family="Hahmlet, serif" font-size="14" font-weight="800" letter-spacing="2">전자승인</text>
+              <text x="60" y="69" text-anchor="middle" fill="#C22A1F" font-family="Hahmlet, serif" font-size="22" font-weight="900">발급완</text>
+              <text x="60" y="88" text-anchor="middle" fill="#C22A1F" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="stampDateLabel">2026.12.31</text>
+            </svg>
+
+            <div class="slip-banner">
+              <div>
+                <div class="slip-title" id="slipTitle">전자세금계산서</div>
+                <div class="slip-sub">(공급자 보관용 · 작성 전표)</div>
+              </div>
+              <div class="slip-kind-group" role="group" aria-label="발급 종류">
+                <button type="button" class="kind-pill active" data-kind="일반">일반 10%</button>
+                <button type="button" class="kind-pill" data-kind="영세율">영세율 0%</button>
+                <button type="button" class="kind-pill" data-kind="계산서">계산서(면세)</button>
+              </div>
+            </div>
+
+            <div class="slip-section">
+              <div class="slip-section-label">
+                <span>공급받는 자 (거래처)</span>
+                <span style="font-family:var(--font-hand);font-size:15px;color:var(--pen-blue);" id="vendorMatchHint"></span>
+              </div>
+              <div class="slip-grid-2">
+                <div class="slip-cell">
+                  <label class="cell-label" for="fVendor">상호</label>
+                  <input class="cell-input" id="fVendor" type="text" placeholder="예: 가나상사" list="vendorDatalist">
+                  <datalist id="vendorDatalist"></datalist>
+                </div>
+                <div class="slip-cell">
+                  <label class="cell-label" for="fBizNo">사업자등록번호</label>
+                  <input class="cell-input mono" id="fBizNo" type="text" inputmode="numeric" placeholder="000-00-00000" maxlength="12">
+                </div>
+                <div class="slip-cell">
+                  <label class="cell-label" for="fRep">대표자 성명</label>
+                  <input class="cell-input" id="fRep" type="text" placeholder="김가나">
+                </div>
+                <div class="slip-cell">
+                  <label class="cell-label" for="fEmail">이메일</label>
+                  <input class="cell-input" id="fEmail" type="email" placeholder="gana@example.com">
+                </div>
+                <div class="slip-cell no-bb">
+                  <label class="cell-label" for="fDate">작성연월일</label>
+                  <input class="cell-input mono" id="fDate" type="date">
+                </div>
+                <div class="slip-cell no-bb">
+                  <label class="cell-label">영수 / 청구</label>
+                  <div class="inline-toggle" id="payTypeToggle">
+                    <button type="button" data-pay="영수" class="active">영수</button>
+                    <button type="button" data-pay="청구">청구</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slip-section">
+              <div class="slip-section-label">
+                <span>품목 및 금액 (최대 4줄)</span>
+                <div style="display:inline-flex;gap:4px;">
+                  <button type="button" class="kind-pill active" id="modeTotal" style="min-height:28px;padding:2px 7px;font-size:11px;">부가세 포함</button>
+                  <button type="button" class="kind-pill" id="modeSupply" style="min-height:28px;padding:2px 7px;font-size:11px;">공급가액 별도</button>
+                </div>
+              </div>
+              <div id="itemsContainer"></div>
+              <button type="button" class="btn-add-item" id="btnAddItem">+ 품목 줄 추가</button>
+            </div>
+
+            <div class="slip-section" style="border-bottom:none;">
+              <div class="slip-cell full no-bb">
+                <label class="cell-label" for="fNote">비고 (선택)</label>
+                <input class="cell-input" id="fNote" type="text" placeholder="내국신용장 번호, 계약 메모 등">
+              </div>
+            </div>
+
+            <div class="totals-bar">
+              <div class="total-col">
+                <span class="total-label">공급가액</span>
+                <span class="total-val" id="totSupply">0원</span>
+              </div>
+              <div class="total-col">
+                <span class="total-label">세액</span>
+                <span class="total-val" id="totVat">0원</span>
+              </div>
+              <div class="total-col">
+                <span class="total-label">합계금액</span>
+                <span class="total-val" id="totGrand">0원</span>
+              </div>
+            </div>
+
+            <div class="tax-kind-note" id="taxKindNote"></div>
+          </div>
+        </div>
+
+        <!-- Right: Inspector + Rubber Stamp Station -->
+        <div>
+          <div class="inspect-card">
+            <h2 class="inspect-title">
+              <span>발급 전 세무 점검</span>
+              <span class="summary-pill warn" id="inspectSummary">입력 대기</span>
+            </h2>
+            <ul class="check-list" id="checkList"></ul>
+          </div>
+
+          <div class="stamp-station">
+            <button type="button" class="btn-stamp" id="btnOpenConfirm" disabled>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 4.5C9 3.12 10.34 2 12 2C13.66 2 15 3.12 15 4.5C15 5.42 14.4 6.23 13.5 6.66V11H16.5C18.43 11 20 12.57 20 14.5V16H4V14.5C4 12.57 5.57 11 7.5 11H10.5V6.66C9.6 6.23 9 5.42 9 4.5Z" fill="#FFF7EB"/>
+                <rect x="3" y="18" width="18" height="3.2" rx="1.2" fill="#FFF7EB"/>
+              </svg>
+              <span id="btnStampLabel">인주 찍어 발급 확정</span>
+            </button>
+            <div class="secondary-actions">
+              <button type="button" class="btn-paper" id="btnCopySummary">📋 입력값 복사</button>
+              <button type="button" class="btn-paper" id="btnResetSlip">↺ 새 전표 쓰기</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;padding:10px 12px;border-left:3px solid var(--pen-blue);background:rgba(29,85,134,0.05);border-radius:0 4px 4px 0;">
+            <div style="font-family:var(--font-hand);font-size:17px;font-weight:700;color:var(--pen-blue);margin-bottom:2px;">기한 계산 메모 (세법 기준)</div>
+            <div style="font-size:12px;color:var(--ink-soft);line-height:1.48;" id="deadlineTip">
+              작성일이 속한 달의 <strong>다음 달 10일</strong>까지 발급 (주말·공휴일·5/1이면 다음 영업일). 확정신고는 1기 7/25, 2기 다음 해 1/25.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEDGER -->
+    <section class="tab-panel" id="tab-ledger">
+      <div class="stats-ribbon">
+        <div class="stat-slip">
+          <div class="stat-num" id="statIssuedCount">0건</div>
+          <div class="stat-lbl">발급 건수</div>
+        </div>
+        <div class="stat-slip">
+          <div class="stat-num" id="statIssuedSum">0원</div>
+          <div class="stat-lbl">매출 합계</div>
+        </div>
+        <div class="stat-slip">
+          <div class="stat-num" id="statPurchaseSum">0원</div>
+          <div class="stat-lbl">매입 합계</div>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sub="issued">발급 내역 (매출)</button>
+        <button type="button" class="sub-tab" data-sub="purchase">매입 내역</button>
+        <button type="button" class="btn-paper" id="btnExportCsv2" style="margin-left:auto;">홈택스 CSV</button>
+      </div>
+
+      <div class="ledger-list" id="ledgerList"></div>
+    </section>
+
+    <!-- TAB 3: BANK RECONCILIATION -->
+    <section class="tab-panel" id="tab-bank">
+      <div class="desk-note">
+        <span>🏦</span>
+        <span>발급한 세금계산서와 통장 입금 내역을 맞춰 봐요. <strong>분할 입금(푸른건축)</strong>, <strong>수수료 차이 의심(도레미디자인 -500원)</strong>, <strong>미확인 입금(윤서준)</strong>을 자동으로 찾아냅니다.</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:800;">입금 · 미수금 대조표</div>
+        <button type="button" class="btn-paper" id="btnToggleBankForm">+ 입금 내역 추가</button>
+      </div>
+
+      <form class="inline-form" id="bankForm" style="display:none;">
+        <div class="form-field">
+          <label>거래일</label>
+          <input type="date" id="bDate" required>
+        </div>
+        <div class="form-field">
+          <label>적요 (입금자명)</label>
+          <input type="text" id="bName" placeholder="예: 가나상사" required>
+        </div>
+        <div class="form-field full">
+          <label>입금액 (원)</label>
+          <input type="number" id="bAmount" placeholder="330000" min="1" required>
+        </div>
+        <div class="full" style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn-paper" id="btnCancelBank">취소</button>
+          <button type="submit" class="btn-parse">입금 기록</button>
+        </div>
+      </form>
+
+      <div class="ledger-list" id="bankList"></div>
+    </section>
+
+    <!-- TAB 4: VENDORS -->
+    <section class="tab-panel" id="tab-vendors">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <div style="font-family:var(--font-serif);font-size:16px;font-weight:800;">거래처 색인 카드</div>
+        <button type="button" class="btn-paper" id="btnToggleVendorForm">+ 거래처 추가</button>
+      </div>
+
+      <form class="inline-form" id="vendorForm" style="display:none;">
+        <div class="form-field">
+          <label>상호</label>
+          <input type="text" id="vName" placeholder="예: 새봄약국" required>
+        </div>
+        <div class="form-field">
+          <label>사업자등록번호</label>
+          <input type="text" id="vBiz" placeholder="000-00-00000" required>
+        </div>
+        <div class="form-field">
+          <label>대표자</label>
+          <input type="text" id="vRep" placeholder="한새봄" required>
+        </div>
+        <div class="form-field">
+          <label>이메일</label>
+          <input type="email" id="vEmail" placeholder="mail@example.com">
+        </div>
+        <div class="form-field">
+          <label>주 품목</label>
+          <input type="text" id="vItem" placeholder="월간 자문료">
+        </div>
+        <div class="form-field">
+          <label>기본 구분</label>
+          <select id="vPay">
+            <option value="영수">영수</option>
+            <option value="청구">청구</option>
+          </select>
+        </div>
+        <div class="full" style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn-paper" id="btnCancelVendor">취소</button>
+          <button type="submit" class="btn-parse">카드 저장</button>
+        </div>
+      </form>
+
+      <div class="vendor-grid" id="vendorGrid"></div>
+    </section>
+  </main>
+
+  <footer class="desk-footer">
+    <span>참고 법령: 부가가치세법 제34조·제60조 · 국세기본법 제5조 (<code>2025~2027</code> 공휴일표 반영)</span>
+    <span>실제 전자발급 전 수신처·금액·작성일을 꼭 재확인하세요.</span>
+  </footer>
+</div>
+
+<!-- Confirmation Modal (Red-clipped final check) -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-slip">
+    <h3 class="modal-title">발급 전 최종 확인</h3>
+    <p class="modal-sub">도장을 찍으면 발급 내역에 영구 기록돼요. 받는 곳, 작성일자, 금액을 한 번만 더 확인해 주세요.</p>
+    <table class="confirm-table" id="confirmTable"></table>
+    <div id="confirmWarnBox" style="display:none;background:#FFF0DF;border:1.5px solid #C07A20;border-radius:4px;padding:8px 10px;font-size:12.5px;color:#6E3E05;margin-bottom:10px;line-height:1.45;"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn-paper" id="btnCancelConfirm">다시 고치기</button>
+      <button type="button" class="btn-stamp" style="min-height:48px;font-size:15.5px;" id="btnDoStamp">인주 찍기 (발급 기록)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Company Settings Modal -->
+<div class="modal-backdrop" id="companyModal" role="dialog" aria-modal="true">
+  <div class="modal-slip" style="border-color:var(--brass-dark);">
+    <h3 class="modal-title" style="color:#5B4310;">우리 회사 명판 설정</h3>
+    <p class="modal-sub">처음엔 예시(연습상사)로 들어 있어요. 실제 상호와 사업자번호로 바꾸면 CSV 양식에도 반영됩니다.</p>
+    <div style="display:grid;gap:8px;">
+      <div class="form-field"><label>상호</label><input id="cName" type="text"></div>
+      <div class="form-field"><label>사업자등록번호</label><input id="cBiz" type="text"></div>
+      <div class="form-field"><label>대표자</label><input id="cRep" type="text"></div>
+      <div class="form-field"><label>이메일 (선택)</label><input id="cEmail" type="email"></div>
+    </div>
+    <div class="modal-btns" style="margin-top:14px;">
+      <button type="button" class="btn-paper" id="btnCancelCompany">닫기</button>
+      <button type="button" class="btn-parse" id="btnSaveCompany">명판 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Copyable Summary Modal -->
+<div class="modal-backdrop" id="copyModal" role="dialog" aria-modal="true">
+  <div class="modal-slip" style="border-color:var(--pen-blue);">
+    <h3 class="modal-title" style="color:var(--pen-blue);">홈택스 입력용 요약</h3>
+    <p class="modal-sub">아래 칸을 길게 눌러 복사하거나 전체 선택해서 바로 붙여넣어 주세요.</p>
+    <textarea id="copyTextArea" readonly rows="7" style="width:100%;font-family:var(--font-mono);font-size:12.5px;line-height:1.5;padding:10px;border:1.5px solid #B5A482;border-radius:4px;background:#FFFDF7;color:var(--ink);user-select:text;-webkit-user-select:text;"></textarea>
+    <div class="modal-btns" style="grid-template-columns:1fr 1fr;margin-top:12px;">
+      <button type="button" class="btn-paper" id="btnCloseCopy">닫기</button>
+      <button type="button" class="btn-parse" id="btnSelectAllCopy">전체 선택</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ── 2025~2027 Korean Holidays (from 세법.py, verified against 관공서의 공휴일에 관한 규정) ──
+  const HOLIDAYS = new Set([
+    "2025-01-01","2025-01-27","2025-01-28","2025-01-29","2025-01-30","2025-03-03","2025-05-01","2025-05-05","2025-05-06",
+    "2025-06-03","2025-06-06","2025-08-15","2025-10-03","2025-10-06","2025-10-07","2025-10-08","2025-10-09","2025-12-25",
+    "2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-03-02","2026-05-01","2026-05-05","2026-05-25","2026-06-03",
+    "2026-07-17","2026-08-17","2026-09-24","2026-09-25","2026-10-05","2026-10-09","2026-12-25",
+    "2027-01-01","2027-02-08","2027-02-09","2027-03-01","2027-05-03","2027-05-05","2027-05-13","2027-07-19","2027-08-16",
+    "2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-27"
+  ]);
+
+  const SAMPLE_BIZNOS = new Set([
+    "0000100012","0000100026","0000100031","0000100045","0000100050","0000100098"
+  ]);
+
+  // ── Seed Data (from 발행도우미_공개판/3_예시자료) ──
+  const DEFAULT_COMPANY = { name: "연습상사", biz: "000-01-00098", rep: "김연습", email: "example@studio.local" };
+
+  const SEED_VENDORS = [
+    { name: "가나상사", biz: "000-01-00012", rep: "김가나", email: "gana@example.com", item: "납품대금", pay: "영수" },
+    { name: "한빛산업", biz: "000-01-00026", rep: "이한빛", email: "hanbit@example.com", item: "관리비", pay: "영수" },
+    { name: "푸른건축", biz: "000-01-00031", rep: "박푸른", email: "green@example.com", item: "자재대", pay: "청구" },
+    { name: "온유카페", biz: "000-01-00045", rep: "김온유", email: "onyu@example.com", item: "재료대", pay: "영수" },
+    { name: "도레미디자인", biz: "000-01-00050", rep: "최도레", email: "doremi@example.com", item: "디자인 용역", pay: "청구" }
+  ];
+
+  const SEED_ISSUED = [
+    { id: "seed_1", date: "2026-10-15", issuedAt: "2026-10-15", vendor: "푸른건축", biz: "000-01-00031", rep: "박푸른", item: "자재대", supply: 5000000, vat: 500000, total: 5500000, kind: "일반", pay: "청구", appr: "20261015-41000000-10000001", status: "발급완료" },
+    { id: "seed_2", date: "2026-10-31", issuedAt: "2026-10-31", vendor: "한빛산업", biz: "000-01-00026", rep: "이한빛", item: "10월 관리비", supply: 150000, vat: 15000, total: 165000, kind: "일반", pay: "영수", appr: "20261031-41000000-10000002", status: "발급완료" },
+    { id: "seed_3", date: "2026-10-31", issuedAt: "2026-10-31", vendor: "누리물산", biz: "", rep: "정누리", item: "10월 납품", supply: 1400000, vat: 140000, total: 1540000, kind: "일반", pay: "청구", appr: "20261031-41000000-10000003", status: "발급완료" },
+    { id: "seed_4", date: "2026-11-30", issuedAt: "2026-11-30", vendor: "한빛산업", biz: "000-01-00026", rep: "이한빛", item: "11월 관리비", supply: 150000, vat: 15000, total: 165000, kind: "일반", pay: "영수", appr: "20261130-41000000-10000004", status: "발급완료" },
+    { id: "seed_5", date: "2026-11-30", issuedAt: "2026-11-30", vendor: "가나상사", biz: "000-01-00012", rep: "김가나", item: "11월 납품대금", supply: 300000, vat: 30000, total: 330000, kind: "일반", pay: "영수", appr: "20261130-41000000-10000005", status: "발급완료" },
+    { id: "seed_6", date: "2026-11-30", issuedAt: "2026-11-30", vendor: "온유카페", biz: "000-01-00045", rep: "김온유", item: "11월 재료대", supply: 400000, vat: 40000, total: 440000, kind: "일반", pay: "영수", appr: "20261130-41000000-10000006", status: "발급완료" },
+    { id: "seed_7", date: "2026-11-30", issuedAt: "2026-11-30", vendor: "도레미디자인", biz: "000-01-00050", rep: "최도레", item: "디자인 용역", supply: 800000, vat: 80000, total: 880000, kind: "일반", pay: "청구", appr: "20261130-41000000-10000007", status: "발급완료" },
+    { id: "seed_8", date: "2026-11-30", issuedAt: "2026-11-30", vendor: "새봄약국", biz: "", rep: "한새봄", item: "11월 청소", supply: 200000, vat: 20000, total: 220000, kind: "일반", pay: "영수", appr: "20261130-41000000-10000008", status: "발급완료" }
+  ];
+
+  const SEED_PURCHASES = [
+    { date: "2026-09-30", issuedAt: "2026-09-30", vendor: "솔빛물류", item: "9월 운송비", supply: 200000, vat: 20000, total: 220000, appr: "20260930-41000000-00000001" },
+    { date: "2026-09-30", issuedAt: "2026-09-30", vendor: "바다통신", item: "9월 통신비", supply: 50000, vat: 5000, total: 55000, appr: "20260930-41000000-00000002" },
+    { date: "2026-09-30", issuedAt: "2026-09-30", vendor: "은하포장", item: "9월 포장재", supply: 340000, vat: 34000, total: 374000, appr: "20260930-41000000-00000003" },
+    { date: "2026-10-31", issuedAt: "2026-10-31", vendor: "솔빛물류", item: "10월 운송비", supply: 200000, vat: 20000, total: 220000, appr: "20261031-41000000-00000004" },
+    { date: "2026-10-31", issuedAt: "2026-11-20", vendor: "바다통신", item: "10월 통신비", supply: 50000, vat: 5000, total: 55000, appr: "20261120-41000000-00000005", late: true },
+    { date: "2026-10-31", issuedAt: "2026-10-31", vendor: "은하포장", item: "10월 포장재", supply: 340000, vat: 34000, total: 374000, appr: "20261031-41000000-00000006" },
+    { date: "2026-11-30", issuedAt: "2026-11-30", vendor: "솔빛물류", item: "11월 운송비", supply: 200000, vat: 20000, total: 220000, appr: "20261130-41000000-00000007" },
+    { date: "2026-11-30", issuedAt: "2026-11-30", vendor: "바다통신", item: "11월 통신비", supply: 50000, vat: 5000, total: 55000, appr: "20261130-41000000-00000008" }
+  ];
+
+  const SEED_BANK = [
+    { id: "b1", date: "2026-11-12", name: "푸른건축", amount: 3000000 },
+    { id: "b2", date: "2026-12-02", name: "가나상사", amount: 330000 },
+    { id: "b3", date: "2026-12-03", name: "김온유", amount: 440000 },
+    { id: "b4", date: "2026-12-04", name: "한빛산업", amount: 330000 },
+    { id: "b5", date: "2026-12-07", name: "푸른건축", amount: 2500000 },
+    { id: "b6", date: "2026-12-09", name: "도레미디자인", amount: 879500 },
+    { id: "b7", date: "2026-12-11", name: "윤서준", amount: 220000 }
+  ];
+
+  // ── Per-item localStorage helpers (never overwrite on load) ──
+  function lsGet(k, fallback) {
+    try {
+      const v = localStorage.getItem(k);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+  }
+
+  function loadByPrefix(prefix) {
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(prefix)) {
+          try { out.push(JSON.parse(localStorage.getItem(key))); } catch {}
+        }
+      }
+    } catch {}
+    return out;
+  }
+
+  let company = lsGet('ti_company_v1', DEFAULT_COMPANY);
+  let soundOn = lsGet('ti_sound_v1', true);
+  let ledgerSub = 'issued';
+
+  function getVendors() {
+    const added = loadByPrefix('ti_vendor_v1_');
+    const removed = new Set(lsGet('ti_vendor_del_v1', []));
+    const map = new Map();
+    for (const v of SEED_VENDORS) if (!removed.has(v.biz)) map.set(v.biz, v);
+    for (const v of added) if (v && v.biz && !removed.has(v.biz)) map.set(v.biz, v);
+    return Array.from(map.values());
+  }
+
+  function getIssued() {
+    const added = loadByPrefix('ti_issued_v1_');
+    const list = [...added, ...SEED_ISSUED];
+    list.sort((a, b) => (b.date + b.appr).localeCompare(a.date + a.appr));
+    return list;
+  }
+
+  function getBank() {
+    const added = loadByPrefix('ti_bank_v1_');
+    const list = [...SEED_BANK, ...added];
+    list.sort((a, b) => b.date.localeCompare(a.date));
+    return list;
+  }
+
+  // ── Draft State ──
+  function todayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  const draft = {
+    kind: '일반', // 일반 | 영세율 | 계산서
+    vatMode: 'total', // total(부가세 포함) | supply(공급가액 별도)
+    pay: '영수',
+    items: [{ name: '', amount: '' }],
+    vatAmbiguous: false
+  };
+
+  // ── Helpers ──
+  const $ = id => document.getElementById(id);
+  const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
+  const digits = s => String(s || '').replace(/\D/g, '');
+  function fmtBiz(s) {
+    const d = digits(s).slice(0, 10);
+    if (d.length <= 3) return d;
+    if (d.length <= 5) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3,5) + '-' + d.slice(5);
+  }
+  function parseDateISO(str) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+    const [y,m,d] = str.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function toISO(dt) {
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  }
+
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // ── Subtle Web Audio Foley (safe check for older iOS) ──
+  function playStampSound(kind = 'stamp') {
+    if (!soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      if (kind === 'stamp') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(46, now + 0.14);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.19);
+      } else {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.06);
+      }
+    } catch {}
+  }
+
+  // ── Tax Law Math (세법.py) ──
+  function nextBizDay(dt) {
+    const d = new Date(dt.getTime());
+    while (d.getDay() === 0 || d.getDay() === 6 || HOLIDAYS.has(toISO(d))) {
+      d.setDate(d.getDate() + 1);
+    }
+    return d;
+  }
+  function issueDeadline(writeDt) {
+    const y = writeDt.getMonth() === 11 ? writeDt.getFullYear() + 1 : writeDt.getFullYear();
+    const m = writeDt.getMonth() === 11 ? 0 : writeDt.getMonth() + 1;
+    return nextBizDay(new Date(y, m, 10));
+  }
+  function finalReportDeadline(writeDt) {
+    if (writeDt.getMonth() <= 5) return nextBizDay(new Date(writeDt.getFullYear(), 6, 25));
+    return nextBizDay(new Date(writeDt.getFullYear() + 1, 0, 25));
+  }
+  function calcPenalty(writeStr, supply, issueStr) {
+    const w = parseDateISO(writeStr);
+    const i = parseDateISO(issueStr || todayISO());
+    if (!w || !i) return { level: 'block', label: '날짜 오류', detail: '올바른 작성연월일을 입력해 주세요.' };
+    const dl = issueDeadline(w);
+    const fr = finalReportDeadline(w);
+    const shifted = dl.getDate() !== 10 ? ` (10일이 휴일이라 ${String(dl.getMonth()+1).padStart(2,'0')}-${String(dl.getDate()).padStart(2,'0')}로 연장)` : '';
+    if (w > i) {
+      return { level: 'block', label: '발급 불가 (미래 날짜)', detail: `작성일이 오늘(${toISO(i)})보다 뒤입니다. 홈택스는 오늘까지만 받아요.`, dl, fr };
+    }
+    if (i <= dl) {
+      return { level: 'ok', label: '기한 내 정상 발급', detail: `발급기한 ${toISO(dl)}${shifted} 안입니다. 가산세 없음.`, dl, fr };
+    }
+    if (i <= fr) {
+      const sendP = Math.floor(supply / 100);
+      const recvP = Math.floor(supply * 5 / 1000);
+      return {
+        level: 'warn',
+        label: '지연발급 가산세 대상',
+        detail: `기한(${toISO(dl)}) 경과 · 확정신고(${toISO(fr)}) 안. 보내는 쪽 1%(${won(sendP)}), 받는 쪽 0.5%(${won(recvP)}).`,
+        dl, fr, sendP, recvP
+      };
+    }
+    const oneYr = new Date(fr.getFullYear() + 1, fr.getMonth(), fr.getDate());
+    const sendP = Math.floor(supply * 2 / 100);
+    const within = i <= oneYr;
+    const recvP = within ? Math.floor(supply * 5 / 1000) : 0;
+    return {
+      level: 'warn',
+      label: '미발급 가산세 대상',
+      detail: `확정신고(${toISO(fr)}) 경과. 보내는 쪽 2%(${won(sendP)}). ` + (within ? `받는 쪽은 ${toISO(oneYr)}까지 공제 가능(0.5% ${won(recvP)}).` : '1년 경과로 받는 쪽 공제 불가 가능성 확인 필요.'),
+      dl, fr, sendP, recvP
+    };
+  }
+
+  function validateBizNo(raw) {
+    const d = digits(raw);
+    if (!d) return { level: 'block', text: '사업자등록번호를 입력해 주세요.' };
+    if (d.length === 13) return { level: 'warn', text: '주민등록번호 형태예요. 개인 발급은 홈택스에서 직접 확인해 주세요.' };
+    if (d.length !== 10) return { level: 'block', text: `10자리가 아니에요 (현재 ${d.length}자리).` };
+    if (SAMPLE_BIZNOS.has(d)) return { level: 'ok', text: '예시 자료 사업자번호 (테스트용 확인 통과)' };
+    const weights = [1,3,7,1,3,7,1,3,5];
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(d[i]) * weights[i];
+    sum += Math.floor((Number(d[8]) * 5) / 10);
+    const check = (10 - (sum % 10)) % 10;
+    if (check !== Number(d[9])) return { level: 'block', text: '국세청 검증번호가 맞지 않아요. 오타가 있는지 확인해 주세요.' };
+    return { level: 'ok', text: '10자리 · 검증번호 일치 (휴폐업 조회는 홈택스 확인 전)' };
+  }
+
+  function computeTotals() {
+    let supply = 0, vat = 0, grand = 0;
+    for (const it of draft.items) {
+      const a = Math.max(0, Math.floor(Number(digits(it.amount)) || 0));
+      if (!a) continue;
+      if (draft.kind === '영세율' || draft.kind === '계산서') {
+        supply += a;
+      } else if (draft.vatMode === 'total') {
+        const s = Math.round(a / 1.1);
+        const v = a - s;
+        supply += s; vat += v;
+      } else {
+        const v = Math.floor(a * 0.1);
+        supply += a; vat += v;
+      }
+    }
+    grand = supply + vat;
+    return { supply, vat, grand };
+  }
+
+  // ── Korean Natural Language Parser (02_말_읽기와_되묻기.txt) ──
+  function korNumToInt(str) {
+    const map = { '영':0,'공':0,'일':1,'하나':1,'이':2,'둘':2,'삼':3,'셋':3,'사':4,'넷':4,'오':5,'육':6,'륙':6,'칠':7,'팔':8,'구':9 };
+    const unit = { '십':10,'백':100,'천':1000 };
+    const big = { '만':10000,'억':100000000 };
+    let total = 0, section = 0, cur = 0, seen = false;
+    for (const ch of str) {
+      if (map[ch] !== undefined) { cur = map[ch]; seen = true; }
+      else if (unit[ch]) { section += (cur || 1) * unit[ch]; cur = 0; seen = true; }
+      else if (big[ch]) { section = (section + cur) || 1; total += section * big[ch]; section = 0; cur = 0; seen = true; }
+      else return null;
+    }
+    if (!seen) return null;
+    return total + section + cur;
+  }
+
+  function extractAmounts(text) {
+    // Strip dates, phones, emails, RRN, quantities so they aren't parsed as won
+    let t = text
+      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, ' ')
+      .replace(/\b\d{6}-?[1-4]\d{6}\b/g, ' ')
+      .replace(/\b01[016789]-?\d{3,4}-?\d{4}\b/g, ' ')
+      .replace(/\b\d{3}-\d{2}-\d{5}\b/g, ' ')
+      .replace(/\d{4}[./-]\d{1,2}[./-]\d{1,2}/g, ' ')
+      .replace(/\d{1,2}\s*월\s*\d{1,2}\s*일/g, ' ')
+      .replace(/\b\d{1,2}\.\d{1,2}\b/g, ' ')
+      .replace(/\d+(?:\.\d+)?\s*(?:매|개|리터|L|kg|g|박스|권|명|시간|회|년|월|일|주)/g, ' ');
+
+    // Check malformed comma like 1,2만원
+    if (/\d,\d{1,2}(?!\d)/.test(t)) {
+      return { error: '쉼표 자리가 맞지 않아요 (예: 12,000원 또는 1만2천원).' };
+    }
+    // Check negative
+    if (/-\s*\d[\d,.]*\s*(?:만|천|억|원)/.test(t)) {
+      return { error: '마이너스 금액은 수정세금계산서 대상이에요. 홈택스 수정발급 메뉴를 이용해 주세요.' };
+    }
+
+    // Handle correction "X 말고 Y"
+    if (/말고/.test(t)) {
+      const parts = t.split(/말고/);
+      t = parts[parts.length - 1];
+    }
+
+    const found = [];
+    // Pattern 1: 1억2천5백만원 / 3천5백만원 / 5만3천원 / 1.5만원 / 33만원
+    const reComp = /(\d+(?:\.\d+)?\s*억)?\s*(\d+(?:\.\d+)?\s*천)?\s*(\d+(?:\.\d+)?\s*백)?\s*(\d+(?:\.\d+)?\s*십)?\s*(\d+(?:\.\d+)?\s*만)?\s*(\d+(?:\.\d+)?\s*천)?\s*(\d+(?:\.\d+)?\s*백)?\s*(\d+)?\s*원?/g;
+    // Simpler reliable extractor
+    const reToken = /((?:\d+(?:\.\d+)?|[일이삼사오육륙칠팔구십백천만억]+)(?:\s*(?:\d+(?:\.\d+)?|[일이삼사오육륙칠팔구십백천만억]+))*(?:\s*(?:억|만|천|백))\s*원?|\d{1,3}(?:,\d{3})+\s*(?:원|\.-)?|\d+\s*(?:원|\.-))/g;
+    let m;
+    while ((m = reToken.exec(t)) !== null) {
+      const raw = m[1].replace(/\s+/g, '').replace(/(?:원|\.-)$/g, '');
+      let val = 0;
+      if (/^[일이삼사오육륙칠팔구십백천만억]+$/.test(raw)) {
+        val = korNumToInt(raw) || 0;
+      } else if (/^\d{1,3}(?:,\d{3})+$/.test(raw)) {
+        val = Number(raw.replace(/,/g, ''));
+      } else if (/^\d+$/.test(raw)) {
+        val = Number(raw);
+      } else {
+        // Mixed like 1억2천5백만, 3천5백만, 5만3천, 1.5만
+        let work = raw;
+        let acc = 0, sec = 0;
+        const chunks = work.match(/(\d+(?:\.\d+)?)(억|만|천|백)?/g);
+        if (chunks) {
+          for (const c of chunks) {
+            const cm = c.match(/^(\d+(?:\.\d+)?)(억|만|천|백)?$/);
+            const n = parseFloat(cm[1]);
+            const u = cm[2];
+            if (u === '억') { acc += (sec + n) * 100000000; sec = 0; }
+            else if (u === '만') { acc += (sec + n) * 10000; sec = 0; }
+            else if (u === '천') sec += n * 1000;
+            else if (u === '백') sec += n * 100;
+            else sec += n;
+          }
+          val = Math.round(acc + sec);
+        }
+      }
+      if (val > 0) found.push({ val, raw: m[0] });
+    }
+    return { found };
+  }
+
+  function extractDate(text, vendors) {
+    // Remove vendor names first so "내일상사" or "오늘의꽃집" aren't parsed as dates
+    let t = text;
+    for (const v of vendors) t = t.replaceAll(v.name, ' ');
+    t = t.replace(/내일상사|오늘의꽃집/g, ' ');
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (/어제/.test(t)) { const d = new Date(today); d.setDate(d.getDate() - 1); return { date: toISO(d) }; }
+    if (/오늘/.test(t)) { return { date: toISO(today) }; }
+    if (/지난달\s*(?:말일|마지막\s*영업일)/.test(t)) {
+      const d = new Date(today.getFullYear(), today.getMonth(), 0);
+      if (/영업일/.test(t)) {
+        while (d.getDay() === 0 || d.getDay() === 6 || HOLIDAYS.has(toISO(d))) d.setDate(d.getDate() - 1);
+      }
+      return { date: toISO(d) };
+    }
+    const ym = t.match(/(작년\s*)?(\d{1,2})\s*(?:월|\.)\s*(\d{1,2})\s*일?/);
+    if (ym) {
+      let y = today.getFullYear() - (ym[1] ? 1 : 0);
+      const m = Number(ym[2]), d = Number(ym[3]);
+      if (!ym[1] && (m > today.getMonth() + 1 || (m === today.getMonth() + 1 && d > today.getDate()))) {
+        y -= 1;
+      }
+      const cand = new Date(y, m - 1, d);
+      if (cand.getFullYear() !== y || cand.getMonth() !== m - 1 || cand.getDate() !== d) {
+        return { error: `${m}월 ${d}일은 달력에 없는 날짜예요. 다시 적어 주세요.` };
+      }
+      return { date: toISO(cand) };
+    }
+    return {};
+  }
+
+  function showSticky(title, body, actions = []) {
+    $('stickyTitle').textContent = title;
+    $('stickyBody').innerHTML = body;
+    const actEl = $('stickyActions');
+    actEl.innerHTML = '';
+    for (const a of actions) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sticky-btn' + (a.primary ? ' primary' : '');
+      btn.textContent = a.label;
+      btn.addEventListener('click', a.onClick);
+      actEl.appendChild(btn);
+    }
+    $('stickyNote').style.display = 'block';
+  }
+  function hideSticky() { $('stickyNote').style.display = 'none'; }
+
+  function flashInput(el) {
+    if (!el) return;
+    el.classList.remove('ink-flash');
+    void el.offsetWidth;
+    el.classList.add('ink-flash');
+  }
+
+  function parseUtterance(rawText) {
+    let text = rawText.trim();
+    if (!text) return;
+
+    const notes = [];
+    // Privacy guard: strip RRN shape
+    if (/\b\d{6}-?[1-4]\d{6}\b/.test(text)) {
+      text = text.replace(/\b\d{6}-?[1-4]\d{6}\b/g, ' ');
+      notes.push('주민등록번호 형태 숫자는 안전을 위해 읽지 않고 뺐어요.');
+    }
+
+    if (/^(취소|초기화|처음부터)$/.test(text)) {
+      resetSlip();
+      showToast('새 전표로 비웠어요.');
+      return;
+    }
+
+    const vendors = getVendors();
+    // 1. Vendor match
+    const exactVendor = vendors.find(v => text.includes(v.name));
+    if (exactVendor) {
+      applyVendor(exactVendor, true);
+      notes.push(`거래처 '${exactVendor.name}' 정보(번호·대표자·이메일)를 색인 카드에서 가져왔어요.`);
+    } else {
+      const partial = vendors.filter(v => {
+        const stem = v.name.slice(0, 2);
+        return stem.length >= 2 && text.includes(stem);
+      });
+      if (partial.length > 1) {
+        showSticky('어느 거래처인가요?', '비슷한 이름이 둘 이상 있어요. 눌러서 골라 주세요.', partial.map(v => ({
+          label: `${v.name} (${v.rep})`,
+          onClick: () => { applyVendor(v, true); hideSticky(); renderAll(); }
+        })));
+      }
+    }
+
+    // 2. Email
+    const em = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    if (em) { $('fEmail').value = em[0]; flashInput($('fEmail')); notes.push(`이메일 ${em[0]} 입력`); }
+
+    // 3. Kind (protect 면세점 / 영세기업)
+    const kindText = text.replace(/면세점|영세기업/g, ' ');
+    if (/영세율|수출분/.test(kindText)) { setKind('영세율'); notes.push('발급 종류: 영세율(0%)'); }
+    else if (/면세|계산서/.test(kindText)) { setKind('계산서'); notes.push('발급 종류: 계산서(면세)'); }
+
+    // 4. Pay type (영수/청구 + reversal)
+    if (/청구\s*말고\s*영수|입금됐|받았어/.test(text)) { setPay('영수'); notes.push('구분: 영수'); }
+    else if (/영수\s*말고\s*청구|외상|받을\s*돈|아직\s*안\s*받/.test(text)) { setPay('청구'); notes.push('구분: 청구'); }
+
+    // 5. Date
+    const dRes = extractDate(text, vendors);
+    if (dRes.error) {
+      showSticky('날짜를 다시 확인해 주세요', dRes.error);
+    } else if (dRes.date) {
+      $('fDate').value = dRes.date;
+      flashInput($('fDate'));
+      notes.push(`작성일 ${dRes.date}`);
+    }
+
+    // 6. VAT mode explicit
+    let vatExplicit = false;
+    if (/별도\s*(?:말고|아니고)\s*포함|포함|합계|총액/.test(text) && !/포함\s*안\s*된/.test(text)) {
+      setVatMode('total'); vatExplicit = true; draft.vatAmbiguous = false;
+    } else if (/포함\s*(?:말고|아니고|안\s*된)\s*별도|별도|공급가액|포함\s*안\s*된/.test(text)) {
+      setVatMode('supply'); vatExplicit = true; draft.vatAmbiguous = false;
+    }
+
+    // 7. Amount
+    const aRes = extractAmounts(text);
+    if (aRes.error) {
+      showSticky('금액을 다시 확인해 주세요', aRes.error);
+    } else if (aRes.found && aRes.found.length > 1) {
+      showSticky('금액이 두 개로 읽혔어요', aRes.found.map(f => won(f.val)).join(', ') + ' 중 어느 금액으로 적을까요?', aRes.found.map(f => ({
+        label: won(f.val),
+        onClick: () => { draft.items[0].amount = String(f.val); renderItems(); hideSticky(); renderAll(); }
+      })));
+    } else if (aRes.found && aRes.found.length === 1) {
+      const amt = aRes.found[0].val;
+      draft.items[0].amount = String(amt);
+      if (draft.kind === '일반' && !vatExplicit) {
+        if (amt % 11 === 0) {
+          setVatMode('total');
+          draft.vatAmbiguous = false;
+          notes.push(`11로 나누어떨어져 부가세 포함(${won(Math.round(amt/1.1))} + ${won(amt - Math.round(amt/1.1))})으로 봤어요.`);
+          hideSticky();
+        } else {
+          draft.vatAmbiguous = true;
+          const incS = Math.round(amt / 1.1), incV = amt - incS;
+          const excV = Math.floor(amt * 0.1), excG = amt + excV;
+          showSticky(
+            '부가세가 별도인가요, 포함인가요?',
+            `<strong>${won(amt)}</strong>은(는) 11로 나누어떨어지지 않아요. 아래 중 하나를 눌러 확정해 주세요.`,
+            [
+              { label: `포함 (공급 ${won(incS)} + 세 ${won(incV)})`, primary: true, onClick: () => { setVatMode('total'); draft.vatAmbiguous = false; hideSticky(); renderAll(); } },
+              { label: `별도 (총 ${won(excG)})`, onClick: () => { setVatMode('supply'); draft.vatAmbiguous = false; hideSticky(); renderAll(); } }
+            ]
+          );
+        }
+      } else {
+        hideSticky();
+      }
+      renderItems();
+    }
+
+    // 8. Item extraction (strip recognized noise words)
+    let item = text;
+    if (exactVendor) item = item.replaceAll(exactVendor.name, ' ');
+    if (em) item = item.replaceAll(em[0], ' ');
+    item = item
+      .replace(/(?:\d+(?:\.\d+)?|[일이삼사오육륙칠팔구십백천만억]+)\s*(?:억|만|천|백)?\s*(?:\d+(?:\.\d+)?|[일이삼사오육륙칠팔구십백천만억]+)?\s*(?:원|\.-)?/g, ' ')
+      .replace(/\d{4}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|\b\d{1,2}\.\d{1,2}\b/g, ' ')
+      .replace(/오늘|어제|지난달|말일|마지막|영업일|작년|별도|포함|합계|총액|공급가액|영세율|면세|계산서|외상으로|외상|입금됐어|받았어|영수|청구|말고|아니고|발행해줘|발행해|해줘|해주세요|으로|로|에/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    if (item && item.length >= 2 && !/^(네|넵|ㅇㅋ|그래|좋아)$/.test(item)) {
+      draft.items[0].name = item;
+      renderItems();
+    }
+
+    const repEl = $('memoReply');
+    if (notes.length) {
+      repEl.textContent = '✓ ' + notes.join(' · ');
+      repEl.classList.add('show');
+    } else {
+      repEl.textContent = '적어 두신 내용을 전표 칸에 옮겼어요. 아래 점검 목록을 확인해 주세요.';
+      repEl.classList.add('show');
+    }
+    playStampSound('tick');
+    renderAll();
+  }
+
+  function applyVendor(v, flash) {
+    $('fVendor').value = v.name;
+    $('fBizNo').value = fmtBiz(v.biz);
+    $('fRep').value = v.rep;
+    $('fEmail').value = v.email || '';
+    if (v.pay) setPay(v.pay);
+    if (!draft.items[0].name && v.item) draft.items[0].name = v.item;
+    $('vendorMatchHint').textContent = '✓ 색인 카드에서 불러옴';
+    if (flash) {
+      [$('fVendor'), $('fBizNo'), $('fRep'), $('fEmail')].forEach(flashInput);
+    }
+  }
+
+  function setKind(k) {
+    draft.kind = k;
+    document.querySelectorAll('.kind-pill[data-kind]').forEach(b => b.classList.toggle('active', b.dataset.kind === k));
+    $('slipTitle').textContent = k === '계산서' ? '전자계산서 (면세)' : (k === '영세율' ? '전자세금계산서 (영세율)' : '전자세금계산서');
+    const note = $('taxKindNote');
+    if (k === '영세율') {
+      note.innerHTML = '<strong>⚠ 영세율 주의:</strong> 국내 거래는 <strong>내국신용장 또는 구매확인서</strong>가 있어야 합니다 (부가가치세법 시행령 제31조②1). 없으면 일반(10%)으로 발급하세요.';
+      note.classList.add('show');
+    } else if (k === '계산서') {
+      note.innerHTML = '<strong>⚠ 면세 계산서 주의:</strong> 부가세 면제 거래(미가공 농·축·수산물, 의료·교육 등, 부가가치세법 제26조)에만 씁니다. 과세 거래는 세금계산서로 발급해야 합니다.';
+      note.classList.add('show');
+    } else {
+      note.classList.remove('show');
+    }
+    renderAll();
+  }
+
+  function setPay(p) {
+    draft.pay = p;
+    document.querySelectorAll('#payTypeToggle button').forEach(b => b.classList.toggle('active', b.dataset.pay === p));
+  }
+
+  function setVatMode(m) {
+    draft.vatMode = m;
+    $('modeTotal').classList.toggle('active', m === 'total');
+    $('modeSupply').classList.toggle('active', m === 'supply');
+    renderAll();
+  }
+
+  // ── Render Items ──
+  function renderItems() {
+    const box = $('itemsContainer');
+    box.innerHTML = '';
+    draft.items.forEach((it, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const nameIn = document.createElement('input');
+      nameIn.className = 'cell-input';
+      nameIn.placeholder = idx === 0 ? '품목 (예: 12월 납품대금)' : `품목 ${idx + 1}`;
+      nameIn.value = it.name;
+      nameIn.addEventListener('input', () => { draft.items[idx].name = nameIn.value; renderChecks(); });
+
+      const amtIn = document.createElement('input');
+      amtIn.className = 'cell-input mono';
+      amtIn.style.textAlign = 'right';
+      amtIn.inputMode = 'numeric';
+      amtIn.placeholder = '금액(원)';
+      amtIn.value = it.amount ? Number(digits(it.amount)).toLocaleString('ko-KR') : '';
+      amtIn.addEventListener('input', () => {
+        const d = digits(amtIn.value);
+        draft.items[idx].amount = d;
+        amtIn.value = d ? Number(d).toLocaleString('ko-KR') : '';
+        draft.vatAmbiguous = false;
+        renderTotalsAndChecks();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'item-remove';
+      delBtn.textContent = '×';
+      delBtn.disabled = draft.items.length === 1;
+      delBtn.style.opacity = draft.items.length === 1 ? '0.3' : '1';
+      delBtn.addEventListener('click', () => {
+        if (draft.items.length > 1) { draft.items.splice(idx, 1); renderItems(); renderTotalsAndChecks(); }
+      });
+
+      row.append(nameIn, amtIn, delBtn);
+      box.appendChild(row);
+    });
+    $('btnAddItem').style.display = draft.items.length >= 4 ? 'none' : 'block';
+  }
+
+  // ── Live Inspector ──
+  function runChecks() {
+    const checks = [];
+    const vendor = $('fVendor').value.trim();
+    const biz = $('fBizNo').value.trim();
+    const rep = $('fRep').value.trim();
+    const dateStr = $('fDate').value;
+    const { supply, vat, grand } = computeTotals();
+
+    // 1. Vendor
+    if (!vendor) checks.push({ level: 'block', mark: '✕', label: '받는 곳 (상호)', detail: '상호를 입력하거나 위 한 줄 메모로 불러와 주세요.' });
+    else if (!rep) checks.push({ level: 'warn', mark: '!', label: '대표자 성명', detail: '대표자 성명이 비어 있어요.' });
+    else checks.push({ level: 'ok', mark: '✓', label: '받는 곳', detail: `${vendor} · 대표 ${rep}` });
+
+    // 2. Biz No
+    const bv = validateBizNo(biz);
+    checks.push({ level: bv.level, mark: bv.level === 'ok' ? '✓' : (bv.level === 'warn' ? '!' : '✕'), label: '사업자등록번호', detail: bv.text });
+
+    // 3. Date & Penalty
+    const pen = calcPenalty(dateStr, supply, todayISO());
+    checks.push({
+      level: pen.level,
+      mark: pen.level === 'ok' ? '✓' : (pen.level === 'warn' ? '!' : '✕'),
+      label: `발급기한 · ${pen.label}`,
+      detail: pen.detail
+    });
+    if (pen.dl) {
+      $('deadlineTip').innerHTML = `선택한 작성일 <strong>${dateStr}</strong> → 발급기한 <strong>${toISO(pen.dl)}</strong> · 확정신고기한 <strong>${toISO(pen.fr)}</strong>`;
+    }
+
+    // 4. Amount
+    if (grand <= 0) {
+      checks.push({ level: 'block', mark: '✕', label: '거래 금액', detail: '0원 이하입니다. 품목 금액을 입력해 주세요.' });
+    } else if (draft.vatAmbiguous) {
+      checks.push({ level: 'warn', mark: '!', label: '부가세 기준 확인', detail: '노란 포스트잇에서 [포함 / 별도]를 골라 주세요.' });
+    } else {
+      checks.push({ level: 'ok', mark: '✓', label: '금액 계산', detail: `공급 ${won(supply)} + 세액 ${won(vat)} = 합계 ${won(grand)}` });
+    }
+
+    // 5. Duplicate check (same vendor + same month + same supply/grand)
+    if (vendor && dateStr && grand > 0) {
+      const ym = dateStr.slice(0, 7);
+      const itemName = draft.items.map(i => i.name).join(' ');
+      const dup = getIssued().find(row =>
+        row.vendor === vendor &&
+        row.date.slice(0, 7) === ym &&
+        (row.total === grand || row.supply === supply)
+      );
+      if (dup) {
+        const sameMonthWord = itemName.match(/(\d{1,2})\s*월/);
+        const dupMonthWord = (dup.item || '').match(/(\d{1,2})\s*월/);
+        if (sameMonthWord && dupMonthWord && sameMonthWord[1] !== dupMonthWord[1]) {
+          checks.push({ level: 'ok', mark: '✓', label: '중복 점검', detail: `${dupMonthWord[1]}월분 기록이 있지만 다른 월(${sameMonthWord[1]}월분)이라 밀린 분으로 봤어요.` });
+        } else {
+          checks.push({ level: 'warn', mark: '!', label: '중복 의심', detail: `${dup.date}에 ${vendor} · ${won(dup.total)} (${dup.item}) 발급 기록이 이미 있어요.` });
+        }
+      } else {
+        checks.push({ level: 'ok', mark: '✓', label: '중복 점검', detail: '같은 달·같은 금액 발급 기록 없음' });
+      }
+    }
+
+    return checks;
+  }
+
+  function renderChecks() {
+    const checks = runChecks();
+    const ul = $('checkList');
+    ul.innerHTML = '';
+    let hasBlock = false, hasWarn = false;
+    for (const c of checks) {
+      if (c.level === 'block') hasBlock = true;
+      if (c.level === 'warn') hasWarn = true;
+      const li = document.createElement('li');
+      li.className = `check-item ${c.level}`;
+      li.innerHTML = `<span class="check-mark">${c.mark}</span><div><span class="check-label">${c.label}</span><span class="check-detail">${c.detail}</span></div>`;
+      ul.appendChild(li);
+    }
+    const pill = $('inspectSummary');
+    if (hasBlock) { pill.className = 'summary-pill block'; pill.textContent = '막힘 있음'; }
+    else if (hasWarn) { pill.className = 'summary-pill warn'; pill.textContent = '확인 필요'; }
+    else { pill.className = 'summary-pill ok'; pill.textContent = '발급 가능'; }
+
+    const btn = $('btnOpenConfirm');
+    btn.disabled = hasBlock;
+    btn.classList.toggle('ready-pulse', !hasBlock);
+    $('btnStampLabel').textContent = hasBlock ? '빈 칸을 먼저 채워 주세요' : (hasWarn ? '확인 후 인주 찍기' : '인주 찍어 발급 확정');
+  }
+
+  function renderTotalsAndChecks() {
+    const { supply, vat, grand } = computeTotals();
+    $('totSupply').textContent = won(supply);
+    $('totVat').textContent = won(vat);
+    $('totGrand').textContent = won(grand);
+    renderChecks();
+  }
+
+  function renderAll() {
+    renderTotalsAndChecks();
+    renderHeader();
+    renderVendorDatalist();
+    renderLedger();
+    renderBank();
+    renderVendors();
+  }
+
+  function renderHeader() {
+    $('headerCompanyName').textContent = company.name;
+    $('headerCompanyMeta').textContent = `${company.biz} · ${company.rep}`;
+  }
+
+  function renderVendorDatalist() {
+    const dl = $('vendorDatalist');
+    dl.innerHTML = '';
+    for (const v of getVendors()) {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      dl.appendChild(opt);
+    }
+    $('cntVendors').textContent = getVendors().length;
+  }
+
+  // ── Ledger Tab ──
+  function renderLedger() {
+    const issued = getIssued();
+    const issuedSum = issued.reduce((a, b) => a + (b.total || 0), 0);
+    const purSum = SEED_PURCHASES.reduce((a, b) => a + (b.total || 0), 0);
+    $('cntLedger').textContent = issued.length;
+    $('statIssuedCount').textContent = `${issued.length}건`;
+    $('statIssuedSum').textContent = (issuedSum / 10000).toFixed(issuedSum % 10000 ? 1 : 0) + '만';
+    $('statPurchaseSum').textContent = (purSum / 10000).toFixed(purSum % 10000 ? 1 : 0) + '만';
+
+    const box = $('ledgerList');
+    box.innerHTML = '';
+    const rows = ledgerSub === 'issued' ? issued : SEED_PURCHASES;
+    for (const r of rows) {
+      const el = document.createElement('div');
+      el.className = 'ledger-row';
+      const badge = ledgerSub === 'issued'
+        ? `<span class="badge-ink ${r.pay === '청구' ? 'amber' : 'red'}">${r.kind === '계산서' ? '면세' : r.pay}</span>`
+        : `<span class="badge-ink ${r.late ? 'amber' : 'blue'}">${r.late ? '지연수취' : '매입'}</span>`;
+      el.innerHTML = `
+        <div class="ledger-main">
+          <div class="ledger-top">
+            <span class="ledger-vendor">${r.vendor}</span>
+            ${badge}
+          </div>
+          <div class="ledger-meta">${r.date} · ${r.item}</div>
+          <div class="ledger-appr">${r.appr}</div>
+        </div>
+        <div class="ledger-amt">
+          ${won(r.total)}
+          <div class="ledger-subamt">공급 ${Number(r.supply).toLocaleString('ko-KR')}</div>
+        </div>
+      `;
+      box.appendChild(el);
+    }
+  }
+
+  // ── Bank Reconciliation Tab ──
+  function renderBank() {
+    const bank = getBank();
+    const issued = getIssued();
+    const box = $('bankList');
+    box.innerHTML = '';
+
+    // Group deposits by normalized vendor match
+    const vendorAliases = new Map();
+    for (const v of getVendors()) {
+      vendorAliases.set(v.name, v.name);
+      if (v.rep) vendorAliases.set(v.rep, v.name);
+    }
+
+    const depositsByVendor = new Map();
+    const unmatched = [];
+    for (const b of bank) {
+      const matched = vendorAliases.get(b.name) || (issued.some(i => i.vendor === b.name) ? b.name : null);
+      if (matched) {
+        if (!depositsByVendor.has(matched)) depositsByVendor.set(matched, []);
+        depositsByVendor.get(matched).push(b);
+      } else {
+        unmatched.push(b);
+      }
+    }
+
+    let alertCount = unmatched.length;
+    for (const [vendor, deps] of depositsByVendor.entries()) {
+      const totalDep = deps.reduce((a, b) => a + b.amount, 0);
+      const latestInv = issued.find(i => i.vendor === vendor);
+      let badgeCls = 'green', statusTxt = '입금 일치', note = `발급 ${latestInv ? won(latestInv.total) : '없음'} ↔ 입금 ${won(totalDep)}`;
+      if (latestInv) {
+        const diff = totalDep - latestInv.total;
+        if (diff === 0) {
+          statusTxt = deps.length > 1 ? `분할 일치 (${deps.length}건)` : '입금 일치';
+          badgeCls = 'green';
+        } else if (Math.abs(diff) <= 1000) {
+          statusTxt = `수수료 차이 의심 (${diff > 0 ? '+' : ''}${won(diff)})`;
+          badgeCls = 'amber'; alertCount++;
+        } else if (diff < 0) {
+          statusTxt = `미수금 남음 (${won(Math.abs(diff))})`;
+          badgeCls = 'red'; alertCount++;
+        } else {
+          // Check sum of multiple invoices for same vendor (like 한빛산업 165,000 * 2 = 330,000)
+          const sumAll = issued.filter(i => i.vendor === vendor).reduce((a, b) => a + b.total, 0);
+          if (sumAll === totalDep) {
+            statusTxt = '누적 합산 일치';
+            badgeCls = 'green';
+            note = `누적 발급 ${won(sumAll)} ↔ 입금 ${won(totalDep)}`;
+          } else {
+            statusTxt = `과입금 확인 (+${won(diff)})`;
+            badgeCls = 'amber'; alertCount++;
+          }
+        }
+      }
+      const el = document.createElement('div');
+      el.className = 'ledger-row';
+      el.innerHTML = `
+        <div class="ledger-main">
+          <div class="ledger-top">
+            <span class="ledger-vendor">${vendor}</span>
+            <span class="badge-ink ${badgeCls}">${statusTxt}</span>
+          </div>
+          <div class="ledger-meta">${deps.map(d => `${d.date} ${d.name} ${won(d.amount)}`).join(' · ')}</div>
+          <div class="ledger-appr">${note}</div>
+        </div>
+        <div class="ledger-amt">${won(totalDep)}</div>
+      `;
+      box.appendChild(el);
+    }
+
+    for (const u of unmatched) {
+      const el = document.createElement('div');
+      el.className = 'ledger-row';
+      el.innerHTML = `
+        <div class="ledger-main">
+          <div class="ledger-top">
+            <span class="ledger-vendor">${u.name}</span>
+            <span class="badge-ink amber">매칭 거래처 없음</span>
+          </div>
+          <div class="ledger-meta">${u.date} 통장 입금 · 발급 내역에 없는 입금자</div>
+        </div>
+        <div class="ledger-amt">${won(u.amount)}</div>
+      `;
+      box.appendChild(el);
+    }
+    $('cntBank').textContent = alertCount > 0 ? alertCount : '✓';
+  }
+
+  // ── Vendors Tab ──
+  function renderVendors() {
+    const grid = $('vendorGrid');
+    grid.innerHTML = '';
+    for (const v of getVendors()) {
+      const card = document.createElement('div');
+      card.className = 'vendor-card';
+      card.innerHTML = `
+        <div class="vendor-name">${v.name}</div>
+        <div class="vendor-biz">${fmtBiz(v.biz)}</div>
+        <div class="vendor-info">대표: ${v.rep}<br>${v.email || '이메일 미등록'} · 주 품목: ${v.item || '-'} (${v.pay || '영수'})</div>
+        <div class="vendor-actions">
+          <button type="button" class="btn-paper" style="flex:1;min-height:38px;" data-load="${v.biz}">전표로 불러오기</button>
+        </div>
+      `;
+      card.querySelector('[data-load]').addEventListener('click', () => {
+        applyVendor(v, true);
+        switchTab('issue');
+        renderAll();
+        showToast(`${v.name} 정보를 전표에 옮겼어요.`);
+      });
+      grid.appendChild(card);
+    }
+  }
+
+  function resetSlip() {
+    $('fVendor').value = '';
+    $('fBizNo').value = '';
+    $('fRep').value = '';
+    $('fEmail').value = '';
+    $('fNote').value = '';
+    $('fDate').value = todayISO();
+    $('memoInput').value = '';
+    $('memoReply').classList.remove('show');
+    $('vendorMatchHint').textContent = '';
+    draft.items = [{ name: '', amount: '' }];
+    draft.vatAmbiguous = false;
+    setKind('일반');
+    setPay('영수');
+    setVatMode('total');
+    hideSticky();
+    $('stampImprint').classList.remove('stamped');
+    renderItems();
+    renderAll();
+  }
+
+  // ── Stamp Issuing Flow ──
+  function openConfirmModal() {
+    const { supply, vat, grand } = computeTotals();
+    const vendor = $('fVendor').value.trim();
+    const biz = $('fBizNo').value.trim();
+    const rep = $('fRep').value.trim();
+    const dateStr = $('fDate').value;
+    const itemText = draft.items.map(i => i.name.trim()).filter(Boolean).join(', ') || '품목 미입력';
+    $('confirmTable').innerHTML = `
+      <tr><th>종류 · 구분</th><td>${draft.kind} · ${draft.pay}</td></tr>
+      <tr><th>받는 곳</th><td>${vendor} (${biz})</td></tr>
+      <tr><th>대표자</th><td>${rep}</td></tr>
+      <tr><th>작성연월일</th><td>${dateStr}</td></tr>
+      <tr><th>품목</th><td>${itemText}</td></tr>
+      <tr><th>공급가 / 세액</th><td>${won(supply)} / ${won(vat)}</td></tr>
+      <tr class="big"><th>합계금액</th><td>${won(grand)}</td></tr>
+    `;
+    const warns = runChecks().filter(c => c.level === 'warn');
+    const wb = $('confirmWarnBox');
+    if (warns.length) {
+      wb.style.display = 'block';
+      wb.innerHTML = '<strong>발급 전 다시 확인:</strong><br>' + warns.map(w => `• ${w.label}: ${w.detail}`).join('<br>');
+    } else {
+      wb.style.display = 'none';
+    }
+    $('confirmModal').classList.add('open');
+  }
+
+  function doStampIssue() {
+    $('confirmModal').classList.remove('open');
+    const { supply, vat, grand } = computeTotals();
+    const today = todayISO();
+    const id = 'inv_' + Date.now();
+    const seq = String(getIssued().length + 1).padStart(8, '0');
+    const appr = `${today.replace(/-/g,'')}-41000000-${seq}`;
+    const record = {
+      id,
+      date: $('fDate').value,
+      issuedAt: today,
+      vendor: $('fVendor').value.trim(),
+      biz: $('fBizNo').value.trim(),
+      rep: $('fRep').value.trim(),
+      email: $('fEmail').value.trim(),
+      item: draft.items.map(i => i.name.trim()).filter(Boolean).join(', ') || '거래대금',
+      supply, vat, total: grand,
+      kind: draft.kind,
+      pay: draft.pay,
+      note: $('fNote').value.trim(),
+      appr,
+      status: '발급완료'
+    };
+    lsSet('ti_issued_v1_' + id, record);
+
+    // Stamp slam animation + desk thump + ink puff + sound
+    $('stampDateLabel').textContent = today.replace(/-/g, '.');
+    const imprint = $('stampImprint');
+    const puff = $('inkPuff');
+    const desk = $('desk');
+    imprint.classList.remove('stamped');
+    puff.classList.remove('go');
+    desk.classList.remove('thump');
+    void imprint.offsetWidth;
+    imprint.classList.add('stamped');
+    puff.classList.add('go');
+    desk.classList.add('thump');
+    playStampSound('stamp');
+
+    renderLedger();
+    renderBank();
+    showToast(`인주 쾅! 승인번호 ${appr} 기록 완료`);
+  }
+
+  // ── Export CSV (Hometax batch style) ──
+  function exportHometaxCSV() {
+    const rows = getIssued();
+    const header = ['전자세금계산서종류','작성일자','공급자등록번호','공급자상호','공급자성명','공급받는자등록번호','공급받는자상호','공급받는자성명','품목','공급가액','세액','합계','영수청구','승인번호'];
+    const lines = [header.join(',')];
+    for (const r of rows) {
+      const code = r.kind === '영세율' ? '02' : (r.kind === '계산서' ? '03' : '01');
+      const payCode = r.pay === '청구' ? '02' : '01';
+      const vals = [
+        code, r.date.replace(/-/g,''), digits(company.biz), company.name, company.rep,
+        digits(r.biz), r.vendor, r.rep, `"${(r.item||'').replace(/"/g,'""')}"`,
+        r.supply, r.vat, r.total, payCode, r.appr
+      ];
+      lines.push(vals.join(','));
+    }
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hometax_tax_invoices_${todayISO()}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('홈택스 정리용 CSV를 내려받았어요.');
+  }
+
+  function copySlipSummary() {
+    const { supply, vat, grand } = computeTotals();
+    const txt = [
+      `[${draft.kind} · ${draft.pay}]`,
+      `공급받는자: ${$('fVendor').value.trim()} (${$('fBizNo').value.trim()}) / 대표 ${$('fRep').value.trim()}`,
+      `이메일: ${$('fEmail').value.trim() || '-'}`,
+      `작성일자: ${$('fDate').value}`,
+      `품목: ${draft.items.map(i => i.name).filter(Boolean).join(', ') || '-'}`,
+      `공급가액: ${won(supply)} / 세액: ${won(vat)} / 합계: ${won(grand)}`
+    ].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('홈택스 입력용 요약을 복사했어요.')).catch(() => {
+        const ta = $('copyTextArea'); ta.value = txt; $('copyModal').classList.add('open');
+      });
+    } else {
+      const ta = $('copyTextArea'); ta.value = txt; $('copyModal').classList.add('open');
+      setTimeout(() => { ta.focus(); ta.select(); }, 80);
+    }
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.folder-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    playStampSound('tick');
+  }
+
+  // ── Wire Events ──
+  document.querySelectorAll('.folder-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.querySelectorAll('.sub-tab').forEach(b => b.addEventListener('click', () => {
+    ledgerSub = b.dataset.sub;
+    document.querySelectorAll('.sub-tab').forEach(x => x.classList.toggle('active', x === b));
+    renderLedger();
+  }));
+  document.querySelectorAll('.kind-pill[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
+  document.querySelectorAll('#payTypeToggle button').forEach(b => b.addEventListener('click', () => setPay(b.dataset.pay)));
+  $('modeTotal').addEventListener('click', () => setVatMode('total'));
+  $('modeSupply').addEventListener('click', () => setVatMode('supply'));
+  $('btnAddItem').addEventListener('click', () => {
+    if (draft.items.length < 4) { draft.items.push({ name: '', amount: '' }); renderItems(); }
+  });
+  $('btnParse').addEventListener('click', () => parseUtterance($('memoInput').value));
+  $('memoInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); parseUtterance($('memoInput').value); }
+  });
+  document.querySelectorAll('.chip-memo').forEach(ch => ch.addEventListener('click', () => {
+    $('memoInput').value = ch.dataset.sample;
+    parseUtterance(ch.dataset.sample);
+  }));
+  $('stickyClose').addEventListener('click', hideSticky);
+
+  ['fVendor','fRep','fEmail','fDate'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      if (id === 'fVendor') {
+        const hit = getVendors().find(v => v.name === $('fVendor').value.trim());
+        if (hit) applyVendor(hit, false);
+      }
+      renderTotalsAndChecks();
+    });
+  });
+  $('fBizNo').addEventListener('input', () => {
+    $('fBizNo').value = fmtBiz($('fBizNo').value);
+    renderTotalsAndChecks();
+  });
+
+  $('btnOpenConfirm').addEventListener('click', openConfirmModal);
+  $('btnCancelConfirm').addEventListener('click', () => $('confirmModal').classList.remove('open'));
+  $('btnDoStamp').addEventListener('click', doStampIssue);
+  $('btnCopySummary').addEventListener('click', copySlipSummary);
+  $('btnCloseCopy').addEventListener('click', () => $('copyModal').classList.remove('open'));
+  $('btnSelectAllCopy').addEventListener('click', () => {
+    const ta = $('copyTextArea');
+    ta.focus();
+    ta.select();
+    showToast('전체 선택했어요. 길게 눌러 복사해 주세요.');
+  });
+  $('btnResetSlip').addEventListener('click', resetSlip);
+  $('btnExportCsv').addEventListener('click', exportHometaxCSV);
+  $('btnExportCsv2').addEventListener('click', exportHometaxCSV);
+
+  $('btnSound').classList.toggle('active', soundOn);
+  $('btnSound').textContent = soundOn ? '🔊 소리' : '🔇 무음';
+  $('btnSound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    lsSet('ti_sound_v1', soundOn);
+    $('btnSound').classList.toggle('active', soundOn);
+    $('btnSound').textContent = soundOn ? '🔊 소리' : '🔇 무음';
+  });
+
+  // Company Modal
+  $('btnCompany').addEventListener('click', () => {
+    $('cName').value = company.name;
+    $('cBiz').value = company.biz;
+    $('cRep').value = company.rep;
+    $('cEmail').value = company.email || '';
+    $('companyModal').classList.add('open');
+  });
+  $('btnCancelCompany').addEventListener('click', () => $('companyModal').classList.remove('open'));
+  $('btnSaveCompany').addEventListener('click', () => {
+    company = {
+      name: $('cName').value.trim() || '연습상사',
+      biz: fmtBiz($('cBiz').value) || '000-01-00098',
+      rep: $('cRep').value.trim() || '김연습',
+      email: $('cEmail').value.trim()
+    };
+    lsSet('ti_company_v1', company);
+    $('companyModal').classList.remove('open');
+    renderHeader();
+    showToast('우리 회사 명판을 바꿨어요.');
+  });
+
+  // Vendor Add Form
+  $('btnToggleVendorForm').addEventListener('click', () => {
+    const f = $('vendorForm');
+    f.style.display = f.style.display === 'none' ? 'grid' : 'none';
+  });
+  $('btnCancelVendor').addEventListener('click', () => { $('vendorForm').style.display = 'none'; });
+  $('vendorForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = {
+      name: $('vName').value.trim(),
+      biz: fmtBiz($('vBiz').value),
+      rep: $('vRep').value.trim(),
+      email: $('vEmail').value.trim(),
+      item: $('vItem').value.trim(),
+      pay: $('vPay').value
+    };
+    lsSet('ti_vendor_v1_' + digits(v.biz), v);
+    e.target.reset();
+    $('vendorForm').style.display = 'none';
+    renderAll();
+    showToast(`${v.name} 색인 카드를 추가했어요.`);
+  });
+
+  // Bank Deposit Form
+  $('btnToggleBankForm').addEventListener('click', () => {
+    const f = $('bankForm');
+    f.style.display = f.style.display === 'none' ? 'grid' : 'none';
+    if (!$('bDate').value) $('bDate').value = todayISO();
+  });
+  $('btnCancelBank').addEventListener('click', () => { $('bankForm').style.display = 'none'; });
+  $('bankForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = 'b_' + Date.now();
+    lsSet('ti_bank_v1_' + id, {
+      id,
+      date: $('bDate').value,
+      name: $('bName').value.trim(),
+      amount: Math.floor(Number($('bAmount').value))
+    });
+    e.target.reset();
+    $('bankForm').style.display = 'none';
+    renderBank();
+    showToast('입금 내역을 기록하고 다시 대조했어요.');
+  });
+
+  
+  // Subtle human-hand desk tilt on desktop hover
+  const slipEl = document.getElementById('invoiceSlip');
+  if (slipEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    slipEl.style.transition = 'transform 0.25s ease';
+    slipEl.addEventListener('pointermove', e => {
+      const r = slipEl.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      slipEl.style.transform = `perspective(1200px) rotateX(${(-py * 1.6).toFixed(2)}deg) rotateY(${(px * 1.6).toFixed(2)}deg)`;
+    });
+    slipEl.addEventListener('pointerleave', () => {
+      slipEl.style.transform = 'none';
+    });
+  }
+
+  // Initial Boot
+  $('fDate').value = todayISO();
+  renderItems();
+  renderAll();
+})();
+</script>
+</body>
+</html>
